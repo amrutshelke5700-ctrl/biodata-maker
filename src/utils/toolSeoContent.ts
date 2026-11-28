@@ -2061,3 +2061,67 @@ export function getRouteSeoMeta(route: AppRoute, lang: UiLang = 'en'): RouteSeoM
     ogType: 'website',
   };
 }
+
+export function getRouteJsonLd(
+  route: AppRoute,
+  lang: UiLang = 'en'
+): Record<string, unknown> | null {
+  if (route === '/') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'SadhanBox',
+      url: getCanonicalUrl('/'),
+    };
+  }
+
+  const matchedTool = TOOL_CATALOG.find((item) => item.route === route);
+  if (matchedTool) {
+    const seoMeta = getRouteSeoMeta(matchedTool.route, lang);
+    const seoBlock =
+      TOOL_SEO_CONTENT[matchedTool.route]?.[lang] ||
+      TOOL_SEO_CONTENT[matchedTool.route]?.en;
+
+    const webAppSchema: Record<string, unknown> = {
+      '@type': 'WebApplication',
+      name: matchedTool.title[lang] || matchedTool.title.en,
+      description: seoMeta.description,
+      url: seoMeta.canonicalUrl,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'All',
+      browserRequirements: 'Requires JavaScript. Requires HTML5.',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR',
+      },
+    };
+
+    const visibleFaqs = seoBlock?.faqs ?? [];
+    if (visibleFaqs.length > 0) {
+      const faqSchema: Record<string, unknown> = {
+        '@type': 'FAQPage',
+        mainEntity: visibleFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
+          },
+        })),
+      };
+
+      return {
+        '@context': 'https://schema.org',
+        '@graph': [webAppSchema, faqSchema],
+      };
+    }
+
+    return {
+      '@context': 'https://schema.org',
+      ...webAppSchema,
+    };
+  }
+
+  return null;
+}

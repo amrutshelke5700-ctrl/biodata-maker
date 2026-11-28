@@ -104,7 +104,7 @@ import {
   TOOL_CATALOG,
   normalizeAppRoute,
 } from './utils/routes';
-import { getRouteSeoMeta } from './utils/toolSeoContent';
+import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
 import { SAMPLE_DATA_BY_LANGUAGE, getSampleBundle } from './utils/sampleData';
 import { UiLang, getInitialUiLang, getSiteStrings, saveUiLang } from './utils/siteI18n';
 import {
@@ -264,6 +264,25 @@ function upsertCanonicalLink(href: string): void {
     document.head.appendChild(link);
   }
   link.setAttribute('href', href);
+}
+
+function upsertJsonLdScript(id: string, data: Record<string, unknown> | null): void {
+  if (typeof document === 'undefined') return;
+  const existing = document.getElementById(id);
+  if (!data) {
+    if (existing && existing.parentNode) {
+      existing.parentNode.removeChild(existing);
+    }
+    return;
+  }
+  const scriptEl =
+    existing instanceof HTMLScriptElement ? existing : document.createElement('script');
+  scriptEl.id = id;
+  scriptEl.type = 'application/ld+json';
+  scriptEl.textContent = JSON.stringify(data);
+  if (!scriptEl.parentNode) {
+    document.head.appendChild(scriptEl);
+  }
 }
 
 const BRAND_LOGO_SVG_1024 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024" fill="none">
@@ -487,6 +506,7 @@ export default function App() {
     upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
     upsertMetaTag('name', 'twitter:title', seoMeta.title);
     upsertMetaTag('name', 'twitter:description', seoMeta.description);
+    upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
   }, [activeRoute, isBiodataOrResumeRoute, language, uiLang, uiLangMeta.fontStack]);
 
   useEffect(() => {
