@@ -57,7 +57,7 @@ import { RentReceiptSalarySlipTool } from './components/tools/RentReceiptSalaryS
 import { SignatureResizeTool } from './components/tools/SignatureResizeTool';
 import { ToolSeoSection } from './components/tools/ToolSeoSection';
 import { WatermarkAdderTool } from './components/tools/WatermarkAdderTool';
-import { WhatsAppShareBar } from './components/tools/WhatsAppShareBar';
+import { WhatsAppShareBar, WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
 import { WordCounterTypingTool } from './components/tools/WordCounterTypingTool';
 import {
   AppLanguage,
@@ -102,9 +102,9 @@ import {
   LEGAL_ROUTES,
   LegalRoute,
   TOOL_CATALOG,
-  getHomePageTitle,
   normalizeAppRoute,
 } from './utils/routes';
+import { getRouteSeoMeta } from './utils/toolSeoContent';
 import { SAMPLE_DATA_BY_LANGUAGE, getSampleBundle } from './utils/sampleData';
 import { UiLang, getInitialUiLang, getSiteStrings, saveUiLang } from './utils/siteI18n';
 import {
@@ -236,6 +236,34 @@ function isSameJobContent(a: JobBiodata, b: JobBiodata): boolean {
 
 function isLegalRoute(route: AppRoute): route is LegalRoute {
   return (LEGAL_ROUTES as string[]).includes(route);
+}
+
+function upsertMetaTag(
+  attrName: 'name' | 'property',
+  attrValue: string,
+  content: string
+): void {
+  if (typeof document === 'undefined') return;
+  let tag = document.head.querySelector<HTMLMetaElement>(
+    `meta[${attrName}="${attrValue}"]`
+  );
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attrName, attrValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
+function upsertCanonicalLink(href: string): void {
+  if (typeof document === 'undefined') return;
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', href);
 }
 
 const BRAND_LOGO_SVG_1024 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024" fill="none">
@@ -433,15 +461,13 @@ export default function App() {
     setIsProModalOpen(true);
   };
 
-  // Update HTML lang, direction, font stack, and page title per route & selected uiLang
+  // Update HTML lang, direction, font stack, and dynamic SEO metadata per route & selected uiLang
   useEffect(() => {
     if (isBiodataOrResumeRoute) {
       const meta = getLanguageMeta(language);
       document.documentElement.lang = language;
       document.documentElement.dir = meta.dir;
       document.body.style.fontFamily = uiLangMeta.fontStack;
-      const matchedTool = TOOL_CATALOG.find((t) => t.route === activeRoute);
-      document.title = matchedTool ? matchedTool.seoTitle[uiLang] : getHomePageTitle(uiLang);
       void ensureLanguageFontLoaded(language);
       void ensureLanguageFontLoaded(uiLang);
     } else {
@@ -449,23 +475,19 @@ export default function App() {
       document.documentElement.dir = 'ltr';
       document.body.style.fontFamily = uiLangMeta.fontStack;
       void ensureLanguageFontLoaded(uiLang);
-
-      if (activeRoute === '/') {
-        document.title = getHomePageTitle(uiLang);
-      } else if (isLegalRoute(activeRoute)) {
-        const legalMap: Record<LegalRoute, string> = {
-          '/about': `${s.footerAbout} | SadhanBox`,
-          '/privacy-policy': `${s.footerPrivacy} | SadhanBox`,
-          '/terms': `${s.footerTerms} | SadhanBox`,
-          '/contact': `${s.footerContact} | SadhanBox`,
-        };
-        document.title = legalMap[activeRoute];
-      } else {
-        const matchedTool = TOOL_CATALOG.find((t) => t.route === activeRoute);
-        document.title = matchedTool ? matchedTool.seoTitle[uiLang] : getHomePageTitle(uiLang);
-      }
     }
-  }, [activeRoute, isBiodataOrResumeRoute, language, uiLang, uiLangMeta.fontStack, s]);
+
+    const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
+    document.title = seoMeta.title;
+    upsertMetaTag('name', 'description', seoMeta.description);
+    upsertCanonicalLink(seoMeta.canonicalUrl);
+    upsertMetaTag('property', 'og:type', seoMeta.ogType);
+    upsertMetaTag('property', 'og:title', seoMeta.title);
+    upsertMetaTag('property', 'og:description', seoMeta.description);
+    upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
+    upsertMetaTag('name', 'twitter:title', seoMeta.title);
+    upsertMetaTag('name', 'twitter:description', seoMeta.description);
+  }, [activeRoute, isBiodataOrResumeRoute, language, uiLang, uiLangMeta.fontStack]);
 
   useEffect(() => {
     try {
@@ -1191,7 +1213,12 @@ export default function App() {
                 <span>{s.backToHome}</span>
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <WhatsAppShareButton
+                  uiLang={uiLang}
+                  route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
+                  toolTitle={modeLabel}
+                />
                 <span className="hidden sm:inline text-xs font-semibold text-slate-500">
                   {copy.languageLabel}
                 </span>

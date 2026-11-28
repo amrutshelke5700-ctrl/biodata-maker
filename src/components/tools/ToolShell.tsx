@@ -3,6 +3,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { ToolRoute } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 import { ToolSeoSection } from './ToolSeoSection';
+import { WhatsAppShareButton } from './WhatsAppShareBar';
 
 interface ToolShellProps {
   route: ToolRoute;
@@ -46,9 +47,12 @@ export const ToolShell: React.FC<ToolShellProps> = ({
       </div>
 
       <section className="bg-[#FFFFFF] rounded-2xl border border-[#E2E8F0] p-5 sm:p-6">
-        <div className="pb-4 border-b border-slate-100">
-          <h1 className="text-xl sm:text-2xl font-bold text-[#1E40AF] text-balance">{title}</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">{subtitle}</p>
+        <div className="pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1E40AF] text-balance">{title}</h1>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">{subtitle}</p>
+          </div>
+          <WhatsAppShareButton uiLang={uiLang} route={route} toolTitle={title} />
         </div>
 
         <div className="mt-5">{children}</div>

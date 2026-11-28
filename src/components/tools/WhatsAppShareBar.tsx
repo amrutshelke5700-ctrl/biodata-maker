@@ -10,6 +10,13 @@ interface WhatsAppShareBarProps {
   compact?: boolean;
 }
 
+interface WhatsAppShareButtonProps {
+  uiLang: UiLang;
+  route: ToolRoute | '/';
+  toolTitle?: string;
+  size?: 'sm' | 'md';
+}
+
 const SHARE_COPY: Record<
   UiLang,
   {
@@ -19,6 +26,7 @@ const SHARE_COPY: Record<
     copiedBtn: string;
     messagePrefix: string;
     messageSuffix: string;
+    homeMessage: string;
   }
 > = {
   en: {
@@ -28,6 +36,8 @@ const SHARE_COPY: Record<
     copiedBtn: 'Copied!',
     messagePrefix: 'Check out this free & private online tool on SadhanBox',
     messageSuffix: '100% browser-based, no sign-up needed:',
+    homeMessage:
+      'Check out SadhanBox — 19 free & private online tools (Biodata, Resume, Passport Photo, PDF Tools, Image Compressor, GST Bill, QR Code & more):',
   },
   mr: {
     prompt: 'हे टूल उपयुक्त वाटले का? मित्र व कुटुंबियांसोबत WhatsApp वर शेअर करा:',
@@ -36,6 +46,8 @@ const SHARE_COPY: Record<
     copiedBtn: 'कॉपी झाले!',
     messagePrefix: 'SadhanBox वरील हे मोफत व सुरक्षित ऑनलाइन टूल नक्की वापरून पहा',
     messageSuffix: '१००% ब्राउझर-आधारित, लॉगिनची गरज नाही:',
+    homeMessage:
+      'SadhanBox (साधनबॉक्स) पहा — बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, PDF टूल्स, इमेज कॉम्प्रेसर, GST बिल, निमंत्रण कार्ड आणि १९ मोफत साधने एकाच ठिकाणी:',
   },
   hi: {
     prompt: 'यह टूल उपयोगी लगा? दोस्तों और परिवार के साथ WhatsApp पर शेयर करें:',
@@ -44,7 +56,55 @@ const SHARE_COPY: Record<
     copiedBtn: 'कॉपी हुआ!',
     messagePrefix: 'SadhanBox पर यह मुफ्त और सुरक्षित ऑनलाइन टूल जरूर आजमाएं',
     messageSuffix: '१००% ब्राउज़र-आधारित, बिना साइन-अप के:',
+    homeMessage:
+      'SadhanBox (साधनबॉक्स) देखें — बायोडाटा, रिज्यूमे, पासपोर्ट फोटो, PDF टूल्स, इमेज कंप्रेसर, GST बिल, निमंत्रण कार्ड और १९ मुफ्त ऑनलाइन टूल्स एक ही जगह:',
   },
+};
+
+export function getSharePageUrl(route: ToolRoute | '/'): string {
+  if (typeof window !== 'undefined' && window.location.origin) {
+    return `${window.location.origin}${route === '/' ? '' : route}`;
+  }
+  return `https://sadhanbox.in${route === '/' ? '' : route}`;
+}
+
+export function buildWhatsAppShareHref(
+  uiLang: UiLang,
+  route: ToolRoute | '/',
+  toolTitle?: string
+): string {
+  const c = SHARE_COPY[uiLang];
+  const shareUrl = getSharePageUrl(route);
+  if (route === '/') {
+    return `https://wa.me/?text=${encodeURIComponent(`${c.homeMessage} ${shareUrl}`)}`;
+  }
+  const titlePart = toolTitle ? ` — ${toolTitle}` : '';
+  const shareText = `${c.messagePrefix}${titlePart}. ${c.messageSuffix} ${shareUrl}`;
+  return `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+}
+
+export const WhatsAppShareButton: React.FC<WhatsAppShareButtonProps> = ({
+  uiLang,
+  route,
+  toolTitle,
+  size = 'sm',
+}) => {
+  const c = SHARE_COPY[uiLang];
+  const whatsappHref = buildWhatsAppShareHref(uiLang, route, toolTitle);
+
+  return (
+    <a
+      href={whatsappHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center justify-center gap-1.5 font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-xs ${
+        size === 'md' ? 'px-4 py-2.5 text-xs sm:text-sm' : 'px-3 py-1.5 text-xs'
+      }`}
+    >
+      <MessageCircle className={size === 'md' ? 'w-4 h-4 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
+      <span>{c.whatsappBtn}</span>
+    </a>
+  );
 };
 
 export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
@@ -56,14 +116,8 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
   const c = SHARE_COPY[uiLang];
   const [copied, setCopied] = useState(false);
 
-  const shareUrl =
-    typeof window !== 'undefined' && window.location.origin
-      ? `${window.location.origin}${route === '/' ? '' : route}`
-      : `https://sadhanbox.in${route === '/' ? '' : route}`;
-
-  const titlePart = toolTitle ? ` — ${toolTitle}` : '';
-  const shareText = `${c.messagePrefix}${titlePart}. ${c.messageSuffix} ${shareUrl}`;
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  const shareUrl = getSharePageUrl(route);
+  const whatsappHref = buildWhatsAppShareHref(uiLang, route, toolTitle);
 
   const handleCopy = async () => {
     try {

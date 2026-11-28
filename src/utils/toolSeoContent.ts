@@ -1,4 +1,12 @@
-import { ToolRoute } from './routes';
+import {
+  AppRoute,
+  LegalRoute,
+  TOOL_CATALOG,
+  ToolRoute,
+  getCanonicalUrl,
+  getHomePageDescription,
+  getHomePageTitle,
+} from './routes';
 import { UiLang } from './siteI18n';
 
 export interface ToolSeoBlock {
@@ -1931,3 +1939,125 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
     },
   },
 };
+
+export interface RouteSeoMeta {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: 'website';
+}
+
+const LEGAL_SEO_META: Record<
+  LegalRoute,
+  Record<UiLang, { title: string; description: string }>
+> = {
+  '/about': {
+    en: {
+      title: 'About Us | SadhanBox',
+      description:
+        'Learn about SadhanBox — 100% browser-based, privacy-first online tools for Marriage Biodata, Resume, PDF, Images, GST Invoices, and everyday utilities.',
+    },
+    mr: {
+      title: 'आमच्याबद्दल | SadhanBox',
+      description:
+        'SadhanBox बद्दल जाणून घ्या — बायोडाटा, रेझ्युमे, PDF, फोटो, GST बिल व दैनंदिन कामांसाठी १००% सुरक्षित आणि मोफत ब्राउझर-आधारित साधने.',
+    },
+    hi: {
+      title: 'हमारे बारे में | SadhanBox',
+      description:
+        'SadhanBox के बारे में जानें — बायोडाटा, रिज्यूमे, PDF, इमेज, GST बिल और दैनिक कार्यों के लिए १००% सुरक्षित और मुफ्त ब्राउज़र-आधारित टूल्स।',
+    },
+  },
+  '/privacy-policy': {
+    en: {
+      title: 'Privacy Policy | SadhanBox',
+      description:
+        'SadhanBox Privacy Policy — all files, PDFs, photos, and personal details are processed locally inside your browser with zero server uploads.',
+    },
+    mr: {
+      title: 'गोपनीयता धोरण | SadhanBox',
+      description:
+        'SadhanBox गोपनीयता धोरण — तुमच्या सर्व फाईल्स, फोटो आणि वैयक्तिक माहितीवर केवळ तुमच्या ब्राउझरमध्ये प्रक्रिया होते.',
+    },
+    hi: {
+      title: 'गोपनीयता नीति | SadhanBox',
+      description:
+        'SadhanBox गोपनीयता नीति — आपकी सभी फाइलें, फोटो और निजी जानकारी सीधे आपके ब्राउज़र में प्रोसेस होती हैं।',
+    },
+  },
+  '/terms': {
+    en: {
+      title: 'Terms & Conditions | SadhanBox',
+      description:
+        'Terms and conditions for using SadhanBox free browser utilities and optional Pro Pass tools.',
+    },
+    mr: {
+      title: 'अटी व शर्ती | SadhanBox',
+      description:
+        'SadhanBox वरील मोफत ऑनलाइन साधने व ऐच्छिक Pro पास वापरण्यासाठीच्या अटी व शर्ती.',
+    },
+    hi: {
+      title: 'नियम व शर्तें | SadhanBox',
+      description:
+        'SadhanBox के मुफ्त ऑनलाइन टूल्स और वैकल्पिक Pro पास के उपयोग की नियम व शर्तें।',
+    },
+  },
+  '/contact': {
+    en: {
+      title: 'Contact Us | SadhanBox',
+      description:
+        'Contact SadhanBox support for help with tools, Pro Pass activation, payment assistance, or feedback.',
+    },
+    mr: {
+      title: 'संपर्क साधा | SadhanBox',
+      description:
+        'SadhanBox टूल्स, Pro पास सक्रियता, पेमेंट मदत किंवा अभिप्रायासाठी आमच्याशी संपर्क साधा.',
+    },
+    hi: {
+      title: 'संपर्क करें | SadhanBox',
+      description:
+        'SadhanBox टूल्स, Pro पास एक्टिवेशन, पेमेंट सहायता या सुझावों के लिए हमसे संपर्क करें।',
+    },
+  },
+};
+
+export function getRouteSeoMeta(route: AppRoute, lang: UiLang = 'en'): RouteSeoMeta {
+  if (route === '/') {
+    return {
+      title: getHomePageTitle(lang),
+      description: getHomePageDescription(lang),
+      canonicalUrl: getCanonicalUrl('/'),
+      ogType: 'website',
+    };
+  }
+
+  const matchedTool = TOOL_CATALOG.find((item) => item.route === route);
+  if (matchedTool) {
+    const seoBlock = TOOL_SEO_CONTENT[matchedTool.route]?.[lang];
+    const fallbackFaqAnswer = seoBlock?.faqs?.[0]?.a || '';
+    const baseDesc = matchedTool.shortDesc[lang] || fallbackFaqAnswer || getHomePageDescription(lang);
+    return {
+      title: matchedTool.seoTitle[lang] || matchedTool.title[lang],
+      description: baseDesc,
+      canonicalUrl: getCanonicalUrl(matchedTool.route),
+      ogType: 'website',
+    };
+  }
+
+  const legalEntry = LEGAL_SEO_META[route as LegalRoute]?.[lang];
+  if (legalEntry) {
+    return {
+      title: legalEntry.title,
+      description: legalEntry.description,
+      canonicalUrl: getCanonicalUrl(route),
+      ogType: 'website',
+    };
+  }
+
+  return {
+    title: getHomePageTitle(lang),
+    description: getHomePageDescription(lang),
+    canonicalUrl: getCanonicalUrl('/'),
+    ogType: 'website',
+  };
+}

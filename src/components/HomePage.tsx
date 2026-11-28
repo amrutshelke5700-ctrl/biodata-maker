@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { AdSlot } from './AdSlot';
+import { WhatsAppShareBar, WhatsAppShareButton } from './tools/WhatsAppShareBar';
 import { AppRoute, TOOL_CATALOG } from '../utils/routes';
 import { formatDownloadCount } from '../utils/downloadCounter';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
@@ -230,6 +231,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>{s.heroSecondaryCta}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
+              <WhatsAppShareButton uiLang={uiLang} route="/" size="md" />
             </div>
           </div>
 
@@ -275,6 +277,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      <WhatsAppShareBar uiLang={uiLang} route="/" />
 
       {/* 7 Tools Responsive Grid */}
       <section id="all-tools-grid" className="space-y-4">

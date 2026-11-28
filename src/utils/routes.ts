@@ -548,6 +548,12 @@ export function normalizeAppRoute(pathname: string): AppRoute {
   return VALID_ROUTES.has(cleaned) ? (cleaned as AppRoute) : '/';
 }
 
+export const SITE_BASE_URL = 'https://sadhanbox.in';
+
+export function getCanonicalUrl(route: AppRoute): string {
+  return route === '/' ? `${SITE_BASE_URL}/` : `${SITE_BASE_URL}${route}`;
+}
+
 export function getHomePageTitle(lang: UiLang = 'en'): string {
   if (lang === 'mr') {
     return 'SadhanBox (साधनबॉक्स) — तुमच्या दैनंदिन कामांसाठी १००% मोफत आणि सुरक्षित ऑनलाइन साधने';
@@ -556,4 +562,14 @@ export function getHomePageTitle(lang: UiLang = 'en'): string {
     return 'SadhanBox (साधनबॉक्स) — आपके दैनिक कार्यों के लिए १००% मुफ्त और सुरक्षित ऑनलाइन टूल्स';
   }
   return 'SadhanBox - Free Online Tools for Biodata, Resume, PDF, Image & QR';
+}
+
+export function getHomePageDescription(lang: UiLang = 'en'): string {
+  if (lang === 'mr') {
+    return 'लग्न बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF कॉम्प्रेसर, GST बिल, डिजिटल निमंत्रण कार्ड्स, बॅकग्राउंड रिमूव्हर, इमेज कॉम्प्रेसर व QR कोड — सर्व १९ साधने मोफत व सुरक्षित.';
+  }
+  if (lang === 'hi') {
+    return 'मैरिज बायोडाटा, रिज्यूमे, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF कंप्रेसर, GST बिल, डिजिटल निमंत्रण कार्ड, बैकग्राउंड रिमूवर, इमेज कंप्रेसर व QR कोड — सभी १९ टूल्स मुफ्त और सुरक्षित।';
+  }
+  return '100% free, fast and secure browser-based tools: Create Marriage Biodata, Resume, Remove Image Background, Compress Images, Merge/Split PDF, Generate QR Codes and Calculate Age.';
 }
