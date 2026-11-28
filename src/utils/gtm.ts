@@ -9,6 +9,20 @@ declare global {
   }
 }
 
+export const GA4_MEASUREMENT_ID = 'G-W0V2N4L3X9';
+
+export function trackGa4PageView(pagePath: string, pageTitle: string): void {
+  if (typeof window === 'undefined') return;
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: pagePath,
+      page_title: pageTitle,
+      page_location: window.location.href,
+      send_to: GA4_MEASUREMENT_ID,
+    });
+  }
+}
+
 export function pushDataLayerEvent(
   eventName: string,
   params: Record<string, unknown> = {}

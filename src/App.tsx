@@ -78,7 +78,11 @@ import {
   getLanguageMeta,
 } from './utils/languageFonts';
 import { exportA4Pdf } from './utils/pdfExport';
-import { pushDataLayerEvent, trackFileDownloadEvent } from './utils/gtm';
+import {
+  pushDataLayerEvent,
+  trackFileDownloadEvent,
+  trackGa4PageView,
+} from './utils/gtm';
 import {
   fetchDownloadCount,
   formatDownloadCount,
@@ -508,6 +512,11 @@ export default function App() {
     upsertMetaTag('name', 'twitter:description', seoMeta.description);
     upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
   }, [activeRoute, isBiodataOrResumeRoute, language, uiLang, uiLangMeta.fontStack]);
+
+  // Send GA4 page_view event whenever the user visits or navigates to any route
+  useEffect(() => {
+    trackGa4PageView(activeRoute, document.title);
+  }, [activeRoute]);
 
   useEffect(() => {
     try {
