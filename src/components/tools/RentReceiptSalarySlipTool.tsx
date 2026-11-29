@@ -839,9 +839,9 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
         </div>
 
         {/* 2-Column Editor & Live A4 Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
           {/* Left Form Column */}
-          <div className="lg:col-span-5 bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-4">
+          <div className="lg:col-span-5 min-w-0 bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-4">
             {activeTab === 'rent' ? (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1308,7 +1308,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
           </div>
 
           {/* Right Live A4 Preview & Download Column */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 min-w-0 space-y-4">
             <div className="bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-[#0F172A]">{s.rentPreviewTitle}</h2>

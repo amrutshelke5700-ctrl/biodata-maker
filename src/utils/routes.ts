@@ -35,6 +35,8 @@ export interface ToolCatalogItem {
   accentBg: string;
   accentText: string;
   seoTitle: Record<UiLang, string>;
+  h1Title: Record<UiLang, string>;
+  seoDescription: Record<UiLang, string>;
 }
 
 export const TOOL_CATALOG: ToolCatalogItem[] = [
@@ -59,9 +61,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-rose-50 border-rose-200',
     accentText: 'text-rose-700',
     seoTitle: {
-      en: 'Free Marriage Biodata Maker Online — A4 PDF Download | SadhanBox',
-      mr: 'लग्न बायोडाटा मेकर — लग्नाचा मराठी बायोडाटा मोफत बनवा | SadhanBox',
-      hi: 'फ्री मैरिज बायोडाटा मेकर — शादी का बायोडाटा PDF बनाएं | SadhanBox',
+      en: 'Marriage Biodata Maker Online Free (Marathi, Hindi, English PDF) | SadhanBox',
+      mr: 'लग्न बायोडाटा मेकर मोफत ऑनलाइन (मराठी, हिंदी, इंग्रजी PDF) | SadhanBox',
+      hi: 'फ्री मैरिज बायोडाटा मेकर ऑनलाइन (मराठी, हिंदी, इंग्लिश PDF) | SadhanBox',
+    },
+    h1Title: {
+      en: 'Marriage Biodata Maker Online Free (Marathi, Hindi, English PDF)',
+      mr: 'लग्न बायोडाटा मेकर ऑनलाइन मोफत (मराठी, हिंदी व इंग्रजी PDF)',
+      hi: 'मैरिज बायोडाटा मेकर ऑनलाइन फ्री (मराठी, हिंदी, इंग्लिश PDF)',
+    },
+    seoDescription: {
+      en: 'Create your marriage biodata online free in Marathi, Hindi, and English with 110+ traditional templates, circular photo cropper, and instant A4 PDF download.',
+      mr: 'मराठी, हिंदी व इंग्रजी भाषेत ११०+ पारंपरिक डिझाईन्स, फोटो क्रॉपर आणि लाईव्ह प्रिव्ह्यूसह मोफत लग्न बायोडाटा A4 PDF ऑनलाइन तयार करा.',
+      hi: 'मराठी, हिंदी और अंग्रेजी में ११०+ पारंपरिक टेम्प्लेट्स, फोटो क्रॉपर और लाइव प्रिव्यू के साथ फ्री मैरिज बायोडाटा A4 PDF ऑनलाइन बनाएं।',
     },
   },
   {
@@ -86,8 +98,18 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentText: 'text-blue-700',
     seoTitle: {
       en: 'Free Resume Maker Online — A4 Job Resume PDF | SadhanBox',
-      mr: 'रेझ्युमे मेकर — नोकरीसाठी मोफत रेझ्युमे बनवा | SadhanBox',
-      hi: 'फ्री रिज्यूमे मेकर — नौकरी के लिए ऑनलाइन रिज्यूमे PDF बनाएं | SadhanBox',
+      mr: 'फ्री रेझ्युमे मेकर ऑनलाइन — नोकरीसाठी A4 जॉब रेझ्युमे PDF | SadhanBox',
+      hi: 'फ्री रिज्यूमे मेकर ऑनलाइन — नौकरी के लिए A4 जॉब रिज्यूमे PDF | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free Resume Maker Online — A4 Job Resume PDF',
+      mr: 'मोफत रेझ्युमे मेकर ऑनलाइन — A4 जॉब रेझ्युमे PDF',
+      hi: 'फ्री रिज्यूमे मेकर ऑनलाइन — A4 जॉब रिज्यूमे PDF',
+    },
+    seoDescription: {
+      en: 'Create a recruiter-ready A4 job resume online free with corporate CV layouts, education, experience, skills, and instant PDF download with zero sign-up.',
+      mr: 'नोकरीसाठी आधुनिक कॉर्पोरेट लेआउट, शिक्षण, अनुभव आणि कौशल्यांसह स्वच्छ A4 जॉब रेझ्युमे PDF मोफत ऑनलाइन बनवा.',
+      hi: 'कॉर्पोरेट लेआउट, शिक्षा, कार्य अनुभव और स्किल्स के साथ नौकरी के लिए प्रोफेशनल A4 जॉब रिज्यूमे PDF मुफ्त ऑनलाइन बनाएं।',
     },
   },
   {
@@ -111,9 +133,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-violet-50 border-violet-200',
     accentText: 'text-violet-700',
     seoTitle: {
-      en: 'Free Background Remover Online — Transparent, White, Blue PNG | SadhanBox',
-      mr: 'बॅकग्राउंड रिमूव्हर — फोटोचे बॅकग्राउंड मोफत काढा | SadhanBox',
-      hi: 'फ्री बैकग्राउंड रिमूवर — फोटो का बैकग्राउंड ऑनलाइन हटाएं | SadhanBox',
+      en: 'Remove Image Background Online — Make Photo White Background Free | SadhanBox',
+      mr: 'फोटो बॅकग्राउंड रिमूव्हर — फोटोला पांढरे बॅकग्राउंड मोफत द्या | SadhanBox',
+      hi: 'फोटो बैकग्राउंड रिमूवर — फोटो को सफेद बैकग्राउंड फ्री बनाएं | SadhanBox',
+    },
+    h1Title: {
+      en: 'Remove Image Background Online — Make Photo White Background Free',
+      mr: 'फोटो बॅकग्राउंड काढा ऑनलाइन — फोटोला पांढरे (White) बॅकग्राउंड मोफत द्या',
+      hi: 'रिमूव इमेज बैकग्राउंड ऑनलाइन — फोटो को सफेद बैकग्राउंड फ्री बनाएं',
+    },
+    seoDescription: {
+      en: 'Remove image background online free in your browser. Turn any portrait, product, or ID photo into a clean white background or transparent PNG instantly.',
+      mr: 'ब्राउझरमध्ये AI ने फोटोचे बॅकग्राउंड मोफत काढा आणि पासपोर्ट किंवा फॉर्मसाठी स्वच्छ पांढरे (White Background) किंवा Transparent PNG बनवा.',
+      hi: 'ब्राउज़र में फोटो का बैकग्राउंड मुफ्त हटाएं। किसी भी फोटो को पासपोर्ट या फॉर्म के लिए सफेद बैकग्राउंड (White Background) या PNG में बदलें।',
     },
   },
   {
@@ -137,9 +169,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-amber-50 border-amber-200',
     accentText: 'text-amber-700',
     seoTitle: {
-      en: 'Free PDF Tools — Merge PDF, Split PDF, Images to PDF | SadhanBox',
-      mr: 'PDF टूल्स — Merge, Split आणि फोटोंची PDF मोफत बनवा | SadhanBox',
-      hi: 'फ्री PDF टूल्स — Merge, Split और Images to PDF ऑनलाइन | SadhanBox',
+      en: 'Free PDF Creator, PDF Merge & Split Online | SadhanBox',
+      mr: 'मोफत PDF क्रिएटर, PDF Merge आणि Split ऑनलाइन | SadhanBox',
+      hi: 'फ्री PDF क्रिएटर, PDF Merge और Split ऑनलाइन | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free PDF Creator, PDF Merge & Split Online',
+      mr: 'मोफत PDF क्रिएटर, PDF Merge आणि Split ऑनलाइन टूल',
+      hi: 'फ्री PDF क्रिएटर, PDF Merge और Split ऑनलाइन',
+    },
+    seoDescription: {
+      en: 'Free online PDF creator, PDF merge, and PDF split tool. Combine PDF files, extract specific pages, or convert JPG/PNG images into PDF inside your browser.',
+      mr: 'एकाधिक PDF फाईल्स एकत्र जोडा (PDF Merge), हवी ती पाने वेगळी करा (Split) आणि JPG/PNG फोटोंपासून मोफत PDF क्रिएट करा.',
+      hi: 'कई PDF फाइलें जोड़ें (Merge), चुनिंदा पेज अलग करें (Split) और JPG/PNG फोटो से फ्री PDF क्रिएटर द्वारा तुरंत PDF बनाएं।',
     },
   },
   {
@@ -163,9 +205,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-emerald-50 border-emerald-200',
     accentText: 'text-emerald-700',
     seoTitle: {
-      en: 'Image Compressor to 20KB, 50KB, 100KB Online Free | SadhanBox',
-      mr: 'इमेज कॉम्प्रेसर — फोटो 20KB, 50KB, 100KB मध्ये कॉम्प्रेस करा | SadhanBox',
-      hi: 'इमेज कंप्रेसर — फोटो को 20KB, 50KB, 100KB में कंप्रेस करें | SadhanBox',
+      en: 'Image Compressor Online — Reduce Photo Size to 20KB, 50KB, 100KB | SadhanBox',
+      mr: 'इमेज कॉम्प्रेसर ऑनलाइन — फोटो साईज 20KB, 50KB, 100KB करा | SadhanBox',
+      hi: 'इमेज कंप्रेसर ऑनलाइन — फोटो साइज 20KB, 50KB, 100KB करें | SadhanBox',
+    },
+    h1Title: {
+      en: 'Image Compressor Online — Reduce Photo Size to 20KB, 50KB, 100KB',
+      mr: 'इमेज कॉम्प्रेसर ऑनलाइन — फोटो साईज 20KB, 50KB, 100KB मध्ये कमी करा',
+      hi: 'इमेज कंप्रेसर ऑनलाइन — फोटो साइज 20KB, 50KB, 100KB में कम करें',
+    },
+    seoDescription: {
+      en: 'Compress image and reduce photo size online to 20KB, 50KB, 100KB, or custom KB without blur for MPSC, UPSC, SSC, and online exam applications.',
+      mr: 'MPSC, UPSC, SSC व सरकारी फॉर्मसाठी फोटोची साईज 20KB, 50KB, 100KB किंवा हव्या त्या KB मध्ये गुणवत्ता न घालवता ऑनलाइन कमी करा.',
+      hi: 'MPSC, UPSC, SSC और सरकारी फॉर्म के लिए फोटो का साइज 20KB, 50KB, 100KB या मनचाहे KB में बिना क्वालिटी खोए ऑनलाइन कम करें।',
     },
   },
   {
@@ -189,9 +241,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-cyan-50 border-cyan-200',
     accentText: 'text-cyan-700',
     seoTitle: {
-      en: 'Free QR Code Generator — Link, WhatsApp & UPI QR PNG | SadhanBox',
-      mr: 'QR Code जनरेटर — लिंक, WhatsApp आणि UPI QR Code मोफत बनवा | SadhanBox',
-      hi: 'फ्री QR Code जनरेटर — लिंक, WhatsApp और UPI QR Code बनाएं | SadhanBox',
+      en: 'Free QR Code Generator Online — Link, WhatsApp & UPI QR | SadhanBox',
+      mr: 'मोफत QR Code जनरेटर ऑनलाइन — लिंक, WhatsApp आणि UPI QR | SadhanBox',
+      hi: 'फ्री QR Code जनरेटर ऑनलाइन — लिंक, WhatsApp और UPI QR | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free QR Code Generator Online — Link, WhatsApp & UPI QR',
+      mr: 'मोफत QR Code जनरेटर ऑनलाइन — वेबसाइट, WhatsApp आणि UPI QR',
+      hi: 'फ्री QR Code जनरेटर ऑनलाइन — लिंक, WhatsApp और UPI QR',
+    },
+    seoDescription: {
+      en: 'Generate crisp high-resolution QR codes online free for website URLs, plain text, WhatsApp chat links, and UPI payment IDs with instant PNG download.',
+      mr: 'वेबसाइट लिंक, मजकूर, WhatsApp नंबर आणि UPI पेमेंट आयडीसाठी स्पष्ट उच्च-गुणवत्तेचे QR Code मोफत ऑनलाइन तयार करून PNG डाउनलोड करा.',
+      hi: 'वेबसाइट लिंक, टेक्स्ट, WhatsApp नंबर और UPI पेमेंट आईडी के लिए हाई-रेज़ोल्यूशन QR Code मुफ्त ऑनलाइन बनाएं और PNG डाउनलोड करें।',
     },
   },
   {
@@ -215,9 +277,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-indigo-50 border-indigo-200',
     accentText: 'text-indigo-700',
     seoTitle: {
-      en: 'Age Calculator — Exact Years, Months, Days & Birthday Countdown | SadhanBox',
-      mr: 'वय कॅल्क्युलेटर — अचूक वय व पुढील वाढदिवस काउंटडाऊन | SadhanBox',
-      hi: 'आयु कैलकुलेटर — सटीक उम्र और अगला जन्मदिन काउंटडाउन | SadhanBox',
+      en: 'Exact Age Calculator Online by Date of Birth | SadhanBox',
+      mr: 'जन्मतारखेनुसार अचूक वय कॅल्क्युलेटर (Age Calculator) | SadhanBox',
+      hi: 'जन्मतिथि से सटीक आयु कैलकुलेटर (Age Calculator Online) | SadhanBox',
+    },
+    h1Title: {
+      en: 'Exact Age Calculator Online by Date of Birth',
+      mr: 'जन्मतारखेनुसार अचूक वय कॅल्क्युलेटर (Age Calculator)',
+      hi: 'जन्मतिथि से सटीक आयु कैलकुलेटर (Exact Age Calculator)',
+    },
+    seoDescription: {
+      en: 'Calculate your exact age online by date of birth in years, months, and days, check age on any cutoff date for govt exams, and view next birthday countdown.',
+      mr: 'जन्मतारखेवरून वर्षे, महिने आणि दिवसांत अचूक वय मोजा, सरकारी परीक्षेच्या कटऑफ तारखेनुसार वय तपासा आणि पुढील वाढदिवस काउंटडाऊन पहा.',
+      hi: 'जन्मतिथि के अनुसार वर्ष, महीने और दिनों में सटीक उम्र जानें, सरकारी परीक्षा की कटऑफ तारीख पर आयु जांचें और अगले जन्मदिन का काउंटडाउन देखें।',
     },
   },
   {
@@ -241,9 +313,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-sky-50 border-sky-200',
     accentText: 'text-sky-700',
     seoTitle: {
-      en: 'Free Passport Photo Maker Online — Name & Date, A4 8/12 Sheet PDF & JPG | SadhanBox',
-      mr: 'पासपोर्ट फोटो मेकर — नाव व तारीख टाकून MPSC/UPSC साठी A4 शीट PDF/JPG बनवा | SadhanBox',
-      hi: 'फ्री पासपोर्ट फोटो मेकर — नाम व तारीख के साथ A4 शीट PDF/JPG बनाएं | SadhanBox',
+      en: 'Passport Size Photo & ID Photo Maker with White Background | SadhanBox',
+      mr: 'पासपोर्ट साईज फोटो व ID फोटो मेकर (पांढरे बॅकग्राउंड A4 PDF) | SadhanBox',
+      hi: 'पासपोर्ट साइज फोटो व ID फोटो मेकर (सफेद बैकग्राउंड A4 PDF) | SadhanBox',
+    },
+    h1Title: {
+      en: 'Passport Size Photo & ID Photo Maker with White Background',
+      mr: 'पासपोर्ट साईज फोटो व ID फोटो मेकर (पांढऱ्या बॅकग्राउंडसह)',
+      hi: 'पासपोर्ट साइज फोटो व ID फोटो मेकर (सफेद बैकग्राउंड के साथ)',
+    },
+    seoDescription: {
+      en: 'Make passport size photos and ID photos online with white background, Name & Date strip, and printable 8 or 12 photo A4 sheets in JPG or PDF for MPSC & UPSC.',
+      mr: 'पांढरे किंवा हलके निळे बॅकग्राउंड, नाव व तारीख पट्टी आणि MPSC/UPSC साठी ८ किंवा १२ पासपोर्ट फोटोंची प्रिंट-रेडी A4 शीट PDF/JPG मध्ये मोफत बनवा.',
+      hi: 'सफेद या हल्का नीला बैकग्राउंड, नाम व तारीख पट्टी के साथ MPSC/UPSC के लिए ८ या १२ पासपोर्ट फोटो की प्रिंट-रेडी A4 शीट PDF/JPG में बनाएं।',
     },
   },
   {
@@ -260,16 +342,26 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       hi: 'सरकारी फॉर्म के लिए सिग्नेचर और अंगूठे के निशान को सटीक पिक्सेल (140×60px, 240×240px) और 10KB–20KB में ऑटो-क्रॉप व कंप्रेस करें।',
     },
     metaLabel: {
-      en: '140×60px · 240×240px · 10–20KB',
-      mr: '140×60px · 240×240px · 10–20KB',
-      hi: '140×60px · 240×240px · 10–20KB',
+      en: '140×60px · 240×240px · 10–50KB',
+      mr: '140×60px · 240×240px · 10–50KB',
+      hi: '140×60px · 240×240px · 10–50KB',
     },
     accentBg: 'bg-teal-50 border-teal-200',
     accentText: 'text-teal-700',
     seoTitle: {
-      en: 'Signature & Thumb Impression Resize Online (140×60px, 240×240px, 10–20KB) | SadhanBox',
-      mr: 'सही आणि अंगठा रिसाईझ टूल — 140×60px, 240×240px व 10–20KB ऑटो-क्रॉप | SadhanBox',
-      hi: 'सिग्नेचर व थंब रिसाइज़ टूल — 140×60px, 240×240px और 10–20KB ऑटो-क्रॉप | SadhanBox',
+      en: 'Signature Resizer Online — Resize Sign to 10KB, 20KB, 50KB for Forms | SadhanBox',
+      mr: 'सही रिसाईझर ऑनलाइन — सही 10KB, 20KB, 50KB मध्ये रिसाईझ करा | SadhanBox',
+      hi: 'सिग्नेचर रिसाइज़र ऑनलाइन — सिग्नेचर 10KB, 20KB, 50KB में बदलें | SadhanBox',
+    },
+    h1Title: {
+      en: 'Signature Resizer Online — Resize Sign to 10KB, 20KB, 50KB for Forms',
+      mr: 'सही आणि अंगठा रिसाईझर — फॉर्मसाठी सही 10KB, 20KB, 50KB मध्ये बदला',
+      hi: 'सिग्नेचर रिसाइज़र ऑनलाइन — फॉर्म के लिए साइन 10KB, 20KB, 50KB में बदलें',
+    },
+    seoDescription: {
+      en: 'Resize signature and thumb impression online for govt forms to exact 10KB, 20KB, or 50KB JPG and 140×60px or 240×240px pixels with clean white background.',
+      mr: 'सरकारी परीक्षा व भरती फॉर्मसाठी सही व अंगठा अचूक 10KB, 20KB, 50KB आणि 140×60px किंवा 240×240px आकारात पांढऱ्या बॅकग्राउंडसह रिसाईझ करा.',
+      hi: 'सरकारी परीक्षा और भर्ती फॉर्म के लिए सिग्नेचर और अंगूठे के निशान को 10KB, 20KB या 50KB और 140×60px, 240×240px साइज में ऑनलाइन रिसाइज़ करें।',
     },
   },
   {
@@ -286,16 +378,26 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       hi: 'इनकम टैक्स (HRA) बचत के लिए रेंट रसीद (Rent Receipt) और प्रोफेशनल सैलरी स्लिप (Salary Slip) बनाकर तुरंत A4 PDF डाउनलोड करें।',
     },
     metaLabel: {
-      en: 'HRA Rent Receipt · Salary Slip A4 PDF',
+      en: 'HRA Rent Slip · Salary Slip PDF',
       mr: 'HRA घरभाडे पावती · पगार स्लिप PDF',
-      hi: 'HRA रेंट रसीद · सैलरी स्लिप PDF',
+      hi: 'HRA रेंट स्लिप · सैलरी स्लिप PDF',
     },
     accentBg: 'bg-orange-50 border-orange-200',
     accentText: 'text-orange-700',
     seoTitle: {
-      en: 'Free Rent Receipt (HRA) & Salary Slip Generator — A4 PDF | SadhanBox',
-      mr: 'घरभाडे पावती व पगार स्लिप जनरेटर — HRA साठी A4 PDF मोफत बनवा | SadhanBox',
-      hi: 'फ्री रेंट रसीद (HRA) व सैलरी स्लिप जनरेटर — A4 PDF डाउनलोड | SadhanBox',
+      en: 'Free Salary Slip & House Rent Slip (HRA Receipt) Generator PDF | SadhanBox',
+      mr: 'मोफत पगार स्लिप व घरभाडे पावती (HRA Rent Slip) जनरेटर PDF | SadhanBox',
+      hi: 'फ्री सैलरी स्लिप व हाउस रेंट स्लिप (HRA रसीद) जनरेटर PDF | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free Salary Slip & House Rent Slip (HRA Receipt) Generator PDF',
+      mr: 'मोफत पगार स्लिप (Salary Slip) व घरभाडे पावती (HRA Rent Slip) जनरेटर PDF',
+      hi: 'फ्री सैलरी स्लिप व हाउस रेंट स्लिप (HRA Receipt) जनरेटर PDF',
+    },
+    seoDescription: {
+      en: 'Generate free House Rent Slips (HRA receipts with revenue stamp & landlord PAN) and monthly Salary Slips with earnings/deductions as instant A4 PDF.',
+      mr: 'आयकर HRA साठी रेव्हेन्यू स्टॅम्प व पॅन नंबरसह घरभाडे पावती (Rent Slip) आणि कर्मचाऱ्यांची पगार स्लिप (Salary Slip) A4 PDF मोफत ऑनलाइन बनवा.',
+      hi: 'इनकम टैक्स HRA के लिए रेवेन्यू स्टैम्प और पैन नंबर के साथ हाउस रेंट स्लिप व मंथली एम्प्लॉयी सैलरी स्लिप A4 PDF मुफ्त ऑनलाइन बनाएं।',
     },
   },
   {
@@ -319,9 +421,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-purple-50 border-purple-200',
     accentText: 'text-purple-700',
     seoTitle: {
-      en: 'Free GST Calculator (3%–28%) & Loan EMI Calculator Online | SadhanBox',
-      mr: 'GST व EMI कॅल्क्युलेटर — GST हिशोब आणि कर्ज हप्ता (EMI) मोफत मोजा | SadhanBox',
-      hi: 'फ्री GST कैलकुलेटर (3%–28%) और लोन EMI कैलकुलेटर | SadhanBox',
+      en: 'GST Calculator & Loan EMI Calculator Online India | SadhanBox',
+      mr: 'GST कॅल्क्युलेटर व लोन EMI कॅल्क्युलेटर ऑनलाइन भारत | SadhanBox',
+      hi: 'GST कैलकुलेटर व लोन EMI कैलकुलेटर ऑनलाइन इंडिया | SadhanBox',
+    },
+    h1Title: {
+      en: 'GST Calculator & Loan EMI Calculator Online India',
+      mr: 'GST कॅल्क्युलेटर व कर्ज (Loan) EMI कॅल्क्युलेटर ऑनलाइन',
+      hi: 'GST कैलकुलेटर व लोन EMI कैलकुलेटर ऑनलाइन इंडिया',
+    },
+    seoDescription: {
+      en: 'Calculate GST Inclusive and Exclusive billing amounts (3%, 5%, 12%, 18%, 28%) with CGST/SGST split plus Home, Car & Personal Loan EMI online in India.',
+      mr: 'भारतातील GST दर (3%, 5%, 12%, 18%, 28%) प्रमाणे CGST/SGST हिशोब आणि होम/कार/पर्सनल लोनचा मासिक EMI व एकूण व्याज अचूक मोजा.',
+      hi: 'भारत के GST स्लैब (3%, 5%, 12%, 18%, 28%) के अनुसार CGST/SGST और होम, कार या पर्सनल लोन की मासिक EMI व कुल ब्याज तुरंत निकालें।',
     },
   },
   {
@@ -338,16 +450,26 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       hi: 'मोबाइल की किसी भी फोटो (PNG, WebP, JPG, BMP) को सीधे ब्राउज़र में उच्च गुणवत्ता वाले JPG, PNG या WebP में बदलें।',
     },
     metaLabel: {
-      en: 'PNG · JPG · WebP · BMP',
-      mr: 'PNG · JPG · WebP · BMP',
-      hi: 'PNG · JPG · WebP · BMP',
+      en: 'PNG · JPG · WEBP · BMP',
+      mr: 'PNG · JPG · WEBP · BMP',
+      hi: 'PNG · JPG · WEBP · BMP',
     },
     accentBg: 'bg-pink-50 border-pink-200',
     accentText: 'text-pink-700',
     seoTitle: {
-      en: 'Free Image Format Converter — PNG, WebP, JPG, BMP Online | SadhanBox',
-      mr: 'इमेज फॉरमॅट कन्व्हर्टर — फोटो JPG, PNG व WebP मध्ये मोफत बदला | SadhanBox',
-      hi: 'फ्री इमेज फॉर्मेट कन्वर्टर — फोटो JPG, PNG व WebP में बदलें | SadhanBox',
+      en: 'Image Format Converter Online — JPG, PNG, WEBP Converter | SadhanBox',
+      mr: 'इमेज फॉरमॅट कन्व्हर्टर ऑनलाइन — JPG, PNG, WEBP कन्व्हर्टर | SadhanBox',
+      hi: 'इमेज फॉर्मेट कन्वर्टर ऑनलाइन — JPG, PNG, WEBP कन्वर्टर | SadhanBox',
+    },
+    h1Title: {
+      en: 'Image Format Converter Online — JPG, PNG, WEBP Converter',
+      mr: 'इमेज फॉरमॅट कन्व्हर्टर ऑनलाइन — JPG, PNG, WEBP फोटो कन्व्हर्टर',
+      hi: 'इमेज फॉर्मेट कन्वर्टर ऑनलाइन — JPG, PNG, WEBP कन्वर्टर',
+    },
+    seoDescription: {
+      en: 'Convert photos online free between JPG, PNG, WEBP, and BMP formats with quality control inside your browser. Fast, private, and no watermarks.',
+      mr: 'कोणताही फोटो थेट ब्राउझरमध्ये उच्च गुणवत्तेसह JPG, PNG, WEBP किंवा BMP फॉरमॅटमध्ये मोफत रूपांतरित (Convert) करा.',
+      hi: 'किसी भी फोटो को सीधे ब्राउज़र में बिना अपलोड किए हाई-क्वालिटी JPG, PNG, WEBP या BMP फॉर्मेट में मुफ्त कन्वर्ट करें।',
     },
   },
   {
@@ -371,9 +493,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-lime-50 border-lime-200',
     accentText: 'text-lime-700',
     seoTitle: {
-      en: 'Word Counter & English to Marathi / Hindi Typing Pad Online | SadhanBox',
-      mr: 'वर्ड काउंटर व मराठी/हिंदी टायपिंग पॅड — शब्द मोजणी व टायपिंग | SadhanBox',
-      hi: 'वर्ड काउंटर व मराठी/हिंदी टाइपिंग पैड — शब्द गिनें और टाइप करें | SadhanBox',
+      en: 'Online Word Counter & Marathi / Hindi Typing Pad | SadhanBox',
+      mr: 'ऑनलाइन वर्ड काउंटर व इंग्रजीतून मराठी/हिंदी टायपिंग पॅड | SadhanBox',
+      hi: 'ऑनलाइन वर्ड काउंटर व इंग्लिश से मराठी/हिंदी टाइपिंग पैड | SadhanBox',
+    },
+    h1Title: {
+      en: 'Online Word Counter & English to Marathi / Hindi Typing Pad',
+      mr: 'ऑनलाइन वर्ड काउंटर व इंग्रजीतून मराठी / हिंदी टायपिंग पॅड',
+      hi: 'ऑनलाइन वर्ड काउंटर व इंग्लिश से मराठी / हिंदी टाइपिंग पैड',
+    },
+    seoDescription: {
+      en: 'Count words, characters, lines, and sentences online in real time and type Marathi or Hindi phonetically using your English keyboard with one-click copy.',
+      mr: 'शब्द, अक्षरे व वाक्ये अचूक मोजा आणि इंग्रजी कीबोर्डवरून सहज मराठी किंवा हिंदी युनिकोड मजकूर टाईप करून कॉपी करा.',
+      hi: 'रियल-टाइम में शब्द, अक्षर और वाक्य गिनें तथा इंग्लिश कीबोर्ड से आसानी से मराठी या हिंदी यूनिकोड टेक्स्ट टाइप करके कॉपी करें।',
     },
   },
   {
@@ -398,9 +530,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-amber-50 border-amber-200',
     accentText: 'text-amber-700',
     seoTitle: {
-      en: 'Watermark Adder for Image, PDF & Video Online | SadhanBox Pro',
-      mr: 'वॉटरमार्क ॲडर — फोटो, PDF व व्हिडिओवर वॉटरमार्क लावा | SadhanBox Pro',
-      hi: 'वॉटरमार्क ऐडर — फोटो, PDF और वीडियो पर वॉटरमार्क लगाएं | SadhanBox Pro',
+      en: 'PDF & Image Watermark Adder Online — Add Logo or Text Watermark | SadhanBox',
+      mr: 'PDF व इमेज वॉटरमार्क ॲडर ऑनलाइन — लोगो किंवा मजकूर वॉटरमार्क जोडा | SadhanBox',
+      hi: 'PDF व इमेज वॉटरमार्क ऐडर ऑनलाइन — लोगो या टेक्स्ट वॉटरमार्क लगाएं | SadhanBox',
+    },
+    h1Title: {
+      en: 'PDF & Image Watermark Adder Online — Add Logo or Text Watermark',
+      mr: 'PDF व फोटो वॉटरमार्क ॲडर ऑनलाइन — लोगो किंवा मजकूर वॉटरमार्क लावा',
+      hi: 'PDF व इमेज वॉटरमार्क ऐडर ऑनलाइन — लोगो या टेक्स्ट वॉटरमार्क लगाएं',
+    },
+    seoDescription: {
+      en: 'Add custom text or transparent logo watermarks to PDF documents, images, and videos online with diagonal tiling, opacity, rotation, and instant export.',
+      mr: 'PDF फाईल्स, फोटो आणि व्हिडिओ सुरक्षित ठेवण्यासाठी स्वतःचा लोगो किंवा नावाचा तिरका/मध्यभागी वॉटरमार्क ऑनलाइन जोडा.',
+      hi: 'PDF डॉक्यूमेंट, फोटो और वीडियो को सुरक्षित रखने के लिए अपना लोगो या टेक्स्ट वॉटरमार्क तिरछा, बीच या कोने में ऑनलाइन लगाएं।',
     },
   },
   {
@@ -425,8 +567,18 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentText: 'text-emerald-700',
     seoTitle: {
       en: 'Free PDF Compressor Online — Reduce PDF Size to 100KB, 200KB | SadhanBox',
-      mr: 'PDF कॉम्प्रेसर — PDF साईज 100KB, 200KB मध्ये मोफत कमी करा | SadhanBox',
-      hi: 'फ्री PDF कंप्रेसर — PDF साइज 100KB, 200KB में कम करें | SadhanBox',
+      mr: 'मोफत PDF कॉम्प्रेसर ऑनलाइन — PDF साईज 100KB, 200KB मध्ये कमी करा | SadhanBox',
+      hi: 'फ्री PDF कंप्रेसर ऑनलाइन — PDF साइज 100KB, 200KB में कम करें | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free PDF Compressor Online — Reduce PDF Size to 100KB, 200KB',
+      mr: 'मोफत PDF कॉम्प्रेसर ऑनलाइन — PDF साईज 100KB, 200KB मध्ये कमी करा',
+      hi: 'फ्री PDF कंप्रेसर ऑनलाइन — PDF साइज 100KB, 200KB में कम करें',
+    },
+    seoDescription: {
+      en: 'Compress PDF online free and reduce PDF file size to 100KB, 200KB, 500KB, or custom KB inside your browser for scholarship, MPSC, UPSC & job portals.',
+      mr: 'शिष्यवृत्ती, नोकरी व सरकारी पोर्टलसाठी PDF फाईलची साईज ब्राउझरमध्येच अचूक 100KB, 200KB किंवा 500KB मध्ये मोफत कमी करा.',
+      hi: 'स्कॉलरशिप, सरकारी फॉर्म और जॉब पोर्टल के लिए PDF फाइल साइज सीधे ब्राउज़र में 100KB, 200KB या 500KB में मुफ्त कम करें।',
     },
   },
   {
@@ -443,16 +595,26 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       hi: 'आधार, पैन या वोटर ID के आगे और पीछे की फोटो एक ही A4 पेज पर क्रॉप, रोटेट व साफ टेक्स्ट के साथ प्रिंट-रेडी बनाएं।',
     },
     metaLabel: {
-      en: 'Front + Back · 1/2/4 Copies A4',
+      en: 'Front + Back · White BG A4',
       mr: 'Front + Back · १/२/४ प्रती A4',
       hi: 'Front + Back · 1/2/4 कॉपी A4',
     },
     accentBg: 'bg-sky-50 border-sky-200',
     accentText: 'text-sky-700',
     seoTitle: {
-      en: 'ID Card A4 Print Maker — Aadhaar & PAN Front Back on One Page PDF | SadhanBox',
-      mr: 'ID कार्ड A4 प्रिंट मेकर — आधार व पॅन दोन्ही बाजू एकाच पानावर PDF बनवा | SadhanBox',
-      hi: 'ID कार्ड A4 प्रिंट मेकर — आधार व पैन आगे-पीछे एक पेज PDF | SadhanBox',
+      en: 'ID Card Photo & A4 Print Maker with White Background | SadhanBox',
+      mr: 'ID कार्ड फोटो व A4 प्रिंट मेकर — आधार व पॅन पांढऱ्या बॅकग्राउंडवर | SadhanBox',
+      hi: 'ID कार्ड फोटो व A4 प्रिंट मेकर — आधार और पैन सफेद बैकग्राउंड पर | SadhanBox',
+    },
+    h1Title: {
+      en: 'ID Card Photo & A4 Print Maker with White Background',
+      mr: 'ID कार्ड फोटो व A4 प्रिंट मेकर (आधार व पॅन पांढऱ्या बॅकग्राउंडवर)',
+      hi: 'ID कार्ड फोटो व A4 प्रिंट मेकर (आधार व पैन सफेद बैकग्राउंड पर)',
+    },
+    seoDescription: {
+      en: 'Combine Aadhaar, PAN, Voter ID or Ration Card front and back photos cleanly on a crisp white background A4 sheet (1, 2, or 4 copies) and export PDF/JPG.',
+      mr: 'आधार, पॅन व मतदार कार्डची पुढील व मागील बाजू स्वच्छ पांढऱ्या बॅकग्राउंडच्या A4 शीटवर (१, २ किंवा ४ प्रती) बसवून PDF/JPG डाउनलोड करा.',
+      hi: 'आधार, पैन या वोटर ID के आगे-पीछे की फोटो साफ सफेद बैकग्राउंड वाली A4 शीट (1, 2 या 4 कॉपी) पर सेट करके PDF/JPG बनाएं।',
     },
   },
   {
@@ -476,9 +638,19 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     accentBg: 'bg-rose-50 border-rose-200',
     accentText: 'text-rose-700',
     seoTitle: {
-      en: 'Free Digital Invitation & Festival Card Maker — Marathi WhatsApp Cards | SadhanBox',
-      mr: 'डिजिटल निमंत्रण व सण कार्ड मेकर — मराठी लग्नपत्रिका व WhatsApp कार्ड बनवा | SadhanBox',
-      hi: 'फ्री डिजिटल निमंत्रण व त्यौहार कार्ड मेकर — WhatsApp कार्ड बनाएं | SadhanBox',
+      en: 'Free Digital Invitation Card & Festival Greeting Card Maker | SadhanBox',
+      mr: 'मोफत डिजिटल निमंत्रण व सण शुभेच्छा कार्ड मेकर (WhatsApp कार्ड) | SadhanBox',
+      hi: 'फ्री डिजिटल निमंत्रण कार्ड व त्यौहार ग्रीटिंग कार्ड मेकर | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free Digital Invitation Card & Festival Greeting Card Maker',
+      mr: 'मोफत डिजिटल निमंत्रण कार्ड व सण शुभेच्छा (Greeting) कार्ड मेकर',
+      hi: 'फ्री डिजिटल निमंत्रण कार्ड व त्यौहार ग्रीटिंग कार्ड मेकर',
+    },
+    seoDescription: {
+      en: 'Design free digital invitation cards and festival greeting cards online for Wedding, Birthday, Housewarming, Diwali & shop offers in Marathi, Hindi & English.',
+      mr: 'लग्नपत्रिका, वाढदिवस, वास्तुशांती, दिवाळी व सण शुभेच्छा तसेच दुकान ऑफरची सुंदर डिजिटल WhatsApp कार्ड्स मराठी, हिंदी व इंग्रजीत मोफत बनवा.',
+      hi: 'शादी निमंत्रण, जन्मदिन, गृहप्रवेश, दिवाली व त्यौहार ग्रीटिंग और दुकान ऑफर के लिए डिजिटल WhatsApp कार्ड मुफ्त ऑनलाइन बनाएं।',
     },
   },
   {
@@ -495,16 +667,26 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       hi: 'व्यापार व दुकानों के लिए CGST+SGST / IGST के साथ प्रोफेशनल GST बिल (Invoice) और कोटेशन A4 PDF तुरंत बनाएं।',
     },
     metaLabel: {
-      en: 'Tax Invoice · Quotation · A4 PDF',
+      en: 'Tax Invoice · GST Billing A4 PDF',
       mr: 'GST टॅक्स बिल · कोटेशन · A4 PDF',
       hi: 'GST बिल · कोटेशन · A4 PDF',
     },
     accentBg: 'bg-indigo-50 border-indigo-200',
     accentText: 'text-indigo-700',
     seoTitle: {
-      en: 'Free GST Invoice & Quotation Generator Online — A4 PDF | SadhanBox',
-      mr: 'GST बिल व कोटेशन मेकर — दुकानाचे मोफत A4 PDF बिल बनवा | SadhanBox',
-      hi: 'फ्री GST बिल व कोटेशन जनरेटर ऑनलाइन — A4 PDF डाउनलोड | SadhanBox',
+      en: 'Free GST Invoice & GST Billing Generator Online PDF | SadhanBox',
+      mr: 'मोफत GST बिल (Invoice) व GST बिलिंग जनरेटर ऑनलाइन PDF | SadhanBox',
+      hi: 'फ्री GST इनवॉइस व GST बिलिंग जनरेटर ऑनलाइन PDF | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free GST Invoice & GST Billing Generator Online PDF',
+      mr: 'मोफत GST इनव्हॉइस (Tax Invoice) व GST बिलिंग जनरेटर ऑनलाइन PDF',
+      hi: 'फ्री GST इनवॉइस व GST बिलिंग जनरेटर ऑनलाइन PDF',
+    },
+    seoDescription: {
+      en: 'Free online GST invoice and GST billing generator PDF for Indian businesses & shops with automatic CGST, SGST, IGST, HSN codes, and quotations.',
+      mr: 'दुकाने व व्यवसायांसाठी CGST, SGST, IGST व HSN कोडसह अचूक GST टॅक्स बिल (Billing Invoice) आणि कोटेशन A4 PDF मोफत ऑनलाइन बनवा.',
+      hi: 'दुकानों व व्यापार के लिए CGST, SGST, IGST और HSN कोड के साथ प्रोफेशनल GST बिलिंग इनवॉइस और कोटेशन A4 PDF मुफ्त ऑनलाइन बनाएं।',
     },
   },
   {
@@ -521,16 +703,26 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
       hi: 'PDF पेजों को साफ JPG फोटो में बदलें या मोबाइल से ली गई अंधेरी डॉक्यूमेंट फोटो को सफेद साफ स्कैन (JPG/PDF) बनाएं।',
     },
     metaLabel: {
-      en: 'PDF → JPG · White Scan Cleaner',
-      mr: 'PDF → JPG · स्कॅन क्लीनर',
-      hi: 'PDF → JPG · स्कैन क्लीनर',
+      en: 'PDF Scanner · Clean Scan to PDF',
+      mr: 'PDF स्कॅनर · स्वच्छ स्कॅन PDF',
+      hi: 'PDF स्कैनर · साफ स्कैन PDF',
     },
     accentBg: 'bg-cyan-50 border-cyan-200',
     accentText: 'text-cyan-700',
     seoTitle: {
-      en: 'PDF to JPG Converter & Document Scan Cleaner Online Free | SadhanBox',
-      mr: 'PDF ते JPG व डॉक्युमेंट स्कॅन क्लीनर — मोफत ऑनलाइन टूल | SadhanBox',
-      hi: 'PDF से JPG कन्वर्टर व डॉक्यूमेंट स्कैन क्लीनर ऑनलाइन | SadhanBox',
+      en: 'Online Document & PDF Scanner — Clean Scan to PDF | SadhanBox',
+      mr: 'ऑनलाइन डॉक्युमेंट व PDF स्कॅनर — स्वच्छ स्कॅन PDF बनवा | SadhanBox',
+      hi: 'ऑनलाइन डॉक्यूमेंट व PDF स्कैनर — साफ स्कैन PDF बनाएं | SadhanBox',
+    },
+    h1Title: {
+      en: 'Online Document & PDF Scanner — Clean Scan to PDF',
+      mr: 'ऑनलाइन डॉक्युमेंट व PDF स्कॅनर — स्वच्छ पांढरे स्कॅन ते PDF',
+      hi: 'ऑनलाइन डॉक्यूमेंट व PDF स्कैनर — साफ स्कैन से PDF बनाएं',
+    },
+    seoDescription: {
+      en: 'Clean dark, shadowed mobile document photos into crisp white scanner-ready PDF or JPG files, and extract PDF pages to high-resolution JPG online free.',
+      mr: 'मोबाईलने काढलेले अंधुक व काळपट कागदपत्रे स्वच्छ पांढऱ्या स्कॅन (Clean Scan) मध्ये बदलून PDF किंवा JPG मध्ये रूपांतरित करा.',
+      hi: 'मोबाइल से खींची गई अंधेरी या धुंधली डॉक्यूमेंट फोटो को साफ सफेद स्कैन बनाकर PDF या JPG में मुफ्त बदलें।',
     },
   },
 ];

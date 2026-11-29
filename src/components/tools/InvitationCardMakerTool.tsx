@@ -644,6 +644,8 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
 
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const cardCaptureRef = useRef<HTMLDivElement | null>(null);
+  const previewWrapRef = useRef<HTMLDivElement | null>(null);
+  const [previewScale, setPreviewScale] = useState<number>(1);
 
   useEffect(() => {
     setContent((prev) => ({
@@ -724,6 +726,25 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
       : aspect === '1:1'
         ? { w: 400, h: 400 }
         : { w: 380, h: 475 };
+
+  useEffect(() => {
+    const el = previewWrapRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      const avail = el.clientWidth;
+      if (avail > 0) {
+        setPreviewScale(Math.min(1, avail / cardDims.w));
+      }
+    };
+    updateScale();
+    if (typeof ResizeObserver !== 'undefined') {
+      const obs = new ResizeObserver(updateScale);
+      obs.observe(el);
+      return () => obs.disconnect();
+    }
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, [cardDims.w]);
 
   const baseNameSize = aspect === '1:1' ? 23 : 26;
   const computedNamesSize = Math.round(baseNameSize * activeFont.namesMultiplier * scaleFactor);
@@ -910,42 +931,42 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
       onOpenProModal={onOpenProModal}
     >
       {/* Category Switcher */}
-      <div className="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl gap-1 mb-5">
+      <div className="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl gap-1 mb-5 max-w-full">
         <button
           type="button"
           onClick={() => handleCategorySwitch('wedding')}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
             category === 'wedding' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Sparkles className="w-4 h-4 text-rose-600" />
+          <Sparkles className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{c.catWedding}</span>
         </button>
         <button
           type="button"
           onClick={() => handleCategorySwitch('birthday')}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
             category === 'birthday' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <PartyPopper className="w-4 h-4 text-amber-600" />
+          <PartyPopper className="w-4 h-4 text-amber-600 shrink-0" />
           <span>{c.catBirthday}</span>
         </button>
         <button
           type="button"
           onClick={() => handleCategorySwitch('festival')}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
+          className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
             category === 'festival' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Store className="w-4 h-4 text-emerald-600" />
+          <Store className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{c.catFestival}</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
         {/* Left: Form Controls */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 space-y-4">
           {/* 1. Modern Template Design Switcher */}
           <div className="space-y-1.5">
             <div className="text-xs font-bold text-slate-800">{c.templateLabel}</div>
@@ -957,7 +978,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                     key={tpl.id}
                     type="button"
                     onClick={() => setTemplateLayout(tpl.id)}
-                    className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl border text-left transition-all cursor-pointer ${
+                    className={`min-w-0 flex items-center gap-2 px-2.5 py-2 rounded-xl border text-left transition-all cursor-pointer ${
                       active
                         ? 'border-slate-900 bg-slate-900 text-white'
                         : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
@@ -982,12 +1003,12 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
 
           {/* 2. Expressive Font Style Picker */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                <Type className="w-3.5 h-3.5 text-slate-600" />
+                <Type className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                 <span>{c.fontLabel}</span>
               </div>
-              <div className="inline-flex items-center gap-1 bg-slate-100 rounded-lg p-0.5">
+              <div className="inline-flex flex-wrap items-center gap-1 bg-slate-100 rounded-lg p-0.5 max-w-full">
                 {(
                   [
                     { id: 'compact', label: c.sizeCompact },
@@ -1273,35 +1294,44 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
           )}
         </div>
 
-        {/* Right: Live Card Canvas (Explicit Hex/RGBA & Inline Styles for crisp html2canvas export) */}
-        <div className="lg:col-span-6 lg:sticky lg:top-6 space-y-2.5">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+        {/* Right: Live Card Canvas (Responsive Scaled Preview + Offscreen 1:1 Capture Node) */}
+        <div className="lg:col-span-6 min-w-0 lg:sticky lg:top-6 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
             <span>{c.previewLabel}</span>
             <span className="text-[11px] font-medium text-slate-500 tabular-nums">
               {TEMPLATES.find((t) => t.id === templateLayout)?.label[uiLang]} · {aspect}
             </span>
           </div>
 
-          <div className="bg-slate-200/80 border border-slate-300 rounded-2xl p-4 sm:p-6 flex items-center justify-center overflow-x-auto">
-            <div
-              ref={cardCaptureRef}
-              style={{
-                width: `${cardDims.w}px`,
-                minHeight: `${cardDims.h}px`,
-                backgroundColor: activeTheme.bg,
-                backgroundImage:
-                  templateLayout === 'modern-editorial'
-                    ? activeTheme.innerBgGradient
-                    : activeTheme.bgGradient,
-                padding: templateLayout === 'modern-editorial' ? '14px' : '15px',
-                boxSizing: 'border-box',
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'stretch',
-                justifyContent: 'center',
-                fontFamily: activeFont.bodyFamily,
-              }}
-            >
+          <div className="w-full max-w-full box-border bg-slate-200/80 border border-slate-300 rounded-2xl p-3 sm:p-6">
+            <div ref={previewWrapRef} className="w-full overflow-hidden flex justify-center">
+              <div
+                style={{
+                  width: `${cardDims.w * previewScale}px`,
+                  height: `${cardDims.h * previewScale}px`,
+                  position: 'relative',
+                }}
+              >
+                <div
+                  style={{
+                    width: `${cardDims.w}px`,
+                    minHeight: `${cardDims.h}px`,
+                    transform: `scale(${previewScale})`,
+                    transformOrigin: 'top left',
+                    backgroundColor: activeTheme.bg,
+                    backgroundImage:
+                      templateLayout === 'modern-editorial'
+                        ? activeTheme.innerBgGradient
+                        : activeTheme.bgGradient,
+                    padding: templateLayout === 'modern-editorial' ? '14px' : '15px',
+                    boxSizing: 'border-box',
+                    position: 'relative',
+                    display: 'flex',
+                    alignItems: 'stretch',
+                    justifyContent: 'center',
+                    fontFamily: activeFont.bodyFamily,
+                  }}
+                >
               {/* Outer Accent Double Frame for Royal Arch / Luxe */}
               <div
                 style={{
@@ -1589,6 +1619,300 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                   )}
                 </div>
               </div>
+            </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Offscreen Unscaled 1:1 Capture Node for Crisp PNG/JPG Export */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          left: '-10000px',
+          top: 0,
+          pointerEvents: 'none',
+          opacity: 1,
+        }}
+      >
+        <div
+          ref={cardCaptureRef}
+          style={{
+            width: `${cardDims.w}px`,
+            minHeight: `${cardDims.h}px`,
+            backgroundColor: activeTheme.bg,
+            backgroundImage:
+              templateLayout === 'modern-editorial'
+                ? activeTheme.innerBgGradient
+                : activeTheme.bgGradient,
+            padding: templateLayout === 'modern-editorial' ? '14px' : '15px',
+            boxSizing: 'border-box',
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'stretch',
+            justifyContent: 'center',
+            fontFamily: activeFont.bodyFamily,
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              backgroundColor: activeTheme.innerBg,
+              backgroundImage: activeTheme.innerBgGradient,
+              border:
+                templateLayout === 'modern-editorial'
+                  ? `1.5px solid ${activeTheme.border}`
+                  : `2px solid ${activeTheme.border}`,
+              borderTopLeftRadius: templateLayout === 'royal-arch' ? '185px' : '12px',
+              borderTopRightRadius: templateLayout === 'royal-arch' ? '185px' : '12px',
+              borderBottomLeftRadius: '12px',
+              borderBottomRightRadius: '12px',
+              padding:
+                templateLayout === 'festive-toran'
+                  ? aspect === '9:16'
+                    ? '46px 22px 26px'
+                    : '42px 20px 20px'
+                  : templateLayout === 'royal-arch'
+                    ? aspect === '9:16'
+                      ? '34px 22px 24px'
+                      : '28px 20px 20px'
+                    : aspect === '9:16'
+                      ? '28px 22px'
+                      : '22px 20px',
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              textAlign: 'center',
+              boxSizing: 'border-box',
+              overflow: 'hidden',
+            }}
+          >
+            {(templateLayout === 'royal-arch' || templateLayout === 'luxe-foil') && (
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '7px',
+                  left: '7px',
+                  right: '7px',
+                  bottom: '7px',
+                  border: `1px solid ${activeTheme.border}`,
+                  opacity: 0.45,
+                  borderTopLeftRadius: templateLayout === 'royal-arch' ? '178px' : '8px',
+                  borderTopRightRadius: templateLayout === 'royal-arch' ? '178px' : '8px',
+                  borderBottomLeftRadius: '8px',
+                  borderBottomRightRadius: '8px',
+                  pointerEvents: 'none',
+                }}
+              />
+            )}
+
+            {renderCardDecorations()}
+
+            <div style={{ width: '100%', position: 'relative', zIndex: 2 }}>
+              {content.topInvocation && (
+                <div
+                  style={{
+                    fontSize: `${Math.round(11.5 * scaleFactor)}px`,
+                    fontWeight: 700,
+                    color: activeTheme.accent,
+                    letterSpacing: templateLayout === 'modern-editorial' ? '0.14em' : '0.04em',
+                    marginBottom: templateLayout === 'modern-editorial' ? '10px' : '8px',
+                    textTransform: templateLayout === 'modern-editorial' ? 'uppercase' : 'none',
+                  }}
+                >
+                  {content.topInvocation}
+                </div>
+              )}
+
+              {templateLayout === 'modern-editorial' ? (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    marginBottom: '12px',
+                  }}
+                >
+                  <span style={{ height: '1px', width: '32px', backgroundColor: activeTheme.border }} />
+                  <span
+                    style={{
+                      fontSize: `${computedTitleSize}px`,
+                      fontWeight: 700,
+                      color: activeTheme.headingColor,
+                      letterSpacing: '0.06em',
+                    }}
+                  >
+                    {content.eventTitle}
+                  </span>
+                  <span style={{ height: '1px', width: '32px', backgroundColor: activeTheme.border }} />
+                </div>
+              ) : templateLayout === 'spotlight-ribbon' ? (
+                <div
+                  style={{
+                    display: 'inline-block',
+                    backgroundImage: activeTheme.bgGradient,
+                    backgroundColor: activeTheme.bg,
+                    color: '#FFFFFF',
+                    padding: '6px 22px',
+                    borderRadius: '4px',
+                    fontSize: `${computedTitleSize}px`,
+                    fontWeight: 700,
+                    border: `1.5px solid ${activeTheme.border}`,
+                    marginBottom: '12px',
+                    letterSpacing: '0.03em',
+                  }}
+                >
+                  {content.eventTitle}
+                </div>
+              ) : (
+                <div
+                  style={{
+                    display: 'inline-block',
+                    backgroundColor: activeTheme.badgeBg,
+                    color: activeTheme.badgeText,
+                    padding: '4px 16px',
+                    borderRadius: templateLayout === 'royal-arch' ? '999px' : '6px',
+                    fontSize: `${computedTitleSize}px`,
+                    fontWeight: 700,
+                    border: `1px solid ${activeTheme.border}`,
+                    marginBottom: '12px',
+                  }}
+                >
+                  {content.eventTitle}
+                </div>
+              )}
+            </div>
+
+            <div style={{ width: '100%', padding: '4px 0', position: 'relative', zIndex: 2 }}>
+              {content.photoDataUrl && (
+                <div
+                  style={{
+                    width: templateLayout === 'spotlight-ribbon' ? '98px' : '84px',
+                    height: templateLayout === 'spotlight-ribbon' ? '98px' : '84px',
+                    margin: '0 auto 12px',
+                    borderRadius: templateLayout === 'modern-editorial' ? '14px' : '9999px',
+                    border: `3px solid ${activeTheme.border}`,
+                    padding: '2px',
+                    backgroundColor: '#FFFFFF',
+                    boxSizing: 'border-box',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <img
+                    src={content.photoDataUrl}
+                    alt=""
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      borderRadius: templateLayout === 'modern-editorial' ? '10px' : '9999px',
+                    }}
+                  />
+                </div>
+              )}
+
+              <div
+                style={{
+                  fontFamily: activeFont.headingFamily,
+                  fontSize: `${computedNamesSize}px`,
+                  fontWeight: activeFont.headingWeight,
+                  color: activeTheme.headingColor,
+                  lineHeight: 1.28,
+                  letterSpacing: activeFont.letterSpacing,
+                  marginBottom: '11px',
+                  padding: '0 6px',
+                }}
+              >
+                {content.mainNames}
+              </div>
+
+              {content.dateTimeLine && (
+                <div
+                  style={{
+                    fontSize: `${computedDateSize}px`,
+                    fontWeight: 700,
+                    color: templateLayout === 'festive-toran' ? activeTheme.badgeText : activeTheme.textColor,
+                    backgroundColor: templateLayout === 'festive-toran' ? activeTheme.badgeBg : 'transparent',
+                    borderRadius: templateLayout === 'festive-toran' ? '8px' : '0px',
+                    padding: templateLayout === 'festive-toran' ? '7px 14px' : '6px 10px',
+                    borderTop:
+                      templateLayout === 'festive-toran'
+                        ? `1.5px solid ${activeTheme.border}`
+                        : `1px ${templateLayout === 'modern-editorial' ? 'solid' : 'dashed'} ${activeTheme.border}`,
+                    borderBottom:
+                      templateLayout === 'festive-toran'
+                        ? `1.5px solid ${activeTheme.border}`
+                        : `1px ${templateLayout === 'modern-editorial' ? 'solid' : 'dashed'} ${activeTheme.border}`,
+                    marginBottom: '11px',
+                  }}
+                >
+                  {content.dateTimeLine}
+                </div>
+              )}
+
+              {content.messageLine && (
+                <p
+                  style={{
+                    fontSize: `${computedBodySize}px`,
+                    lineHeight: 1.55,
+                    color: activeTheme.textColor,
+                    margin: '0 auto 10px',
+                    maxWidth: '295px',
+                  }}
+                >
+                  {content.messageLine}
+                </p>
+              )}
+
+              {content.venueLine && (
+                <div
+                  style={{
+                    fontSize: `${Math.round(12 * scaleFactor)}px`,
+                    fontWeight: 600,
+                    color: activeTheme.mutedColor,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {content.venueLine}
+                </div>
+              )}
+            </div>
+
+            <div style={{ width: '100%', paddingTop: '10px', position: 'relative', zIndex: 2 }}>
+              {(templateLayout === 'floral-botanical' || templateLayout === 'luxe-foil') && (
+                <div
+                  style={{
+                    width: '72px',
+                    height: '1px',
+                    backgroundColor: activeTheme.border,
+                    margin: '0 auto 8px',
+                    opacity: 0.65,
+                  }}
+                />
+              )}
+              {content.hostLine && (
+                <div
+                  style={{
+                    fontFamily: activeFont.headingFamily,
+                    fontSize: `${Math.round(13.5 * scaleFactor)}px`,
+                    fontWeight: 700,
+                    color: activeTheme.headingColor,
+                    marginBottom: '6px',
+                  }}
+                >
+                  {content.hostLine}
+                </div>
+              )}
+              {!isPro && (
+                <div style={{ fontSize: '9.5px', color: activeTheme.mutedColor, opacity: 0.72 }}>
+                  Created with SadhanBox
+                </div>
+              )}
             </div>
           </div>
         </div>

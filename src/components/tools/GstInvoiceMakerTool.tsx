@@ -740,12 +740,12 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
         {/* Left: Form Editor */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 space-y-4">
           {/* Seller Details */}
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xs font-bold text-slate-800">{c.sellerSection}</h2>
               <input
                 ref={logoInputRef}
@@ -950,7 +950,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div>
                       <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">{c.itemHsn}</label>
                       <input
@@ -1064,7 +1064,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
         </div>
 
         {/* Right: Scaled Live A4 Preview */}
-        <div className="lg:col-span-6 space-y-2.5 lg:sticky lg:top-20">
+        <div className="lg:col-span-6 min-w-0 space-y-2.5 lg:sticky lg:top-20">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700">
             <span>{c.previewTitle}</span>
             <span className="text-[11px] font-medium text-slate-500 tabular-nums">A4 · 210 × 297 mm</span>

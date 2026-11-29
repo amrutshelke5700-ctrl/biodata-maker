@@ -178,9 +178,9 @@ export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
       ) : (
         <div className="mt-5 space-y-5">
           {/* Primary Exact Age & Next Birthday Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <div className="md:col-span-7 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-indigo-800">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 w-full max-w-full">
+            <div className="md:col-span-7 min-w-0 bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-indigo-800">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="w-4 h-4" />
                   {s.ageExactTitle}
@@ -212,8 +212,8 @@ export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
               </div>
             </div>
 
-            <div className="md:col-span-5 bg-amber-50/70 border border-amber-200 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-amber-900">
+            <div className="md:col-span-5 min-w-0 bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-900">
                 <span className="inline-flex items-center gap-1.5">
                   <Cake className="w-4 h-4" />
                   {s.ageNextBdayTitle}

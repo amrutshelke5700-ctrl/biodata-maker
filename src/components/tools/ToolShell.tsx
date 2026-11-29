@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useProStatus } from '../../context/ProContext';
-import { ToolRoute } from '../../utils/routes';
+import { TOOL_CATALOG, ToolRoute } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 import { ToolSeoSection } from './ToolSeoSection';
 import { WhatsAppShareButton } from './WhatsAppShareBar';
@@ -28,35 +28,43 @@ export const ToolShell: React.FC<ToolShellProps> = ({
 }) => {
   const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
+  const toolMeta = TOOL_CATALOG.find((item) => item.route === route);
+  const seoH1 = toolMeta?.h1Title?.[uiLang] || title;
 
   return (
-    <div lang={uiLang} dir="ltr" className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div
+      lang={uiLang}
+      dir="ltr"
+      className="w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 w-full max-w-full">
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl transition-colors cursor-pointer max-w-full"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" />
-          <span>{s.backToHome}</span>
+          <span className="truncate">{s.backToHome}</span>
         </button>
 
-        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#16A34A]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#16A34A] min-w-0 max-w-full">
           <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" aria-hidden="true" />
-          <span>{s.privacyBadge}</span>
+          <span className="break-words">{s.privacyBadge}</span>
         </div>
       </div>
 
-      <section className="bg-[#FFFFFF] rounded-2xl border border-[#E2E8F0] p-5 sm:p-6">
+      <section className="w-full max-w-full box-border bg-[#FFFFFF] rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 overflow-hidden">
         <div className="pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-[#1E40AF] text-balance">{title}</h1>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">{subtitle}</p>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1E40AF] text-balance break-words">
+              {seoH1}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 break-words">{subtitle}</p>
           </div>
           <WhatsAppShareButton uiLang={uiLang} route={route} toolTitle={title} />
         </div>
 
-        <div className="mt-5">{children}</div>
+        <div className="mt-5 min-w-0 w-full max-w-full">{children}</div>
       </section>
 
       <ToolSeoSection

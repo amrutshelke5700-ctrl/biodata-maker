@@ -812,7 +812,7 @@ export default function App() {
       style={{
         fontFamily: uiLangMeta.fontStack,
       }}
-      className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]"
+      className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] box-border"
     >
       {/* Instagram / Facebook In-App Browser Guidance Banner */}
       {showInAppBanner && (
@@ -821,15 +821,15 @@ export default function App() {
           aria-label="Browser recommendation"
           lang={uiLang}
           dir="ltr"
-          className="bg-amber-100 border-b border-amber-300 text-amber-950 px-3 sm:px-6 py-2.5"
+          className="w-full max-w-full box-border bg-amber-100 border-b border-amber-300 text-amber-950 px-3 sm:px-6 py-2.5"
         >
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
-            <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm font-medium leading-snug">
+          <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2.5">
+            <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm font-medium leading-snug min-w-0">
               <ExternalLink
                 className="w-4 h-4 text-amber-800 shrink-0 mt-0.5 sm:mt-0"
                 aria-hidden="true"
               />
-              <p>
+              <p className="break-words min-w-0">
                 {bannerStrings.prefix}
                 <strong className="font-bold">{bannerStrings.strongDots}</strong>
                 {bannerStrings.middle}
@@ -850,8 +850,8 @@ export default function App() {
       )}
 
       {/* Top Navigation Bar */}
-      <header lang={uiLang} dir="ltr" className="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <header lang={uiLang} dir="ltr" className="w-full max-w-full box-border bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3 box-border">
           {/* Left: SadhanBox Logo */}
           <a
             href="/"
@@ -859,14 +859,14 @@ export default function App() {
               e.preventDefault();
               navigateTo('/');
             }}
-            className="inline-flex items-center gap-2.5 min-w-0 shrink-0"
+            className="inline-flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink"
           >
             <img
               src="/sadhanbox-logo.svg"
               alt="SadhanBox Logo"
               width={36}
               height={36}
-              className="w-9 h-9 shrink-0 rounded-xl"
+              className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl"
             />
             <div className="leading-tight min-w-0">
               <div className="text-sm sm:text-lg font-extrabold text-[#1E40AF] tracking-tight truncate">
@@ -879,7 +879,7 @@ export default function App() {
           </a>
 
           {/* Center / Right Navigation: Home, All Tools, Language Switcher, Go Pro CTA */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             <nav className="flex items-center gap-1 sm:gap-1.5" aria-label="Primary Navigation">
               <a
                 href="/"
@@ -904,7 +904,7 @@ export default function App() {
                   onClick={() => setIsToolsMenuOpen((prev) => !prev)}
                   aria-expanded={isToolsMenuOpen}
                   aria-haspopup="menu"
-                  className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap cursor-pointer ${
                     activeRoute !== '/'
                       ? 'bg-slate-100 border-slate-300 text-slate-900'
                       : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -929,7 +929,7 @@ export default function App() {
                     <div
                       role="menu"
                       aria-label="SadhanBox Tools Menu"
-                      className="fixed inset-x-4 top-[4.25rem] mx-auto max-w-md md:absolute md:inset-x-auto md:top-auto md:right-0 md:mt-2 md:w-80 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 max-h-[80vh] overflow-y-auto"
+                      className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-md md:absolute md:inset-x-auto md:top-auto md:right-0 md:mt-2 md:w-80 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 max-h-[80vh] overflow-y-auto"
                     >
                       <div className="px-3 py-1.5 text-[11px] font-bold text-slate-400">
                         {s.navAllToolsSubheading}
@@ -997,7 +997,7 @@ export default function App() {
                     type="button"
                     onClick={() => handleUiLangChange(item.code)}
                     aria-pressed={active}
-                    className={`px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                    className={`px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                       active
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -1013,7 +1013,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => openProModal('monthly')}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 proActive
                   ? 'bg-emerald-50 text-[#16A34A] border border-emerald-300 hover:bg-emerald-100'
                   : 'bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white shadow-md shadow-amber-500/25 hover:brightness-105'
@@ -1030,7 +1030,7 @@ export default function App() {
       </header>
 
       {/* Main Content Area by Route */}
-      <main id="top" className="flex-1 w-full">
+      <main id="top" className="flex-1 w-full max-w-full overflow-x-hidden box-border">
         {activeRoute === '/' && (
           <HomePage
             uiLang={uiLang}
@@ -1220,9 +1220,9 @@ export default function App() {
 
         {/* Marriage Biodata Maker & Resume Maker Workspace */}
         {isBiodataOrResumeRoute && (
-          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+          <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border">
             {/* Back to Home + Document Language Selector */}
-            <div lang={uiLang} dir="ltr" className="flex flex-wrap items-center justify-between gap-3">
+            <div lang={uiLang} dir="ltr" className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => navigateTo('/')}
@@ -1232,7 +1232,7 @@ export default function App() {
                 <span>{s.backToHome}</span>
               </button>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <WhatsAppShareButton
                   uiLang={uiLang}
                   route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
@@ -1270,46 +1270,47 @@ export default function App() {
             {/* Top Mode Switcher Bar */}
             <section
               id="mode-switcher"
-              className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
+              className="w-full max-w-full box-border bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 overflow-hidden"
             >
-              <div>
+              <div className="min-w-0">
                 <h1
-                  className={`text-xl sm:text-2xl font-bold text-slate-900 text-balance ${
+                  className={`text-xl sm:text-2xl font-bold text-slate-900 text-balance break-words ${
                     language === 'en' ? 'tracking-tight' : ''
                   }`}
                 >
-                  {copy.heroTitle}
+                  {TOOL_CATALOG.find((item) => item.route === activeRoute)?.h1Title?.[uiLang] ||
+                    copy.heroTitle}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">{copy.heroSubtitle}</p>
-                <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-800">
+                <p className="text-xs sm:text-sm text-slate-500 mt-1 break-words">{copy.heroSubtitle}</p>
+                <div className="mt-2.5 inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-800 max-w-full">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
                   <span className="tabular-nums font-bold">
                     {formatDownloadCount(downloadCount, language)}
                   </span>
-                  <span>{copy.downloadsCountLabel}</span>
+                  <span className="break-words">{copy.downloadsCountLabel}</span>
                 </div>
               </div>
 
-              <div className="self-start lg:self-auto w-full lg:w-auto">
+              <div className="self-start lg:self-auto w-full lg:w-auto min-w-0">
                 {/* Mode Switcher Tab: Marriage Biodata | Job Resume */}
                 <div
                   role="tablist"
                   aria-label={copy.navMode}
-                  className="inline-flex p-1 bg-slate-100 rounded-xl w-full sm:w-auto"
+                  className="inline-flex flex-wrap sm:flex-nowrap p-1 bg-slate-100 rounded-xl w-full sm:w-auto gap-1 sm:gap-0"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={mode === 'marriage'}
                     onClick={() => handleModeSwitch('marriage')}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                       mode === 'marriage'
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <Heart className="w-4 h-4 text-rose-600 shrink-0" />
-                    <span>{copy.marriageTab}</span>
+                    <span className="truncate">{copy.marriageTab}</span>
                   </button>
 
                   <button
@@ -1317,14 +1318,14 @@ export default function App() {
                     role="tab"
                     aria-selected={mode === 'job'}
                     onClick={() => handleModeSwitch('job')}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                       mode === 'job'
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     <Briefcase className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span>{copy.jobTab}</span>
+                    <span className="truncate">{copy.jobTab}</span>
                   </button>
                 </div>
               </div>
@@ -1372,10 +1373,10 @@ export default function App() {
             {/* Main 2-Column Workspace */}
             <div
               id="biodata-workspace"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full"
             >
               {/* Left Column: Form Editor */}
-              <div className={`lg:col-span-5 ${mobilePane === 'editor' ? 'block' : 'hidden lg:block'}`}>
+              <div className={`min-w-0 lg:col-span-5 ${mobilePane === 'editor' ? 'block' : 'hidden lg:block'}`}>
                 <BiodataForm
                   mode={mode}
                   language={language}
@@ -1391,20 +1392,20 @@ export default function App() {
               {/* Right Column: Live A4 Preview & Download Actions */}
               <div
                 id="preview-panel"
-                className={`lg:col-span-7 lg:sticky lg:top-20 space-y-4 ${
+                className={`min-w-0 lg:col-span-7 lg:sticky lg:top-20 space-y-4 ${
                   mobilePane === 'preview' ? 'block' : 'hidden lg:block'
                 }`}
               >
                 {/* Download Action Bar */}
-                <div className="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h2 className="text-sm font-bold text-slate-900">
+                <div className="w-full max-w-full box-border bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-sm font-bold text-slate-900 break-words">
                         {copy.previewHeading} ({activeTemplateName})
                       </h2>
-                      <p className="text-xs text-slate-500 mt-0.5">{copy.previewWatermarkHint}</p>
+                      <p className="text-xs text-slate-500 mt-0.5 break-words">{copy.previewWatermarkHint}</p>
                     </div>
-                    <span className="text-xs font-medium text-slate-500 tabular-nums">
+                    <span className="text-xs font-medium text-slate-500 tabular-nums shrink-0">
                       {copy.a4SizeLabel}
                     </span>
                   </div>
@@ -1565,9 +1566,9 @@ export default function App() {
       </main>
 
       {/* SadhanBox Footer & Legal Navigation + Quick FAQs */}
-      <footer lang={uiLang} dir="ltr" className="border-t border-[#E2E8F0] bg-[#FFFFFF] mt-12">
+      <footer lang={uiLang} dir="ltr" className="w-full max-w-full box-border border-t border-[#E2E8F0] bg-[#FFFFFF] mt-12">
         <SeoGuideFooter uiLang={uiLang} onNavigate={navigateTo} />
-        <div className="border-t border-[#E2E8F0] max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs font-medium text-slate-600">
+        <div className="border-t border-[#E2E8F0] w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs font-medium text-slate-600 box-border">
           <span>© 2026 SadhanBox. All rights reserved.</span>
           <button
             type="button"

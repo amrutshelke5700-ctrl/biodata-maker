@@ -447,7 +447,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               return (
                 <div
                   key={tpl.id}
-                  className={`rounded-xl border transition-all flex flex-col justify-between bg-white ${
+                  className={`min-w-0 box-border rounded-xl border transition-all flex flex-col justify-between bg-white ${
                     isSelected
                       ? 'border-slate-900 ring-2 ring-slate-900/10 shadow-xs'
                       : 'border-slate-200 hover:border-slate-300'
@@ -522,11 +522,11 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
         <div
           lang={uiLang}
           dir="ltr"
-          className="bg-amber-50 border border-[#F59E0B]/50 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="w-full max-w-full box-border bg-amber-50 border border-[#F59E0B]/50 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
-          <div className="flex items-start sm:items-center gap-2.5">
+          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
             <Crown className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5 sm:mt-0" />
-            <div className="text-xs">
+            <div className="text-xs min-w-0 break-words">
               <span className="font-bold text-[#0F172A]">{s.tplProBannerTitle}: </span>
               <span className="text-slate-700">{s.tplProBannerDesc}</span>
             </div>
@@ -534,10 +534,10 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
           <button
             type="button"
             onClick={onOpenProModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 rounded-lg transition-all max-w-full sm:whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Crown className="w-3.5 h-3.5 text-white" />
-            <span>{s.tplProBannerCta}</span>
+            <Crown className="w-3.5 h-3.5 text-white shrink-0" />
+            <span className="break-words">{s.tplProBannerCta}</span>
           </button>
         </div>
       )}

@@ -2035,7 +2035,11 @@ export function getRouteSeoMeta(route: AppRoute, lang: UiLang = 'en'): RouteSeoM
   if (matchedTool) {
     const seoBlock = TOOL_SEO_CONTENT[matchedTool.route]?.[lang];
     const fallbackFaqAnswer = seoBlock?.faqs?.[0]?.a || '';
-    const baseDesc = matchedTool.shortDesc[lang] || fallbackFaqAnswer || getHomePageDescription(lang);
+    const baseDesc =
+      matchedTool.seoDescription[lang] ||
+      matchedTool.shortDesc[lang] ||
+      fallbackFaqAnswer ||
+      getHomePageDescription(lang);
     return {
       title: matchedTool.seoTitle[lang] || matchedTool.title[lang],
       description: baseDesc,

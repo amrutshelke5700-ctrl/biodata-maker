@@ -996,16 +996,16 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
             <button
               type="button"
               onClick={onOpenProModal}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 rounded-xl shadow-xs transition-all whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 rounded-xl shadow-xs transition-all max-w-full sm:whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Crown className="w-3.5 h-3.5" />
-              <span>{c.paidGateCta}</span>
+              <Crown className="w-3.5 h-3.5 shrink-0" />
+              <span className="break-words">{c.paidGateCta}</span>
             </button>
           </div>
         ) : (
           <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800">
             <Crown className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{isPro ? c.proUnlockedBanner : c.singleCreditBanner}</span>
+            <span className="break-words min-w-0">{isPro ? c.proUnlockedBanner : c.singleCreditBanner}</span>
           </div>
         )}
 
@@ -1089,9 +1089,9 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
         />
 
         {/* Main 2-Column Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
           {/* Left Column: Upload & Watermark Controls */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-5 min-w-0 space-y-4">
             {/* Target File Upload Card */}
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -1548,7 +1548,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
           </div>
 
           {/* Right Column: Live Preview Area */}
-          <div className="lg:col-span-7 bg-slate-100 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
+          <div className="lg:col-span-7 min-w-0 bg-slate-100 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-xs sm:text-sm font-bold text-slate-900">{c.previewHeading}</h2>
               {!canExport && (

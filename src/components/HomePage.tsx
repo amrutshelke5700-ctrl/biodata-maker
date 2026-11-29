@@ -175,70 +175,72 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div lang={uiLang} dir="ltr" className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
+    <div lang={uiLang} dir="ltr" className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-8 sm:space-y-10 box-border">
       {/* Hero Section */}
-      <section className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 lg:p-10">
+      <section className="w-full max-w-full box-border bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-4 sm:p-8 lg:p-10 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-8 space-y-4">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-600">
+          <div className="lg:col-span-8 min-w-0 space-y-4">
+            <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 text-xs font-semibold text-slate-600">
               <span className="inline-flex items-center gap-1.5 text-[#16A34A]">
                 <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
-                {s.heroTrustPrivacy}
+                <span className="break-words">{s.heroTrustPrivacy}</span>
               </span>
               <span className="text-slate-300" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0F172A]">
                 <Lock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                {s.heroTrustNoUpload}
+                <span className="break-words">{s.heroTrustNoUpload}</span>
               </span>
               <span className="text-slate-300" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0F172A]">
                 <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <strong className="tabular-nums font-bold">
-                  {formatDownloadCount(downloadCount, uiLang)}
-                </strong>{' '}
-                {s.heroTrustDownloadsSuffix}
+                <span className="break-words">
+                  <strong className="tabular-nums font-bold">
+                    {formatDownloadCount(downloadCount, uiLang)}
+                  </strong>{' '}
+                  {s.heroTrustDownloadsSuffix}
+                </span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1E40AF] leading-tight text-balance">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1E40AF] leading-tight text-balance break-words">
               {s.heroTitle}
             </h1>
 
-            <p className="text-base sm:text-lg font-medium text-[#0F172A] max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-[#0F172A] max-w-2xl leading-relaxed break-words">
               {s.heroTagline}
             </p>
 
-            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed break-words">
               {s.heroSubtitle}
             </p>
 
-            <div className="pt-1 flex flex-wrap items-center gap-3">
+            <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('/biodata-maker')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer shadow-xs max-w-full"
               >
-                <Heart className="w-4 h-4 text-rose-300" />
-                <span>{s.heroPrimaryCta}</span>
+                <Heart className="w-4 h-4 text-rose-300 shrink-0" />
+                <span className="break-words">{s.heroPrimaryCta}</span>
               </button>
               <a
                 href="#all-tools-grid"
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#1E40AF] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1E40AF] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-colors max-w-full"
               >
-                <span>{s.heroSecondaryCta}</span>
-                <ArrowRight className="w-4 h-4" />
+                <span className="break-words">{s.heroSecondaryCta}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
               <WhatsAppShareButton uiLang={uiLang} route="/" size="md" />
             </div>
           </div>
 
           {/* Live Trust Summary Panel */}
-          <div className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
-            <div className="flex items-center gap-3">
+          <div className="lg:col-span-4 min-w-0 w-full max-w-full box-border bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="flex items-center gap-3 min-w-0">
               <img
                 src="/sadhanbox-logo.svg"
                 alt="SadhanBox Logo"
@@ -246,26 +248,26 @@ export const HomePage: React.FC<HomePageProps> = ({
                 height={48}
                 className="w-12 h-12 rounded-xl shrink-0"
               />
-              <div>
-                <div className="text-sm font-bold text-slate-900">{s.heroSuiteTitle}</div>
-                <div className="text-xs text-slate-500">{s.heroSuiteSubtitle}</div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-slate-900 break-words">{s.heroSuiteTitle}</div>
+                <div className="text-xs text-slate-500 break-words">{s.heroSuiteSubtitle}</div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="bg-white border border-slate-200 rounded-xl p-3">
-                <div className="text-lg font-extrabold text-slate-900 tabular-nums">
+              <div className="min-w-0 bg-white border border-slate-200 rounded-xl p-3 box-border">
+                <div className="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums break-words">
                   {formatDownloadCount(downloadCount, uiLang)}
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                <div className="text-[11px] font-medium text-slate-500 mt-0.5 break-words">
                   {s.heroLiveDownloadsLabel}
                 </div>
               </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-3">
-                <div className="text-lg font-extrabold text-emerald-700 tabular-nums">
+              <div className="min-w-0 bg-white border border-slate-200 rounded-xl p-3 box-border">
+                <div className="text-base sm:text-lg font-extrabold text-emerald-700 tabular-nums break-words">
                   {s.heroPrivacyStatVal}
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                <div className="text-[11px] font-medium text-slate-500 mt-0.5 break-words">
                   {s.heroPrivacyStatLabel}
                 </div>
               </div>
@@ -273,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <div className="text-xs text-slate-600 leading-relaxed flex items-start gap-2">
               <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-              <span>{s.heroNoSignupNote}</span>
+              <span className="break-words min-w-0">{s.heroNoSignupNote}</span>
             </div>
           </div>
         </div>
@@ -281,14 +283,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       <WhatsAppShareBar uiLang={uiLang} route="/" />
 
-      {/* 7 Tools Responsive Grid */}
-      <section id="all-tools-grid" className="space-y-4">
+      {/* 19 Tools Responsive Grid */}
+      <section id="all-tools-grid" className="w-full max-w-full space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#1E40AF]">{s.toolsGridHeading}</h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">{s.toolsGridSubheading}</p>
+          <div className="min-w-0">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#1E40AF] break-words">{s.toolsGridHeading}</h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 break-words">{s.toolsGridSubheading}</p>
           </div>
-          <span className="text-xs font-semibold text-[#1E40AF] tabular-nums">
+          <span className="text-xs font-semibold text-[#1E40AF] tabular-nums shrink-0">
             {s.toolsGridCount}
           </span>
         </div>
@@ -299,42 +301,42 @@ export const HomePage: React.FC<HomePageProps> = ({
               key={tool.id}
               type="button"
               onClick={() => onNavigate(tool.route)}
-              className="group text-left bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB] rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-sm cursor-pointer"
+              className="group w-full max-w-full min-w-0 box-border text-left bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-sm cursor-pointer overflow-hidden"
             >
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-3">
+              <div className="space-y-3 min-w-0 w-full">
+                <div className="flex items-start justify-between gap-2.5 min-w-0">
                   <div
                     className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${tool.accentBg}`}
                   >
                     {TOOL_ICONS[tool.id]}
                   </div>
-                  <div className="flex flex-col items-end gap-1">
+                  <div className="flex flex-col items-end gap-1 min-w-0 flex-1">
                     {tool.isProOnly && (
-                      <span className="inline-flex items-center gap-1 rounded bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309]">
+                      <span className="inline-flex items-center gap-1 rounded bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309] shrink-0">
                         <Crown className="w-2.5 h-2.5 text-[#D97706]" />
                         {s.tplProBadge}
                       </span>
                     )}
-                    <span className="text-[11px] font-semibold text-slate-500 text-right leading-snug">
+                    <span className="text-[11px] font-semibold text-slate-500 text-right leading-snug break-words max-w-full">
                       {tool.metaLabel[uiLang]}
                     </span>
                   </div>
                 </div>
 
-                <div>
-                  <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#1E40AF] transition-colors">
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#1E40AF] transition-colors break-words">
                     {tool.title[uiLang]}
                   </h3>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
                   {tool.shortDesc[uiLang]}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#1E40AF]">
-                <span>{s.openToolCta}</span>
-                <ArrowRight className="w-4 h-4 text-[#2563EB] group-hover:translate-x-1 transition-transform" />
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-[#1E40AF] w-full">
+                <span className="break-words min-w-0">{s.openToolCta}</span>
+                <ArrowRight className="w-4 h-4 text-[#2563EB] group-hover:translate-x-1 transition-transform shrink-0" />
               </div>
             </button>
           ))}
@@ -350,11 +352,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       {/* Support / Donation QR Code Section */}
-      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+      <section className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">{s.supportHeading}</h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
+          <div className="lg:col-span-7 min-w-0 space-y-3">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 break-words">{s.supportHeading}</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl break-words">
               {s.supportDesc}
             </p>
 
@@ -381,14 +383,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <div className="inline-flex items-center gap-2 bg-slate-50 border border-[#E2E8F0] rounded-xl px-3 py-2 text-xs">
-                <span className="text-slate-500">UPI ID:</span>
-                <code className="font-bold text-[#0F172A] select-all">{DONATION_UPI_ID}</code>
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
+              <div className="inline-flex flex-wrap items-center gap-2 bg-slate-50 border border-[#E2E8F0] rounded-xl px-3 py-2 text-xs max-w-full box-border">
+                <span className="text-slate-500 shrink-0">UPI ID:</span>
+                <code className="font-bold text-[#0F172A] select-all break-all">{DONATION_UPI_ID}</code>
                 <button
                   type="button"
                   onClick={handleCopyUpi}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-white border border-[#E2E8F0] rounded-md hover:bg-slate-100 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-white border border-[#E2E8F0] rounded-md hover:bg-slate-100 cursor-pointer shrink-0"
                 >
                   {copiedUpi ? (
                     <>
@@ -408,18 +410,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                 href={upiUri}
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 <span>{s.supportUpiAppBtn}</span>
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
-            <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+          <div className="lg:col-span-5 min-w-0 w-full max-w-full box-border flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-center">
+            <div className="bg-white p-3.5 rounded-xl border border-slate-200 max-w-full">
               <QRCodeSVG value={upiUri} size={156} level="M" includeMargin={false} />
             </div>
-            <p className="text-xs font-bold text-slate-800 mt-3">{s.supportScanLabel}</p>
-            <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+            <p className="text-xs font-bold text-slate-800 mt-3 break-words">{s.supportScanLabel}</p>
+            <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums break-words">
               {donationAmount ? `${s.supportSuggestedAmtPrefix}${donationAmount}` : s.supportAnyAmt}
             </p>
           </div>
@@ -427,23 +429,23 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Brief Tool Descriptions + FAQs for Google SEO */}
-      <section className="space-y-6">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-          <h2 className="text-lg font-bold text-slate-900">{faqPack.overviewTitle}</h2>
+      <section className="w-full max-w-full space-y-6">
+        <div className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4">
+          <h2 className="text-lg font-bold text-slate-900 break-words">{faqPack.overviewTitle}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-600 leading-relaxed">
             {TOOL_CATALOG.map((tool) => (
-              <div key={tool.id} className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
-                <h3 className="font-bold text-slate-900 mb-1">{tool.title[uiLang]}</h3>
-                <p>{tool.shortDesc[uiLang]}</p>
+              <div key={tool.id} className="min-w-0 box-border bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                <h3 className="font-bold text-slate-900 mb-1 break-words">{tool.title[uiLang]}</h3>
+                <p className="break-words">{tool.shortDesc[uiLang]}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
-          <div className="flex items-center gap-2">
-            <HelpCircle className="w-4 h-4 text-slate-500" />
-            <h2 className="text-lg font-bold text-slate-900">{faqPack.title}</h2>
+        <div className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-3">
+          <div className="flex items-center gap-2 min-w-0">
+            <HelpCircle className="w-4 h-4 text-slate-500 shrink-0" />
+            <h2 className="text-lg font-bold text-slate-900 break-words">{faqPack.title}</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -451,13 +453,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               <details
                 key={idx}
                 open
-                className="group bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"
+                className="group min-w-0 box-border bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"
               >
                 <summary className="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer list-none">
-                  <span>{item.q}</span>
+                  <span className="break-words min-w-0">{item.q}</span>
                   <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed">{item.a}</p>
+                <p className="mt-2 text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
               </details>
             ))}
           </div>

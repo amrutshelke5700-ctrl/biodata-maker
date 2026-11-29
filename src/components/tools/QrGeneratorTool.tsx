@@ -208,9 +208,9 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5 items-start w-full max-w-full">
         {/* Left Inputs */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
           {activeTab === 'url' && (
             <div className="space-y-1.5">
               <label htmlFor="qr-url-input" className="block text-xs font-bold text-slate-700">
@@ -417,14 +417,14 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
         </div>
 
         {/* Right Preview & Download */}
-        <div className="lg:col-span-5 border border-slate-200 rounded-2xl bg-slate-50 p-5 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="lg:col-span-5 min-w-0 border border-slate-200 rounded-2xl bg-slate-50 p-4 sm:p-5 flex flex-col items-center justify-center text-center space-y-4">
           {qrDataUrl ? (
             <>
-              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+              <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs max-w-full">
                 <img
                   src={qrDataUrl}
                   alt="Generated QR Code"
-                  className="w-56 h-56 sm:w-64 sm:h-64 object-contain"
+                  className="w-52 h-52 sm:w-64 sm:h-64 max-w-full object-contain"
                 />
               </div>
               <button

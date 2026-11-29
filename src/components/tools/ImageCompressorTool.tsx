@@ -421,9 +421,9 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
         <div className="space-y-5">
           {/* Controls Card */}
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end w-full max-w-full">
               {/* Target KB Presets + Custom KB */}
-              <div className="md:col-span-6 space-y-2">
+              <div className="md:col-span-6 min-w-0 space-y-2">
                 <label className="block text-xs font-bold text-slate-700">
                   {s.compTargetLabel}
                 </label>
@@ -460,7 +460,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
               </div>
 
               {/* Output Format */}
-              <div className="md:col-span-3 space-y-2">
+              <div className="md:col-span-3 min-w-0 space-y-2">
                 <label htmlFor="compressor-format" className="block text-xs font-bold text-slate-700">
                   {s.compFormatLabel}
                 </label>
@@ -477,7 +477,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="md:col-span-3 flex flex-wrap gap-2">
+              <div className="md:col-span-3 min-w-0 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={handleCompress}
@@ -486,13 +486,13 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                 >
                   {isCompressing ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                       <span>{s.compWorkingBtn}</span>
                     </>
                   ) : (
                     <>
-                      <FileDown className="w-4 h-4" />
-                      <span>
+                      <FileDown className="w-4 h-4 shrink-0" />
+                      <span className="break-words">
                         {items.length > 1 ? `${s.compBatchCompressAll} (${items.length})` : s.compActionBtn}
                       </span>
                     </>
@@ -510,8 +510,8 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             </div>
 
             {!isPro && (
-              <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-600">
-                <span>{s.compBatchProHint}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-600">
+                <span className="break-words min-w-0 flex-1">{s.compBatchProHint}</span>
                 <button
                   type="button"
                   onClick={onOpenProModal}

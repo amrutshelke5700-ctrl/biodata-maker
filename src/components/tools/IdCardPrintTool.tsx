@@ -593,9 +593,9 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
       onBackHome={onBackHome}
       onOpenProModal={onOpenProModal}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
         {/* Left: Uploads & Print Controls */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 space-y-4">
           {renderSideUploader('front', c.frontLabel, c.uploadFrontBtn, front, frontInputRef)}
           {renderSideUploader('back', c.backLabel, c.uploadBackBtn, back, backInputRef)}
 
@@ -726,7 +726,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
         </div>
 
         {/* Right: Live A4 Sheet Preview */}
-        <div className="lg:col-span-6 space-y-2.5">
+        <div className="lg:col-span-6 min-w-0 space-y-2.5">
           <div className="flex items-center justify-between text-xs font-bold text-slate-700">
             <span>{c.previewTitle}</span>
             <span className="text-[11px] font-medium text-slate-500 tabular-nums">A4 · 210 × 297 mm</span>

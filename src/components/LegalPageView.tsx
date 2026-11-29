@@ -293,7 +293,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   const doc = LEGAL_DOCS[route][uiLang] || LEGAL_DOCS[route].en;
 
   return (
-    <div lang={uiLang} dir="ltr" className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div lang={uiLang} dir="ltr" className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
@@ -306,22 +306,22 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
 
         <div className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
-          <span>{s.privacyBadge}</span>
+          <span className="break-words">{s.privacyBadge}</span>
         </div>
       </div>
 
-      <article className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+      <article className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 space-y-6 overflow-hidden">
         <div className="border-b border-slate-100 pb-4">
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">{doc.title}</h1>
-          <p className="text-xs text-slate-500 mt-1">{doc.updatedAt}</p>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 break-words">{doc.title}</h1>
+          <p className="text-xs text-slate-500 mt-1 break-words">{doc.updatedAt}</p>
         </div>
 
         <div className="space-y-5">
           {doc.sections.map((sec, idx) => (
             <section key={idx} className="space-y-2">
-              <h2 className="text-base font-bold text-slate-900">{sec.heading}</h2>
+              <h2 className="text-base font-bold text-slate-900 break-words">{sec.heading}</h2>
               {sec.paragraphs.map((p, pIdx) => (
-                <p key={pIdx} className="text-sm text-slate-600 leading-relaxed">
+                <p key={pIdx} className="text-sm text-slate-600 leading-relaxed break-words">
                   {p}
                 </p>
               ))}
@@ -333,9 +333,9 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           <div className="pt-2">
             <a
               href="mailto:sadhanboxtool@gmail.com"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors max-w-full break-all"
             >
-              <Mail className="w-4 h-4" />
+              <Mail className="w-4 h-4 shrink-0" />
               <span>sadhanboxtool@gmail.com</span>
             </a>
           </div>

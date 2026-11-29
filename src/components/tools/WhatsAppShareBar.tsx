@@ -97,7 +97,7 @@ export const WhatsAppShareButton: React.FC<WhatsAppShareButtonProps> = ({
       href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-1.5 font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-xs ${
+      className={`inline-flex items-center justify-center gap-1.5 font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors whitespace-nowrap shrink-0 max-w-full shadow-xs ${
         size === 'md' ? 'px-4 py-2.5 text-xs sm:text-sm' : 'px-3 py-1.5 text-xs'
       }`}
     >
@@ -133,16 +133,16 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
     <div
       lang={uiLang}
       dir="ltr"
-      className={`rounded-xl border border-emerald-200/80 bg-emerald-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
-        compact ? 'px-3 py-2.5' : 'px-4 py-3'
+      className={`w-full max-w-full box-border rounded-xl border border-emerald-200/80 bg-emerald-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+        compact ? 'px-3 py-2.5' : 'px-3.5 sm:px-4 py-3'
       }`}
     >
-      <div className="flex items-center gap-2 text-xs font-medium text-slate-700 min-w-0">
-        <Share2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
-        <span className="leading-snug">{c.prompt}</span>
+      <div className="flex items-start sm:items-center gap-2 text-xs font-medium text-slate-700 min-w-0">
+        <Share2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+        <span className="leading-snug break-words">{c.prompt}</span>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex flex-wrap items-center gap-2 max-w-full shrink-0">
         <a
           href={whatsappHref}
           target="_blank"

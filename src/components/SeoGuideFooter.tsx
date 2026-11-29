@@ -91,12 +91,12 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
       aria-label={content.toggleLabel}
       className="border-t border-slate-100 bg-slate-50/60"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-3 box-border">
         {/* Mandatory Legal Links + Quick Guide Toggle */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <nav
             aria-label="Legal Navigation"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600"
+            className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs font-semibold text-slate-600"
           >
             <a
               href="/about"
@@ -145,12 +145,12 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
             onClick={() => setIsGuideOpen((prev) => !prev)}
             aria-expanded={isGuideOpen}
             aria-controls="seo-marathi-guide-panel"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer text-left"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer text-left max-w-full"
           >
             <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>{content.toggleLabel}</span>
+            <span className="break-words">{content.toggleLabel}</span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
+              className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${
                 isGuideOpen ? 'rotate-180' : ''
               }`}
             />
@@ -159,24 +159,24 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
 
         <div
           id="seo-marathi-guide-panel"
-          className={isGuideOpen ? 'pt-2 grid grid-cols-1 lg:grid-cols-12 gap-5' : 'sr-only'}
+          className={isGuideOpen ? 'pt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 w-full max-w-full' : 'sr-only'}
         >
-          <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200/80 p-4">
-            <h2 className="text-xs font-bold text-slate-800 mb-2">{content.guideTitle}</h2>
-            <p className="text-xs text-slate-600 leading-relaxed">{content.guideDesc}</p>
+          <div className="lg:col-span-5 min-w-0 box-border bg-white rounded-xl border border-slate-200/80 p-4">
+            <h2 className="text-xs font-bold text-slate-800 mb-2 break-words">{content.guideTitle}</h2>
+            <p className="text-xs text-slate-600 leading-relaxed break-words">{content.guideDesc}</p>
           </div>
 
-          <div className="lg:col-span-7 space-y-2">
+          <div className="lg:col-span-7 min-w-0 space-y-2">
             {content.faqs.map((faq, i) => (
               <details
                 key={i}
-                className="group bg-white rounded-xl border border-slate-200/80 px-4 py-2.5"
+                className="group min-w-0 box-border bg-white rounded-xl border border-slate-200/80 px-4 py-2.5"
               >
                 <summary className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800 cursor-pointer list-none">
-                  <span>{faq.q}</span>
+                  <span className="break-words min-w-0">{faq.q}</span>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+                <p className="mt-2 text-xs text-slate-600 leading-relaxed break-words">{faq.a}</p>
               </details>
             ))}
           </div>

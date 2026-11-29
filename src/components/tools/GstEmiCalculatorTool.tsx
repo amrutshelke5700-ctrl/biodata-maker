@@ -259,9 +259,9 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
 
         {/* TAB 1: GST CALCULATOR */}
         {activeTab === 'gst' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
             {/* GST Controls */}
-            <div className="lg:col-span-6 bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-5">
+            <div className="lg:col-span-6 min-w-0 bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-5">
               <div>
                 <label
                   htmlFor="gst-amount-input"
@@ -380,14 +380,14 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
             </div>
 
             {/* GST Results Panel */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-4">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                  <div>
+            <div className="lg:col-span-6 min-w-0 space-y-4">
+              <div className="bg-white border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                  <div className="min-w-0">
                     <div className="text-xs font-semibold text-slate-500">
                       {s.gstTotalAmountLabel}
                     </div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#1E40AF] tabular-nums mt-0.5">
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#1E40AF] tabular-nums mt-0.5 break-words">
                       {formatMoneyInr(gstResult.total)}
                     </div>
                   </div>
@@ -422,7 +422,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                       style={{ width: `${gstTaxSharePct}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[11px] font-semibold text-slate-600 tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-2 text-[11px] font-semibold text-slate-600 tabular-nums">
                     <span>
                       {s.gstBaseAmountLabel}: {(100 - gstTaxSharePct).toFixed(1)}%
                     </span>
@@ -491,9 +491,9 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
         {/* TAB 2: LOAN EMI CALCULATOR */}
         {activeTab === 'emi' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full">
               {/* EMI Inputs */}
-              <div className="lg:col-span-6 bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-5">
+              <div className="lg:col-span-6 min-w-0 bg-slate-50 border border-[#E2E8F0] rounded-xl p-4 sm:p-5 space-y-5">
                 {/* Quick Loan Presets */}
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -663,10 +663,10 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
               </div>
 
               {/* EMI Result Card */}
-              <div className="lg:col-span-6 bg-white border border-[#E2E8F0] rounded-2xl p-5 space-y-5">
+              <div className="lg:col-span-6 min-w-0 bg-white border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 space-y-5">
                 <div className="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-center">
                   <div className="text-xs font-bold text-[#2563EB]">{s.emiMonthlyTitle}</div>
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#1E40AF] tabular-nums mt-1">
+                  <div className="text-3xl sm:text-4xl font-extrabold text-[#1E40AF] tabular-nums mt-1 break-words">
                     {formatMoneyRound(emiResult.monthlyEmi)}
                   </div>
                 </div>
@@ -683,7 +683,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                       style={{ width: `${Math.max(0, 100 - emiPrincipalPct)}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-[11px] font-semibold text-slate-600 tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-2 text-[11px] font-semibold text-slate-600 tabular-nums">
                     <span className="text-[#16A34A]">
                       {s.emiPrincipalLabel}: {emiPrincipalPct.toFixed(1)}%
                     </span>

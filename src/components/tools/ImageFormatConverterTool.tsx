@@ -355,9 +355,9 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
         <div className="space-y-5">
           {/* Controls Panel */}
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end w-full max-w-full">
               {/* Target Format Segmented Buttons */}
-              <div className="md:col-span-5 space-y-2">
+              <div className="md:col-span-5 min-w-0 space-y-2">
                 <label className="block text-xs font-bold text-slate-700">
                   {s.convFormatLabel}
                 </label>
@@ -389,9 +389,9 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
               </div>
 
               {/* Quality Slider (for JPG/WebP) or PNG lossless note */}
-              <div className="md:col-span-4 space-y-2">
+              <div className="md:col-span-4 min-w-0 space-y-2">
                 {targetMime === 'image/png' ? (
-                  <p className="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2.5 leading-snug">
+                  <p className="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2.5 leading-snug break-words">
                     {s.convPngLosslessHint}
                   </p>
                 ) : (
@@ -415,7 +415,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
               </div>
 
               {/* Action Buttons */}
-              <div className="md:col-span-3 flex flex-wrap gap-2">
+              <div className="md:col-span-3 min-w-0 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={handleConvert}
