@@ -2090,9 +2090,22 @@ export function getRouteJsonLd(
   if (route === '/') {
     return {
       '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'SadhanBox',
-      url: getCanonicalUrl('/'),
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: 'SadhanBox',
+          alternateName: ['Sadhan Box', 'sadhanbox.in'],
+          url: getCanonicalUrl('/'),
+        },
+        {
+          '@type': 'Organization',
+          name: 'SadhanBox',
+          alternateName: ['Sadhan Box', 'sadhanbox.in'],
+          url: getCanonicalUrl('/'),
+          logo: 'https://sadhanbox.in/favicon-192.png',
+          email: 'sadhanboxtool@gmail.com',
+        },
+      ],
     };
   }
 

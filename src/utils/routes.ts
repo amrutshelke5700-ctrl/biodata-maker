@@ -748,20 +748,20 @@ export function getCanonicalUrl(route: AppRoute): string {
 
 export function getHomePageTitle(lang: UiLang = 'en'): string {
   if (lang === 'mr') {
-    return 'SadhanBox (साधनबॉक्स) — तुमच्या दैनंदिन कामांसाठी १००% मोफत आणि सुरक्षित ऑनलाइन साधने';
+    return 'SadhanBox (Sadhan Box · साधनबॉक्स) — मोफत मराठी बायोडाटा मेकर, रेझ्युमे व PDF टूल्स';
   }
   if (lang === 'hi') {
-    return 'SadhanBox (साधनबॉक्स) — आपके दैनिक कार्यों के लिए १००% मुफ्त और सुरक्षित ऑनलाइन टूल्स';
+    return 'SadhanBox (Sadhan Box · साधनबॉक्स) — मुफ्त बायोडाटा मेकर, रिज्यूमे और ऑनलाइन PDF टूल्स';
   }
-  return 'SadhanBox - Free Online Tools for Biodata, Resume, PDF, Image & QR';
+  return 'SadhanBox (Sadhan Box) - Free Marathi Biodata Maker, Resume & Online PDF/Image Tools';
 }
 
 export function getHomePageDescription(lang: UiLang = 'en'): string {
   if (lang === 'mr') {
-    return 'लग्न बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF कॉम्प्रेसर, GST बिल, डिजिटल निमंत्रण कार्ड्स, बॅकग्राउंड रिमूव्हर, इमेज कॉम्प्रेसर व QR कोड — सर्व १९ साधने मोफत व सुरक्षित.';
+    return 'SadhanBox (Sadhan Box) हे मराठी लग्न बायोडाटा मेकर, रेझ्युमे मेकर, पासपोर्ट फोटो, इमेज कॉम्प्रेसर, बॅकग्राउंड रिमूव्हर व PDF टूल्ससाठी वेगवान व मोफत ऑनलाइन साधन संच आहे.';
   }
   if (lang === 'hi') {
-    return 'मैरिज बायोडाटा, रिज्यूमे, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF कंप्रेसर, GST बिल, डिजिटल निमंत्रण कार्ड, बैकग्राउंड रिमूवर, इमेज कंप्रेसर व QR कोड — सभी १९ टूल्स मुफ्त और सुरक्षित।';
+    return 'SadhanBox (Sadhan Box) मराठी बायोडाटा मेकर, रिज्यूमे मेकर, पासपोर्ट फोटो मेकर, इमेज कंप्रेसर, बैकग्राउंड रिमूवर और PDF टूल्स के लिए तेज़, मुफ्त ऑनलाइन टूलकिट है।';
   }
-  return '100% free, fast and secure browser-based tools: Create Marriage Biodata, Resume, Remove Image Background, Compress Images, Merge/Split PDF, Generate QR Codes and Calculate Age.';
+  return 'SadhanBox (Sadhan Box) is a fast, free online toolkit for Marathi Biodata Maker, Resume Maker, Passport Photo Maker, Image Compressor, Background Remover, and PDF tools. No login required.';
 }
