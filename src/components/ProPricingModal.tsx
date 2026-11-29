@@ -25,6 +25,7 @@ interface ProPricingModalProps {
   initialPlan?: SelectedCheckoutPlan;
   onClose: () => void;
   onProStateChange?: (next: ProState) => void;
+  onPaymentActivated?: (next: ProState) => void;
 }
 
 const RAZORPAY_LIVE_KEY_ID = 'rzp_live_U5s3746D4uzybv';
@@ -266,6 +267,7 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
   initialPlan = 'monthly',
   onClose,
   onProStateChange,
+  onPaymentActivated,
 }) => {
   const s = getSiteStrings(uiLang);
   const copy = MODAL_RAZORPAY_COPY[uiLang] || MODAL_RAZORPAY_COPY.en;
@@ -411,7 +413,9 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
           setErrorMsg('');
           setCodeError('');
           setFeedbackMsg(s.proSuccessUnlocked);
-          if (nextState.recoveryKey && nextState.expiresAt) {
+          if (onPaymentActivated) {
+            onPaymentActivated(nextState);
+          } else if (nextState.recoveryKey && nextState.expiresAt) {
             setJustPurchased({
               recoveryKey: nextState.recoveryKey,
               expiresAt: nextState.expiresAt,

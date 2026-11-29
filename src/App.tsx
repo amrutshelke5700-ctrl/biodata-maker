@@ -37,6 +37,7 @@ import { BiodataForm } from './components/BiodataForm';
 import { HomePage } from './components/HomePage';
 import { LegalPageView } from './components/LegalPageView';
 import { ProPricingModal, SelectedCheckoutPlan } from './components/ProPricingModal';
+import { ProStatusModal, ProStatusModalMode } from './components/ProStatusModal';
 import { PromoCodeModal } from './components/PromoCodeModal';
 import { SeoGuideFooter } from './components/SeoGuideFooter';
 import { TemplateSelector } from './components/TemplateSelector';
@@ -348,8 +349,14 @@ export default function App() {
   const [activeRoute, setActiveRoute] = useState<AppRoute>(getInitialRoute);
   const [uiLang, setUiLang] = useState<UiLang>(getInitialUiLang);
   const [language, setLanguage] = useState<AppLanguage>(getInitialDocumentLanguage);
-  const { isPro: proActive, singleCredits, consumeSingleCredit } = useProStatus();
+  const {
+    isPro: proActive,
+    singleCredits,
+    consumeSingleCredit,
+    refreshProStatus,
+  } = useProStatus();
   const [isProModalOpen, setIsProModalOpen] = useState(false);
+  const [proStatusModalMode, setProStatusModalMode] = useState<ProStatusModalMode | null>(null);
   const [proModalInitialPlan, setProModalInitialPlan] =
     useState<SelectedCheckoutPlan>('monthly');
 
@@ -397,6 +404,10 @@ export default function App() {
   const [exportError, setExportError] = useState('');
   const [showInAppBanner, setShowInAppBanner] = useState<boolean>(isSocialInAppBrowser);
   const [downloadCount, setDownloadCount] = useState<number>(getInitialDownloadCount);
+
+  useEffect(() => {
+    refreshProStatus();
+  }, [activeRoute, refreshProStatus]);
 
   useEffect(() => {
     let active = true;
@@ -1012,10 +1023,12 @@ export default function App() {
               })}
             </div>
 
-            {/* Glowing Go Pro (₹49) Header Button */}
+            {/* Glowing Go Pro (₹49) / Active Pro Pass Header Button */}
             <button
               type="button"
-              onClick={() => openProModal('monthly')}
+              onClick={() =>
+                proActive ? setProStatusModalMode('status') : openProModal('monthly')
+              }
               className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 proActive
                   ? 'bg-emerald-50 text-[#16A34A] border border-emerald-300 hover:bg-emerald-100'
@@ -1662,6 +1675,18 @@ export default function App() {
         uiLang={uiLang}
         initialPlan={proModalInitialPlan}
         onClose={() => setIsProModalOpen(false)}
+        onPaymentActivated={() => {
+          setIsProModalOpen(false);
+          setProStatusModalMode('activated');
+        }}
+      />
+
+      {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
+      <ProStatusModal
+        isOpen={proStatusModalMode !== null}
+        mode={proStatusModalMode ?? 'status'}
+        uiLang={uiLang}
+        onClose={() => setProStatusModalMode(null)}
       />
     </div>
   );

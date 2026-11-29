@@ -10,6 +10,7 @@ import {
   DEFAULT_PRO_STATUS,
   GlobalProPlan,
   STORAGE_KEY_PRO_PASS_EXPIRY,
+  STORAGE_KEY_RECOVERY_KEY,
   SadhanBoxProStatus,
   activateGlobalProPass,
   addSingleProCredit as addSingleCreditInStorage,
@@ -38,6 +39,7 @@ export interface ProContextValue {
   applyCouponCode: (rawCode: string, selectedPlan?: string) => ApplyUnlockResult;
   grantSingleCredit: (paymentRef?: string) => SadhanBoxProStatus;
   consumeSingleCredit: () => SadhanBoxProStatus;
+  refreshProStatus: () => void;
   setProStatus: (next: SadhanBoxProStatus) => void;
   resetProStatus: () => void;
 }
@@ -55,6 +57,7 @@ const ProContext = createContext<ProContextValue>({
   applyCouponCode: () => ({ ok: false, reason: 'invalid' }),
   grantSingleCredit: (paymentRef) => addSingleCreditInStorage(paymentRef),
   consumeSingleCredit: () => consumeSingleCreditInStorage(),
+  refreshProStatus: () => undefined,
   setProStatus: () => undefined,
   resetProStatus: () => undefined,
 });
@@ -69,14 +72,22 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
-  // Keep all tabs & components synchronized with sadhanbox_pro_pass_expiry in localStorage
+  const refreshProStatus = useCallback(() => {
+    setStatus(loadProStatus());
+  }, []);
+
+  // Keep all tabs & components synchronized with sadhanbox_pro_pass_expiry & sadhanbox_recovery_key
   useEffect(() => {
     const syncFromStorage = () => {
       setStatus(loadProStatus());
     };
 
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === STORAGE_KEY_PRO_PASS_EXPIRY) {
+      if (
+        event.key === null ||
+        event.key === STORAGE_KEY_PRO_PASS_EXPIRY ||
+        event.key === STORAGE_KEY_RECOVERY_KEY
+      ) {
         syncFromStorage();
       }
     };
@@ -103,6 +114,7 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         isPro: false,
         plan: 'free',
         expiresAt: null,
+        recoveryKey: undefined,
       };
       saveProStatus(expired);
       setStatus(expired);
@@ -207,6 +219,7 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       applyCouponCode,
       grantSingleCredit,
       consumeSingleCredit,
+      refreshProStatus,
       setProStatus,
       resetProStatus,
     }),
@@ -217,6 +230,7 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       applyCouponCode,
       grantSingleCredit,
       consumeSingleCredit,
+      refreshProStatus,
       setProStatus,
       resetProStatus,
     ]
