@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
+import { useProStatus } from '../../context/ProContext';
 import { ToolRoute } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 import { TOOL_SEO_CONTENT } from '../../utils/toolSeoContent';
@@ -8,16 +9,16 @@ import { AdSlot } from '../AdSlot';
 interface ToolSeoSectionProps {
   route: ToolRoute;
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onOpenProModal: () => void;
 }
 
 export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
   route,
   uiLang,
-  isPro,
   onOpenProModal,
 }) => {
+  const { isPro } = useProStatus();
   const seoBlock = TOOL_SEO_CONTENT[route]?.[uiLang] || TOOL_SEO_CONTENT[route]?.en;
   if (!seoBlock) return null;
 

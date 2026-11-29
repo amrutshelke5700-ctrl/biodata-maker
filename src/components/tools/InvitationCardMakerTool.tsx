@@ -14,13 +14,14 @@ import {
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
 interface InvitationCardMakerToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -622,11 +623,11 @@ const TemplateThumb: React.FC<{ id: TemplateLayoutId; active: boolean }> = ({ id
 
 export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const c = COPY[uiLang];
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/invitation-card-maker')!;
 

@@ -13,13 +13,14 @@ import {
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface BackgroundRemoverToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -88,19 +89,23 @@ async function compositeWithBackground(pngBlob: Blob, bgHex: string | null): Pro
 
 export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
   onUsePhotoInMaker,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/background-remover')!;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [items, setItems] = useState<BgBatchItem[]>([]);
   const [selectedBg, setSelectedBg] = useState<BgOption>('transparent');
-  const [useHdModel, setUseHdModel] = useState(false);
+  const [useHdModel, setUseHdModel] = useState(isPro);
+
+  useEffect(() => {
+    if (isPro) setUseHdModel(true);
+  }, [isPro]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [statusMsg, setStatusMsg] = useState('');

@@ -12,14 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import {
-  PRO_UNLOCK_CODES,
-  ProState,
-  SINGLE_UNLOCK_CODES,
-  activateProPlan,
-  addSingleProCredit,
-  isProActive,
-} from '../utils/proState';
+import { useProStatus } from '../context/ProContext';
+import { ProState } from '../utils/proState';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 import { toAsciiDigits } from '../utils/smartFieldOptions';
 
@@ -28,10 +22,10 @@ export type SelectedCheckoutPlan = 'single' | 'monthly' | 'yearly';
 interface ProPricingModalProps {
   isOpen: boolean;
   uiLang: UiLang;
-  proState: ProState;
+  proState?: ProState;
   initialPlan?: SelectedCheckoutPlan;
   onClose: () => void;
-  onProStateChange: (next: ProState) => void;
+  onProStateChange?: (next: ProState) => void;
 }
 
 const MERCHANT_UPI_ID = 'amrutshelke5700@okhdfcbank';
@@ -68,12 +62,12 @@ async function loadRazorpayScript(): Promise<boolean> {
 export const ProPricingModal: React.FC<ProPricingModalProps> = ({
   isOpen,
   uiLang,
-  proState,
   initialPlan = 'monthly',
   onClose,
   onProStateChange,
 }) => {
   const s = getSiteStrings(uiLang);
+  const { isPro: proActive, unlockProPass, applyCouponCode, grantSingleCredit } = useProStatus();
   const [selectedPlan, setSelectedPlan] = useState<SelectedCheckoutPlan>(initialPlan);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [paymentTab, setPaymentTab] = useState<'upi' | 'code'>('upi');
@@ -83,8 +77,6 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const autoCloseTimerRef = React.useRef<number | null>(null);
-
-  const proActive = isProActive(proState);
 
   useEffect(() => {
     if (isOpen) {
@@ -129,20 +121,7 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
     `SadhanBox ${selectedPlan === 'single' ? 'Single Pro' : 'Pro Pass'}`
   )}`;
 
-  const completeUnlock = (ref: string, forcePlan?: 'single' | 'monthly' | 'yearly') => {
-    const planToUnlock = forcePlan || selectedPlan;
-    let nextState: ProState;
-    if (planToUnlock === 'single') {
-      nextState = addSingleProCredit(ref);
-    } else {
-      nextState = activateProPlan(
-        billingCycle === 'yearly' || planToUnlock === 'yearly' ? 'pro_yearly' : 'pro_monthly',
-        ref
-      );
-    }
-    onProStateChange(nextState);
-    setErrorMsg('');
-    setFeedbackMsg(s.proSuccessUnlocked);
+  const scheduleAutoClose = () => {
     if (autoCloseTimerRef.current !== null) {
       window.clearTimeout(autoCloseTimerRef.current);
     }
@@ -150,6 +129,22 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
       autoCloseTimerRef.current = null;
       onClose();
     }, 550);
+  };
+
+  const completeUnlock = (ref: string, forcePlan?: 'single' | 'monthly' | 'yearly') => {
+    const planToUnlock = forcePlan || selectedPlan;
+    let nextState: ProState;
+    if (planToUnlock === 'single') {
+      nextState = grantSingleCredit(ref);
+    } else if (planToUnlock === 'yearly' || (planToUnlock === 'monthly' && billingCycle === 'yearly')) {
+      nextState = unlockProPass('299', ref);
+    } else {
+      nextState = unlockProPass('49', ref);
+    }
+    onProStateChange?.(nextState);
+    setErrorMsg('');
+    setFeedbackMsg(s.proSuccessUnlocked);
+    scheduleAutoClose();
   };
 
   const handleRazorpayCheckout = async () => {
@@ -202,18 +197,16 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
 
   const handleVerifyCode = (e: React.FormEvent) => {
     e.preventDefault();
-    const normalized = codeInput.trim().toUpperCase();
-    if (PRO_UNLOCK_CODES.has(normalized)) {
-      completeUnlock(`CODE-${normalized}`, billingCycle);
-      setCodeInput('');
+    const res = applyCouponCode(codeInput);
+    if (!res.ok) {
+      setErrorMsg(s.proCodeError);
       return;
     }
-    if (SINGLE_UNLOCK_CODES.has(normalized)) {
-      completeUnlock(`CODE-${normalized}`, 'single');
-      setCodeInput('');
-      return;
-    }
-    setErrorMsg(s.proCodeError);
+    onProStateChange?.(res.status);
+    setCodeInput('');
+    setErrorMsg('');
+    setFeedbackMsg(s.proSuccessUnlocked);
+    scheduleAutoClose();
   };
 
   const handleCopyUpi = async () => {

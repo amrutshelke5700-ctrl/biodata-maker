@@ -24,6 +24,7 @@ import {
   TEMPLATES,
   TemplateId,
 } from '../types/biodata';
+import { useProStatus } from '../context/ProContext';
 import { getModernTemplateSpec } from '../utils/modernTemplates';
 import { isTemplatePro } from '../utils/proState';
 import { getSampleBundle } from '../utils/sampleData';
@@ -37,7 +38,7 @@ interface TemplateSelectorProps {
   mode: BiodataMode;
   language: AppLanguage;
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onSelectTemplate: (id: TemplateId) => void;
   onOpenProModal: () => void;
   resumeCustomization?: ResumeCustomization;
@@ -119,7 +120,6 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
   mode,
   language,
   uiLang,
-  isPro,
   onSelectTemplate,
   onOpenProModal,
   resumeCustomization,
@@ -127,6 +127,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
   marriageData,
   jobData,
 }) => {
+  const { isPro } = useProStatus();
   const copy = getCopy(language);
   const s = getSiteStrings(uiLang);
   const [filter, setFilter] = useState<GalleryFilter>('all');

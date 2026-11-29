@@ -1,108 +1,194 @@
 import { TemplateId } from '../types/biodata';
 
-export type ProPlanType = 'free' | 'pro_monthly' | 'pro_yearly';
+export type GlobalProPlan = 'free' | '49' | '299' | 'coupon';
 
-export interface ProState {
-  plan: ProPlanType;
+export interface SadhanBoxProStatus {
+  isPro: boolean;
+  plan: GlobalProPlan;
   expiresAt: number | null;
   singleCredits: number;
   unlockedAt: number | null;
   paymentRef?: string;
+  couponCode?: string;
 }
 
-const STORAGE_KEY_PRO = 'sadhanbox_pro_state_v1';
+export const STORAGE_KEY_PRO_STATUS = 'sadhanbox_pro_status';
+const LEGACY_STORAGE_KEY_PRO = 'sadhanbox_pro_state_v1';
 
-export const DEFAULT_PRO_STATE: ProState = {
+export const DEFAULT_PRO_STATUS: SadhanBoxProStatus = {
+  isPro: false,
   plan: 'free',
   expiresAt: null,
   singleCredits: 0,
   unlockedAt: null,
 };
 
-export function loadProState(): ProState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY_PRO);
-    if (!raw) return DEFAULT_PRO_STATE;
-    const parsed = JSON.parse(raw) as Partial<ProState>;
-    const next: ProState = {
-      plan:
-        parsed.plan === 'pro_monthly' || parsed.plan === 'pro_yearly'
-          ? parsed.plan
-          : 'free',
-      expiresAt: typeof parsed.expiresAt === 'number' ? parsed.expiresAt : null,
-      singleCredits:
-        typeof parsed.singleCredits === 'number' && parsed.singleCredits > 0
-          ? Math.floor(parsed.singleCredits)
-          : 0,
-      unlockedAt: typeof parsed.unlockedAt === 'number' ? parsed.unlockedAt : null,
-      paymentRef: typeof parsed.paymentRef === 'string' ? parsed.paymentRef : undefined,
-    };
+export const ALL_VALID_COUPON_CODES = new Set([
+  'FREE100',
+  'SINGLE19',
+  'SADHANPRO49',
+  'PROPASS199',
+  'PRO49',
+  'PRO299',
+  'PROPASS299',
+  'SADHANPRO299',
+]);
 
-    if (next.plan !== 'free' && next.expiresAt && next.expiresAt <= Date.now()) {
-      return { ...next, plan: 'free', expiresAt: null };
+// Retained for backward-compatible exports
+export const PRO_UNLOCK_CODES = ALL_VALID_COUPON_CODES;
+export const SINGLE_UNLOCK_CODES = new Set(['FREE100', 'SINGLE19']);
+
+export function isValidCouponCode(rawCode: string): boolean {
+  const normalized = rawCode.trim().toUpperCase();
+  return Boolean(normalized) && ALL_VALID_COUPON_CODES.has(normalized);
+}
+
+export function isProStatusActive(status: SadhanBoxProStatus): boolean {
+  if (!status.isPro) return false;
+  if (typeof status.expiresAt !== 'number' || !Number.isFinite(status.expiresAt)) {
+    return false;
+  }
+  return Date.now() < status.expiresAt;
+}
+
+function normalizeStoredStatus(rawObj: Record<string, unknown>): SadhanBoxProStatus {
+  const now = Date.now();
+  let plan: GlobalProPlan = 'free';
+  if (rawObj.plan === '49' || rawObj.plan === '299' || rawObj.plan === 'coupon') {
+    plan = rawObj.plan;
+  } else if (rawObj.plan === 'pro_monthly') {
+    plan = '49';
+  } else if (rawObj.plan === 'pro_yearly') {
+    plan = '299';
+  }
+
+  const expiresAt =
+    typeof rawObj.expiresAt === 'number' && Number.isFinite(rawObj.expiresAt)
+      ? rawObj.expiresAt
+      : null;
+
+  const singleCredits =
+    typeof rawObj.singleCredits === 'number' && rawObj.singleCredits > 0
+      ? Math.floor(rawObj.singleCredits)
+      : 0;
+
+  const unlockedAt =
+    typeof rawObj.unlockedAt === 'number' && Number.isFinite(rawObj.unlockedAt)
+      ? rawObj.unlockedAt
+      : null;
+
+  const paymentRef = typeof rawObj.paymentRef === 'string' ? rawObj.paymentRef : undefined;
+  const couponCode = typeof rawObj.couponCode === 'string' ? rawObj.couponCode : undefined;
+
+  const hasUnexpiredPlan =
+    plan !== 'free' && expiresAt !== null && now < expiresAt && rawObj.isPro !== false;
+
+  if (!hasUnexpiredPlan) {
+    return {
+      isPro: false,
+      plan: 'free',
+      expiresAt: null,
+      singleCredits,
+      unlockedAt,
+      paymentRef,
+    };
+  }
+
+  return {
+    isPro: true,
+    plan,
+    expiresAt,
+    singleCredits,
+    unlockedAt,
+    paymentRef,
+    couponCode,
+  };
+}
+
+export function loadProStatus(): SadhanBoxProStatus {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_PRO_STATUS);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      const normalized = normalizeStoredStatus(parsed);
+      // Clean up expired pro flag in storage
+      if (parsed.isPro && !normalized.isPro) {
+        saveProStatus(normalized);
+      }
+      return normalized;
     }
-    return next;
+
+    // One-time migration from legacy storage key if present
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY_PRO);
+    if (legacyRaw) {
+      const legacyParsed = JSON.parse(legacyRaw) as Record<string, unknown>;
+      const migrated = normalizeStoredStatus(legacyParsed);
+      if (migrated.isPro || migrated.singleCredits > 0) {
+        saveProStatus(migrated);
+      }
+      return migrated;
+    }
+
+    return DEFAULT_PRO_STATUS;
   } catch {
-    return DEFAULT_PRO_STATE;
+    return DEFAULT_PRO_STATUS;
   }
 }
 
-export function saveProState(state: ProState): void {
+export function saveProStatus(status: SadhanBoxProStatus): void {
   try {
-    localStorage.setItem(STORAGE_KEY_PRO, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY_PRO_STATUS, JSON.stringify(status));
   } catch {
     // Ignore storage quota errors
   }
 }
 
-export function isProActive(state: ProState): boolean {
-  if (state.plan === 'free') return false;
-  if (state.expiresAt && state.expiresAt <= Date.now()) return false;
-  return true;
-}
-
-export function activateProPlan(
-  plan: 'pro_monthly' | 'pro_yearly',
-  paymentRef?: string
-): ProState {
+export function activateGlobalProPass(
+  plan: '49' | '299' | 'coupon',
+  options?: { paymentRef?: string; couponCode?: string }
+): SadhanBoxProStatus {
   const now = Date.now();
   const durationMs =
-    plan === 'pro_yearly' ? 365 * 24 * 60 * 60 * 1000 : 30 * 24 * 60 * 60 * 1000;
-  const current = loadProState();
-  const next: ProState = {
+    plan === '299'
+      ? 365 * 24 * 60 * 60 * 1000
+      : 30 * 24 * 60 * 60 * 1000;
+  const current = loadProStatus();
+  const next: SadhanBoxProStatus = {
     ...current,
+    isPro: true,
     plan,
     expiresAt: now + durationMs,
     unlockedAt: now,
-    paymentRef,
+    paymentRef: options?.paymentRef ?? current.paymentRef,
+    couponCode: options?.couponCode ?? current.couponCode,
   };
-  saveProState(next);
+  saveProStatus(next);
   return next;
 }
 
-export function addSingleProCredit(paymentRef?: string): ProState {
-  const current = loadProState();
-  const next: ProState = {
+export function addSingleProCredit(paymentRef?: string): SadhanBoxProStatus {
+  const current = loadProStatus();
+  const next: SadhanBoxProStatus = {
     ...current,
     singleCredits: current.singleCredits + 1,
     unlockedAt: Date.now(),
     paymentRef,
   };
-  saveProState(next);
+  saveProStatus(next);
   return next;
 }
 
-export function consumeSingleProCredit(): ProState {
-  const current = loadProState();
-  const next: ProState = {
+export function consumeSingleProCredit(): SadhanBoxProStatus {
+  const current = loadProStatus();
+  const next: SadhanBoxProStatus = {
     ...current,
     singleCredits: Math.max(0, current.singleCredits - 1),
   };
-  saveProState(next);
+  saveProStatus(next);
   return next;
 }
 
-// Royal / Golden & Luxury Pro Templates (unlocked with All-Tools Pro Pass or Single ₹19 Download)
+// Royal / Golden & Luxury Pro Templates (unlocked with All-Tools Pro Pass or Coupon)
 const PRO_TEMPLATE_IDS = new Set<string>([
   'royal-gold',
   'paithani',
@@ -119,5 +205,8 @@ export function isTemplatePro(id: TemplateId): boolean {
   return PRO_TEMPLATE_IDS.has(id);
 }
 
-export const PRO_UNLOCK_CODES = new Set(['SADHANPRO49', 'PROPASS199', 'PRO49']);
-export const SINGLE_UNLOCK_CODES = new Set(['FREE100', 'SINGLE19']);
+// Legacy aliases so any existing callers compile cleanly
+export type ProState = SadhanBoxProStatus;
+export const loadProState = loadProStatus;
+export const saveProState = saveProStatus;
+export const isProActive = isProStatusActive;

@@ -11,13 +11,14 @@ import {
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface SignatureResizeToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -291,11 +292,11 @@ async function renderExactSizeJpg(
 
 export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/signature-resize')!;
   const fileInputRef = useRef<HTMLInputElement | null>(null);

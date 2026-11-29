@@ -18,6 +18,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { PdfImageCropModal } from './PdfImageCropModal';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -52,7 +53,7 @@ const IMG_ACTION_COPY: Record<
 
 interface PdfToolsToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -147,11 +148,11 @@ async function fileToPngBytes(file: File): Promise<Uint8Array> {
 
 export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const imgActionCopy = IMG_ACTION_COPY[uiLang];
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/pdf-tools')!;

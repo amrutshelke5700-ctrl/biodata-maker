@@ -31,6 +31,7 @@ import {
   UserSquare2,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import { useProStatus } from '../context/ProContext';
 import { AdSlot } from './AdSlot';
 import { WhatsAppShareBar, WhatsAppShareButton } from './tools/WhatsAppShareBar';
 import { AppRoute, TOOL_CATALOG } from '../utils/routes';
@@ -39,7 +40,7 @@ import { UiLang, getSiteStrings } from '../utils/siteI18n';
 
 interface HomePageProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   downloadCount: number;
   onNavigate: (route: AppRoute) => void;
   onOpenProModal: () => void;
@@ -140,11 +141,11 @@ const HOME_FAQS_BY_LANG: Record<UiLang, { title: string; overviewTitle: string; 
 
 export const HomePage: React.FC<HomePageProps> = ({
   uiLang,
-  isPro,
   downloadCount,
   onNavigate,
   onOpenProModal,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const faqPack = HOME_FAQS_BY_LANG[uiLang] || HOME_FAQS_BY_LANG.en;
   const [donationAmount, setDonationAmount] = useState<string>('51');

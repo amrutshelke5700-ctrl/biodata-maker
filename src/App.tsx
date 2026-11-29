@@ -89,13 +89,8 @@ import {
   getInitialDownloadCount,
   incrementDownloadCount,
 } from './utils/downloadCounter';
-import {
-  ProState,
-  consumeSingleProCredit,
-  isProActive,
-  isTemplatePro,
-  loadProState,
-} from './utils/proState';
+import { useProStatus } from './context/ProContext';
+import { isTemplatePro } from './utils/proState';
 import {
   getReligionConfig,
   isKnownReligionDefaultTitle,
@@ -352,7 +347,7 @@ export default function App() {
   const [activeRoute, setActiveRoute] = useState<AppRoute>(getInitialRoute);
   const [uiLang, setUiLang] = useState<UiLang>(getInitialUiLang);
   const [language, setLanguage] = useState<AppLanguage>(getInitialDocumentLanguage);
-  const [proState, setProState] = useState<ProState>(loadProState);
+  const { isPro: proActive, singleCredits, consumeSingleCredit } = useProStatus();
   const [isProModalOpen, setIsProModalOpen] = useState(false);
   const [proModalInitialPlan, setProModalInitialPlan] =
     useState<SelectedCheckoutPlan>('monthly');
@@ -385,7 +380,6 @@ export default function App() {
   const copy = getCopy(language);
   const langMeta = getLanguageMeta(language);
   const uiLangMeta = getLanguageMeta(uiLang);
-  const proActive = isProActive(proState);
 
   const [mobilePane, setMobilePane] = useState<'editor' | 'preview'>('editor');
   const previewWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -799,9 +793,8 @@ export default function App() {
       void handleDownloadHd('upi_payment');
       return;
     }
-    if (proState.singleCredits > 0) {
-      const next = consumeSingleProCredit();
-      setProState(next);
+    if (singleCredits > 0) {
+      consumeSingleCredit();
       void handleDownloadHd('upi_payment');
       return;
     }
@@ -1161,9 +1154,6 @@ export default function App() {
         {activeRoute === '/watermark-adder' && (
           <WatermarkAdderTool
             uiLang={uiLang}
-            isPro={proActive}
-            singleCredits={proState.singleCredits}
-            onConsumeSingleCredit={() => setProState(consumeSingleProCredit())}
             onBackHome={() => navigateTo('/')}
             onOpenProModal={() => openProModal('monthly')}
             onToolDownload={handleToolDownload}
@@ -1447,13 +1437,13 @@ export default function App() {
                     >
                       {isExportingHd ? (
                         <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                      ) : proActive || proState.singleCredits > 0 ? (
+                      ) : proActive || singleCredits > 0 ? (
                         <Crown className="w-4 h-4 shrink-0" />
                       ) : (
                         <QrCode className="w-4 h-4 shrink-0" />
                       )}
                       <span>
-                        {proActive || proState.singleCredits > 0
+                        {proActive || singleCredits > 0
                           ? copy.headerDownloadCta
                           : copy.hdPdfBtn}
                       </span>
@@ -1666,10 +1656,8 @@ export default function App() {
       <ProPricingModal
         isOpen={isProModalOpen}
         uiLang={uiLang}
-        proState={proState}
         initialPlan={proModalInitialPlan}
         onClose={() => setIsProModalOpen(false)}
-        onProStateChange={setProState}
       />
     </div>
   );

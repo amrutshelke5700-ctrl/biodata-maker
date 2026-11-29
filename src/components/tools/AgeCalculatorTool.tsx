@@ -1,12 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { Cake, Calendar, Clock, Sparkles } from 'lucide-react';
 import { ToolShell } from './ToolShell';
+import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface AgeCalculatorToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
 }
@@ -70,10 +71,10 @@ function getNextBirthdayDate(dob: Date, refDate: Date): Date {
 
 export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/age-calculator')!;
   const todayStr = useMemo(() => toInputDateString(new Date()), []);

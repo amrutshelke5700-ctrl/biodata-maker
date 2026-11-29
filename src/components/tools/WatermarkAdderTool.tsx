@@ -19,13 +19,14 @@ import {
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
 interface WatermarkAdderToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   singleCredits?: number;
   onConsumeSingleCredit?: () => void;
   onBackHome: () => void;
@@ -407,13 +408,12 @@ function drawWatermarkOnCanvas(
 
 export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
   uiLang,
-  isPro,
-  singleCredits = 0,
   onConsumeSingleCredit,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro, singleCredits, consumeSingleCredit } = useProStatus();
   const c = COPY[uiLang] || COPY.en;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/watermark-adder')!;
   const canExport = isPro || singleCredits > 0;
@@ -915,6 +915,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
       }
       if (!cancelVideoRef.current) {
         if (!isPro && singleCredits > 0) {
+          consumeSingleCredit();
           onConsumeSingleCredit?.();
         }
         pushDataLayerEvent('file_download', {

@@ -9,12 +9,13 @@ import {
   Wallet,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
+import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface GstEmiCalculatorToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
 }
@@ -40,10 +41,10 @@ function formatMoneyRound(value: number): string {
 
 export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/gst-emi-calculator')!;
 

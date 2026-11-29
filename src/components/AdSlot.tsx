@@ -1,10 +1,11 @@
 import React from 'react';
 import { Crown } from 'lucide-react';
+import { useProStatus } from '../context/ProContext';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 
 interface AdSlotProps {
   slotId: string;
-  isPro: boolean;
+  isPro?: boolean;
   uiLang: UiLang;
   onOpenProModal: () => void;
   className?: string;
@@ -12,11 +13,11 @@ interface AdSlotProps {
 
 export const AdSlot: React.FC<AdSlotProps> = ({
   slotId,
-  isPro,
   uiLang,
   onOpenProModal,
   className = '',
 }) => {
+  const { isPro } = useProStatus();
   // Automatically hide all ads for Pro Pass users
   if (isPro) return null;
 

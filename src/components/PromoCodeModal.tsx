@@ -8,8 +8,8 @@ import {
   Tag,
   X,
 } from 'lucide-react';
+import { useProStatus } from '../context/ProContext';
 import { AppLanguage } from '../types/biodata';
-import { PRO_UNLOCK_CODES, SINGLE_UNLOCK_CODES } from '../utils/proState';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 import { getCopy } from '../utils/translations';
 
@@ -72,6 +72,7 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
 }) => {
   const copy = getCopy(language);
   const s = getSiteStrings(uiLang);
+  const { applyCouponCode } = useProStatus();
   const [promoCode, setPromoCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [downloadSuccess, setDownloadSuccess] = useState(false);
@@ -99,12 +100,8 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
     e.preventDefault();
     if (isExporting) return;
 
-    const normalized = promoCode.trim().toUpperCase();
-    const isValid =
-      Boolean(normalized) &&
-      (SINGLE_UNLOCK_CODES.has(normalized) || PRO_UNLOCK_CODES.has(normalized));
-
-    if (!isValid) {
+    const result = applyCouponCode(promoCode);
+    if (!result.ok) {
       setDownloadSuccess(false);
       setErrorMsg(s.promoInvalidError);
       return;
@@ -114,6 +111,9 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
     try {
       await onVerifyAndDownload('promo_code');
       setDownloadSuccess(true);
+      window.setTimeout(() => {
+        onClose();
+      }, 550);
     } catch {
       setErrorMsg(copy.exportErrorMsg);
     }

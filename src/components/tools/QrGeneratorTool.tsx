@@ -12,13 +12,14 @@ import {
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface QrGeneratorToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -28,11 +29,11 @@ type QrMode = 'url' | 'text' | 'whatsapp' | 'upi';
 
 export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/qr-generator')!;
   const [activeTab, setActiveTab] = useState<QrMode>('url');

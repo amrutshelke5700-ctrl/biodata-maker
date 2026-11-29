@@ -14,6 +14,7 @@ import {
 import { PdfImageCropModal } from './PdfImageCropModal';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -21,7 +22,7 @@ import { UiLang } from '../../utils/siteI18n';
 
 interface IdCardPrintToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -189,11 +190,11 @@ async function renderCardJpegBytes(file: File, enhance: boolean): Promise<Uint8A
 
 export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const c = COPY[uiLang];
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/id-card-print')!;
 

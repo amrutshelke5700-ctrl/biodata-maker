@@ -10,6 +10,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
+import { useProStatus } from '../../context/ProContext';
 import {
   TypingPadLang,
   getTransliterationSuggestions,
@@ -22,7 +23,7 @@ import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface WordCounterTypingToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -89,11 +90,11 @@ function getActiveRomanToken(text: string, cursorPos: number): {
 
 export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/word-counter-typing')!;
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);

@@ -16,6 +16,7 @@ import {
 import { PdfImageCropModal } from './PdfImageCropModal';
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -25,7 +26,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 interface PdfToJpgScannerToolProps {
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   onToolDownload: () => void;
@@ -276,11 +277,11 @@ function applyDocumentScanFilter(
 
 export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   onToolDownload,
 }) => {
+  const { isPro } = useProStatus();
   const c = COPY[uiLang];
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/pdf-to-jpg-scanner')!;
 

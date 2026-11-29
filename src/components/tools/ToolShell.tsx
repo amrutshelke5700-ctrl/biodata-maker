@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { useProStatus } from '../../context/ProContext';
 import { ToolRoute } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 import { ToolSeoSection } from './ToolSeoSection';
@@ -10,7 +11,7 @@ interface ToolShellProps {
   title: string;
   subtitle: string;
   uiLang: UiLang;
-  isPro: boolean;
+  isPro?: boolean;
   onBackHome: () => void;
   onOpenProModal: () => void;
   children: React.ReactNode;
@@ -21,11 +22,11 @@ export const ToolShell: React.FC<ToolShellProps> = ({
   title,
   subtitle,
   uiLang,
-  isPro,
   onBackHome,
   onOpenProModal,
   children,
 }) => {
+  const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
 
   return (
