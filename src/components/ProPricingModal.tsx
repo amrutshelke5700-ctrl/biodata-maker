@@ -2,9 +2,12 @@ import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   Check,
+  Copy,
   CreditCard,
   Crown,
+  KeyRound,
   Loader2,
+  Mail,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -25,6 +28,7 @@ interface ProPricingModalProps {
 }
 
 const RAZORPAY_LIVE_KEY_ID = 'rzp_live_U5s3746D4uzybv';
+const SUPPORT_EMAIL = 'sadhanboxtool@gmail.com';
 
 const MODAL_RAZORPAY_COPY: Record<
   UiLang,
@@ -45,6 +49,14 @@ const MODAL_RAZORPAY_COPY: Record<
     openingCheckout: string;
     loadError: string;
     securityNote: string;
+    recoverySectionTitle: string;
+    recoverySectionHint: string;
+    copyKeyBtn: string;
+    copiedKeyBtn: string;
+    validUntilLabel: string;
+    doneContinueBtn: string;
+    unlockBoxTitle: string;
+    recoveryRestoredMsg: string;
   }
 > = {
   en: {
@@ -74,6 +86,15 @@ const MODAL_RAZORPAY_COPY: Record<
     openingCheckout: 'Opening Razorpay...',
     loadError: 'Unable to open Razorpay Checkout right now. Please check your internet connection and try again.',
     securityNote: 'Secured by Razorpay Live Checkout · Instant Pro activation across all 19 tools · No auto-renewal',
+    recoverySectionTitle: 'Save Your Pro Pass Recovery Key',
+    recoverySectionHint:
+      'Keep this recovery key safe to restore your active Pro Pass on another browser or device until its expiry date.',
+    copyKeyBtn: 'Copy',
+    copiedKeyBtn: 'Copied!',
+    validUntilLabel: 'Valid until',
+    doneContinueBtn: 'Done — Start Using Pro Tools',
+    unlockBoxTitle: 'Have a Promo or Recovery Code?',
+    recoveryRestoredMsg: 'Pro Pass restored from recovery key until',
   },
   mr: {
     pass30Audience: 'तातडीच्या कामांसाठी ३० दिवसांचा पास',
@@ -102,6 +123,15 @@ const MODAL_RAZORPAY_COPY: Record<
     openingCheckout: 'Razorpay उघडत आहे...',
     loadError: 'Razorpay पेमेंट गेटवे लोड होऊ शकला नाही. कृपया इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.',
     securityNote: 'Razorpay Live Checkout द्वारे सुरक्षित · सर्व १९ टूल्स त्वरित अनलॉक · ऑटो-रिन्यूअल नाही',
+    recoverySectionTitle: 'तुमची Pro Pass रिकव्हरी की (Recovery Key) जतन करा',
+    recoverySectionHint:
+      'दुसऱ्या ब्राउझर किंवा डिव्हाइसवर तुमचा Pro पास मुदत संपेपर्यंत पुन्हा सुरू करण्यासाठी ही की जतन करून ठेवा.',
+    copyKeyBtn: 'कॉपी करा',
+    copiedKeyBtn: 'कॉपी झाली!',
+    validUntilLabel: 'वैधता तारीख',
+    doneContinueBtn: 'पूर्ण झाले — Pro टूल्स वापरा',
+    unlockBoxTitle: 'प्रोमो किंवा रिकव्हरी कोड आहे का?',
+    recoveryRestoredMsg: 'रिकव्हरी की द्वारे Pro पास पुनर्स्थापित झाला. वैधता:',
   },
   hi: {
     pass30Audience: 'तुरंत उपयोग के लिए ३० दिनों का पास',
@@ -130,6 +160,15 @@ const MODAL_RAZORPAY_COPY: Record<
     openingCheckout: 'Razorpay खुल रहा है...',
     loadError: 'अभी Razorpay Checkout लोड नहीं हो सका। कृपया इंटरनेट कनेक्शन जांचकर पुनः प्रयास करें।',
     securityNote: 'Razorpay Live Checkout द्वारा सुरक्षित · सभी १९ टूल्स तुरंत अनलॉक · कोई ऑटो-रिन्यूअल नहीं',
+    recoverySectionTitle: 'अपनी Pro Pass रिकवरी की (Recovery Key) सहेजें',
+    recoverySectionHint:
+      'दूसरे ब्राउज़र या डिवाइस पर अपने सक्रिय Pro पास को वैधता समाप्त होने तक बहाल करने के लिए यह की सहेजकर रखें।',
+    copyKeyBtn: 'कॉपी करें',
+    copiedKeyBtn: 'कॉपी हो गया!',
+    validUntilLabel: 'वैधता तिथि',
+    doneContinueBtn: 'हो गया — Pro टूल्स उपयोग करें',
+    unlockBoxTitle: 'क्या आपके पास प्रोमो या रिकवरी कोड है?',
+    recoveryRestoredMsg: 'रिकवरी की से Pro पास बहाल हो गया। वैधता:',
   },
 };
 
@@ -145,6 +184,19 @@ declare global {
 }
 
 const RAZORPAY_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
+
+function formatExpiryDate(expiresAt: number | null): string {
+  if (!expiresAt) return '';
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(expiresAt));
+  } catch {
+    return new Date(expiresAt).toLocaleDateString();
+  }
+}
 
 async function loadRazorpayScript(): Promise<boolean> {
   if (typeof window === 'undefined') return false;
@@ -177,7 +229,6 @@ async function loadRazorpayScript(): Promise<boolean> {
         existing.addEventListener('load', onLoad, { once: true });
         existing.addEventListener('error', onError, { once: true });
 
-        // Poll briefly in case the async script finished loading before listeners attached
         const pollId = window.setInterval(() => {
           if (window.Razorpay) {
             window.clearInterval(pollId);
@@ -218,14 +269,26 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
 }) => {
   const s = getSiteStrings(uiLang);
   const copy = MODAL_RAZORPAY_COPY[uiLang] || MODAL_RAZORPAY_COPY.en;
-  const { isPro: proActive, unlockProPass } = useProStatus();
+  const {
+    isPro: proActive,
+    expiresAt: activeExpiresAt,
+    recoveryKey: activeRecoveryKey,
+    unlockProPass,
+    applyCouponCode,
+  } = useProStatus();
   const [highlightedPlan, setHighlightedPlan] = useState<'49' | '299'>(
     initialPlan === 'yearly' ? '299' : '49'
   );
   const [loadingPlan, setLoadingPlan] = useState<'49' | '299' | null>(null);
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const autoCloseTimerRef = React.useRef<number | null>(null);
+  const [justPurchased, setJustPurchased] = useState<{
+    recoveryKey: string;
+    expiresAt: number;
+  } | null>(null);
+  const [copiedKey, setCopiedKey] = useState(false);
+  const [codeInput, setCodeInput] = useState('');
+  const [codeError, setCodeError] = useState('');
 
   useEffect(() => {
     if (isOpen) {
@@ -233,21 +296,12 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
       setLoadingPlan(null);
       setFeedbackMsg('');
       setErrorMsg('');
+      setJustPurchased(null);
+      setCopiedKey(false);
+      setCodeInput('');
+      setCodeError('');
     }
   }, [isOpen, initialPlan]);
-
-  useEffect(() => {
-    if (!isOpen && autoCloseTimerRef.current !== null) {
-      window.clearTimeout(autoCloseTimerRef.current);
-      autoCloseTimerRef.current = null;
-    }
-    return () => {
-      if (autoCloseTimerRef.current !== null) {
-        window.clearTimeout(autoCloseTimerRef.current);
-        autoCloseTimerRef.current = null;
-      }
-    };
-  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -260,20 +314,61 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
 
   if (!isOpen) return null;
 
-  const scheduleAutoClose = () => {
-    if (autoCloseTimerRef.current !== null) {
-      window.clearTimeout(autoCloseTimerRef.current);
+  const displayedRecoveryKey = justPurchased?.recoveryKey || (proActive ? activeRecoveryKey : undefined);
+  const displayedExpiresAt = justPurchased?.expiresAt ?? (proActive ? activeExpiresAt : null);
+
+  const handleCopyRecoveryKey = async (keyToCopy: string) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(keyToCopy);
+      } else {
+        const el = document.createElement('textarea');
+        el.value = keyToCopy;
+        el.setAttribute('readonly', '');
+        el.style.position = 'absolute';
+        el.style.left = '-9999px';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      }
+      setCopiedKey(true);
+      window.setTimeout(() => setCopiedKey(false), 2200);
+    } catch {
+      setCopiedKey(false);
     }
-    autoCloseTimerRef.current = window.setTimeout(() => {
-      autoCloseTimerRef.current = null;
-      onClose();
-    }, 650);
+  };
+
+  const handleCodeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (loadingPlan) return;
+    const result = applyCouponCode(codeInput, 'all_tools_pro_pass');
+    if (!result.ok) {
+      setFeedbackMsg('');
+      setCodeError(
+        result.reason === 'expired' && result.message ? result.message : s.proCodeError
+      );
+      return;
+    }
+
+    setCodeError('');
+    setErrorMsg('');
+    setCodeInput('');
+    onProStateChange?.(result.status);
+    if (result.kind === 'recovery' && result.status.expiresAt) {
+      setFeedbackMsg(
+        `${copy.recoveryRestoredMsg} ${formatExpiryDate(result.status.expiresAt)}.`
+      );
+    } else {
+      setFeedbackMsg(s.proSuccessUnlocked);
+    }
   };
 
   const handleRazorpayCheckout = async (plan: '49' | '299') => {
     if (loadingPlan) return;
     setHighlightedPlan(plan);
     setErrorMsg('');
+    setCodeError('');
     setFeedbackMsg('');
     setLoadingPlan(plan);
 
@@ -314,8 +409,14 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
           });
           onProStateChange?.(nextState);
           setErrorMsg('');
+          setCodeError('');
           setFeedbackMsg(s.proSuccessUnlocked);
-          scheduleAutoClose();
+          if (nextState.recoveryKey && nextState.expiresAt) {
+            setJustPurchased({
+              recoveryKey: nextState.recoveryKey,
+              expiresAt: nextState.expiresAt,
+            });
+          }
         },
         modal: {
           ondismiss: () => {
@@ -380,9 +481,16 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
 
         <div className="p-5 sm:p-6 space-y-5 max-h-[85vh] overflow-y-auto">
           {proActive && (
-            <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-800">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span className="break-words">{s.proActiveBanner}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-800">
+              <div className="flex items-center gap-2 min-w-0">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span className="break-words">{s.proActiveBanner}</span>
+              </div>
+              {displayedExpiresAt && (
+                <span className="text-[11px] font-semibold text-emerald-700 shrink-0">
+                  {copy.validUntilLabel}: {formatExpiryDate(displayedExpiresAt)}
+                </span>
+              )}
             </div>
           )}
 
@@ -400,6 +508,59 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
             <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
               <Check className="w-4 h-4 text-emerald-600 shrink-0" />
               <span className="break-words">{feedbackMsg}</span>
+            </div>
+          )}
+
+          {/* Recovery Key Display (shown immediately after payment or whenever active pass has a key) */}
+          {displayedRecoveryKey && (
+            <div className="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-4 space-y-3">
+              <div className="flex items-start gap-2.5">
+                <KeyRound className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-extrabold text-emerald-900 break-words">
+                    {copy.recoverySectionTitle}
+                  </div>
+                  <p className="text-[11px] text-emerald-800/90 mt-0.5 break-words">
+                    {copy.recoverySectionHint}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <code className="flex-1 px-3 py-2.5 rounded-xl bg-white border border-emerald-200 font-mono text-xs sm:text-sm font-bold text-slate-900 tracking-wide break-all select-all">
+                  {displayedRecoveryKey}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyRecoveryKey(displayedRecoveryKey)}
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                >
+                  {copiedKey ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>{copy.copiedKeyBtn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>{copy.copyKeyBtn}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {justPurchased && (
+                <div className="flex justify-end pt-1">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    <span>{copy.doneContinueBtn}</span>
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -545,9 +706,68 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-2 pt-1 text-center text-[11px] font-medium text-slate-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
-            <span className="break-words">{copy.securityNote}</span>
+          {/* Promo / Recovery Key Unlock Form */}
+          <form
+            onSubmit={handleCodeSubmit}
+            className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5"
+          >
+            <label
+              htmlFor="pro-modal-recovery-input"
+              className="flex items-center gap-1.5 text-xs font-bold text-slate-700"
+            >
+              <KeyRound className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />
+              <span>{copy.unlockBoxTitle}</span>
+            </label>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                id="pro-modal-recovery-input"
+                type="text"
+                value={codeInput}
+                onChange={(e) => {
+                  setCodeInput(e.target.value);
+                  if (codeError) setCodeError('');
+                }}
+                placeholder={s.proCodePlaceholder}
+                autoComplete="off"
+                autoCapitalize="characters"
+                className="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/15"
+              />
+              <button
+                type="submit"
+                disabled={!codeInput.trim() || Boolean(loadingPlan)}
+                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+              >
+                {s.proCodeVerifyBtn}
+              </button>
+            </div>
+            {codeError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"
+              >
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span className="break-words">{codeError}</span>
+              </div>
+            )}
+          </form>
+
+          <div className="space-y-1.5 pt-1 text-center">
+            <div className="flex items-center justify-center gap-2 text-[11px] font-medium text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
+              <span className="break-words">{copy.securityNote}</span>
+            </div>
+            <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 break-words">
+              <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+              <span>
+                Need help with Pro Pass? Contact:{' '}
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="font-semibold text-[#1E40AF] hover:underline"
+                >
+                  {SUPPORT_EMAIL}
+                </a>
+              </span>
+            </div>
           </div>
         </div>
       </div>

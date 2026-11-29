@@ -143,7 +143,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '2. Browser Local Storage & Preferences',
           paragraphs: [
-            'We use your browser’s localStorage strictly on your device to save your interface language preference (English, Marathi, or Hindi), temporary form drafts (such as Biodata or Resume entries), and your Pro Pass activation status (sadhanbox_pro_status). You can clear this data anytime by clearing your browser storage.',
+            'We use your browser’s localStorage strictly on your device to save your interface language preference (English, Marathi, or Hindi), temporary form drafts (such as Biodata or Resume entries), and your Pro Pass expiry status (sadhanbox_pro_pass_expiry). You can clear this data anytime by clearing your browser storage.',
           ],
         },
         {

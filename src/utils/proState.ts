@@ -10,10 +10,16 @@ export interface SadhanBoxProStatus {
   unlockedAt: number | null;
   paymentRef?: string;
   couponCode?: string;
+  recoveryKey?: string;
 }
 
-export const STORAGE_KEY_PRO_STATUS = 'sadhanbox_pro_status';
-const LEGACY_STORAGE_KEY_PRO = 'sadhanbox_pro_state_v1';
+export const STORAGE_KEY_PRO_PASS_EXPIRY = 'sadhanbox_pro_pass_expiry';
+export const STORAGE_KEY_PRO_STATUS = STORAGE_KEY_PRO_PASS_EXPIRY;
+const LEGACY_STORAGE_KEYS = ['sadhanbox_pro_status', 'sadhanbox_pro_state_v1'];
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+export const PLAN_30_DAYS_MS = 30 * MS_PER_DAY;
+export const PLAN_365_DAYS_MS = 365 * MS_PER_DAY;
 
 export const DEFAULT_PRO_STATUS: SadhanBoxProStatus = {
   isPro: false,
@@ -34,9 +40,10 @@ export const ALL_VALID_COUPON_CODES = new Set([
   'SADHANPRO299',
 ]);
 
-// Retained for backward-compatible exports
 export const PRO_UNLOCK_CODES = ALL_VALID_COUPON_CODES;
 export const SINGLE_UNLOCK_CODES = new Set(['FREE100', 'SINGLE19']);
+
+const RECOVERY_HASH_SECRET = 'SBX_PRO_2026_9K4M_KOLHAPUR_TAMPER_GUARD';
 
 export function isValidCouponCode(rawCode: string): boolean {
   const normalized = rawCode.trim().toUpperCase();
@@ -49,6 +56,85 @@ export function isProStatusActive(status: SadhanBoxProStatus): boolean {
     return false;
   }
   return Date.now() < status.expiresAt;
+}
+
+function fnv1aMix(input: string, seed: number): number {
+  let hash = seed >>> 0;
+  for (let i = 0; i < input.length; i += 1) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619) >>> 0;
+  }
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x85ebca6b) >>> 0;
+  hash ^= hash >>> 13;
+  hash = Math.imul(hash, 0xc2b2ae35) >>> 0;
+  hash ^= hash >>> 16;
+  return hash >>> 0;
+}
+
+export function computeRecoveryChecksum(
+  prefix: 'SB30' | 'SB365',
+  expiryTimestamp: number
+): string {
+  const payload = `${prefix}:${expiryTimestamp}:${RECOVERY_HASH_SECRET}`;
+  const partA = fnv1aMix(payload, 0x811c9dc5).toString(16).toUpperCase().padStart(8, '0');
+  const partB = fnv1aMix(`${expiryTimestamp}:${prefix}:${RECOVERY_HASH_SECRET}`, 0x9e3779b1)
+    .toString(16)
+    .toUpperCase()
+    .padStart(8, '0');
+  return `${partA.slice(0, 5)}${partB.slice(0, 5)}`;
+}
+
+export function generateRecoveryKey(plan: '49' | '299', expiryTimestamp: number): string {
+  const prefix: 'SB30' | 'SB365' = plan === '299' ? 'SB365' : 'SB30';
+  const checksum = computeRecoveryChecksum(prefix, expiryTimestamp);
+  return `${prefix}-${expiryTimestamp}-${checksum}`;
+}
+
+export type RecoveryKeyVerification =
+  | { kind: 'not_recovery_key' }
+  | { kind: 'invalid' }
+  | { kind: 'expired'; message: string }
+  | {
+      kind: 'valid';
+      plan: '49' | '299';
+      expiresAt: number;
+      recoveryKey: string;
+    };
+
+export function verifyRecoveryKey(rawCode: string): RecoveryKeyVerification {
+  const normalized = rawCode.trim().toUpperCase();
+  const match = /^(SB30|SB365)-(\d{10,16})-([A-Z0-9]{6,16})$/.exec(normalized);
+  if (!match) {
+    return { kind: 'not_recovery_key' };
+  }
+
+  const prefix = match[1] as 'SB30' | 'SB365';
+  const expiryTimestamp = Number(match[2]);
+  const suppliedChecksum = match[3];
+
+  if (!Number.isSafeInteger(expiryTimestamp) || expiryTimestamp <= 0) {
+    return { kind: 'invalid' };
+  }
+
+  const expectedChecksum = computeRecoveryChecksum(prefix, expiryTimestamp);
+  if (suppliedChecksum !== expectedChecksum) {
+    return { kind: 'invalid' };
+  }
+
+  if (Date.now() >= expiryTimestamp) {
+    return {
+      kind: 'expired',
+      message: 'This recovery key has expired. Please purchase a new pass.',
+    };
+  }
+
+  return {
+    kind: 'valid',
+    plan: prefix === 'SB365' ? '299' : '49',
+    expiresAt: expiryTimestamp,
+    recoveryKey: normalized,
+  };
 }
 
 function normalizeStoredStatus(rawObj: Record<string, unknown>): SadhanBoxProStatus {
@@ -79,6 +165,7 @@ function normalizeStoredStatus(rawObj: Record<string, unknown>): SadhanBoxProSta
 
   const paymentRef = typeof rawObj.paymentRef === 'string' ? rawObj.paymentRef : undefined;
   const couponCode = typeof rawObj.couponCode === 'string' ? rawObj.couponCode : undefined;
+  const recoveryKey = typeof rawObj.recoveryKey === 'string' ? rawObj.recoveryKey : undefined;
 
   const hasUnexpiredPlan =
     plan !== 'free' && expiresAt !== null && now < expiresAt && rawObj.isPro !== false;
@@ -102,44 +189,69 @@ function normalizeStoredStatus(rawObj: Record<string, unknown>): SadhanBoxProSta
     unlockedAt,
     paymentRef,
     couponCode,
+    recoveryKey,
   };
+}
+
+function parseRawStoredValue(raw: string): SadhanBoxProStatus {
+  const trimmed = raw.trim();
+  if (/^\d{10,16}$/.test(trimmed)) {
+    const expiry = Number(trimmed);
+    if (Number.isFinite(expiry) && Date.now() < expiry) {
+      const remaining = expiry - Date.now();
+      return {
+        isPro: true,
+        plan: remaining > PLAN_30_DAYS_MS + MS_PER_DAY ? '299' : '49',
+        expiresAt: expiry,
+        singleCredits: 0,
+        unlockedAt: null,
+      };
+    }
+    return DEFAULT_PRO_STATUS;
+  }
+
+  const parsed = JSON.parse(trimmed) as Record<string, unknown>;
+  return normalizeStoredStatus(parsed);
+}
+
+export function saveProStatus(status: SadhanBoxProStatus): void {
+  try {
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      localStorage.removeItem(legacyKey);
+    }
+    if (!status.isPro && status.singleCredits <= 0) {
+      localStorage.removeItem(STORAGE_KEY_PRO_PASS_EXPIRY);
+      return;
+    }
+    localStorage.setItem(STORAGE_KEY_PRO_PASS_EXPIRY, JSON.stringify(status));
+  } catch {
+    // Ignore storage quota errors
+  }
 }
 
 export function loadProStatus(): SadhanBoxProStatus {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY_PRO_STATUS);
+    const raw = localStorage.getItem(STORAGE_KEY_PRO_PASS_EXPIRY);
     if (raw) {
-      const parsed = JSON.parse(raw) as Record<string, unknown>;
-      const normalized = normalizeStoredStatus(parsed);
-      // Clean up expired pro flag in storage
-      if (parsed.isPro && !normalized.isPro) {
+      const normalized = parseRawStoredValue(raw);
+      if (!normalized.isPro) {
         saveProStatus(normalized);
       }
       return normalized;
     }
 
-    // One-time migration from legacy storage key if present
-    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY_PRO);
-    if (legacyRaw) {
-      const legacyParsed = JSON.parse(legacyRaw) as Record<string, unknown>;
-      const migrated = normalizeStoredStatus(legacyParsed);
-      if (migrated.isPro || migrated.singleCredits > 0) {
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      const legacyRaw = localStorage.getItem(legacyKey);
+      if (legacyRaw) {
+        const migrated = parseRawStoredValue(legacyRaw);
         saveProStatus(migrated);
+        return migrated;
       }
-      return migrated;
     }
 
     return DEFAULT_PRO_STATUS;
   } catch {
     return DEFAULT_PRO_STATUS;
-  }
-}
-
-export function saveProStatus(status: SadhanBoxProStatus): void {
-  try {
-    localStorage.setItem(STORAGE_KEY_PRO_STATUS, JSON.stringify(status));
-  } catch {
-    // Ignore storage quota errors
   }
 }
 
@@ -148,19 +260,39 @@ export function activateGlobalProPass(
   options?: { paymentRef?: string; couponCode?: string }
 ): SadhanBoxProStatus {
   const now = Date.now();
-  const durationMs =
-    plan === '299'
-      ? 365 * 24 * 60 * 60 * 1000
-      : 30 * 24 * 60 * 60 * 1000;
+  const durationMs = plan === '299' ? PLAN_365_DAYS_MS : PLAN_30_DAYS_MS;
+  const expiresAt = now + durationMs;
+  const recoveryKey =
+    plan === '49' || plan === '299' ? generateRecoveryKey(plan, expiresAt) : undefined;
   const current = loadProStatus();
   const next: SadhanBoxProStatus = {
     ...current,
     isPro: true,
     plan,
-    expiresAt: now + durationMs,
+    expiresAt,
     unlockedAt: now,
     paymentRef: options?.paymentRef ?? current.paymentRef,
-    couponCode: options?.couponCode ?? current.couponCode,
+    couponCode: options?.couponCode ?? (plan === 'coupon' ? current.couponCode : undefined),
+    recoveryKey: recoveryKey ?? current.recoveryKey,
+  };
+  saveProStatus(next);
+  return next;
+}
+
+export function restoreProPassFromRecovery(
+  plan: '49' | '299',
+  expiresAt: number,
+  recoveryKey: string
+): SadhanBoxProStatus {
+  const current = loadProStatus();
+  const next: SadhanBoxProStatus = {
+    ...current,
+    isPro: true,
+    plan,
+    expiresAt,
+    unlockedAt: Date.now(),
+    paymentRef: recoveryKey,
+    recoveryKey,
   };
   saveProStatus(next);
   return next;
@@ -188,7 +320,6 @@ export function consumeSingleProCredit(): SadhanBoxProStatus {
   return next;
 }
 
-// Royal / Golden & Luxury Pro Templates (unlocked with All-Tools Pro Pass or Coupon)
 const PRO_TEMPLATE_IDS = new Set<string>([
   'royal-gold',
   'paithani',
@@ -205,7 +336,6 @@ export function isTemplatePro(id: TemplateId): boolean {
   return PRO_TEMPLATE_IDS.has(id);
 }
 
-// Legacy aliases so any existing callers compile cleanly
 export type ProState = SadhanBoxProStatus;
 export const loadProState = loadProStatus;
 export const saveProState = saveProStatus;

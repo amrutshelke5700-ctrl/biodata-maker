@@ -9,7 +9,7 @@ import React, {
 import {
   DEFAULT_PRO_STATUS,
   GlobalProPlan,
-  STORAGE_KEY_PRO_STATUS,
+  STORAGE_KEY_PRO_PASS_EXPIRY,
   SadhanBoxProStatus,
   activateGlobalProPass,
   addSingleProCredit as addSingleCreditInStorage,
@@ -17,21 +17,25 @@ import {
   isProStatusActive,
   isValidCouponCode,
   loadProStatus,
+  restoreProPassFromRecovery,
   saveProStatus,
+  verifyRecoveryKey,
 } from '../utils/proState';
 import { trackEvent } from '../utils/gtm';
+
+export type ApplyUnlockResult =
+  | { ok: true; status: SadhanBoxProStatus; kind: 'coupon' | 'recovery' }
+  | { ok: false; reason: 'expired' | 'invalid'; message?: string };
 
 export interface ProContextValue {
   status: SadhanBoxProStatus;
   isPro: boolean;
   plan: GlobalProPlan;
   expiresAt: number | null;
+  recoveryKey?: string;
   singleCredits: number;
   unlockProPass: (plan: '49' | '299', paymentRef?: string) => SadhanBoxProStatus;
-  applyCouponCode: (
-    rawCode: string,
-    selectedPlan?: string
-  ) => { ok: true; status: SadhanBoxProStatus } | { ok: false };
+  applyCouponCode: (rawCode: string, selectedPlan?: string) => ApplyUnlockResult;
   grantSingleCredit: (paymentRef?: string) => SadhanBoxProStatus;
   consumeSingleCredit: () => SadhanBoxProStatus;
   setProStatus: (next: SadhanBoxProStatus) => void;
@@ -45,9 +49,10 @@ const ProContext = createContext<ProContextValue>({
   isPro: false,
   plan: 'free',
   expiresAt: null,
+  recoveryKey: undefined,
   singleCredits: 0,
   unlockProPass: (plan, paymentRef) => activateGlobalProPass(plan, { paymentRef }),
-  applyCouponCode: () => ({ ok: false }),
+  applyCouponCode: () => ({ ok: false, reason: 'invalid' }),
   grantSingleCredit: (paymentRef) => addSingleCreditInStorage(paymentRef),
   consumeSingleCredit: () => consumeSingleCreditInStorage(),
   setProStatus: () => undefined,
@@ -64,14 +69,14 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
-  // Keep all tabs & components synchronized with sadhanbox_pro_status in localStorage
+  // Keep all tabs & components synchronized with sadhanbox_pro_pass_expiry in localStorage
   useEffect(() => {
     const syncFromStorage = () => {
       setStatus(loadProStatus());
     };
 
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === STORAGE_KEY_PRO_STATUS) {
+      if (event.key === null || event.key === STORAGE_KEY_PRO_PASS_EXPIRY) {
         syncFromStorage();
       }
     };
@@ -104,7 +109,6 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
-    // Clamp setTimeout to 32-bit signed max (~24.8 days) to prevent immediate overflow firing
     const cappedDelay = Math.min(remainingMs, 2_000_000_000);
     const timer = window.setTimeout(() => {
       setStatus(loadProStatus());
@@ -122,13 +126,30 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const applyCouponCode = useCallback(
-    (
-      rawCode: string,
-      selectedPlan = 'all_tools_pro_pass'
-    ): { ok: true; status: SadhanBoxProStatus } | { ok: false } => {
+    (rawCode: string, selectedPlan = 'all_tools_pro_pass'): ApplyUnlockResult => {
+      const recoveryCheck = verifyRecoveryKey(rawCode);
+      if (recoveryCheck.kind === 'expired') {
+        return { ok: false, reason: 'expired', message: recoveryCheck.message };
+      }
+      if (recoveryCheck.kind === 'invalid') {
+        return { ok: false, reason: 'invalid' };
+      }
+      if (recoveryCheck.kind === 'valid') {
+        const restored = restoreProPassFromRecovery(
+          recoveryCheck.plan,
+          recoveryCheck.expiresAt,
+          recoveryCheck.recoveryKey
+        );
+        broadcastUpdate(restored);
+        trackEvent('recovery_key_restored', {
+          plan_selected: recoveryCheck.plan === '299' ? 'pro_pass_1_year' : 'pro_pass_30_days',
+        });
+        return { ok: true, status: restored, kind: 'recovery' };
+      }
+
       const normalized = rawCode.trim().toUpperCase();
       if (!isValidCouponCode(normalized)) {
-        return { ok: false };
+        return { ok: false, reason: 'invalid' };
       }
       const next = activateGlobalProPass('coupon', {
         paymentRef: `CODE-${normalized}`,
@@ -139,7 +160,7 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         promo_code: normalized,
         plan_selected: selectedPlan,
       });
-      return { ok: true, status: next };
+      return { ok: true, status: next, kind: 'coupon' };
     },
     [broadcastUpdate]
   );
@@ -180,6 +201,7 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isPro,
       plan: isPro ? status.plan : 'free',
       expiresAt: isPro ? status.expiresAt : null,
+      recoveryKey: isPro ? status.recoveryKey : undefined,
       singleCredits: status.singleCredits,
       unlockProPass,
       applyCouponCode,
