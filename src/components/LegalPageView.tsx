@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Building2, Clock, Globe, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Building2, Clock, Globe, Mail, MapPin, ShieldCheck, User } from 'lucide-react';
 import { LegalRoute } from '../utils/routes';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 
@@ -20,6 +20,10 @@ const CONTACT_UI_LABELS: Record<
   {
     businessLabel: string;
     businessValue: string;
+    operatedByLabel: string;
+    operatedByValue: string;
+    locationLabel: string;
+    locationValue: string;
     emailLabel: string;
     responseLabel: string;
     responseValue: string;
@@ -29,6 +33,10 @@ const CONTACT_UI_LABELS: Record<
   en: {
     businessLabel: 'Business Name',
     businessValue: 'SadhanBox',
+    operatedByLabel: 'Operated by',
+    operatedByValue: 'Amrut Anandrao Shelke',
+    locationLabel: 'Location',
+    locationValue: 'Kolhapur, Maharashtra, India',
     emailLabel: 'Support Email',
     responseLabel: 'Response Time',
     responseValue: 'Within 24 hours',
@@ -37,6 +45,10 @@ const CONTACT_UI_LABELS: Record<
   mr: {
     businessLabel: 'व्यवसायाचे नाव',
     businessValue: 'SadhanBox (साधनबॉक्स)',
+    operatedByLabel: 'संचालक (Operated by)',
+    operatedByValue: 'Amrut Anandrao Shelke',
+    locationLabel: 'ठिकाण (Location)',
+    locationValue: 'Kolhapur, Maharashtra, India',
     emailLabel: 'सपोर्ट ईमेल',
     responseLabel: 'प्रतिसाद वेळ',
     responseValue: '२४ तासांच्या आत (Within 24 hours)',
@@ -45,6 +57,10 @@ const CONTACT_UI_LABELS: Record<
   hi: {
     businessLabel: 'व्यवसाय का नाम',
     businessValue: 'SadhanBox (साधनबॉक्स)',
+    operatedByLabel: 'संचालक (Operated by)',
+    operatedByValue: 'Amrut Anandrao Shelke',
+    locationLabel: 'स्थान (Location)',
+    locationValue: 'Kolhapur, Maharashtra, India',
     emailLabel: 'सहायता ईमेल',
     responseLabel: 'प्रतिक्रिया समय',
     responseValue: '२४ घंटे के भीतर (Within 24 hours)',
@@ -223,29 +239,30 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
       updatedAt: 'Effective Date: November 28, 2026',
       sections: [
         {
-          heading: '1. Acceptance of Terms',
+          heading: '1. Acceptance of Terms & Operator Details',
           paragraphs: [
-            'By accessing and using SadhanBox (https://sadhanbox.in), you agree to abide by these Terms & Conditions and use all utilities lawfully for personal, educational, or legitimate commercial purposes.',
+            'SadhanBox (https://sadhanbox.in) is operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'By accessing and using SadhanBox, you agree to abide by these Terms & Conditions and use all utilities lawfully for personal, educational, or legitimate commercial purposes.',
           ],
         },
         {
-          heading: '2. Free Tools & Paid Pro Pass Plans (₹49 / ₹299)',
+          heading: '2. Free Plan (₹0) & Paid Pro Pass Plans (₹49 / ₹299)',
           paragraphs: [
-            'SadhanBox provides 18 core browser utilities free of charge for daily individual use, along with free templates in Marriage Biodata Maker and Resume Maker.',
-            'Users may optionally upgrade via automated Razorpay Checkout to our All-Tools Pro Pass plans: 30 Days Pro Pass (₹49 for 30 days validity) or 1 Year Pro Pass (₹299 for 365 days validity). All-Tools Pro Pass unlocks all 19 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
-            'Prices are displayed in Indian Rupees (INR) and passes are activated automatically upon successful Razorpay payment confirmation.',
+            'SadhanBox provides a Free Plan (₹0) covering daily access to 18 free browser utilities and standard free templates in Marriage Biodata Maker and Resume Maker.',
+            'Users may optionally upgrade via automated Razorpay Live Checkout to our All-Tools Pro Pass plans: 30 Days Pro Pass (₹49 for 30 days validity) or 1 Year Pro Pass (₹299 for 365 days validity). All-Tools Pro Pass unlocks all 19 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
+            'All prices are one-time payments displayed in Indian Rupees (INR) with no auto-renewal, and passes are activated automatically upon successful Razorpay payment confirmation.',
           ],
         },
         {
           heading: '3. Acceptable Use & Intellectual Property',
           paragraphs: [
-            'You must not use SadhanBox tools to forge official government identity documents, create fraudulent financial records, or violate applicable Indian laws. All website branding, templates, and software logic belong to SadhanBox, while you retain 100% ownership of the content and files you generate.',
+            'You must not use SadhanBox tools to forge official government identity documents, create fraudulent financial records, or violate applicable Indian laws. All website branding, templates, and software logic belong to SadhanBox (operated by Amrut Anandrao Shelke), while you retain 100% ownership of the content and files you generate.',
           ],
         },
         {
           heading: '4. User Responsibility & Governing Law',
           paragraphs: [
-            'Because all processing occurs locally in your browser and files are not backed up on SadhanBox servers, you are solely responsible for saving and verifying your exported PDFs and images. Services are provided on an "as-is" basis and governed by the laws of India.',
+            'Because all processing occurs locally in your browser and files are not backed up on SadhanBox servers, you are solely responsible for saving and verifying your exported PDFs and images. Services are provided on an "as-is" basis and governed by the laws of India, subject to the jurisdiction of Kolhapur, Maharashtra.',
           ],
         },
       ],
@@ -255,22 +272,23 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
       updatedAt: 'लागू तारीख: २८ नोव्हेंबर २०२६',
       sections: [
         {
-          heading: '१. सेवेच्या अटींची स्वीकृती',
+          heading: '१. सेवेच्या अटींची स्वीकृती व संचालक माहिती',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) वापरताना तुम्ही वैयक्तिक, शैक्षणिक किंवा कायदेशीर व्यावसायिक कामांसाठीच या साधनांचा वापर करण्यास सहमत आहात.',
+            'SadhanBox (https://sadhanbox.in) चे संचालन: Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox वापरताना तुम्ही वैयक्तिक, शैक्षणिक किंवा कायदेशीर व्यावसायिक कामांसाठीच या साधनांचा वापर करण्यास सहमत आहात.',
           ],
         },
         {
-          heading: '२. मोफत टूल्स आणि ₹49 (३०-दिवस Pro पास) / ₹299 (१-वर्ष Pro पास) प्लॅन्स',
+          heading: '२. मोफत प्लॅन (₹0) आणि ₹49 (३०-दिवस Pro पास) / ₹299 (१-वर्ष Pro पास)',
           paragraphs: [
-            'SadhanBox वरील १८ मुख्य साधने व प्राथमिक बायोडाटा/रेझ्युमे टेम्प्लेट्स दैनंदिन वापरासाठी मोफत आहेत.',
-            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या स्वयंचलित Razorpay Checkout द्वारे ₹49 (३० दिवस Pro पास) किंवा ₹299 (१ वर्ष Pro पास) घेऊ शकतात. पेमेंट पूर्ण होताच सर्व १९ साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
+            'SadhanBox वरील मोफत प्लॅन (₹0) अंतर्गत १८ मुख्य साधने व प्राथमिक बायोडाटा/रेझ्युमे टेम्प्लेट्स दैनंदिन वापरासाठी मोफत आहेत.',
+            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या स्वयंचलित Razorpay Live Checkout द्वारे ३० दिवस Pro पास (₹49 — ३० दिवसांची वैधता) किंवा १ वर्ष Pro पास (₹299 — ३६५ दिवसांची वैधता) घेऊ शकतात. कोणतेही ऑटो-रिन्यूअल नाही व पेमेंट पूर्ण होताच सर्व १९ साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
           ],
         },
         {
           heading: '३. युझरची जबाबदारी व कायदा',
           paragraphs: [
-            'कोणत्याही सरकारी ओळखपत्राची किंवा बिलाची बनावट प्रत तयार करण्यासाठी या साधनांचा वापर करू नये. तयार केलेल्या सर्व फाईल्सची मालकी व सुरक्षित जतन करण्याची जबाबदारी युझरची राहील. ही सेवा भारतीय कायद्याच्या अधीन असेल.',
+            'कोणत्याही सरकारी ओळखपत्राची किंवा बिलाची बनावट प्रत तयार करण्यासाठी या साधनांचा वापर करू नये. तयार केलेल्या सर्व फाईल्सची मालकी व सुरक्षित जतन करण्याची जबाबदारी युझरची राहील. ही सेवा भारतीय कायद्याच्या व कोल्हापूर, महाराष्ट्र कार्यक्षेत्राच्या अधीन असेल.',
           ],
         },
       ],
@@ -280,22 +298,23 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
       updatedAt: 'प्रभावी तिथि: २८ नवंबर २०२६',
       sections: [
         {
-          heading: '१. नियमों की स्वीकृति',
+          heading: '१. नियमों की स्वीकृति व संचालक विवरण',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) का उपयोग करके आप इन नियम व शर्तों से सहमत होते हैं और सभी टूल्स का उपयोग केवल वैध व्यक्तिगत, शैक्षणिक या व्यावसायिक कार्यों के लिए करने की पुष्टि करते हैं।',
+            'SadhanBox (https://sadhanbox.in) का संचालन: Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox का उपयोग करके आप इन नियम व शर्तों से सहमत होते हैं और सभी टूल्स का उपयोग केवल वैध व्यक्तिगत, शैक्षणिक या व्यावसायिक कार्यों के लिए करने की पुष्टि करते हैं।',
           ],
         },
         {
-          heading: '२. मुफ्त टूल्स और ₹49 (३०-दिन Pro पास) / ₹299 (१-वर्ष Pro पास) प्लान',
+          heading: '२. मुफ्त प्लान (₹0) और ₹49 (३०-दिन Pro पास) / ₹299 (१-वर्ष Pro पास)',
           paragraphs: [
-            'SadhanBox के १८ मुख्य टूल्स और बेसिक बायोडाटा/रिज्यूमे टेम्प्लेट्स दैनिक व्यक्तिगत उपयोग के लिए मुफ्त हैं।',
-            'अतिरिक्त सुविधाओं के लिए आप स्वचालित Razorpay Checkout से ₹49 (३० दिन Pro पास) या ₹299 (१ वर्ष Pro पास) ले सकते हैं। भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
+            'SadhanBox के मुफ्त प्लान (₹0) के तहत १८ मुख्य टूल्स और बेसिक बायोडाटा/रिज्यूमे टेम्प्लेट्स दैनिक व्यक्तिगत उपयोग के लिए मुफ्त हैं।',
+            'अतिरिक्त सुविधाओं के लिए आप स्वचालित Razorpay Live Checkout से ३० दिन Pro पास (₹49 — ३० दिनों की वैधता) या १ वर्ष Pro पास (₹299 — ३६५ दिनों की वैधता) ले सकते हैं। कोई ऑटो-रिन्यूअल नहीं है और भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
           ],
         },
         {
           heading: '३. उपयोगकर्ता की जिम्मेदारी व कानून',
           paragraphs: [
-            'किसी भी फर्जी सरकारी पहचान पत्र या जाली दस्तावेज बनाने के लिए टूल्स का उपयोग वर्जित है। चूंकि सभी फाइलें आपके ब्राउज़र में बनती हैं, उन्हें सेव रखने की जिम्मेदारी आपकी होगी। यह सेवा भारत के कानूनों के अधीन है।',
+            'किसी भी फर्जी सरकारी पहचान पत्र या जाली दस्तावेज बनाने के लिए टूल्स का उपयोग वर्जित है। चूंकि सभी फाइलें आपके ब्राउज़र में बनती हैं, उन्हें सेव रखने की जिम्मेदारी आपकी होगी। यह सेवा भारत के कानूनों और कोल्हापुर, महाराष्ट्र के न्यायक्षेत्र के अधीन है।',
           ],
         },
       ],
@@ -402,9 +421,10 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
       updatedAt: 'Response Time: Within 24 hours · Support Hours: Mon–Sat, 10:00 AM – 6:00 PM IST',
       sections: [
         {
-          heading: 'Business & Support Information',
+          heading: 'Business & Operator Information',
           paragraphs: [
-            'Have questions about SadhanBox tools, ₹49 / ₹299 Pro Pass activation, payment verification, refunds, or feature requests? Reach out to our official support team directly.',
+            'SadhanBox is operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'Have questions about our free tools, ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) activation, payment verification, refunds, or feature requests? Reach out to our official support team directly.',
           ],
         },
         {
@@ -420,9 +440,10 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
       updatedAt: 'प्रतिसाद वेळ: २४ तासांच्या आत · सोमवार ते शनिवार, सकाळी १० ते सायंकाळी ६',
       sections: [
         {
-          heading: 'व्यवसाय व सपोर्ट माहिती',
+          heading: 'व्यवसाय व संचालक माहिती',
           paragraphs: [
-            'SadhanBox टूल्स, ₹49 / ₹299 Pro पास सक्रियता, पेमेंट तपासणी, परतावा (Refund) किंवा नवीन सुविधांबाबत काही प्रश्न असल्यास आमच्याशी थेट संपर्क साधा.',
+            'Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox मोफत टूल्स, ₹49 (३०-दिवस Pro पास) / ₹299 (१-वर्ष Pro पास) सक्रियता, पेमेंट तपासणी, परतावा (Refund) किंवा नवीन सुविधांबाबत काही प्रश्न असल्यास आमच्याशी थेट संपर्क साधा.',
           ],
         },
         {
@@ -438,9 +459,10 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
       updatedAt: 'प्रतिक्रिया समय: २४ घंटे के भीतर · सोमवार से शनिवार, सुबह १० से शाम ६ बजे',
       sections: [
         {
-          heading: 'व्यवसाय व सहायता विवरण',
+          heading: 'व्यवसाय व संचालक विवरण',
           paragraphs: [
-            'यदि आपको SadhanBox टूल्स, ₹49 / ₹299 Pro पास एक्टिवेशन, पेमेंट सत्यापन, रिफंड या किसी सुझाव के बारे में पूछना है, तो सीधे हमारी सहायता टीम से संपर्क करें।',
+            'Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'यदि आपको SadhanBox मुफ्त टूल्स, ₹49 (३०-दिन Pro पास) / ₹299 (१-वर्ष Pro पास) एक्टिवेशन, पेमेंट सत्यापन, रिफंड या किसी सुझाव के बारे में पूछना है, तो सीधे हमारी सहायता टीम से संपर्क करें।',
           ],
         },
         {
@@ -497,6 +519,30 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
                 </div>
                 <div className="text-sm font-bold text-slate-900 break-words">
                   {contactLabels.businessValue}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 min-w-0">
+              <User className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {contactLabels.operatedByLabel}
+                </div>
+                <div className="text-sm font-bold text-slate-900 break-words">
+                  {contactLabels.operatedByValue}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 min-w-0">
+              <MapPin className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {contactLabels.locationLabel}
+                </div>
+                <div className="text-sm font-bold text-slate-900 break-words">
+                  {contactLabels.locationValue}
                 </div>
               </div>
             </div>
