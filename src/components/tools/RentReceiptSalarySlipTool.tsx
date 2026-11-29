@@ -10,7 +10,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
@@ -782,6 +782,11 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
         document_type: activeTab === 'rent' ? 'rent_receipt_pdf' : 'salary_slip_pdf',
         file_extension: 'pdf',
       });
+      trackToolDownload(
+        activeTab === 'rent' ? 'rent_receipt_generator' : 'salary_slip_generator',
+        'pdf',
+        isPro
+      );
       onToolDownload();
       setHasDownloaded(true);
     } catch {

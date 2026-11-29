@@ -17,7 +17,7 @@ import {
   transliterateFullText,
   transliterateWordRuleBased,
 } from '../../utils/devanagariTransliteration';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -220,6 +220,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
       typing_mode: typingMode,
       word_count: stats.words,
     });
+    trackToolDownload('word_counter_typing_pad', 'txt', isPro);
     onToolDownload();
   };
 

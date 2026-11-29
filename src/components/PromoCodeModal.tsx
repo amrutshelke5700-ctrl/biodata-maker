@@ -100,7 +100,7 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
     e.preventDefault();
     if (isExporting) return;
 
-    const result = applyCouponCode(promoCode);
+    const result = applyCouponCode(promoCode, 'all_tools_pro_pass');
     if (!result.ok) {
       setDownloadSuccess(false);
       setErrorMsg(s.promoInvalidError);

@@ -11,10 +11,29 @@ declare global {
 
 export const GA4_MEASUREMENT_ID = 'G-W0V2N4L3X9';
 
+export function trackEvent(
+  eventName: string,
+  params: Record<string, unknown> = {}
+): void {
+  if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+    (window as any).gtag('event', eventName, params);
+  }
+}
+
+export function trackToolDownload(
+  toolName: string,
+  fileType: string,
+  isProDownload: boolean
+): void {
+  trackEvent(isProDownload ? 'pro_download' : 'free_download', {
+    tool_name: toolName,
+    file_type: fileType,
+  });
+}
+
 export function trackGa4PageView(pagePath: string, pageTitle: string): void {
-  if (typeof window === 'undefined') return;
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'page_view', {
+  if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+    (window as any).gtag('event', 'page_view', {
       page_path: pagePath,
       page_title: pageTitle,
       page_location: window.location.href,
@@ -34,9 +53,7 @@ export function pushDataLayerEvent(
     ...params,
   });
 
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', eventName, params);
-  }
+  trackEvent(eventName, params);
 }
 
 export type DocumentType = 'biodata' | 'resume';

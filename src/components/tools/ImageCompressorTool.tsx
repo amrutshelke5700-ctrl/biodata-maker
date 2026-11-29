@@ -15,7 +15,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -348,6 +348,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
       output_bytes: item.resultBlob.size,
       file_extension: ext,
     });
+    trackToolDownload('image_compressor', ext, isPro);
     onToolDownload();
   };
 

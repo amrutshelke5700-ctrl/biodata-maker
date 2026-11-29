@@ -18,7 +18,7 @@ import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
@@ -399,6 +399,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
       document_type: 'pdf_to_jpg_page',
       file_extension: 'jpg',
     });
+    trackToolDownload('pdf_to_jpg', 'jpg', isPro);
     onToolDownload();
   };
 
@@ -415,6 +416,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
       document_type: 'pdf_to_jpg_all',
       file_extension: 'jpg',
     });
+    trackToolDownload('pdf_to_jpg', 'jpg', isPro);
     onToolDownload();
   };
 
@@ -522,6 +524,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
         document_type: 'document_scan_jpg',
         file_extension: 'jpg',
       });
+      trackToolDownload('document_scan_cleaner', 'jpg', isPro);
       onToolDownload();
     } catch {
       setErrorMsg(c.scanProcessError);
@@ -564,6 +567,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
         document_type: 'document_scan_pdf',
         file_extension: 'pdf',
       });
+      trackToolDownload('document_scan_cleaner', 'pdf', isPro);
       onToolDownload();
     } catch {
       setErrorMsg(c.scanProcessError);

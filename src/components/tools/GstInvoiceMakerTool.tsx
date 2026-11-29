@@ -13,7 +13,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
@@ -405,6 +405,11 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
         document_type: state.docType === 'invoice' ? 'gst_invoice' : 'quotation',
         file_extension: 'pdf',
       });
+      trackToolDownload(
+        state.docType === 'invoice' ? 'gst_invoice_maker' : 'quotation_maker',
+        'pdf',
+        isPro
+      );
       onToolDownload();
     } catch {
       setErrorMsg(c.exportError);

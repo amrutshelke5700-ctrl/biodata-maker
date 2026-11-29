@@ -9,6 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { useProStatus } from '../context/ProContext';
+import { trackEvent } from '../utils/gtm';
 import { ProState } from '../utils/proState';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 
@@ -302,7 +303,15 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
         },
         handler: (response: { razorpay_payment_id?: string }) => {
           const paymentId = response?.razorpay_payment_id || `rzp_${plan}_${Date.now()}`;
+          const selectedPlan = plan === '299' ? 'pro_pass_1_year' : 'pro_pass_30_days';
+          const planAmount = plan === '299' ? 299 : 49;
           const nextState = unlockProPass(plan, paymentId);
+          trackEvent('premium_purchase', {
+            plan_selected: selectedPlan,
+            amount: planAmount,
+            currency: 'INR',
+            payment_id: response?.razorpay_payment_id || paymentId,
+          });
           onProStateChange?.(nextState);
           setErrorMsg('');
           setFeedbackMsg(s.proSuccessUnlocked);

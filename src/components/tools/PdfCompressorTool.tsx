@@ -13,7 +13,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
@@ -342,6 +342,7 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
       document_type: 'pdf_compress',
       file_extension: 'pdf',
     });
+    trackToolDownload('pdf_compressor', 'pdf', isPro);
     onToolDownload();
   };
 

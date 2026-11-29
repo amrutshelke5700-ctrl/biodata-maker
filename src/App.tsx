@@ -82,6 +82,7 @@ import {
   pushDataLayerEvent,
   trackFileDownloadEvent,
   trackGa4PageView,
+  trackToolDownload,
 } from './utils/gtm';
 import {
   fetchDownloadCount,
@@ -741,6 +742,7 @@ export default function App() {
         templateId,
         language,
       });
+      trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'pdf', false);
       handleToolDownload();
       setHasBiodataDownloaded(true);
     } catch {
@@ -777,6 +779,7 @@ export default function App() {
         templateId,
         language,
       });
+      trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'pdf', true);
       handleToolDownload();
       setHasBiodataDownloaded(true);
     } catch {

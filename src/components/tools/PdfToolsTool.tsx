@@ -20,7 +20,7 @@ import { PdfImageCropModal } from './PdfImageCropModal';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -252,6 +252,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
         document_type: 'pdf_merge',
         file_extension: 'pdf',
       });
+      trackToolDownload('pdf_merge', 'pdf', isPro);
       onToolDownload();
     } catch {
       setErrorMsg(s.pdfMergeFailed);
@@ -303,6 +304,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
         document_type: 'pdf_split',
         file_extension: 'pdf',
       });
+      trackToolDownload('pdf_split', 'pdf', isPro);
       onToolDownload();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : s.pdfSplitFailed);
@@ -445,6 +447,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
         document_type: 'images_to_pdf',
         file_extension: 'pdf',
       });
+      trackToolDownload('images_to_pdf', 'pdf', isPro);
       onToolDownload();
     } catch {
       setErrorMsg(s.pdfImgFailed);

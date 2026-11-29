@@ -16,7 +16,7 @@ import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
@@ -458,6 +458,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
         document_type: 'id_card_a4_pdf',
         file_extension: 'pdf',
       });
+      trackToolDownload('id_card_print', 'pdf', isPro);
       onToolDownload();
     } catch {
       setErrorMsg(c.exportError);
@@ -493,6 +494,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
           document_type: 'id_card_a4_jpg',
           file_extension: 'jpg',
         });
+        trackToolDownload('id_card_print', 'jpg', isPro);
         onToolDownload();
       },
       'image/jpeg',

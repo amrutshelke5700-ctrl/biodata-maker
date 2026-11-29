@@ -12,7 +12,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -281,6 +281,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
       target_format: ext,
       output_bytes: item.resultBlob.size,
     });
+    trackToolDownload('image_converter', ext, isPro);
     onToolDownload();
   };
 

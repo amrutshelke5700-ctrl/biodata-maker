@@ -15,7 +15,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
@@ -712,6 +712,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
         document_type: `invitation_${category}_${templateLayout}`,
         file_extension: format,
       });
+      trackToolDownload('invitation_card_maker', format, isPro);
       onToolDownload();
     } catch {
       setErrorMsg(c.exportError);

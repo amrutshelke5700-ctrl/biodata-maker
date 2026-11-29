@@ -14,7 +14,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -238,6 +238,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
       background_color: selectedBg,
       file_extension: 'png',
     });
+    trackToolDownload('background_remover', 'png', isPro);
     onToolDownload();
   };
 

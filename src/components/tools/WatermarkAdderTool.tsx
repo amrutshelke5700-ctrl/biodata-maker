@@ -20,7 +20,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 
@@ -918,11 +918,20 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
           consumeSingleCredit();
           onConsumeSingleCredit?.();
         }
+        const exportedFileType =
+          mediaKind === 'image'
+            ? imageExportFormat === 'image/jpeg'
+              ? 'jpg'
+              : 'png'
+            : mediaKind === 'pdf'
+              ? 'pdf'
+              : 'mp4';
         pushDataLayerEvent('file_download', {
           document_type: `watermarked_${mediaKind}`,
           watermark_kind: config.kind,
           watermark_placement: config.placement,
         });
+        trackToolDownload('watermark_adder', exportedFileType, true);
         onToolDownload();
       }
     } catch {

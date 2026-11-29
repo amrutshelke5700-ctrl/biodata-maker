@@ -19,6 +19,7 @@ import {
   loadProStatus,
   saveProStatus,
 } from '../utils/proState';
+import { trackEvent } from '../utils/gtm';
 
 export interface ProContextValue {
   status: SadhanBoxProStatus;
@@ -27,7 +28,10 @@ export interface ProContextValue {
   expiresAt: number | null;
   singleCredits: number;
   unlockProPass: (plan: '49' | '299', paymentRef?: string) => SadhanBoxProStatus;
-  applyCouponCode: (rawCode: string) => { ok: true; status: SadhanBoxProStatus } | { ok: false };
+  applyCouponCode: (
+    rawCode: string,
+    selectedPlan?: string
+  ) => { ok: true; status: SadhanBoxProStatus } | { ok: false };
   grantSingleCredit: (paymentRef?: string) => SadhanBoxProStatus;
   consumeSingleCredit: () => SadhanBoxProStatus;
   setProStatus: (next: SadhanBoxProStatus) => void;
@@ -118,7 +122,10 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 
   const applyCouponCode = useCallback(
-    (rawCode: string): { ok: true; status: SadhanBoxProStatus } | { ok: false } => {
+    (
+      rawCode: string,
+      selectedPlan = 'all_tools_pro_pass'
+    ): { ok: true; status: SadhanBoxProStatus } | { ok: false } => {
       const normalized = rawCode.trim().toUpperCase();
       if (!isValidCouponCode(normalized)) {
         return { ok: false };
@@ -128,6 +135,10 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         couponCode: normalized,
       });
       broadcastUpdate(next);
+      trackEvent('promo_code_used', {
+        promo_code: normalized,
+        plan_selected: selectedPlan,
+      });
       return { ok: true, status: next };
     },
     [broadcastUpdate]

@@ -15,7 +15,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
-import { pushDataLayerEvent } from '../../utils/gtm';
+import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -488,6 +488,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
       sheet_count: sheetCount,
       file_extension: 'jpg',
     });
+    trackToolDownload('passport_photo_maker', 'jpg', isPro);
     onToolDownload();
     setHasDownloaded(true);
   };
@@ -517,6 +518,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
         sheet_count: sheetCount,
         file_extension: 'pdf',
       });
+      trackToolDownload('passport_photo_maker', 'pdf', isPro);
       onToolDownload();
       setHasDownloaded(true);
     } catch {
@@ -559,6 +561,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
       document_type: 'passport_single_jpg',
       file_extension: 'jpg',
     });
+    trackToolDownload('passport_photo_maker', 'jpg', isPro);
     onToolDownload();
     setHasDownloaded(true);
   };
