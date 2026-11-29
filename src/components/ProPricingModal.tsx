@@ -23,9 +23,7 @@ interface ProPricingModalProps {
   onProStateChange?: (next: ProState) => void;
 }
 
-const RAZORPAY_LIVE_KEY_ID =
-  (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_RAZORPAY_KEY_ID ||
-  'rzp_live_U5s3746D4uzybv';
+const RAZORPAY_LIVE_KEY_ID = 'rzp_live_U5s3746D4uzybv';
 
 const MODAL_RAZORPAY_COPY: Record<
   UiLang,
@@ -134,32 +132,79 @@ const MODAL_RAZORPAY_COPY: Record<
   },
 };
 
+interface RazorpayInstance {
+  open: () => void;
+  on?: (event: string, cb: (resp: { error?: { description?: string } }) => void) => void;
+}
+
 declare global {
   interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => {
-      open: () => void;
-    };
+    Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance;
   }
 }
+
+const RAZORPAY_SCRIPT_URL = 'https://checkout.razorpay.com/v1/checkout.js';
 
 async function loadRazorpayScript(): Promise<boolean> {
   if (typeof window === 'undefined') return false;
   if (window.Razorpay) return true;
+
   return await new Promise<boolean>((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      resolve(ok);
+    };
+
     const existing = document.querySelector<HTMLScriptElement>(
-      'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
+      `script[src="${RAZORPAY_SCRIPT_URL}"]`
     );
+
     if (existing) {
-      existing.addEventListener('load', () => resolve(true), { once: true });
-      existing.addEventListener('error', () => resolve(false), { once: true });
-      return;
+      if (existing.dataset.rzpStatus === 'error') {
+        existing.remove();
+      } else {
+        const onLoad = () => {
+          existing.dataset.rzpStatus = 'loaded';
+          finish(Boolean(window.Razorpay));
+        };
+        const onError = () => {
+          existing.dataset.rzpStatus = 'error';
+          finish(false);
+        };
+        existing.addEventListener('load', onLoad, { once: true });
+        existing.addEventListener('error', onError, { once: true });
+
+        // Poll briefly in case the async script finished loading before listeners attached
+        const pollId = window.setInterval(() => {
+          if (window.Razorpay) {
+            window.clearInterval(pollId);
+            finish(true);
+          }
+        }, 120);
+        window.setTimeout(() => {
+          window.clearInterval(pollId);
+          finish(Boolean(window.Razorpay));
+        }, 8000);
+        return;
+      }
     }
+
     const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.src = RAZORPAY_SCRIPT_URL;
     script.async = true;
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
+    script.dataset.rzpStatus = 'loading';
+    script.onload = () => {
+      script.dataset.rzpStatus = 'loaded';
+      finish(Boolean(window.Razorpay));
+    };
+    script.onerror = () => {
+      script.dataset.rzpStatus = 'error';
+      finish(false);
+    };
+    window.setTimeout(() => finish(Boolean(window.Razorpay)), 10000);
+    document.head.appendChild(script);
   });
 }
 
@@ -245,28 +290,40 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
         ? 'SadhanBox All-Tools Pro Pass (1 Year)'
         : 'SadhanBox All-Tools Pro Pass (30 Days)';
 
-    const rzp = new window.Razorpay({
-      key: RAZORPAY_LIVE_KEY_ID,
-      amount: amountPaise,
-      currency: 'INR',
-      name: 'SadhanBox',
-      description,
-      notes: {
-        plan: plan === '299' ? 'pro_pass_1_year' : 'pro_pass_30_days',
-      },
-      handler: (response: { razorpay_payment_id?: string }) => {
-        const paymentId = response?.razorpay_payment_id || `rzp_${plan}_${Date.now()}`;
-        const nextState = unlockProPass(plan, paymentId);
-        onProStateChange?.(nextState);
-        setErrorMsg('');
-        setFeedbackMsg(s.proSuccessUnlocked);
-        scheduleAutoClose();
-      },
-      theme: {
-        color: '#1E40AF',
-      },
-    });
-    rzp.open();
+    try {
+      const rzp = new window.Razorpay({
+        key: RAZORPAY_LIVE_KEY_ID,
+        amount: amountPaise,
+        currency: 'INR',
+        name: 'SadhanBox',
+        description,
+        notes: {
+          plan: plan === '299' ? 'pro_pass_1_year' : 'pro_pass_30_days',
+        },
+        handler: (response: { razorpay_payment_id?: string }) => {
+          const paymentId = response?.razorpay_payment_id || `rzp_${plan}_${Date.now()}`;
+          const nextState = unlockProPass(plan, paymentId);
+          onProStateChange?.(nextState);
+          setErrorMsg('');
+          setFeedbackMsg(s.proSuccessUnlocked);
+          scheduleAutoClose();
+        },
+        modal: {
+          ondismiss: () => {
+            setLoadingPlan(null);
+          },
+        },
+        theme: {
+          color: '#1E40AF',
+        },
+      });
+      rzp.on?.('payment.failed', (resp) => {
+        setErrorMsg(resp?.error?.description || copy.loadError);
+      });
+      rzp.open();
+    } catch {
+      setErrorMsg(copy.loadError);
+    }
   };
 
   return (
