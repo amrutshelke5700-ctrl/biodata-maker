@@ -1,17 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
   Briefcase,
   Cake,
   Calculator,
-  Check,
   CheckCircle2,
   ChevronDown,
-  Copy,
   Crown,
   Eraser,
-  ExternalLink,
   FileCheck2,
   FileDown,
   Files,
@@ -30,7 +27,6 @@ import {
   Type,
   UserSquare2,
 } from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
 import { useProStatus } from '../context/ProContext';
 import { AdSlot } from './AdSlot';
 import { WhatsAppShareBar, WhatsAppShareButton } from './tools/WhatsAppShareBar';
@@ -45,8 +41,6 @@ interface HomePageProps {
   onNavigate: (route: AppRoute) => void;
   onOpenProModal: () => void;
 }
-
-const DONATION_UPI_ID = 'amrutshelke5700@okhdfcbank';
 
 const TOOL_ICONS: Record<string, React.ReactNode> = {
   'biodata-maker': <Heart className="w-5 h-5 text-rose-600" />,
@@ -81,7 +75,7 @@ const HOME_FAQS_BY_LANG: Record<UiLang, { title: string; overviewTitle: string; 
       },
       {
         q: 'Are Background Remover, PDF Tools, and Image Compressor free?',
-        a: 'Yes! Everyday use of all 18 core tools is completely free. Optional Single Downloads (₹19) or All-Tools Pro Pass (₹49/month or ₹199/year) unlock the Pro Watermark Adder, watermark-free Royal templates, HD background removal, batch processing, and an ad-free interface.',
+        a: 'Yes! Everyday use of all 18 core tools is completely free. Optional All-Tools Pro Pass (₹49 for 30 days or ₹299 for 1 year) unlocks the Pro Watermark Adder, watermark-free Royal templates, HD background removal, batch processing, and an ad-free interface.',
       },
       {
         q: 'How can I compress a photo to 20KB or 50KB for MPSC or UPSC forms?',
@@ -103,7 +97,7 @@ const HOME_FAQS_BY_LANG: Record<UiLang, { title: string; overviewTitle: string; 
       },
       {
         q: 'बॅकग्राउंड रिमूव्हर, PDF टूल्स व इमेज कॉम्प्रेसर मोफत आहेत का?',
-        a: 'होय! मुख्य १८ साधनांचा दैनंदिन वापर पूर्णपणे मोफत आहे. तसेच ₹19 सिंगल डाउनलोड किंवा ₹49 All-Tools Pro Pass मध्ये Pro वॉटरमार्क ॲडर, जाहिरातमुक्त अनुभव, रॉयल टेम्प्लेट्स आणि बॅच प्रोसेसिंग मिळते.',
+        a: 'होय! मुख्य १८ साधनांचा दैनंदिन वापर पूर्णपणे मोफत आहे. तसेच ₹49 (३० दिवस) किंवा ₹299 (१ वर्ष) All-Tools Pro Pass मध्ये Pro वॉटरमार्क ॲडर, जाहिरातमुक्त अनुभव, रॉयल टेम्प्लेट्स आणि बॅच प्रोसेसिंग मिळते.',
       },
       {
         q: 'MPSC / UPSC फॉर्मसाठी फोटो 20KB किंवा 50KB मध्ये कसा कॉम्प्रेस करायचा?',
@@ -125,7 +119,7 @@ const HOME_FAQS_BY_LANG: Record<UiLang, { title: string; overviewTitle: string; 
       },
       {
         q: 'क्या बैकग्राउंड रिमूवर, PDF टूल्स और इमेज कंप्रेसर मुफ्त हैं?',
-        a: 'हां! मुख्य १८ टूल्स का दैनिक उपयोग पूरी तरह मुफ्त है। ₹19 सिंगल डाउनलोड या ₹49 All-Tools Pro Pass से Pro वॉटरमार्क ऐडर, विज्ञापन-मुक्त अनुभव, रॉयल टेम्प्लेट्स और बैच प्रोसेसिंग अनलॉक होती है।',
+        a: 'हां! मुख्य १८ टूल्स का दैनिक उपयोग पूरी तरह मुफ्त है। ₹49 (३० दिन) या ₹299 (१ वर्ष) All-Tools Pro Pass से Pro वॉटरमार्क ऐडर, विज्ञापन-मुक्त अनुभव, रॉयल टेम्प्लेट्स और बैच प्रोसेसिंग अनलॉक होती है।',
       },
       {
         q: 'MPSC / UPSC फॉर्म के लिए फोटो 20KB या 50KB में कैसे कंप्रेस करें?',
@@ -148,31 +142,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
   const faqPack = HOME_FAQS_BY_LANG[uiLang] || HOME_FAQS_BY_LANG.en;
-  const [donationAmount, setDonationAmount] = useState<string>('51');
-  const [copiedUpi, setCopiedUpi] = useState(false);
-
-  const upiUri = (() => {
-    const params = new URLSearchParams();
-    params.set('pa', DONATION_UPI_ID);
-    params.set('pn', 'SadhanBox');
-    const numericAmt = Number(donationAmount);
-    if (donationAmount && Number.isFinite(numericAmt) && numericAmt > 0) {
-      params.set('am', numericAmt.toFixed(0));
-    }
-    params.set('cu', 'INR');
-    params.set('tn', 'SadhanBox Support');
-    return `upi://pay?${params.toString()}`;
-  })();
-
-  const handleCopyUpi = async () => {
-    try {
-      await navigator.clipboard.writeText(DONATION_UPI_ID);
-      setCopiedUpi(true);
-      window.setTimeout(() => setCopiedUpi(false), 1800);
-    } catch {
-      // Ignore clipboard failures
-    }
-  };
 
   return (
     <div lang={uiLang} dir="ltr" className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-8 sm:space-y-10 box-border">
@@ -350,83 +319,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         uiLang={uiLang}
         onOpenProModal={onOpenProModal}
       />
-
-      {/* Support / Donation QR Code Section */}
-      <section className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 min-w-0 space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 break-words">{s.supportHeading}</h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl break-words">
-              {s.supportDesc}
-            </p>
-
-            <div className="pt-1 space-y-2">
-              <div className="text-xs font-bold text-slate-700">{s.supportAmountLabel}</div>
-              <div className="flex flex-wrap items-center gap-2">
-                {['29', '51', '101', ''].map((amt) => {
-                  const active = donationAmount === amt;
-                  return (
-                    <button
-                      key={amt || 'custom'}
-                      type="button"
-                      onClick={() => setDonationAmount(amt)}
-                      className={`px-3.5 py-1.5 text-xs font-bold rounded-lg border tabular-nums transition-colors cursor-pointer ${
-                        active
-                          ? 'bg-[#1E40AF] text-white border-[#1E40AF]'
-                          : 'bg-slate-50 text-[#0F172A] border-[#E2E8F0] hover:border-[#2563EB]'
-                      }`}
-                    >
-                      {amt ? `₹${amt}` : s.supportCustomAmt}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
-              <div className="inline-flex flex-wrap items-center gap-2 bg-slate-50 border border-[#E2E8F0] rounded-xl px-3 py-2 text-xs max-w-full box-border">
-                <span className="text-slate-500 shrink-0">UPI ID:</span>
-                <code className="font-bold text-[#0F172A] select-all break-all">{DONATION_UPI_ID}</code>
-                <button
-                  type="button"
-                  onClick={handleCopyUpi}
-                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold bg-white border border-[#E2E8F0] rounded-md hover:bg-slate-100 cursor-pointer shrink-0"
-                >
-                  {copiedUpi ? (
-                    <>
-                      <Check className="w-3 h-3 text-[#16A34A]" />
-                      <span>{s.supportCopiedBtn}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>{s.supportCopyBtn}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <a
-                href={upiUri}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors"
-              >
-                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                <span>{s.supportUpiAppBtn}</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 min-w-0 w-full max-w-full box-border flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-center">
-            <div className="bg-white p-3.5 rounded-xl border border-slate-200 max-w-full">
-              <QRCodeSVG value={upiUri} size={156} level="M" includeMargin={false} />
-            </div>
-            <p className="text-xs font-bold text-slate-800 mt-3 break-words">{s.supportScanLabel}</p>
-            <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums break-words">
-              {donationAmount ? `${s.supportSuggestedAmtPrefix}${donationAmount}` : s.supportAnyAmt}
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Brief Tool Descriptions + FAQs for Google SEO */}
       <section className="w-full max-w-full space-y-6">

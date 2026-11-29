@@ -150,7 +150,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'How do I unlock premium executive templates without a watermark?',
-          a: 'Use either a ₹19 Single Download or the ₹49 All-Tools Pro Pass to unlock all templates without watermarks.',
+          a: 'Unlock all 19 tools and watermark-free templates with the ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) via Razorpay.',
         },
       ],
     },
@@ -183,7 +183,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'वॉटरमार्कशिवाय प्रीमियम रेझ्युमे कसा मिळवावा?',
-          a: 'फक्त ₹19 सिंगल डाउनलोड किंवा ₹49 All-Tools Pro Pass वापरून सर्व प्रीमियम टेम्प्लेट्स अनलॉक करा.',
+          a: 'Razorpay द्वारे फक्त ₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) घेऊन सर्व १९ टूल्स व प्रीमियम टेम्प्लेट्स अनलॉक करा.',
         },
       ],
     },
@@ -216,7 +216,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'बिना वॉटरमार्क प्रीमियम रिज्यूमे कैसे डाउनलोड करें?',
-          a: 'आप ₹19 सिंगल डाउनलोड या ₹49 All-Tools Pro Pass से सभी प्रीमियम टेम्प्लेट्स अनलॉक कर सकते हैं।',
+          a: 'आप Razorpay से ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) लेकर सभी १९ टूल्स और प्रीमियम टेम्प्लेट्स अनलॉक कर सकते हैं।',
         },
       ],
     },
@@ -1346,7 +1346,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqs: [
         {
           q: 'Is Watermark Adder a paid Pro tool?',
-          a: 'Yes, Watermark Adder is part of SadhanBox Pro Pass (₹49/month or ₹199/year). You can preview watermarks freely and unlock Pro anytime to export watermarked images, PDFs, and videos.',
+          a: 'Yes, Watermark Adder is part of SadhanBox Pro Pass (₹49 for 30 days or ₹299 for 1 year). You can preview watermarks freely and unlock Pro anytime to export watermarked images, PDFs, and videos.',
         },
         {
           q: 'Are my photos, PDFs, or videos uploaded to any server?',
@@ -1379,7 +1379,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqs: [
         {
           q: 'वॉटरमार्क ॲडर हे पेड (Pro) टूल आहे का?',
-          a: 'होय, हे टूल SadhanBox Pro Pass (₹49/महिना किंवा ₹199/वर्ष) अंतर्गत उपलब्ध आहे. तुम्ही प्रिव्ह्यू तपासू शकता आणि Pro अनलॉक करून डाउनलोड करू शकता.',
+          a: 'होय, हे टूल SadhanBox Pro Pass (३० दिवसांसाठी ₹49 किंवा १ वर्षासाठी ₹299) अंतर्गत उपलब्ध आहे. तुम्ही प्रिव्ह्यू तपासू शकता आणि Pro अनलॉक करून डाउनलोड करू शकता.',
         },
         {
           q: 'माझे फोटो, PDF किंवा व्हिडिओ सर्व्हरवर अपलोड होतात का?',
@@ -1412,7 +1412,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqs: [
         {
           q: 'क्या वॉटरमार्क ऐडर एक पेड (Pro) टूल है?',
-          a: 'जी हां, यह SadhanBox Pro Pass (₹49/माह या ₹199/वर्ष) का हिस्सा है। आप लाइव प्रीव्यू देख सकते हैं और Pro अनलॉक करके फाइल डाउनलोड कर सकते हैं।',
+          a: 'जी हां, यह SadhanBox Pro Pass (३० दिनों के लिए ₹49 या १ वर्ष के लिए ₹299) का हिस्सा है। आप लाइव प्रीव्यू देख सकते हैं और Pro अनलॉक करके फाइल डाउनलोड कर सकते हैं।',
         },
         {
           q: 'क्या मेरी फोटो, PDF या वीडियो किसी सर्वर पर अपलोड होते हैं?',

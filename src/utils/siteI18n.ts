@@ -230,11 +230,6 @@ export interface SiteStrings {
   proFreePrice: string;
   proFreeFeatures: string[];
   proFreeCurrentBtn: string;
-  proSingleName: string;
-  proSingleAudience: string;
-  proSinglePrice: string;
-  proSingleFeatures: string[];
-  proSingleSelectBtn: string;
   proPassName: string;
   proPassAudience: string;
   proPassBadge: string;
@@ -244,14 +239,7 @@ export interface SiteStrings {
   proPassSelectBtn: string;
   proCheckoutHeading: string;
   proPayRazorpayBtn: string;
-  proPayUpiTab: string;
   proPayCodeTab: string;
-  proRazorpayMissingNote: string;
-  proUpiScanHint: string;
-  proUpiOpenAppBtn: string;
-  proUtrLabel: string;
-  proUtrPlaceholder: string;
-  proUtrVerifyBtn: string;
   proCodeLabel: string;
   proCodePlaceholder: string;
   proCodeVerifyBtn: string;
@@ -684,21 +672,11 @@ const EN_STRINGS: SiteStrings = {
     'Standard PNG, PDF & KB compression downloads',
   ],
   proFreeCurrentBtn: 'Active Free Plan',
-  proSingleName: 'Single Pro Download',
-  proSingleAudience: 'For one urgent premium document',
-  proSinglePrice: '₹19',
-  proSingleFeatures: [
-    'One-time download of any Royal/Golden Pro template',
-    'Watermark-free A4 PDF or HD photo download',
-    'Instant browser unlock via Razorpay, UPI, or Code',
-    'No recurring subscription required',
-  ],
-  proSingleSelectBtn: 'Get Single Download (₹19)',
   proPassName: 'All-Tools Pro Pass',
   proPassAudience: 'For power users & families',
   proPassBadge: 'Best Value',
-  proPassMonthlyLabel: '₹49 / month',
-  proPassYearlyLabel: '₹199 / year',
+  proPassMonthlyLabel: '₹49 / 30 days',
+  proPassYearlyLabel: '₹299 / year',
   proPassFeatures: [
     '100% Ad-Free across all 19 SadhanBox tools',
     'All Royal & Golden Biodata + Resume templates unlocked',
@@ -706,17 +684,9 @@ const EN_STRINGS: SiteStrings = {
     'HD Background Removal & Multi-file Batch Processing',
   ],
   proPassSelectBtn: 'Unlock All-Tools Pro Pass',
-  proCheckoutHeading: 'Complete Payment / Instant Browser Unlock',
+  proCheckoutHeading: 'Complete Payment via Razorpay',
   proPayRazorpayBtn: 'Pay Online via Razorpay',
-  proPayUpiTab: 'Merchant UPI QR',
   proPayCodeTab: 'Unlock / Promo Code',
-  proRazorpayMissingNote:
-    'Razorpay Checkout is ready once VITE_RAZORPAY_KEY_ID is configured, or complete payment instantly using the Merchant UPI QR tab.',
-  proUpiScanHint: 'Scan with Google Pay, PhonePe, Paytm, or BHIM and enter the 12-digit UTR below:',
-  proUpiOpenAppBtn: 'Open UPI App',
-  proUtrLabel: '12-Digit UPI Transaction / UTR Number',
-  proUtrPlaceholder: 'Enter 12-digit UTR (e.g. 432198765432)',
-  proUtrVerifyBtn: 'Verify Payment & Unlock Now',
   proCodeLabel: 'Enter Unlock / Promo Code',
   proCodePlaceholder: 'Enter code (e.g. FREE100 or SADHANPRO49)',
   proCodeVerifyBtn: 'Verify & Unlock',
@@ -726,7 +696,7 @@ const EN_STRINGS: SiteStrings = {
   tplProBadge: 'PRO',
   tplFreeBadge: 'Free',
   tplProBannerTitle: 'Royal & Golden Design Selected',
-  tplProBannerDesc: 'Unlock watermark-free HD PDF with Single Download (₹19) or All-Tools Pro Pass (₹49).',
+  tplProBannerDesc: 'Unlock watermark-free HD PDF with the 30 Days Pro Pass (₹49) or 1 Year Pro Pass (₹299).',
   tplProBannerCta: 'Unlock Pro Templates',
   promoTitle: 'Enter Promo Code or Unlock Pro HD PDF',
   promoLabel: 'Promo / Unlock Code',
@@ -735,8 +705,8 @@ const EN_STRINGS: SiteStrings = {
   promoGeneratingBtn: 'Generating HD PDF...',
   promoInvalidError: 'Invalid promo code. Please enter a valid code.',
   promoSuccessMsg: 'HD PDF downloaded successfully!',
-  promoSocialNote: 'Comment "BIODATA" on our Instagram or Facebook post to receive a promo code, or upgrade via Single Download (₹19) / Pro Pass (₹49).',
-  promoPayAlternative: 'No code? Unlock via UPI / Razorpay (₹19 / ₹49)',
+  promoSocialNote: 'Comment "BIODATA" on our Instagram or Facebook post to receive a promo code, or upgrade via Razorpay Pro Pass (₹49 / ₹299).',
+  promoPayAlternative: 'No code? Unlock via Razorpay (₹49 / ₹299)',
   // Passport Photo Maker
   passUploadTitle: 'Upload or drag a portrait photo here',
   passUploadHint: 'Supports JPG, PNG, or WEBP · Front-facing portrait works best for MPSC/UPSC & Passport A4 sheets',
@@ -1147,21 +1117,11 @@ const MR_STRINGS: SiteStrings = {
     'मानक PNG, PDF व KB कॉम्प्रेशन डाउनलोड',
   ],
   proFreeCurrentBtn: 'सध्याचा मोफत प्लॅन',
-  proSingleName: 'सिंगल Pro डाउनलोड',
-  proSingleAudience: 'एका प्रीमियम डिझाईनसाठी',
-  proSinglePrice: '₹19',
-  proSingleFeatures: [
-    'कोणत्याही एका रॉयल/गोल्डन बायोडाटा किंवा रेझ्युमेचा डाउनलोड',
-    'वॉटरमार्कशिवाय A4 PDF किंवा HD फोटो डाउनलोड',
-    'Razorpay, UPI किंवा अनलॉक कोडद्वारे त्वरित अनलॉक',
-    'कोणत्याही मासिक शुल्काशिवाय एक-वेळ पेमेंट',
-  ],
-  proSingleSelectBtn: 'सिंगल डाउनलोड घ्या (₹19)',
   proPassName: 'All-Tools Pro Pass',
   proPassAudience: 'संपूर्ण कुटुंबासाठी व नियमित वापरासाठी',
   proPassBadge: 'सर्वोत्तम मूल्य',
-  proPassMonthlyLabel: '₹49 / महिना',
-  proPassYearlyLabel: '₹199 / वर्ष',
+  proPassMonthlyLabel: '₹49 / ३० दिवस',
+  proPassYearlyLabel: '₹299 / वर्ष',
   proPassFeatures: [
     'सर्व १९ टूल्समध्ये १००% जाहिरातमुक्त अनुभव',
     'सर्व रॉयल आणि गोल्डन बायोडाटा व रेझ्युमे टेम्प्लेट्स अनलॉक',
@@ -1169,17 +1129,9 @@ const MR_STRINGS: SiteStrings = {
     'HD बॅकग्राउंड रिमूव्हल आणि एकाच वेळी अनेक फाईल्स प्रोसेसिंग',
   ],
   proPassSelectBtn: 'All-Tools Pro Pass सक्रिय करा',
-  proCheckoutHeading: 'पेमेंट किंवा त्वरित अनलॉक करा',
+  proCheckoutHeading: 'Razorpay द्वारे सुरक्षित पेमेंट करा',
   proPayRazorpayBtn: 'Razorpay ने ऑनलाइन पेमेंट करा',
-  proPayUpiTab: 'UPI QR Code',
   proPayCodeTab: 'अनलॉक / प्रोमो कोड',
-  proRazorpayMissingNote:
-    'Razorpay साठी VITE_RAZORPAY_KEY_ID कॉन्फिगर करा किंवा शेजारच्या UPI QR Code द्वारे त्वरित पेमेंट करून अनलॉक करा.',
-  proUpiScanHint: 'GPay, PhonePe, Paytm किंवा BHIM ने स्कॅन करा आणि खाली १२-अंकी UTR क्रमांक टाका:',
-  proUpiOpenAppBtn: 'UPI अ‍ॅप उघडा',
-  proUtrLabel: '१२-अंकी UPI व्यवहार / UTR क्रमांक',
-  proUtrPlaceholder: '१२-अंकी UTR टाका (उदा. 432198765432)',
-  proUtrVerifyBtn: 'पेमेंट तपासा व लगेच अनलॉक करा',
   proCodeLabel: 'अनलॉक / प्रोमो कोड टाका',
   proCodePlaceholder: 'कोड टाका (उदा. FREE100 किंवा SADHANPRO49)',
   proCodeVerifyBtn: 'कोड तपासा व अनलॉक करा',
@@ -1189,7 +1141,7 @@ const MR_STRINGS: SiteStrings = {
   tplProBadge: 'PRO',
   tplFreeBadge: 'मोफत',
   tplProBannerTitle: 'रॉयल व गोल्डन डिझाईन निवडले आहे',
-  tplProBannerDesc: 'वॉटरमार्कशिवाय PDF डाउनलोडसाठी सिंगल डाउनलोड (₹19) किंवा Pro पास (₹49) निवडा.',
+  tplProBannerDesc: 'वॉटरमार्कशिवाय PDF डाउनलोडसाठी ३०-दिवस Pro पास (₹49) किंवा १-वर्ष Pro पास (₹299) निवडा.',
   tplProBannerCta: 'Pro टेम्प्लेट्स अनलॉक करा',
   promoTitle: 'प्रोमो कोड टाका किंवा Pro अनलॉक करा',
   promoLabel: 'प्रोमो / अनलॉक कोड',
@@ -1198,8 +1150,8 @@ const MR_STRINGS: SiteStrings = {
   promoGeneratingBtn: 'PDF तयार होत आहे...',
   promoInvalidError: 'अवैध प्रोमो कोड! कृपया योग्य कोड टाका.',
   promoSuccessMsg: 'वॉटरमार्कशिवाय PDF डाउनलोड झाली!',
-  promoSocialNote: 'प्रोमो कोडसाठी Instagram किंवा Facebook पोस्टवर BIODATA कमेंट करा किंवा ₹19 / ₹49 मध्ये त्वरित अनलॉक करा.',
-  promoPayAlternative: 'कोड नाही? UPI किंवा Razorpay ने अनलॉक करा (₹19 / ₹49)',
+  promoSocialNote: 'प्रोमो कोडसाठी Instagram किंवा Facebook पोस्टवर BIODATA कमेंट करा किंवा Razorpay द्वारे ₹49 / ₹299 मध्ये त्वरित अनलॉक करा.',
+  promoPayAlternative: 'कोड नाही? Razorpay ने अनलॉक करा (₹49 / ₹299)',
   // Passport Photo Maker
   passUploadTitle: 'तुमचा फोटो अपलोड करा किंवा येथे ड्रॅग करा',
   passUploadHint: 'JPG, PNG किंवा WEBP सपोर्ट · MPSC/UPSC व पासपोर्ट A4 शीटसाठी सरळ चेहऱ्याचा फोटो वापरा',
@@ -1610,21 +1562,11 @@ const HI_STRINGS: SiteStrings = {
     'सामान्य PNG, PDF और KB कंप्रेशन डाउनलोड',
   ],
   proFreeCurrentBtn: 'वर्तमान मुफ्त प्लान',
-  proSingleName: 'सिंगल Pro डाउनलोड',
-  proSingleAudience: 'किसी एक प्रीमियम डिज़ाइन के लिए',
-  proSinglePrice: '₹19',
-  proSingleFeatures: [
-    'किसी भी एक रॉयल/गोल्डन बायोडाटा या रिज्यूमे का डाउनलोड',
-    'बिना वॉटरमार्क A4 PDF या HD फोटो डाउनलोड',
-    'Razorpay, UPI या अनलॉक कोड से तुरंत अनलॉक',
-    'बिना किसी मासिक शुल्क के एक बार भुगतान',
-  ],
-  proSingleSelectBtn: 'सिंगल डाउनलोड लें (₹19)',
   proPassName: 'All-Tools Pro Pass',
   proPassAudience: 'नियमित उपयोगकर्ताओं और परिवारों के लिए',
   proPassBadge: 'सबसे किफायती',
-  proPassMonthlyLabel: '₹49 / महीना',
-  proPassYearlyLabel: '₹199 / वर्ष',
+  proPassMonthlyLabel: '₹49 / ३० दिन',
+  proPassYearlyLabel: '₹299 / वर्ष',
   proPassFeatures: [
     'सभी १९ टूल्स में १००% विज्ञापन-मुक्त अनुभव',
     'सभी रॉयल व गोल्डन बायोडाटा और रिज्यूमे टेम्प्लेट्स अनलॉक',
@@ -1632,17 +1574,9 @@ const HI_STRINGS: SiteStrings = {
     'HD बैकग्राउंड रिमूवल और एक साथ कई फाइलें प्रोसेस करने की सुविधा',
   ],
   proPassSelectBtn: 'All-Tools Pro Pass सक्रिय करें',
-  proCheckoutHeading: 'भुगतान करें या तुरंत अनलॉक करें',
+  proCheckoutHeading: 'Razorpay से सुरक्षित भुगतान करें',
   proPayRazorpayBtn: 'Razorpay से ऑनलाइन भुगतान करें',
-  proPayUpiTab: 'UPI QR Code',
   proPayCodeTab: 'अनलॉक / प्रोमो कोड',
-  proRazorpayMissingNote:
-    'Razorpay के लिए VITE_RAZORPAY_KEY_ID सेट करें या बगल के UPI QR Code टैब से तुरंत भुगतान कर अनलॉक करें।',
-  proUpiScanHint: 'GPay, PhonePe, Paytm या BHIM से स्कैन करें और नीचे १२-अंकों का UTR दर्ज करें:',
-  proUpiOpenAppBtn: 'UPI ऐप खोलें',
-  proUtrLabel: '१२-अंकों का UPI ट्रांजेक्शन / UTR नंबर',
-  proUtrPlaceholder: '१२-अंकों का UTR दर्ज करें (उदा. 432198765432)',
-  proUtrVerifyBtn: 'भुगतान सत्यापित करें व अनलॉक करें',
   proCodeLabel: 'अनलॉक / प्रोमो कोड दर्ज करें',
   proCodePlaceholder: 'कोड दर्ज करें (उदा. FREE100 या SADHANPRO49)',
   proCodeVerifyBtn: 'सत्यापित करें व अनलॉक करें',
@@ -1652,7 +1586,7 @@ const HI_STRINGS: SiteStrings = {
   tplProBadge: 'PRO',
   tplFreeBadge: 'मुफ्त',
   tplProBannerTitle: 'रॉयल व गोल्डन डिज़ाइन चुना गया है',
-  tplProBannerDesc: 'बिना वॉटरमार्क PDF डाउनलोड के लिए सिंगल डाउनलोड (₹19) या Pro पास (₹49) चुनें।',
+  tplProBannerDesc: 'बिना वॉटरमार्क PDF डाउनलोड के लिए ३०-दिन Pro पास (₹49) या १-वर्ष Pro पास (₹299) चुनें।',
   tplProBannerCta: 'Pro टेम्प्लेट्स अनलॉक करें',
   promoTitle: 'प्रोमो कोड दर्ज करें या Pro अनलॉक करें',
   promoLabel: 'प्रोमो / अनलॉक कोड',
@@ -1661,8 +1595,8 @@ const HI_STRINGS: SiteStrings = {
   promoGeneratingBtn: 'PDF तैयार हो रही है...',
   promoInvalidError: 'अमान्य प्रोमो कोड! कृपया सही कोड दर्ज करें।',
   promoSuccessMsg: 'बिना वॉटरमार्क PDF डाउनलोड हो गई!',
-  promoSocialNote: 'प्रोमो कोड के लिए Instagram या Facebook पोस्ट पर BIODATA कमेंट करें या ₹19 / ₹49 में तुरंत अनलॉक करें।',
-  promoPayAlternative: 'कोड नहीं है? UPI या Razorpay से अनलॉक करें (₹19 / ₹49)',
+  promoSocialNote: 'प्रोमो कोड के लिए Instagram या Facebook पोस्ट पर BIODATA कमेंट करें या Razorpay से ₹49 / ₹299 में तुरंत अनलॉक करें।',
+  promoPayAlternative: 'कोड नहीं है? Razorpay से अनलॉक करें (₹49 / ₹299)',
   // Passport Photo Maker
   passUploadTitle: 'अपना फोटो अपलोड करें या यहाँ ड्रैग करें',
   passUploadHint: 'JPG, PNG या WEBP सपोर्ट · MPSC/UPSC और पासपोर्ट A4 शीट के लिए सीधा चेहरा वाला फोटो चुनें',

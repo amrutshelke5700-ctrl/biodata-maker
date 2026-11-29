@@ -1649,11 +1649,11 @@ export default function App() {
         onVerifyAndDownload={(method) => handleDownloadHd(method ?? 'promo_code')}
         onSwitchToProUpgrade={() => {
           setIsPromoModalOpen(false);
-          openProModal(isTemplatePro(templateId) ? 'monthly' : 'single');
+          openProModal('monthly');
         }}
       />
 
-      {/* Pro Pricing & Checkout Modal (₹0 Free, ₹19 Single, ₹49/mo or ₹199/yr Pro Pass) */}
+      {/* Pro Pricing & Checkout Modal (₹0 Free, ₹49 30-Day Pro Pass, ₹299 1-Year Pro Pass via Razorpay) */}
       <ProPricingModal
         isOpen={isProModalOpen}
         uiLang={uiLang}

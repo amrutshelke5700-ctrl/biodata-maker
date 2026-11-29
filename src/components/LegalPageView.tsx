@@ -140,8 +140,8 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '4. Payment Gateway & Transaction Data Handling',
           paragraphs: [
-            'When you purchase an optional digital pass (such as the ₹49 30-Day Pro Pass, ₹299 Yearly Pro Pass, or ₹19 Single Pro Download), payments are processed securely through RBI-compliant Indian payment gateways (such as Razorpay, Cashfree, or verified UPI apps).',
-            'SadhanBox never collects, processes, or stores your credit/debit card numbers, CVV, net-banking credentials, or UPI PIN. We only receive standard payment confirmation metadata (such as Payment ID / Transaction Reference or UTR, amount, and payment status) needed to activate your pass and provide customer support.',
+            'When you purchase an optional digital Pro Pass (such as the ₹49 30-Day Pro Pass or ₹299 1-Year Pro Pass), payments are processed securely through automated Razorpay Live Checkout (RBI-compliant Indian payment gateway).',
+            'SadhanBox never collects, processes, or stores your credit/debit card numbers, CVV, net-banking credentials, or UPI PIN. We only receive standard payment confirmation metadata (such as Razorpay Payment ID, amount, and payment status) needed to activate your pass and provide customer support.',
           ],
         },
         {
@@ -178,8 +178,8 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '४. पेमेंट गेटवे व व्यवहार डेटा सुरक्षा',
           paragraphs: [
-            '₹49 (३०-दिवस Pro पास), ₹299 वार्षिक प्लॅन किंवा ₹19 सिंगल डाउनलोड खरेदी करताना सर्व पेमेंट व्यवहार Razorpay, Cashfree किंवा अधिकृत UPI पेमेंट गेटवेद्वारे सुरक्षितपणे पार पडतात.',
-            'SadhanBox तुमचा कार्ड क्रमांक, CVV, बँक पासवर्ड किंवा UPI PIN कधीही साठवत नाही. केवळ पास सक्रिय करण्यासाठी व मदतीसाठी पेमेंट यशस्वी झाल्याची संदर्भ माहिती (Payment ID / UTR) वापरली जाते. अधिक मदतीसाठी sadhanboxtool@gmail.com वर ईमेल करा.',
+            '₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) खरेदी करताना सर्व पेमेंट व्यवहार स्वयंचलित Razorpay Live Checkout पेमेंट गेटवेद्वारे सुरक्षितपणे पार पडतात.',
+            'SadhanBox तुमचा कार्ड क्रमांक, CVV, बँक पासवर्ड किंवा UPI PIN कधीही साठवत नाही. केवळ पास सक्रिय करण्यासाठी व मदतीसाठी Razorpay Payment ID आणि पेमेंट स्थिती वापरली जाते. अधिक मदतीसाठी sadhanboxtool@gmail.com वर ईमेल करा.',
           ],
         },
       ],
@@ -210,8 +210,8 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '४. पेमेंट गेटवे और लेन-देन डेटा सुरक्षा',
           paragraphs: [
-            'जब आप ₹49 (३०-दिन Pro पास), ₹299 वार्षिक प्लान या ₹19 सिंगल डाउनलोड खरीदते हैं, तो भुगतान सुरक्षित रूप से Razorpay, Cashfree या सत्यापित UPI गेटवे के माध्यम से प्रोसेस होता है।',
-            'SadhanBox कभी भी आपका कार्ड नंबर, CVV, नेटबैंकिंग पासवर्ड या UPI PIN स्टोर नहीं करता। केवल पास अनलॉक करने और सहायता देने के लिए Payment ID / UTR जैसी पुष्टि जानकारी का उपयोग किया जाता है। सहायता के लिए sadhanboxtool@gmail.com पर लिखें।',
+            'जब आप ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) खरीदते हैं, तो भुगतान स्वचालित Razorpay Live Checkout गेटवे के माध्यम से सुरक्षित रूप से प्रोसेस होता है।',
+            'SadhanBox कभी भी आपका कार्ड नंबर, CVV, नेटबैंकिंग पासवर्ड या UPI PIN स्टोर नहीं करता। केवल पास अनलॉक करने और सहायता देने के लिए Razorpay Payment ID और भुगतान स्थिति का उपयोग किया जाता है। सहायता के लिए sadhanboxtool@gmail.com पर लिखें।',
           ],
         },
       ],
@@ -232,8 +232,8 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
           heading: '2. Free Tools & Paid Pro Pass Plans (₹49 / ₹299)',
           paragraphs: [
             'SadhanBox provides 18 core browser utilities free of charge for daily individual use, along with free templates in Marriage Biodata Maker and Resume Maker.',
-            'Users may optionally upgrade via our digital plans: Single Pro Download (₹19 one-time), 30-Day All-Tools Pro Pass (₹49 for 30 days validity), or Annual Pro Pass (₹299 plan for extended multi-month/yearly access). All-Tools Pro Pass unlocks all 19 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
-            'Prices are displayed in Indian Rupees (INR) inclusive of applicable platform charges unless noted otherwise, and passes are activated immediately upon successful payment verification.',
+            'Users may optionally upgrade via automated Razorpay Checkout to our All-Tools Pro Pass plans: 30 Days Pro Pass (₹49 for 30 days validity) or 1 Year Pro Pass (₹299 for 365 days validity). All-Tools Pro Pass unlocks all 19 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
+            'Prices are displayed in Indian Rupees (INR) and passes are activated automatically upon successful Razorpay payment confirmation.',
           ],
         },
         {
@@ -261,10 +261,10 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
           ],
         },
         {
-          heading: '२. मोफत टूल्स आणि ₹49 (३०-दिवस Pro पास) / ₹299 प्लॅन्स',
+          heading: '२. मोफत टूल्स आणि ₹49 (३०-दिवस Pro पास) / ₹299 (१-वर्ष Pro पास) प्लॅन्स',
           paragraphs: [
             'SadhanBox वरील १८ मुख्य साधने व प्राथमिक बायोडाटा/रेझ्युमे टेम्प्लेट्स दैनंदिन वापरासाठी मोफत आहेत.',
-            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या सिंगल डाउनलोड (₹19), ₹49 (३०-दिवस All-Tools Pro Pass) किंवा ₹299 प्लॅन घेऊ शकतात. Pro पास सक्रिय झाल्यानंतर सर्व १९ साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
+            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या स्वयंचलित Razorpay Checkout द्वारे ₹49 (३० दिवस Pro पास) किंवा ₹299 (१ वर्ष Pro पास) घेऊ शकतात. पेमेंट पूर्ण होताच सर्व १९ साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
           ],
         },
         {
@@ -286,10 +286,10 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
           ],
         },
         {
-          heading: '२. मुफ्त टूल्स और ₹49 (३०-दिन Pro पास) / ₹299 प्लान',
+          heading: '२. मुफ्त टूल्स और ₹49 (३०-दिन Pro पास) / ₹299 (१-वर्ष Pro पास) प्लान',
           paragraphs: [
             'SadhanBox के १८ मुख्य टूल्स और बेसिक बायोडाटा/रिज्यूमे टेम्प्लेट्स दैनिक व्यक्तिगत उपयोग के लिए मुफ्त हैं।',
-            'अतिरिक्त सुविधाओं के लिए आप सिंगल डाउनलोड (₹19), ₹49 (३०-दिन All-Tools Pro Pass) या ₹299 प्लान ले सकते हैं। भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
+            'अतिरिक्त सुविधाओं के लिए आप स्वचालित Razorpay Checkout से ₹49 (३० दिन Pro पास) या ₹299 (१ वर्ष Pro पास) ले सकते हैं। भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
           ],
         },
         {
@@ -309,7 +309,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '1. Digital Product Nature & Instant Access',
           paragraphs: [
-            'All paid offerings on SadhanBox—including the ₹49 (30-Day Pro Pass), ₹299 Pro Pass, and ₹19 Single Pro Download—are instant digital services unlocked directly inside your browser immediately after payment confirmation.',
+            'All paid offerings on SadhanBox—namely the ₹49 (30 Days Pro Pass) and ₹299 (1 Year Pro Pass)—are instant digital services unlocked automatically inside your browser immediately after Razorpay payment confirmation.',
             'Because full digital access to Pro templates, watermark-free exports, and all 19 Pro tools is delivered instantaneously upon purchase, completed digital passes are generally non-cancellable and non-refundable once activated and used.',
           ],
         },
@@ -317,7 +317,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
           heading: '2. Eligible Cases for Refund or Manual Activation',
           paragraphs: [
             'We are committed to fair billing. You are eligible for priority resolution, instant manual unlock, or a full refund under the following circumstances:',
-            '• Payment Debited, Pass Not Activated: If funds were deducted via Razorpay, Cashfree, or UPI due to a network timeout or browser refresh and your Pro Pass did not activate.',
+            '• Payment Debited, Pass Not Activated: If funds were deducted via Razorpay due to a network timeout or browser refresh and your Pro Pass did not activate.',
             '• Duplicate / Double Payment: If you were accidentally charged more than once for the same Pro Pass order.',
             '• Persistent Technical Failure: If a verified technical issue prevents a paid Pro feature from functioning as described and our support team cannot resolve it within 48 hours.',
           ],
@@ -325,14 +325,14 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '3. How to Request Support or a Refund',
           paragraphs: [
-            'To report a payment or technical issue, please email sadhanboxtool@gmail.com within 7 days of the transaction with your Payment ID / 12-digit UTR number, payment date, amount (₹49 / ₹299 / ₹19), and a brief description or screenshot.',
+            'To report a payment or technical issue, please email sadhanboxtool@gmail.com within 7 days of the transaction with your Razorpay Payment ID, payment date, amount (₹49 / ₹299), and a brief description or screenshot.',
             'Our support team responds within 24 hours. Once verified, refunds for eligible technical failures or duplicate charges are initiated back to your original payment method (UPI, Debit/Credit Card, or NetBanking) and typically reflect within 5–7 business days depending on your bank.',
           ],
         },
         {
           heading: '4. No Unwanted Auto-Renewal Charges',
           paragraphs: [
-            'SadhanBox Pro Passes are one-time time-bound unlocks (such as 30 days for the ₹49 pass) and do not automatically debit your bank account or UPI mandate when the pass expires.',
+            'SadhanBox Pro Passes are one-time time-bound unlocks (30 days for ₹49 or 1 year for ₹299) and do not automatically debit your bank account or card when the pass expires.',
           ],
         },
       ],
@@ -344,7 +344,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '१. डिजिटल सेवा व त्वरित अनलॉक',
           paragraphs: [
-            'SadhanBox वरील ₹49 (३०-दिवस Pro पास), ₹299 प्लॅन किंवा ₹19 सिंगल डाउनलोड ही त्वरित मिळणारी डिजिटल सेवा आहे. पेमेंट पूर्ण होताच तुमच्या ब्राउझरमध्ये सर्व Pro सुविधा लगेच सक्रिय होतात.',
+            'SadhanBox वरील ₹49 (३०-दिवस Pro पास) व ₹299 (१-वर्ष Pro पास) ही त्वरित मिळणारी डिजिटल सेवा आहे. Razorpay पेमेंट पूर्ण होताच तुमच्या ब्राउझरमध्ये सर्व १९ टूल्स व Pro सुविधा लगेच सक्रिय होतात.',
             'डिजिटल पास एकदा सक्रिय करून वापरल्यानंतर ऑर्डर रद्द (Cancel) किंवा रिफंड करता येत नाही.',
           ],
         },
@@ -360,7 +360,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '३. तक्रार नोंदवण्याची पद्धत व परताव्याचा कालावधी',
           paragraphs: [
-            'अशा कोणत्याही तांत्रिक अडचणीसाठी व्यवहारापासून ७ दिवसांच्या आत sadhanboxtool@gmail.com वर तुमचा Payment ID किंवा १२-अंकी UTR क्रमांक, रक्कम व स्क्रीनशॉटसह ईमेल करा.',
+            'अशा कोणत्याही तांत्रिक अडचणीसाठी व्यवहारापासून ७ दिवसांच्या आत sadhanboxtool@gmail.com वर तुमचा Razorpay Payment ID, रक्कम व स्क्रीनशॉटसह ईमेल करा.',
             'आम्ही २४ तासांच्या आत उत्तर देऊ. पात्र प्रकरणांमध्ये मूळ पेमेंट माध्यमावर (UPI / कार्ड / नेटबँकिंग) ५ ते ७ कामकाजाच्या दिवसांत रिफंड जमा केला जातो.',
           ],
         },
@@ -373,7 +373,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '१. डिजिटल सेवा और तुरंत एक्सेस',
           paragraphs: [
-            'SadhanBox पर ₹49 (३०-दिन Pro पास), ₹299 प्लान और ₹19 सिंगल डाउनलोड तुरंत सक्रिय होने वाली डिजिटल सेवाएं हैं। भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स के Pro फीचर्स तुरंत अनलॉक हो जाते हैं।',
+            'SadhanBox पर ₹49 (३०-दिन Pro पास) और ₹299 (१-वर्ष Pro पास) तुरंत सक्रिय होने वाली डिजिटल सेवाएं हैं। Razorpay भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स के Pro फीचर्स तुरंत अनलॉक हो जाते हैं।',
             'डिजिटल सेवा तुरंत प्रदान किए जाने के कारण, एक बार पास सक्रिय और उपयोग हो जाने के बाद ऑर्डर रद्द या रिफंड नहीं किया जा सकता।',
           ],
         },
@@ -381,7 +381,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
           heading: '२. तकनीकी समस्या या दोहरे भुगतान पर सहायता व रिफंड',
           paragraphs: [
             'निम्नलिखित स्थितियों में आप पूर्ण रिफंड या तुरंत मैन्युअल अनलॉक के पात्र हैं:',
-            '• यदि Razorpay, Cashfree या UPI से पैसे कटने के बाद भी नेटवर्क/ब्राउज़र समस्या के कारण पास अनलॉक न हुआ हो।',
+            '• यदि Razorpay से पैसे कटने के बाद भी नेटवर्क/ब्राउज़र समस्या के कारण पास अनलॉक न हुआ हो।',
             '• यदि गलती से एक ही ऑर्डर के लिए दो बार भुगतान (Duplicate Charge) हो गया हो।',
             '• यदि कोई सत्यापित तकनीकी समस्या Pro टूल के उपयोग को रोकती है और हमारी टीम ४८ घंटे में उसे ठीक न कर पाए।',
           ],
@@ -389,7 +389,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: '३. रिफंड अनुरोध और समय-सीमा',
           paragraphs: [
-            'किसी भी भुगतान या तकनीकी समस्या के लिए लेन-देन के ७ दिनों के भीतर sadhanboxtool@gmail.com पर अपना Payment ID या १२-अंकों का UTR नंबर, राशि और समस्या का विवरण ईमेल करें।',
+            'किसी भी भुगतान या तकनीकी समस्या के लिए लेन-देन के ७ दिनों के भीतर sadhanboxtool@gmail.com पर अपना Razorpay Payment ID, राशि और समस्या का विवरण ईमेल करें।',
             'हमारी सहायता टीम २४ घंटे के भीतर जवाब देती है। स्वीकृत रिफंड ५–७ कार्यदिवसों के भीतर आपके मूल भुगतान माध्यम (UPI / कार्ड / बैंक खाता) में वापस भेज दिया जाता है।',
           ],
         },
@@ -410,7 +410,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: 'Payment, Refund & Pro Pass Assistance',
           paragraphs: [
-            'If you completed a Razorpay, Cashfree, or UPI payment and need help unlocking your Pro Pass or requesting a duplicate-charge refund, please email sadhanboxtool@gmail.com with your Payment ID or 12-digit UTR number. We review and respond to all messages within 24 hours.',
+            'If you completed a Razorpay payment and need help unlocking your Pro Pass or requesting a duplicate-charge refund, please email sadhanboxtool@gmail.com with your Razorpay Payment ID. We review and respond to all messages within 24 hours.',
           ],
         },
       ],
@@ -428,7 +428,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: 'पेमेंट व Pro पास मदत',
           paragraphs: [
-            'Razorpay, Cashfree किंवा UPI पेमेंटनंतर काही अडचण आल्यास कृपया sadhanboxtool@gmail.com वर ईमेल करताना १२-अंकी UTR क्रमांक किंवा Payment ID नमूद करा. सर्व ईमेलला २४ तासांच्या आत उत्तर दिले जाते.',
+            'Razorpay पेमेंटनंतर काही अडचण आल्यास कृपया sadhanboxtool@gmail.com वर ईमेल करताना तुमचा Razorpay Payment ID नमूद करा. सर्व ईमेलला २४ तासांच्या आत उत्तर दिले जाते.',
           ],
         },
       ],
@@ -446,7 +446,7 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: 'पेमेंट और Pro पास सहायता',
           paragraphs: [
-            'यदि Razorpay, Cashfree या UPI भुगतान के बाद अनलॉक करने में कोई समस्या आती है, तो कृपया sadhanboxtool@gmail.com पर ईमेल करते समय अपना १२-अंकों का UTR नंबर या Payment ID अवश्य लिखें। सभी ईमेल का उत्तर २४ घंटे के भीतर दिया जाता है।',
+            'यदि Razorpay भुगतान के बाद अनलॉक करने में कोई समस्या आती है, तो कृपया sadhanboxtool@gmail.com पर ईमेल करते समय अपना Razorpay Payment ID अवश्य लिखें। सभी ईमेल का उत्तर २४ घंटे के भीतर दिया जाता है।',
           ],
         },
       ],
