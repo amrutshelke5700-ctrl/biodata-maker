@@ -1989,34 +1989,51 @@ const LEGAL_SEO_META: Record<
     en: {
       title: 'Terms & Conditions | SadhanBox',
       description:
-        'Terms and conditions for using SadhanBox free browser utilities and optional Pro Pass tools.',
+        'Terms and conditions for using SadhanBox free browser utilities and the ₹49 (30-Day Pro Pass) and ₹299 plans.',
     },
     mr: {
       title: 'अटी व शर्ती | SadhanBox',
       description:
-        'SadhanBox वरील मोफत ऑनलाइन साधने व ऐच्छिक Pro पास वापरण्यासाठीच्या अटी व शर्ती.',
+        'SadhanBox वरील मोफत ऑनलाइन साधने व ₹49 (३०-दिवस Pro पास) / ₹299 प्लॅन वापरण्यासाठीच्या अटी व शर्ती.',
     },
     hi: {
       title: 'नियम व शर्तें | SadhanBox',
       description:
-        'SadhanBox के मुफ्त ऑनलाइन टूल्स और वैकल्पिक Pro पास के उपयोग की नियम व शर्तें।',
+        'SadhanBox के मुफ्त ऑनलाइन टूल्स और ₹49 (30-दिन Pro पास) / ₹299 प्लान के उपयोग की नियम व शर्तें।',
+    },
+  },
+  '/refund-policy': {
+    en: {
+      title: 'Refund & Cancellation Policy | SadhanBox',
+      description:
+        'SadhanBox Refund and Cancellation Policy for digital Pro Pass plans (₹49 / ₹299) including support for technical issues or duplicate charges.',
+    },
+    mr: {
+      title: 'परतावा व रद्द करण्याचे धोरण (Refund Policy) | SadhanBox',
+      description:
+        'SadhanBox डिजिटल Pro पास (₹49 / ₹299) साठी परतावा व रद्द करण्याचे धोरण आणि तांत्रिक अडचणींसाठी मदत.',
+    },
+    hi: {
+      title: 'रिफंड व रद्दीकरण नीति (Refund Policy) | SadhanBox',
+      description:
+        'SadhanBox डिजिटल Pro पास प्लान (₹49 / ₹299) के लिए रिफंड व रद्दीकरण नीति और तकनीकी सहायता जानकारी।',
     },
   },
   '/contact': {
     en: {
       title: 'Contact Us | SadhanBox',
       description:
-        'Contact SadhanBox support for help with tools, Pro Pass activation, payment assistance, or feedback.',
+        'Contact SadhanBox support (sadhanboxtool@gmail.com) for help with all 19 tools, Pro Pass activation, refunds, or feedback. Response within 24 hours.',
     },
     mr: {
       title: 'संपर्क साधा | SadhanBox',
       description:
-        'SadhanBox टूल्स, Pro पास सक्रियता, पेमेंट मदत किंवा अभिप्रायासाठी आमच्याशी संपर्क साधा.',
+        'SadhanBox टूल्स, Pro पास सक्रियता, पेमेंट मदत किंवा परताव्यासाठी आमच्याशी संपर्क साधा — २४ तासांत प्रतिसाद.',
     },
     hi: {
       title: 'संपर्क करें | SadhanBox',
       description:
-        'SadhanBox टूल्स, Pro पास एक्टिवेशन, पेमेंट सहायता या सुझावों के लिए हमसे संपर्क करें।',
+        'SadhanBox टूल्स, Pro पास एक्टिवेशन, पेमेंट या रिफंड सहायता के लिए हमसे संपर्क करें — २४ घंटे के भीतर उत्तर।',
     },
   },
 };

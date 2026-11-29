@@ -104,7 +104,7 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
                 e.preventDefault();
                 onNavigate('/about');
               }}
-              className="hover:text-slate-900 transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors whitespace-nowrap"
             >
               {s.footerAbout}
             </a>
@@ -114,7 +114,7 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
                 e.preventDefault();
                 onNavigate('/privacy-policy');
               }}
-              className="hover:text-slate-900 transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors whitespace-nowrap"
             >
               {s.footerPrivacy}
             </a>
@@ -124,9 +124,19 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
                 e.preventDefault();
                 onNavigate('/terms');
               }}
-              className="hover:text-slate-900 transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors whitespace-nowrap"
             >
               {s.footerTerms}
+            </a>
+            <a
+              href="/refund-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/refund-policy');
+              }}
+              className="py-1 hover:text-slate-900 transition-colors whitespace-nowrap"
+            >
+              {s.footerRefund}
             </a>
             <a
               href="/contact"
@@ -134,7 +144,7 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
                 e.preventDefault();
                 onNavigate('/contact');
               }}
-              className="hover:text-slate-900 transition-colors"
+              className="py-1 hover:text-slate-900 transition-colors whitespace-nowrap"
             >
               {s.footerContact}
             </a>

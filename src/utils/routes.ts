@@ -21,7 +21,7 @@ export type ToolRoute =
   | '/gst-invoice-maker'
   | '/pdf-to-jpg-scanner';
 
-export type LegalRoute = '/about' | '/privacy-policy' | '/terms' | '/contact';
+export type LegalRoute = '/about' | '/privacy-policy' | '/terms' | '/refund-policy' | '/contact';
 
 export type AppRoute = '/' | ToolRoute | LegalRoute;
 
@@ -727,7 +727,7 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
   },
 ];
 
-export const LEGAL_ROUTES: LegalRoute[] = ['/about', '/privacy-policy', '/terms', '/contact'];
+export const LEGAL_ROUTES: LegalRoute[] = ['/about', '/privacy-policy', '/terms', '/refund-policy', '/contact'];
 
 const VALID_ROUTES = new Set<string>([
   '/',

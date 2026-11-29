@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Building2, Clock, Globe, Mail, ShieldCheck } from 'lucide-react';
 import { LegalRoute } from '../utils/routes';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 
@@ -15,6 +15,43 @@ interface LegalDocContent {
   sections: { heading: string; paragraphs: string[] }[];
 }
 
+const CONTACT_UI_LABELS: Record<
+  UiLang,
+  {
+    businessLabel: string;
+    businessValue: string;
+    emailLabel: string;
+    responseLabel: string;
+    responseValue: string;
+    websiteLabel: string;
+  }
+> = {
+  en: {
+    businessLabel: 'Business Name',
+    businessValue: 'SadhanBox',
+    emailLabel: 'Support Email',
+    responseLabel: 'Response Time',
+    responseValue: 'Within 24 hours',
+    websiteLabel: 'Official Website',
+  },
+  mr: {
+    businessLabel: 'व्यवसायाचे नाव',
+    businessValue: 'SadhanBox (साधनबॉक्स)',
+    emailLabel: 'सपोर्ट ईमेल',
+    responseLabel: 'प्रतिसाद वेळ',
+    responseValue: '२४ तासांच्या आत (Within 24 hours)',
+    websiteLabel: 'अधिकृत वेबसाइट',
+  },
+  hi: {
+    businessLabel: 'व्यवसाय का नाम',
+    businessValue: 'SadhanBox (साधनबॉक्स)',
+    emailLabel: 'सहायता ईमेल',
+    responseLabel: 'प्रतिक्रिया समय',
+    responseValue: '२४ घंटे के भीतर (Within 24 hours)',
+    websiteLabel: 'आधिकारिक वेबसाइट',
+  },
+};
+
 const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
   '/about': {
     en: {
@@ -24,14 +61,14 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: 'Who We Are',
           paragraphs: [
-            'SadhanBox is a privacy-first online utility platform designed to simplify everyday digital tasks for students, job seekers, families, and small businesses across India and worldwide.',
-            'Every core tool on SadhanBox — including Marriage Biodata Maker, Resume Maker, Background Remover, PDF Merge & Split, Image Compressor, QR Code Generator, and Age Calculator — runs directly inside your web browser without uploading personal files to any backend server.',
+            'SadhanBox (https://sadhanbox.in) is a privacy-first online utility platform built to simplify everyday digital paperwork for students, job seekers, families, professionals, and small businesses across India.',
+            'All 19 tools on SadhanBox — including Marriage Biodata Maker, Resume Maker, Passport Photo Maker, ID Card A4 Print, PDF Tools (Merge, Split & Compressor), Document Scan Cleaner, Image Compressor & Converter, Signature Resizer, Background Remover, GST Invoice & Quotation Maker, Rent Receipt & Salary Slip Generator, GST & EMI Calculator, Age Calculator, QR Code Generator, Digital Invitation Cards, Word Counter & Marathi/Hindi Typing Pad, and Watermark Adder — run locally inside your web browser.',
           ],
         },
         {
           heading: 'Our Mission',
           paragraphs: [
-            'Many everyday tools force users to sign up, pay high subscriptions, or upload sensitive IDs and family biodata to unknown cloud servers. SadhanBox solves this by processing files locally on your device using modern browser technologies.',
+            'Many everyday web tools force users to sign up, pay steep monthly fees, or upload sensitive Aadhaar/PAN documents and family biodata to unknown cloud servers. SadhanBox eliminates server uploads by processing files directly on your own device using modern client-side browser technology.',
           ],
         },
       ],
@@ -43,14 +80,14 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: 'SadhanBox म्हणजे काय?',
           paragraphs: [
-            'SadhanBox (साधनबॉक्स) हे विद्यार्थी, नोकरी शोधणारे तरुण, कुटुंबे आणि लहान व्यावसायिकांच्या दैनंदिन डिजिटल कामांसाठी तयार केलेले सुरक्षित ऑनलाइन व्यासपीठ आहे.',
-            'लग्न बायोडाटा मेकर, रेझ्युमे मेकर, बॅकग्राउंड रिमूव्हर, PDF टूल्स, इमेज कॉम्प्रेसर, QR Code जनरेटर आणि वय कॅल्क्युलेटर ही सर्व ७ साधने थेट तुमच्या ब्राउझरमध्ये चालतात.',
+            'SadhanBox (https://sadhanbox.in) हे विद्यार्थी, नोकरी शोधणारे तरुण, कुटुंबे आणि लहान व्यावसायिकांच्या दैनंदिन डिजिटल कामांसाठी तयार केलेले गोपनीयता-प्रथम ऑनलाइन व्यासपीठ आहे.',
+            'लग्न बायोडाटा मेकर, रेझ्युमे मेकर, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF टूल्स व कॉम्प्रेसर, डॉक्युमेंट स्कॅन क्लीनर, इमेज कॉम्प्रेसर व कन्व्हर्टर, सही रिसाईझ, बॅकग्राउंड रिमूव्हर, GST बिल व कोटेशन, घरभाडे पावती व पगार स्लिप, GST व EMI कॅल्क्युलेटर, वय कॅल्क्युलेटर, QR Code जनरेटर, डिजिटल निमंत्रण कार्ड, मराठी/हिंदी टायपिंग व वॉटरमार्क ॲडर ही सर्व १९ साधने थेट तुमच्या ब्राउझरमध्ये चालतात.',
           ],
         },
         {
           heading: 'आमचा उद्देश',
           paragraphs: [
-            'कोणत्याही लॉगिनशिवाय किंवा सर्व्हरवर वैयक्तिक कागदपत्रे अपलोड न करता प्रत्येकास मोफत, वेगवान आणि गोपनीय ऑनलाइन साधने उपलब्ध करून देणे हे आमचे ध्येय आहे.',
+            'कोणत्याही लॉगिनशिवाय किंवा सर्व्हरवर वैयक्तिक कागदपत्रे अपलोड न करता प्रत्येकास मोफत, वेगवान आणि सुरक्षित ऑनलाइन साधने उपलब्ध करून देणे हे आमचे ध्येय आहे.',
           ],
         },
       ],
@@ -62,8 +99,8 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
         {
           heading: 'SadhanBox क्या है?',
           paragraphs: [
-            'SadhanBox (साधनबॉक्स) छात्रों, नौकरी तलाशने वालों, परिवारों और छोटे व्यवसायों के दैनिक डिजिटल कामों को आसान बनाने वाला एक सुरक्षित ऑनलाइन प्लेटफॉर्म है।',
-            'मैरिज बायोडाटा मेकर, रिज्यूमे मेकर, बैकग्राउंड रिमूवर, PDF टूल्स, इमेज कंप्रेसर, QR Code जनरेटर और आयु कैलकुलेटर — ये सभी ७ टूल्स सीधे आपके ब्राउज़र में काम करते हैं।',
+            'SadhanBox (https://sadhanbox.in) छात्रों, नौकरी तलाशने वालों, परिवारों और छोटे व्यवसायों के दैनिक डिजिटल कामों को आसान बनाने वाला एक सुरक्षित ऑनलाइन प्लेटफॉर्म है।',
+            'मैरिज बायोडाटा मेकर, रिज्यूमे मेकर, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF टूल्स व कंप्रेसर, डॉक्यूमेंट स्कैन क्लीनर, इमेज कंप्रेसर व कन्वर्टर, सिग्नेचर रिसाइज़, बैकग्राउंड रिमूवर, GST बिल व कोटेशन, रेंट रसीद व सैलरी स्लिप, GST व EMI कैलकुलेटर, आयु कैलकुलेटर, QR कोड, डिजिटल निमंत्रण कार्ड, मराठी/हिंदी टाइपिंग और वॉटरमार्क ऐडर — ये सभी १९ टूल्स सीधे आपके ब्राउज़र में काम करते हैं।',
           ],
         },
         {
@@ -78,72 +115,103 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
   '/privacy-policy': {
     en: {
       title: 'Privacy Policy — SadhanBox',
-      updatedAt: 'Effective Date: November 2026',
+      updatedAt: 'Effective Date: November 28, 2026',
       sections: [
         {
-          heading: '1. Zero Server Uploads (Client-Side Processing)',
+          heading: '1. Zero Server Uploads (100% Client-Side Processing Across All 19 Tools)',
           paragraphs: [
-            'SadhanBox processes your images, PDFs, biodata entries, resumes, and QR payloads locally inside your browser. Your personal documents and uploaded photos are never transmitted to or stored on SadhanBox servers.',
+            'SadhanBox (https://sadhanbox.in) is built with a strict privacy-first architecture. Across all 19 tools on our platform—including Biodata Maker, Resume Maker, Passport Photo, ID Card Print, PDF Merge/Split/Compressor, Image Compressor/Converter, Signature Resizer, Background Remover, GST Invoice, Rent Receipt, Salary Slip, Scan Cleaner, and Watermark Adder—all files, images, PDFs, and personal text inputs are processed locally inside your web browser.',
+            'Your uploaded photos, documents, signatures, or personal details are never transmitted to, stored on, or accessed by SadhanBox servers.',
           ],
         },
         {
-          heading: '2. Local Storage & Preferences',
+          heading: '2. Browser Local Storage & Preferences',
           paragraphs: [
-            'We use browser localStorage solely to remember your preferred language (English, Marathi, or Hindi), saved draft biodata/resume entries, and optional Pro Pass unlock status on your device.',
+            'We use your browser’s localStorage strictly on your device to save your interface language preference (English, Marathi, or Hindi), temporary form drafts (such as Biodata or Resume entries), and your Pro Pass activation status (sadhanbox_pro_status). You can clear this data anytime by clearing your browser storage.',
           ],
         },
         {
-          heading: '3. Analytics & Advertising (Google AdSense)',
+          heading: '3. Basic Analytics & Advertising',
           paragraphs: [
-            'We use anonymous aggregate download counters and Google Analytics/Tag Manager to measure tool usage. For free-tier visitors, third-party ad partners such as Google AdSense may use cookies to serve relevant advertisements. Ad slots are automatically hidden for All-Tools Pro Pass users.',
+            'SadhanBox uses Google Analytics 4 (Measurement ID: G-W0V2N4L3X9) and anonymous aggregate download counters solely to understand page traffic, tool popularity, and website performance. No personal files or form contents are ever sent to analytics.',
+            'For free-tier visitors, third-party advertising networks such as Google AdSense may use cookies to serve relevant ads. Advertisement slots are automatically hidden for active Pro Pass users.',
+          ],
+        },
+        {
+          heading: '4. Payment Gateway & Transaction Data Handling',
+          paragraphs: [
+            'When you purchase an optional digital pass (such as the ₹49 30-Day Pro Pass, ₹299 Yearly Pro Pass, or ₹19 Single Pro Download), payments are processed securely through RBI-compliant Indian payment gateways (such as Razorpay, Cashfree, or verified UPI apps).',
+            'SadhanBox never collects, processes, or stores your credit/debit card numbers, CVV, net-banking credentials, or UPI PIN. We only receive standard payment confirmation metadata (such as Payment ID / Transaction Reference or UTR, amount, and payment status) needed to activate your pass and provide customer support.',
+          ],
+        },
+        {
+          heading: '5. Policy Updates & Contact',
+          paragraphs: [
+            'If you have any privacy-related questions or wish to request support regarding a transaction, please write to us at sadhanboxtool@gmail.com. We respond to all queries within 24 hours.',
           ],
         },
       ],
     },
     mr: {
       title: 'गोपनीयता धोरण (Privacy Policy) — SadhanBox',
-      updatedAt: 'लागू तारीख: नोव्हेंबर २०२६',
+      updatedAt: 'लागू तारीख: २८ नोव्हेंबर २०२६',
       sections: [
         {
-          heading: '१. कोणताही सर्व्हर अपलोड नाही (१००% ब्राउझर प्रक्रिया)',
+          heading: '१. कोणताही सर्व्हर अपलोड नाही (सर्व १९ टूल्समध्ये १००% ब्राउझर प्रक्रिया)',
           paragraphs: [
-            'SadhanBox वरील तुमचे फोटो, PDF फाईल्स, लग्नाचा बायोडाटा, रेझ्युमे आणि QR Code माहिती पूर्णपणे तुमच्याच ब्राउझरमध्ये प्रक्रिया केली जाते. तुमचा डेटा आमच्या सर्व्हरवर पाठवला किंवा साठवला जात नाही.',
+            'SadhanBox (https://sadhanbox.in) वरील सर्व १९ साधने—बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF टूल्स व कॉम्प्रेसर, इमेज कॉम्प्रेसर, सही रिसाईझ, बॅकग्राउंड रिमूव्हर, GST बिल, घरभाडे पावती व पगार स्लिप—तुमच्याच ब्राउझरमध्ये चालतात.',
+            'तुमचे फोटो, PDF फाईल्स, स्वाक्षऱ्या किंवा वैयक्तिक माहिती कधीही SadhanBox च्या सर्व्हरवर पाठवली किंवा साठवली जात नाही.',
           ],
         },
         {
           heading: '२. लोकल स्टोरेज (Local Storage)',
           paragraphs: [
-            'तुम्ही निवडलेली भाषा, बायोडाटा ड्राफ्ट आणि Pro पास स्थिती तुमच्या डिव्हाइसवर लक्षात ठेवण्यासाठी केवळ ब्राउझरच्या localStorage चा वापर केला जातो.',
+            'तुम्ही निवडलेली भाषा, फॉर्ममधील ड्राफ्ट माहिती आणि Pro पास स्थिती तुमच्या डिव्हाइसवर लक्षात ठेवण्यासाठी केवळ ब्राउझरच्या localStorage चा वापर केला जातो.',
           ],
         },
         {
-          heading: '३. विश्लेषण आणि Google AdSense जाहिराती',
+          heading: '३. विश्लेषण (Analytics) आणि Google AdSense जाहिराती',
           paragraphs: [
-            'एकूण डाउनलोड संख्या मोजण्यासाठी आम्ही निनावी काऊंटर आणि विश्लेषण वापरतो. मोफत युझर्ससाठी पानांवर Google AdSense जाहिराती कुकीजचा वापर करू शकतात; Pro पास युझर्ससाठी सर्व जाहिराती बंद असतात.',
+            'वेबसाईटवरील रहदारी आणि साधनांचा वापर समजून घेण्यासाठी आम्ही Google Analytics 4 व निनावी काऊंटर वापरतो; यात कोणतीही वैयक्तिक फाईल पाठवली जात नाही. मोफत युझर्ससाठी Google AdSense जाहिराती कुकीज वापरू शकतात; Pro पास युझर्ससाठी सर्व जाहिराती बंद असतात.',
+          ],
+        },
+        {
+          heading: '४. पेमेंट गेटवे व व्यवहार डेटा सुरक्षा',
+          paragraphs: [
+            '₹49 (३०-दिवस Pro पास), ₹299 वार्षिक प्लॅन किंवा ₹19 सिंगल डाउनलोड खरेदी करताना सर्व पेमेंट व्यवहार Razorpay, Cashfree किंवा अधिकृत UPI पेमेंट गेटवेद्वारे सुरक्षितपणे पार पडतात.',
+            'SadhanBox तुमचा कार्ड क्रमांक, CVV, बँक पासवर्ड किंवा UPI PIN कधीही साठवत नाही. केवळ पास सक्रिय करण्यासाठी व मदतीसाठी पेमेंट यशस्वी झाल्याची संदर्भ माहिती (Payment ID / UTR) वापरली जाते. अधिक मदतीसाठी sadhanboxtool@gmail.com वर ईमेल करा.',
           ],
         },
       ],
     },
     hi: {
       title: 'गोपनीयता नीति (Privacy Policy) — SadhanBox',
-      updatedAt: 'प्रभावी तिथि: नवंबर २०२६',
+      updatedAt: 'प्रभावी तिथि: २८ नवंबर २०२६',
       sections: [
         {
-          heading: '१. कोई सर्वर अपलोड नहीं (क्लाइंट-साइड प्रोसेसिंग)',
+          heading: '१. कोई सर्वर अपलोड नहीं (सभी १९ टूल्स में १००% ब्राउज़र प्रोसेसिंग)',
           paragraphs: [
-            'SadhanBox पर आपकी फोटो, PDF फाइलें, बायोडाटा, रिज्यूमे और QR कोड डेटा पूरी तरह आपके ब्राउज़र के भीतर ही प्रोसेस होता है। आपकी निजी फाइलें हमारे किसी भी सर्वर पर अपलोड या स्टोर नहीं होतीं।',
+            'SadhanBox (https://sadhanbox.in) के सभी १९ टूल्स—बायोडाटा, रिज्यूमे, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF टूल्स व कंप्रेसर, इमेज कंप्रेसर, सिग्नेचर रिसाइज़, बैकग्राउंड रिमूवर, GST बिल, रेंट रसीद व सैलरी स्लिप—पूरी तरह आपके ब्राउज़र में काम करते हैं।',
+            'आपकी फोटो, PDF दस्तावेज, हस्ताक्षर या व्यक्तिगत विवरण कभी भी SadhanBox के सर्वर पर अपलोड या स्टोर नहीं किए जाते।',
           ],
         },
         {
           heading: '२. लोकल स्टोरेज उपयोग',
           paragraphs: [
-            'आपकी चुनी गई भाषा, बायोडाटा ड्राफ्ट और Pro पास स्थिति को आपके डिवाइस पर याद रखने के लिए ब्राउज़र के localStorage का उपयोग किया जाता है।',
+            'आपकी पसंदीदा भाषा, फॉर्म ड्राफ्ट और Pro पास स्थिति को आपके डिवाइस पर याद रखने के लिए केवल ब्राउज़र के localStorage का उपयोग किया जाता है।',
           ],
         },
         {
           heading: '३. एनालिटिक्स और Google AdSense विज्ञापन',
           paragraphs: [
-            'हम टूल उपयोग मापने के लिए अनाम एनालिटिक्स का उपयोग करते हैं। मुफ्त यूजर्स के लिए Google AdSense विज्ञापन कुकीज़ का उपयोग कर सकता है; Pro पास यूजर्स के लिए सभी विज्ञापन स्वतः छिप जाते हैं।',
+            'वेबसाइट ट्रैफिक और टूल उपयोग को समझने के लिए हम Google Analytics 4 और अनाम डाउनलोड काउंटर का उपयोग करते हैं। इसमें कोई निजी फाइल साझा नहीं की जाती। मुफ्त यूजर्स के लिए Google AdSense कुकीज़ का उपयोग कर सकता है; Pro पास यूजर्स के लिए सभी विज्ञापन स्वतः हट जाते हैं।',
+          ],
+        },
+        {
+          heading: '४. पेमेंट गेटवे और लेन-देन डेटा सुरक्षा',
+          paragraphs: [
+            'जब आप ₹49 (३०-दिन Pro पास), ₹299 वार्षिक प्लान या ₹19 सिंगल डाउनलोड खरीदते हैं, तो भुगतान सुरक्षित रूप से Razorpay, Cashfree या सत्यापित UPI गेटवे के माध्यम से प्रोसेस होता है।',
+            'SadhanBox कभी भी आपका कार्ड नंबर, CVV, नेटबैंकिंग पासवर्ड या UPI PIN स्टोर नहीं करता। केवल पास अनलॉक करने और सहायता देने के लिए Payment ID / UTR जैसी पुष्टि जानकारी का उपयोग किया जाता है। सहायता के लिए sadhanboxtool@gmail.com पर लिखें।',
           ],
         },
       ],
@@ -152,72 +220,177 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
   '/terms': {
     en: {
       title: 'Terms & Conditions — SadhanBox',
-      updatedAt: 'Effective Date: November 2026',
+      updatedAt: 'Effective Date: November 28, 2026',
       sections: [
         {
           heading: '1. Acceptance of Terms',
           paragraphs: [
-            'By accessing and using SadhanBox tools, you agree to use them lawfully for personal, educational, or legitimate business purposes.',
+            'By accessing and using SadhanBox (https://sadhanbox.in), you agree to abide by these Terms & Conditions and use all utilities lawfully for personal, educational, or legitimate commercial purposes.',
           ],
         },
         {
-          heading: '2. Free & Pro Services',
+          heading: '2. Free Tools & Paid Pro Pass Plans (₹49 / ₹299)',
           paragraphs: [
-            'All 7 core utilities are available free for everyday individual use. Optional Single Pro Downloads (₹19) and All-Tools Pro Pass subscriptions (₹49/month or ₹199/year) unlock watermark-free exports, Royal templates, HD background removal, batch processing, and an ad-free interface in your browser.',
+            'SadhanBox provides 18 core browser utilities free of charge for daily individual use, along with free templates in Marriage Biodata Maker and Resume Maker.',
+            'Users may optionally upgrade via our digital plans: Single Pro Download (₹19 one-time), 30-Day All-Tools Pro Pass (₹49 for 30 days validity), or Annual Pro Pass (₹299 plan for extended multi-month/yearly access). All-Tools Pro Pass unlocks all 19 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
+            'Prices are displayed in Indian Rupees (INR) inclusive of applicable platform charges unless noted otherwise, and passes are activated immediately upon successful payment verification.',
           ],
         },
         {
-          heading: '3. User Responsibility & Disclaimer',
+          heading: '3. Acceptable Use & Intellectual Property',
           paragraphs: [
-            'Because processing happens locally in your browser, you retain full ownership and responsibility for the files you generate. SadhanBox is provided on an "as-is" basis without warranties for uninterrupted third-party network availability.',
+            'You must not use SadhanBox tools to forge official government identity documents, create fraudulent financial records, or violate applicable Indian laws. All website branding, templates, and software logic belong to SadhanBox, while you retain 100% ownership of the content and files you generate.',
+          ],
+        },
+        {
+          heading: '4. User Responsibility & Governing Law',
+          paragraphs: [
+            'Because all processing occurs locally in your browser and files are not backed up on SadhanBox servers, you are solely responsible for saving and verifying your exported PDFs and images. Services are provided on an "as-is" basis and governed by the laws of India.',
           ],
         },
       ],
     },
     mr: {
       title: 'अटी व शर्ती (Terms & Conditions) — SadhanBox',
-      updatedAt: 'लागू तारीख: नोव्हेंबर २०२६',
+      updatedAt: 'लागू तारीख: २८ नोव्हेंबर २०२६',
       sections: [
         {
-          heading: '१. सेवेचा वापर',
+          heading: '१. सेवेच्या अटींची स्वीकृती',
           paragraphs: [
-            'SadhanBox वरील सर्व साधने वैयक्तिक, शैक्षणिक आणि कायदेशीर व्यावसायिक वापरासाठी उपलब्ध आहेत.',
+            'SadhanBox (https://sadhanbox.in) वापरताना तुम्ही वैयक्तिक, शैक्षणिक किंवा कायदेशीर व्यावसायिक कामांसाठीच या साधनांचा वापर करण्यास सहमत आहात.',
           ],
         },
         {
-          heading: '२. मोफत व Pro सेवा',
+          heading: '२. मोफत टूल्स आणि ₹49 (३०-दिवस Pro पास) / ₹299 प्लॅन्स',
           paragraphs: [
-            'सर्व ७ मूलभूत साधने दैनंदिन वापरासाठी मोफत आहेत. ऐच्छिक सिंगल डाउनलोड (₹19) आणि All-Tools Pro Pass (₹49/महिना किंवा ₹199/वर्ष) द्वारे वॉटरमार्कशिवाय PDF, रॉयल टेम्प्लेट्स, HD बॅकग्राउंड रिमूव्हल, बॅच प्रोसेसिंग आणि जाहिरातमुक्त अनुभव मिळतो.',
+            'SadhanBox वरील १८ मुख्य साधने व प्राथमिक बायोडाटा/रेझ्युमे टेम्प्लेट्स दैनंदिन वापरासाठी मोफत आहेत.',
+            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या सिंगल डाउनलोड (₹19), ₹49 (३०-दिवस All-Tools Pro Pass) किंवा ₹299 प्लॅन घेऊ शकतात. Pro पास सक्रिय झाल्यानंतर सर्व १९ साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
           ],
         },
         {
-          heading: '३. युझरची जबाबदारी',
+          heading: '३. युझरची जबाबदारी व कायदा',
           paragraphs: [
-            'तयार केलेल्या सर्व फाईल्स व मजकुराची संपूर्ण मालकी आणि जबाबदारी युझरची राहील. कोणतीही फाईल आमच्या सर्व्हरवर साठवली जात नसल्याने महत्त्वाच्या फाईल्स तुमच्या डिव्हाइसवर सेव्ह ठेवणे आवश्यक आहे.',
+            'कोणत्याही सरकारी ओळखपत्राची किंवा बिलाची बनावट प्रत तयार करण्यासाठी या साधनांचा वापर करू नये. तयार केलेल्या सर्व फाईल्सची मालकी व सुरक्षित जतन करण्याची जबाबदारी युझरची राहील. ही सेवा भारतीय कायद्याच्या अधीन असेल.',
           ],
         },
       ],
     },
     hi: {
       title: 'नियम व शर्तें (Terms & Conditions) — SadhanBox',
-      updatedAt: 'प्रभावी तिथि: नवंबर २०२६',
+      updatedAt: 'प्रभावी तिथि: २८ नवंबर २०२६',
       sections: [
         {
-          heading: '१. सेवा का उपयोग',
+          heading: '१. नियमों की स्वीकृति',
           paragraphs: [
-            'SadhanBox के सभी टूल्स व्यक्तिगत, शैक्षणिक और वैध व्यावसायिक उपयोग के लिए प्रदान किए जाते हैं।',
+            'SadhanBox (https://sadhanbox.in) का उपयोग करके आप इन नियम व शर्तों से सहमत होते हैं और सभी टूल्स का उपयोग केवल वैध व्यक्तिगत, शैक्षणिक या व्यावसायिक कार्यों के लिए करने की पुष्टि करते हैं।',
           ],
         },
         {
-          heading: '२. मुफ्त व Pro सेवाएं',
+          heading: '२. मुफ्त टूल्स और ₹49 (३०-दिन Pro पास) / ₹299 प्लान',
           paragraphs: [
-            'सभी ७ मुख्य टूल्स दैनिक उपयोग के लिए मुफ्त हैं। वैकल्पिक सिंगल डाउनलोड (₹19) और All-Tools Pro Pass (₹49/माह या ₹199/वर्ष) द्वारा बिना वॉटरमार्क PDF, रॉयल टेम्प्लेट्स, HD बैकग्राउंड रिमूवल, बैच प्रोसेसिंग और विज्ञापन-मुक्त अनुभव मिलता है।',
+            'SadhanBox के १८ मुख्य टूल्स और बेसिक बायोडाटा/रिज्यूमे टेम्प्लेट्स दैनिक व्यक्तिगत उपयोग के लिए मुफ्त हैं।',
+            'अतिरिक्त सुविधाओं के लिए आप सिंगल डाउनलोड (₹19), ₹49 (३०-दिन All-Tools Pro Pass) या ₹299 प्लान ले सकते हैं। भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
           ],
         },
         {
-          heading: '३. उपयोगकर्ता की जिम्मेदारी',
+          heading: '३. उपयोगकर्ता की जिम्मेदारी व कानून',
           paragraphs: [
-            'चूंकि सभी फाइलें आपके ब्राउज़र में बनती हैं, इसलिए उनकी सुरक्षा और बैकअप की जिम्मेदारी उपयोगकर्ता की है।',
+            'किसी भी फर्जी सरकारी पहचान पत्र या जाली दस्तावेज बनाने के लिए टूल्स का उपयोग वर्जित है। चूंकि सभी फाइलें आपके ब्राउज़र में बनती हैं, उन्हें सेव रखने की जिम्मेदारी आपकी होगी। यह सेवा भारत के कानूनों के अधीन है।',
+          ],
+        },
+      ],
+    },
+  },
+  '/refund-policy': {
+    en: {
+      title: 'Refund & Cancellation Policy — SadhanBox',
+      updatedAt: 'Effective Date: November 28, 2026',
+      sections: [
+        {
+          heading: '1. Digital Product Nature & Instant Access',
+          paragraphs: [
+            'All paid offerings on SadhanBox—including the ₹49 (30-Day Pro Pass), ₹299 Pro Pass, and ₹19 Single Pro Download—are instant digital services unlocked directly inside your browser immediately after payment confirmation.',
+            'Because full digital access to Pro templates, watermark-free exports, and all 19 Pro tools is delivered instantaneously upon purchase, completed digital passes are generally non-cancellable and non-refundable once activated and used.',
+          ],
+        },
+        {
+          heading: '2. Eligible Cases for Refund or Manual Activation',
+          paragraphs: [
+            'We are committed to fair billing. You are eligible for priority resolution, instant manual unlock, or a full refund under the following circumstances:',
+            '• Payment Debited, Pass Not Activated: If funds were deducted via Razorpay, Cashfree, or UPI due to a network timeout or browser refresh and your Pro Pass did not activate.',
+            '• Duplicate / Double Payment: If you were accidentally charged more than once for the same Pro Pass order.',
+            '• Persistent Technical Failure: If a verified technical issue prevents a paid Pro feature from functioning as described and our support team cannot resolve it within 48 hours.',
+          ],
+        },
+        {
+          heading: '3. How to Request Support or a Refund',
+          paragraphs: [
+            'To report a payment or technical issue, please email sadhanboxtool@gmail.com within 7 days of the transaction with your Payment ID / 12-digit UTR number, payment date, amount (₹49 / ₹299 / ₹19), and a brief description or screenshot.',
+            'Our support team responds within 24 hours. Once verified, refunds for eligible technical failures or duplicate charges are initiated back to your original payment method (UPI, Debit/Credit Card, or NetBanking) and typically reflect within 5–7 business days depending on your bank.',
+          ],
+        },
+        {
+          heading: '4. No Unwanted Auto-Renewal Charges',
+          paragraphs: [
+            'SadhanBox Pro Passes are one-time time-bound unlocks (such as 30 days for the ₹49 pass) and do not automatically debit your bank account or UPI mandate when the pass expires.',
+          ],
+        },
+      ],
+    },
+    mr: {
+      title: 'परतावा व रद्द करण्याचे धोरण (Refund & Cancellation Policy) — SadhanBox',
+      updatedAt: 'लागू तारीख: २८ नोव्हेंबर २०२६',
+      sections: [
+        {
+          heading: '१. डिजिटल सेवा व त्वरित अनलॉक',
+          paragraphs: [
+            'SadhanBox वरील ₹49 (३०-दिवस Pro पास), ₹299 प्लॅन किंवा ₹19 सिंगल डाउनलोड ही त्वरित मिळणारी डिजिटल सेवा आहे. पेमेंट पूर्ण होताच तुमच्या ब्राउझरमध्ये सर्व Pro सुविधा लगेच सक्रिय होतात.',
+            'डिजिटल पास एकदा सक्रिय करून वापरल्यानंतर ऑर्डर रद्द (Cancel) किंवा रिफंड करता येत नाही.',
+          ],
+        },
+        {
+          heading: '२. तांत्रिक अडचण किंवा दुहेरी पेमेंट झाल्यास परतावा',
+          paragraphs: [
+            'खालील परिस्थितींमध्ये तुम्हाला पूर्ण मदत किंवा परतावा दिला जातो:',
+            '• पैसे कट होऊनही तांत्रिक कारणामुळे Pro पास अनलॉक झाला नाही तर.',
+            '• एकाच प्लॅनसाठी चुकून दोनदा पेमेंट (Duplicate Payment) कट झाले असल्यास.',
+            '• पेमेंट करूनही तांत्रिक बिघाडामुळे टूल काम करत नसल्यास व आमची टीम ४८ तासांत ती अडचण सोडवू न शकल्यास.',
+          ],
+        },
+        {
+          heading: '३. तक्रार नोंदवण्याची पद्धत व परताव्याचा कालावधी',
+          paragraphs: [
+            'अशा कोणत्याही तांत्रिक अडचणीसाठी व्यवहारापासून ७ दिवसांच्या आत sadhanboxtool@gmail.com वर तुमचा Payment ID किंवा १२-अंकी UTR क्रमांक, रक्कम व स्क्रीनशॉटसह ईमेल करा.',
+            'आम्ही २४ तासांच्या आत उत्तर देऊ. पात्र प्रकरणांमध्ये मूळ पेमेंट माध्यमावर (UPI / कार्ड / नेटबँकिंग) ५ ते ७ कामकाजाच्या दिवसांत रिफंड जमा केला जातो.',
+          ],
+        },
+      ],
+    },
+    hi: {
+      title: 'रिफंड और रद्दीकरण नीति (Refund & Cancellation Policy) — SadhanBox',
+      updatedAt: 'प्रभावी तिथि: २८ नवंबर २०२६',
+      sections: [
+        {
+          heading: '१. डिजिटल सेवा और तुरंत एक्सेस',
+          paragraphs: [
+            'SadhanBox पर ₹49 (३०-दिन Pro पास), ₹299 प्लान और ₹19 सिंगल डाउनलोड तुरंत सक्रिय होने वाली डिजिटल सेवाएं हैं। भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स के Pro फीचर्स तुरंत अनलॉक हो जाते हैं।',
+            'डिजिटल सेवा तुरंत प्रदान किए जाने के कारण, एक बार पास सक्रिय और उपयोग हो जाने के बाद ऑर्डर रद्द या रिफंड नहीं किया जा सकता।',
+          ],
+        },
+        {
+          heading: '२. तकनीकी समस्या या दोहरे भुगतान पर सहायता व रिफंड',
+          paragraphs: [
+            'निम्नलिखित स्थितियों में आप पूर्ण रिफंड या तुरंत मैन्युअल अनलॉक के पात्र हैं:',
+            '• यदि Razorpay, Cashfree या UPI से पैसे कटने के बाद भी नेटवर्क/ब्राउज़र समस्या के कारण पास अनलॉक न हुआ हो।',
+            '• यदि गलती से एक ही ऑर्डर के लिए दो बार भुगतान (Duplicate Charge) हो गया हो।',
+            '• यदि कोई सत्यापित तकनीकी समस्या Pro टूल के उपयोग को रोकती है और हमारी टीम ४८ घंटे में उसे ठीक न कर पाए।',
+          ],
+        },
+        {
+          heading: '३. रिफंड अनुरोध और समय-सीमा',
+          paragraphs: [
+            'किसी भी भुगतान या तकनीकी समस्या के लिए लेन-देन के ७ दिनों के भीतर sadhanboxtool@gmail.com पर अपना Payment ID या १२-अंकों का UTR नंबर, राशि और समस्या का विवरण ईमेल करें।',
+            'हमारी सहायता टीम २४ घंटे के भीतर जवाब देती है। स्वीकृत रिफंड ५–७ कार्यदिवसों के भीतर आपके मूल भुगतान माध्यम (UPI / कार्ड / बैंक खाता) में वापस भेज दिया जाता है।',
           ],
         },
       ],
@@ -226,57 +399,54 @@ const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
   '/contact': {
     en: {
       title: 'Contact Us — SadhanBox',
-      updatedAt: 'Support Hours: Mon–Sat, 10:00 AM – 6:00 PM IST',
+      updatedAt: 'Response Time: Within 24 hours · Support Hours: Mon–Sat, 10:00 AM – 6:00 PM IST',
       sections: [
         {
-          heading: 'Get in Touch',
+          heading: 'Business & Support Information',
           paragraphs: [
-            'Have questions about SadhanBox tools, Pro Pass activation, payment verification, or feature suggestions? Reach out to our team directly via email.',
-            'Support Email: sadhanboxtool@gmail.com',
+            'Have questions about SadhanBox tools, ₹49 / ₹299 Pro Pass activation, payment verification, refunds, or feature requests? Reach out to our official support team directly.',
           ],
         },
         {
-          heading: 'Payment & Pro Pass Assistance',
+          heading: 'Payment, Refund & Pro Pass Assistance',
           paragraphs: [
-            'If you have completed a UPI or Razorpay payment and need assistance unlocking your Pro Pass, please include your 12-digit UTR or Razorpay Payment ID in your email for quick support.',
+            'If you completed a Razorpay, Cashfree, or UPI payment and need help unlocking your Pro Pass or requesting a duplicate-charge refund, please email sadhanboxtool@gmail.com with your Payment ID or 12-digit UTR number. We review and respond to all messages within 24 hours.',
           ],
         },
       ],
     },
     mr: {
       title: 'संपर्क साधा (Contact Us) — SadhanBox',
-      updatedAt: 'संपर्क वेळ: सोमवार ते शनिवार, सकाळी १० ते सायंकाळी ६',
+      updatedAt: 'प्रतिसाद वेळ: २४ तासांच्या आत · सोमवार ते शनिवार, सकाळी १० ते सायंकाळी ६',
       sections: [
         {
-          heading: 'आमच्याशी संपर्क साधा',
+          heading: 'व्यवसाय व सपोर्ट माहिती',
           paragraphs: [
-            'SadhanBox टूल्स, Pro पास सक्रियता, पेमेंट तपासणी किंवा नवीन सुविधांबाबत काही प्रश्न असल्यास आम्हाला ईमेल करा.',
-            'ईमेल पत्ता: sadhanboxtool@gmail.com',
+            'SadhanBox टूल्स, ₹49 / ₹299 Pro पास सक्रियता, पेमेंट तपासणी, परतावा (Refund) किंवा नवीन सुविधांबाबत काही प्रश्न असल्यास आमच्याशी थेट संपर्क साधा.',
           ],
         },
         {
           heading: 'पेमेंट व Pro पास मदत',
           paragraphs: [
-            'UPI किंवा Razorpay पेमेंटनंतर काही अडचण आल्यास कृपया तुमच्या ईमेलमध्ये १२-अंकी UTR क्रमांक किंवा Payment ID नमूद करा.',
+            'Razorpay, Cashfree किंवा UPI पेमेंटनंतर काही अडचण आल्यास कृपया sadhanboxtool@gmail.com वर ईमेल करताना १२-अंकी UTR क्रमांक किंवा Payment ID नमूद करा. सर्व ईमेलला २४ तासांच्या आत उत्तर दिले जाते.',
           ],
         },
       ],
     },
     hi: {
       title: 'संपर्क करें (Contact Us) — SadhanBox',
-      updatedAt: 'सहायता समय: सोमवार से शनिवार, सुबह १० से शाम ६ बजे',
+      updatedAt: 'प्रतिक्रिया समय: २४ घंटे के भीतर · सोमवार से शनिवार, सुबह १० से शाम ६ बजे',
       sections: [
         {
-          heading: 'हमसे संपर्क करें',
+          heading: 'व्यवसाय व सहायता विवरण',
           paragraphs: [
-            'यदि आपको SadhanBox टूल्स, Pro पास एक्टिवेशन, पेमेंट सत्यापन या किसी नए सुझाव के बारे में पूछना है, तो कृपया ईमेल द्वारा संपर्क करें।',
-            'सहायता ईमेल: sadhanboxtool@gmail.com',
+            'यदि आपको SadhanBox टूल्स, ₹49 / ₹299 Pro पास एक्टिवेशन, पेमेंट सत्यापन, रिफंड या किसी सुझाव के बारे में पूछना है, तो सीधे हमारी सहायता टीम से संपर्क करें।',
           ],
         },
         {
           heading: 'पेमेंट और Pro पास सहायता',
           paragraphs: [
-            'यदि UPI या Razorpay भुगतान के बाद अनलॉक करने में कोई समस्या आती है, तो कृपया ईमेल में अपना १२-अंकों का UTR नंबर या Payment ID अवश्य लिखें।',
+            'यदि Razorpay, Cashfree या UPI भुगतान के बाद अनलॉक करने में कोई समस्या आती है, तो कृपया sadhanboxtool@gmail.com पर ईमेल करते समय अपना १२-अंकों का UTR नंबर या Payment ID अवश्य लिखें। सभी ईमेल का उत्तर २४ घंटे के भीतर दिया जाता है।',
           ],
         },
       ],
@@ -291,6 +461,7 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
 }) => {
   const s = getSiteStrings(uiLang);
   const doc = LEGAL_DOCS[route][uiLang] || LEGAL_DOCS[route].en;
+  const contactLabels = CONTACT_UI_LABELS[uiLang] || CONTACT_UI_LABELS.en;
 
   return (
     <div lang={uiLang} dir="ltr" className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border">
@@ -315,6 +486,61 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 break-words">{doc.title}</h1>
           <p className="text-xs text-slate-500 mt-1 break-words">{doc.updatedAt}</p>
         </div>
+
+        {route === '/contact' && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 box-border">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <Building2 className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {contactLabels.businessLabel}
+                </div>
+                <div className="text-sm font-bold text-slate-900 break-words">
+                  {contactLabels.businessValue}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 min-w-0">
+              <Mail className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {contactLabels.emailLabel}
+                </div>
+                <a
+                  href="mailto:sadhanboxtool@gmail.com"
+                  className="text-sm font-bold text-[#1E40AF] hover:underline break-all"
+                >
+                  sadhanboxtool@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 min-w-0">
+              <Clock className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {contactLabels.responseLabel}
+                </div>
+                <div className="text-sm font-bold text-slate-900 break-words">
+                  {contactLabels.responseValue}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2.5 min-w-0">
+              <Globe className="w-4 h-4 text-slate-600 mt-0.5 shrink-0" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                  {contactLabels.websiteLabel}
+                </div>
+                <div className="text-sm font-semibold text-slate-800 break-all">
+                  https://sadhanbox.in
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="space-y-5">
           {doc.sections.map((sec, idx) => (

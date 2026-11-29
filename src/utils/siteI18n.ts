@@ -68,6 +68,7 @@ export interface SiteStrings {
   footerAbout: string;
   footerPrivacy: string;
   footerTerms: string;
+  footerRefund: string;
   footerContact: string;
   // AdSense slot
   adLabel: string;
@@ -518,6 +519,7 @@ const EN_STRINGS: SiteStrings = {
   footerAbout: 'About Us',
   footerPrivacy: 'Privacy Policy',
   footerTerms: 'Terms & Conditions',
+  footerRefund: 'Refund & Cancellation Policy',
   footerContact: 'Contact Us',
   adLabel: 'Advertisement',
   adPlaceholderTitle: 'Responsive Google AdSense Slot — Automatically hidden for Pro Pass users',
@@ -979,6 +981,7 @@ const MR_STRINGS: SiteStrings = {
   footerAbout: 'आमच्याबद्दल',
   footerPrivacy: 'गोपनीयता धोरण',
   footerTerms: 'अटी व शर्ती',
+  footerRefund: 'परतावा व रद्द धोरण',
   footerContact: 'संपर्क साधा',
   adLabel: 'जाहिरात',
   adPlaceholderTitle: 'Google AdSense जागा — Pro पास युझर्ससाठी सर्व जाहिराती आपोआप लपतील',
@@ -1441,6 +1444,7 @@ const HI_STRINGS: SiteStrings = {
   footerAbout: 'हमारे बारे में',
   footerPrivacy: 'गोपनीयता नीति',
   footerTerms: 'नियम व शर्तें',
+  footerRefund: 'रिफंड व रद्दीकरण नीति',
   footerContact: 'संपर्क करें',
   adLabel: 'विज्ञापन',
   adPlaceholderTitle: 'Google AdSense स्थान — Pro पास यूजर्स के लिए सभी विज्ञापन अपने आप छिप जाएंगे',
