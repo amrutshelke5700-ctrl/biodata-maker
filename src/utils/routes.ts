@@ -111,19 +111,19 @@ const RAW_TOOL_CATALOG: RawToolCatalogItem[] = [
     accentBg: 'bg-rose-50 border-rose-200',
     accentText: 'text-rose-700',
     seoTitle: {
-      en: 'Marriage Biodata Maker Online Free (Marathi, Hindi, English PDF) | SadhanBox',
-      mr: 'लग्न बायोडाटा मेकर मोफत ऑनलाइन (मराठी, हिंदी, इंग्रजी PDF) | SadhanBox',
-      hi: 'फ्री मैरिज बायोडाटा मेकर ऑनलाइन (मराठी, हिंदी, इंग्लिश PDF) | SadhanBox',
+      en: 'Free Indian Marriage Biodata Maker Online (All Languages) | SadhanBox',
+      mr: 'मोफत भारतीय लग्न बायोडाटा मेकर ऑनलाइन (सर्व भाषा PDF) | SadhanBox',
+      hi: 'फ्री इंडियन मैरिज बायोडाटा मेकर ऑनलाइन (सभी भाषाएँ PDF) | SadhanBox',
     },
     h1Title: {
-      en: 'Marriage Biodata Maker Online Free (Marathi, Hindi, English PDF)',
-      mr: 'लग्न बायोडाटा मेकर ऑनलाइन मोफत (मराठी, हिंदी व इंग्रजी PDF)',
-      hi: 'मैरिज बायोडाटा मेकर ऑनलाइन फ्री (मराठी, हिंदी, इंग्लिश PDF)',
+      en: 'Free Marriage Biodata Maker Online — All Indian Languages',
+      mr: 'मोफत लग्न बायोडाटा मेकर ऑनलाइन — सर्व भारतीय भाषा',
+      hi: 'फ्री मैरिज बायोडाटा मेकर ऑनलाइन — सभी भारतीय भाषाएँ',
     },
     seoDescription: {
-      en: 'Create your marriage biodata online free in Marathi, Hindi, and English with 110+ traditional templates, circular photo cropper, and instant A4 PDF download.',
-      mr: 'मराठी, हिंदी व इंग्रजी भाषेत ११०+ पारंपरिक डिझाईन्स, फोटो क्रॉपर आणि लाईव्ह प्रिव्ह्यूसह मोफत लग्न बायोडाटा A4 PDF ऑनलाइन तयार करा.',
-      hi: 'मराठी, हिंदी और अंग्रेजी में ११०+ पारंपरिक टेम्प्लेट्स, फोटो क्रॉपर और लाइव प्रिव्यू के साथ फ्री मैरिज बायोडाटा A4 PDF ऑनलाइन बनाएं।',
+      en: 'Create a marriage biodata online for free in any Indian language (Hindi, Marathi, English, Gujarati, Tamil, Telugu & more). Download instant PDF without login.',
+      mr: 'कोणत्याही भारतीय भाषेत (मराठी, हिंदी, इंग्रजी, गुजराती, तमिळ, तेलुगू व इतर) मोफत लग्न बायोडाटा ऑनलाइन बनवा आणि लॉगिनशिवाय झटपट PDF डाउनलोड करा.',
+      hi: 'किसी भी भारतीय भाषा (हिंदी, मराठी, अंग्रेजी, गुजराती, तमिल, तेलुगु आदि) में मुफ्त मैरिज बायोडाटा ऑनलाइन बनाएं और बिना लॉगिन तुरंत PDF डाउनलोड करें।',
     },
   },
   {

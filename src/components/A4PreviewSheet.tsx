@@ -1224,7 +1224,7 @@ const JobContent: React.FC<{
         }}
       >
         <div style={{ flex: 1, minWidth: 0 }}>
-          <h1
+          <div
             style={{
               margin: 0,
               fontSize: fs(25),
@@ -1234,7 +1234,7 @@ const JobContent: React.FC<{
             }}
           >
             {data.fullName.trim() || copy.a4JobNameFallback}
-          </h1>
+          </div>
           {data.designation.trim() && (
             <div
               style={{
