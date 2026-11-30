@@ -16,7 +16,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface GstInvoiceMakerToolProps {
   uiLang: UiLang;
@@ -142,9 +142,7 @@ function formatInr(num: number): string {
   });
 }
 
-const COPY: Record<
-  UiLang,
-  {
+const COPY: PartialUiMap<{
     tabInvoice: string;
     tabQuotation: string;
     taxSchemeLabel: string;
@@ -181,8 +179,7 @@ const COPY: Record<
     downloadPdfBtn: string;
     downloadingBtn: string;
     exportError: string;
-  }
-> = {
+}> = {
   en: {
     tabInvoice: 'Tax Invoice (GST Bill)',
     tabQuotation: 'Quotation / Estimate',
@@ -306,7 +303,16 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
   onToolDownload,
 }) => {
   const { isPro } = useProStatus();
-  const c = COPY[uiLang];
+  const baseCopy = pickLocalized(COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        downloadPdfBtn: `${actions.download} (A4 PDF)`,
+        resetBtn: actions.clear,
+      }
+    : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/gst-invoice-maker')!;
 
   const [state, setState] = useState<InvoiceState>(getDefaultInvoiceState);

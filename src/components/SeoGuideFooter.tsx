@@ -1,22 +1,19 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { AppRoute } from '../utils/routes';
-import { UiLang, getSiteStrings } from '../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
 
 interface SeoGuideFooterProps {
   uiLang: UiLang;
   onNavigate: (route: AppRoute) => void;
 }
 
-const FOOTER_FAQS_BY_LANG: Record<
-  UiLang,
-  {
-    toggleLabel: string;
-    guideTitle: string;
-    guideDesc: string;
-    faqs: { q: string; a: string }[];
-  }
-> = {
+const FOOTER_FAQS_BY_LANG: PartialUiMap<{
+  toggleLabel: string;
+  guideTitle: string;
+  guideDesc: string;
+  faqs: { q: string; a: string }[];
+}> = {
   en: {
     toggleLabel: 'How SadhanBox works · Guide & FAQs',
     guideTitle: 'SadhanBox — 19 Utility Tools in One Browser Suite',
@@ -81,7 +78,7 @@ const FOOTER_FAQS_BY_LANG: Record<
 
 export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNavigate }) => {
   const s = getSiteStrings(uiLang);
-  const content = FOOTER_FAQS_BY_LANG[uiLang] || FOOTER_FAQS_BY_LANG.en;
+  const content = pickLocalized(FOOTER_FAQS_BY_LANG, uiLang);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
   return (

@@ -17,7 +17,7 @@ import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface InvitationCardMakerToolProps {
   uiLang: UiLang;
@@ -56,7 +56,7 @@ type TextScaleId = 'compact' | 'standard' | 'large';
 
 interface CardTheme {
   id: ThemeId;
-  label: Record<UiLang, string>;
+  label: PartialUiMap<string>;
   bg: string;
   bgGradient: string;
   innerBg: string;
@@ -73,13 +73,13 @@ interface CardTheme {
 
 interface TemplateOption {
   id: TemplateLayoutId;
-  label: Record<UiLang, string>;
-  tag: Record<UiLang, string>;
+  label: PartialUiMap<string>;
+  tag: PartialUiMap<string>;
 }
 
 interface FontStyleOption {
   id: FontStyleId;
-  label: Record<UiLang, string>;
+  label: PartialUiMap<string>;
   sample: string;
   headingFamily: string;
   bodyFamily: string;
@@ -437,9 +437,7 @@ function getDefaultContent(cat: CardCategory, lang: UiLang): CardContent {
   };
 }
 
-const COPY: Record<
-  UiLang,
-  {
+const COPY: PartialUiMap<{
     catWedding: string;
     catBirthday: string;
     catFestival: string;
@@ -469,8 +467,7 @@ const COPY: Record<
     downloadJpgBtn: string;
     workingBtn: string;
     exportError: string;
-  }
-> = {
+}> = {
   en: {
     catWedding: 'Wedding Invite',
     catBirthday: 'Birthday Invite',
@@ -628,7 +625,18 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
   onToolDownload,
 }) => {
   const { isPro } = useProStatus();
-  const c = COPY[uiLang];
+  const baseCopy = pickLocalized(COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        downloadPngBtn: `${actions.download} (PNG)`,
+        downloadJpgBtn: `${actions.download} (JPG)`,
+        resetSampleBtn: actions.clear,
+        removePhotoBtn: actions.clear,
+      }
+    : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/invitation-card-maker')!;
 
   const [category, setCategory] = useState<CardCategory>('wedding');
@@ -987,13 +995,13 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                   >
                     <TemplateThumb id={tpl.id} active={active} />
                     <div className="min-w-0">
-                      <div className="text-xs font-bold truncate">{tpl.label[uiLang]}</div>
+                      <div className="text-xs font-bold truncate">{pickLocalized(tpl.label, uiLang)}</div>
                       <div
                         className={`text-[10px] truncate ${
                           active ? 'text-slate-300' : 'text-slate-500'
                         }`}
                       >
-                        {tpl.tag[uiLang]}
+                        {pickLocalized(tpl.tag, uiLang)}
                       </div>
                     </div>
                   </button>
@@ -1061,7 +1069,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                         active ? 'text-slate-300' : 'text-slate-500'
                       }`}
                     >
-                      {fs.label[uiLang]}
+                      {pickLocalized(fs.label, uiLang)}
                     </span>
                   </button>
                 );
@@ -1090,7 +1098,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                       className="w-4 h-4 rounded-full border shrink-0"
                       style={{ background: t.bgGradient, borderColor: t.border }}
                     />
-                    <span className="truncate">{t.label[uiLang]}</span>
+                    <span className="truncate">{pickLocalized(t.label, uiLang)}</span>
                   </button>
                 );
               })}
@@ -1300,7 +1308,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
             <span>{c.previewLabel}</span>
             <span className="text-[11px] font-medium text-slate-500 tabular-nums">
-              {TEMPLATES.find((t) => t.id === templateLayout)?.label[uiLang]} · {aspect}
+              {pickLocalized((TEMPLATES.find((t) => t.id === templateLayout) || TEMPLATES[0]).label, uiLang)} · {aspect}
             </span>
           </div>
 

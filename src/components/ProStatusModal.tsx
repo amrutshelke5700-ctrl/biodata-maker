@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { useProStatus } from '../context/ProContext';
-import { UiLang } from '../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
 
 export type ProStatusModalMode = 'activated' | 'status';
 
@@ -23,26 +23,23 @@ interface ProStatusModalProps {
 
 const SUPPORT_EMAIL = 'sadhanboxtool@gmail.com';
 
-const STATUS_MODAL_COPY: Record<
-  UiLang,
-  {
-    activatedTitle: string;
-    activatedSubtitle: string;
-    statusTitle: string;
-    statusSubtitle: string;
-    planYearly: string;
-    planMonthly: string;
-    planPromo: string;
-    expiryLabel: string;
-    daysLeftSuffix: string;
-    recoveryKeyLabel: string;
-    recoveryNote: string;
-    promoNoKeyNote: string;
-    copyBtn: string;
-    copiedBtn: string;
-    doneBtn: string;
-  }
-> = {
+const STATUS_MODAL_COPY: PartialUiMap<{
+  activatedTitle: string;
+  activatedSubtitle: string;
+  statusTitle: string;
+  statusSubtitle: string;
+  planYearly: string;
+  planMonthly: string;
+  planPromo: string;
+  expiryLabel: string;
+  daysLeftSuffix: string;
+  recoveryKeyLabel: string;
+  recoveryNote: string;
+  promoNoKeyNote: string;
+  copyBtn: string;
+  copiedBtn: string;
+  doneBtn: string;
+}> = {
   en: {
     activatedTitle: 'Pro Pass Activated!',
     activatedSubtitle: 'All 19 SadhanBox tools, Royal templates, and watermark-free HD exports are now unlocked.',
@@ -115,7 +112,8 @@ export const ProStatusModal: React.FC<ProStatusModalProps> = ({
   uiLang,
   onClose,
 }) => {
-  const copy = STATUS_MODAL_COPY[uiLang] || STATUS_MODAL_COPY.en;
+  const s = getSiteStrings(uiLang);
+  const copy = pickLocalized(STATUS_MODAL_COPY, uiLang);
   const { isPro, plan, expiresAt, recoveryKey } = useProStatus();
   const [copied, setCopied] = useState(false);
 
@@ -252,12 +250,12 @@ export const ProStatusModal: React.FC<ProStatusModalProps> = ({
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
-                      <span>{copy.copiedBtn}</span>
+                      <span>{s.supportCopiedBtn}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>{copy.copyBtn}</span>
+                      <span>{s.supportCopyBtn}</span>
                     </>
                   )}
                 </button>

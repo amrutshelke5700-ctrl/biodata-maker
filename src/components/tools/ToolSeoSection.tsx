@@ -2,7 +2,7 @@ import React from 'react';
 import { BookOpen, ChevronDown, HelpCircle } from 'lucide-react';
 import { useProStatus } from '../../context/ProContext';
 import { ToolRoute } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { UiLang, pickLocalized } from '../../utils/siteI18n';
 import { TOOL_SEO_CONTENT } from '../../utils/toolSeoContent';
 import { TOOL_SEO_OVERVIEW } from '../../utils/toolSeoOverview';
 import { AdSlot } from '../AdSlot';
@@ -20,8 +20,10 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
   onOpenProModal,
 }) => {
   const { isPro } = useProStatus();
-  const seoBlock = TOOL_SEO_CONTENT[route]?.[uiLang] || TOOL_SEO_CONTENT[route]?.en;
-  const overviewBlock = TOOL_SEO_OVERVIEW[route]?.[uiLang] || TOOL_SEO_OVERVIEW[route]?.en;
+  const seoBlock = pickLocalized(TOOL_SEO_CONTENT[route], uiLang);
+  const overviewBlock = TOOL_SEO_OVERVIEW[route]
+    ? pickLocalized(TOOL_SEO_OVERVIEW[route], uiLang)
+    : undefined;
   if (!seoBlock) return null;
 
   return (

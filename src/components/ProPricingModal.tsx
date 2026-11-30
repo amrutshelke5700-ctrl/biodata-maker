@@ -14,7 +14,7 @@ import {
 import { useProStatus } from '../context/ProContext';
 import { trackEvent } from '../utils/gtm';
 import { ProState } from '../utils/proState';
-import { UiLang, getSiteStrings } from '../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
 
 export type SelectedCheckoutPlan = 'monthly' | 'yearly';
 
@@ -31,35 +31,32 @@ interface ProPricingModalProps {
 const RAZORPAY_LIVE_KEY_ID = 'rzp_live_U5s3746D4uzybv';
 const SUPPORT_EMAIL = 'sadhanboxtool@gmail.com';
 
-const MODAL_RAZORPAY_COPY: Record<
-  UiLang,
-  {
-    pass30Audience: string;
-    pass30Title: string;
-    pass30Price: string;
-    pass30Duration: string;
-    pass30Btn: string;
-    pass30Features: string[];
-    passYearAudience: string;
-    passYearTitle: string;
-    passYearPrice: string;
-    passYearDuration: string;
-    passYearBadge: string;
-    passYearBtn: string;
-    passYearFeatures: string[];
-    openingCheckout: string;
-    loadError: string;
-    securityNote: string;
-    recoverySectionTitle: string;
-    recoverySectionHint: string;
-    copyKeyBtn: string;
-    copiedKeyBtn: string;
-    validUntilLabel: string;
-    doneContinueBtn: string;
-    unlockBoxTitle: string;
-    recoveryRestoredMsg: string;
-  }
-> = {
+const MODAL_RAZORPAY_COPY: PartialUiMap<{
+  pass30Audience: string;
+  pass30Title: string;
+  pass30Price: string;
+  pass30Duration: string;
+  pass30Btn: string;
+  pass30Features: string[];
+  passYearAudience: string;
+  passYearTitle: string;
+  passYearPrice: string;
+  passYearDuration: string;
+  passYearBadge: string;
+  passYearBtn: string;
+  passYearFeatures: string[];
+  openingCheckout: string;
+  loadError: string;
+  securityNote: string;
+  recoverySectionTitle: string;
+  recoverySectionHint: string;
+  copyKeyBtn: string;
+  copiedKeyBtn: string;
+  validUntilLabel: string;
+  doneContinueBtn: string;
+  unlockBoxTitle: string;
+  recoveryRestoredMsg: string;
+}> = {
   en: {
     pass30Audience: 'For urgent projects & 30-day access',
     pass30Title: '30 Days Pro Pass',
@@ -270,7 +267,7 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
   onPaymentActivated,
 }) => {
   const s = getSiteStrings(uiLang);
-  const copy = MODAL_RAZORPAY_COPY[uiLang] || MODAL_RAZORPAY_COPY.en;
+  const copy = pickLocalized(MODAL_RAZORPAY_COPY, uiLang);
   const {
     isPro: proActive,
     expiresAt: activeExpiresAt,
@@ -542,12 +539,12 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
                   {copiedKey ? (
                     <>
                       <Check className="w-3.5 h-3.5" />
-                      <span>{copy.copiedKeyBtn}</span>
+                      <span>{s.supportCopiedBtn}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>{copy.copyKeyBtn}</span>
+                      <span>{s.supportCopyBtn}</span>
                     </>
                   )}
                 </button>

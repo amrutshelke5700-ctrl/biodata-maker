@@ -5,6 +5,7 @@ import {
   Briefcase,
   Cake,
   Calculator,
+  Check,
   CheckCircle2,
   ChevronDown,
   Crown,
@@ -16,6 +17,7 @@ import {
   FileDown,
   FileText,
   Files,
+  Globe,
   Heart,
   Home,
   IdCard,
@@ -107,7 +109,15 @@ import {
 } from './utils/routes';
 import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
 import { SAMPLE_DATA_BY_LANGUAGE, getSampleBundle } from './utils/sampleData';
-import { UiLang, getInitialUiLang, getSiteStrings, saveUiLang } from './utils/siteI18n';
+import {
+  PartialUiMap,
+  UI_LANGUAGE_OPTIONS,
+  UiLang,
+  getInitialUiLang,
+  getSiteStrings,
+  pickLocalized,
+  saveUiLang,
+} from './utils/siteI18n';
 import {
   HEIGHT_OPTIONS,
   MAHARASHTRA_BIRTHPLACES,
@@ -123,12 +133,6 @@ const STORAGE_KEY_MARRIAGE = 'marathi_biodata_marriage_v4';
 const STORAGE_KEY_JOB = 'marathi_biodata_job_v2';
 const STORAGE_KEY_LANG = 'marathi_biodata_lang_v1';
 const STORAGE_KEY_RESUME_CUSTOMIZATION = 'sadhanbox_resume_customization_v1';
-
-const UI_LANGUAGE_OPTIONS: { code: UiLang; label: string }[] = [
-  { code: 'en', label: 'English' },
-  { code: 'mr', label: 'मराठी' },
-  { code: 'hi', label: 'हिंदी' },
-];
 
 const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'biodata-maker': <Heart className="w-4 h-4 text-rose-600 shrink-0" />,
@@ -152,10 +156,14 @@ const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'pdf-to-jpg-scanner': <ScanLine className="w-4 h-4 text-cyan-600 shrink-0" />,
 };
 
-const IN_APP_BANNER_COPY: Record<
-  UiLang,
-  { prefix: string; strongDots: string; middle: string; strongChrome: string; suffix: string; dismiss: string }
-> = {
+const IN_APP_BANNER_COPY: PartialUiMap<{
+  prefix: string;
+  strongDots: string;
+  middle: string;
+  strongChrome: string;
+  suffix: string;
+  dismiss: string;
+}> = {
   en: {
     prefix: 'For smooth PDF and image downloads, tap the three dots (',
     strongDots: '⋮',
@@ -380,6 +388,8 @@ export default function App() {
 
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const toolsMenuRef = useRef<HTMLDivElement | null>(null);
+  const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement | null>(null);
 
   const isBiodataOrResumeRoute =
     activeRoute === '/biodata-maker' || activeRoute === '/resume-maker';
@@ -424,10 +434,14 @@ export default function App() {
       if (toolsMenuRef.current && !toolsMenuRef.current.contains(event.target as Node)) {
         setIsToolsMenuOpen(false);
       }
+      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
+        setIsLangMenuOpen(false);
+      }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsToolsMenuOpen(false);
+        setIsLangMenuOpen(false);
       }
     };
     document.addEventListener('pointerdown', handlePointerDown);
@@ -477,6 +491,7 @@ export default function App() {
 
   const navigateTo = (nextRoute: AppRoute) => {
     setIsToolsMenuOpen(false);
+    setIsLangMenuOpen(false);
     syncModeForRoute(nextRoute);
     setActiveRoute(nextRoute);
     if (window.location.pathname !== nextRoute) {
@@ -818,7 +833,9 @@ export default function App() {
   const activeTemplate = TEMPLATES.find((t) => t.id === templateId) || TEMPLATES[0];
   const activeTemplateName = getLocalizedTemplateCopy(activeTemplate.id, language).name;
   const modeLabel = mode === 'marriage' ? copy.marriageTab : copy.jobTab;
-  const bannerStrings = IN_APP_BANNER_COPY[uiLang];
+  const bannerStrings = pickLocalized(IN_APP_BANNER_COPY, uiLang);
+  const activeLangOption =
+    UI_LANGUAGE_OPTIONS.find((item) => item.code === uiLang) || UI_LANGUAGE_OPTIONS[0];
 
   return (
     <div
@@ -997,30 +1014,68 @@ export default function App() {
               </div>
             </nav>
 
-            {/* 3-Language Switcher: English | मराठी | हिंदी */}
-            <div
-              role="group"
-              aria-label="Website Language"
-              className="inline-flex items-center p-0.5 bg-slate-100 border border-slate-200 rounded-xl shrink-0"
-            >
-              {UI_LANGUAGE_OPTIONS.map((item) => {
-                const active = uiLang === item.code;
-                return (
-                  <button
-                    key={item.code}
-                    type="button"
-                    onClick={() => handleUiLangChange(item.code)}
-                    aria-pressed={active}
-                    className={`px-1.5 sm:px-2.5 py-1 sm:py-1.5 text-[10px] sm:text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
-                      active
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
+            {/* Compact 🌐 Language ▾ Dropdown (11 Indian Languages) */}
+            <div ref={langMenuRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsToolsMenuOpen(false);
+                  setIsLangMenuOpen((prev) => !prev);
+                }}
+                aria-expanded={isLangMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Select website language"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />
+                <span className="max-w-[74px] sm:max-w-none truncate">
+                  {activeLangOption.code === 'en' ? 'Language' : activeLangOption.nativeName}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-slate-500 shrink-0 transition-transform ${
+                    isLangMenuOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {isLangMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40 sm:hidden"
+                    aria-hidden="true"
+                    onClick={() => setIsLangMenuOpen(false)}
+                  />
+                  <div
+                    role="menu"
+                    aria-label="Website Language"
+                    className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-xs sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-56 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-1.5 z-50 max-h-[75vh] overflow-y-auto"
                   >
-                    {item.label}
-                  </button>
-                );
-              })}
+                    {UI_LANGUAGE_OPTIONS.map((item) => {
+                      const active = uiLang === item.code;
+                      return (
+                        <button
+                          key={item.code}
+                          type="button"
+                          role="menuitemradio"
+                          aria-checked={active}
+                          onClick={() => {
+                            handleUiLangChange(item.code);
+                            setIsLangMenuOpen(false);
+                          }}
+                          className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-blue-50 text-[#1E40AF]'
+                              : 'text-slate-700 hover:bg-slate-50'
+                          }`}
+                        >
+                          <span className="truncate">{item.dropdownLabel}</span>
+                          {active && <Check className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Glowing Go Pro (₹49) / Active Pro Pass Header Button */}

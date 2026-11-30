@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Building2, Clock, Globe, Mail, MapPin, ShieldCheck, User } from 'lucide-react';
 import { LegalRoute } from '../utils/routes';
-import { UiLang, getSiteStrings } from '../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
 
 interface LegalPageViewProps {
   route: LegalRoute;
@@ -15,21 +15,18 @@ interface LegalDocContent {
   sections: { heading: string; paragraphs: string[] }[];
 }
 
-const CONTACT_UI_LABELS: Record<
-  UiLang,
-  {
-    businessLabel: string;
-    businessValue: string;
-    operatedByLabel: string;
-    operatedByValue: string;
-    locationLabel: string;
-    locationValue: string;
-    emailLabel: string;
-    responseLabel: string;
-    responseValue: string;
-    websiteLabel: string;
-  }
-> = {
+const CONTACT_UI_LABELS: PartialUiMap<{
+  businessLabel: string;
+  businessValue: string;
+  operatedByLabel: string;
+  operatedByValue: string;
+  locationLabel: string;
+  locationValue: string;
+  emailLabel: string;
+  responseLabel: string;
+  responseValue: string;
+  websiteLabel: string;
+}> = {
   en: {
     businessLabel: 'Business Name',
     businessValue: 'SadhanBox',
@@ -68,7 +65,7 @@ const CONTACT_UI_LABELS: Record<
   },
 };
 
-const LEGAL_DOCS: Record<LegalRoute, Record<UiLang, LegalDocContent>> = {
+const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
   '/about': {
     en: {
       title: 'About Us — SadhanBox',
@@ -482,8 +479,8 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   onBackHome,
 }) => {
   const s = getSiteStrings(uiLang);
-  const doc = LEGAL_DOCS[route][uiLang] || LEGAL_DOCS[route].en;
-  const contactLabels = CONTACT_UI_LABELS[uiLang] || CONTACT_UI_LABELS.en;
+  const doc = pickLocalized(LEGAL_DOCS[route], uiLang);
+  const contactLabels = pickLocalized(CONTACT_UI_LABELS, uiLang);
 
   return (
     <div lang={uiLang} dir="ltr" className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border">

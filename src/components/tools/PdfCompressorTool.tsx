@@ -15,7 +15,7 @@ import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -29,9 +29,7 @@ interface PdfCompressorToolProps {
 
 const PRESET_KBS = [100, 200, 500, 1024];
 
-const COPY: Record<
-  UiLang,
-  {
+const COPY: PartialUiMap<{
     uploadTitle: string;
     uploadHint: string;
     selectBtn: string;
@@ -54,8 +52,7 @@ const COPY: Record<
     compressError: string;
     doneNote: string;
     targetMinNote: string;
-  }
-> = {
+}> = {
   en: {
     uploadTitle: 'Upload a PDF file to compress',
     uploadHint: 'Reduce PDF size to 100 KB, 200 KB, 500 KB, or any custom KB size right inside your browser.',
@@ -204,7 +201,16 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
   onToolDownload,
 }) => {
   const { isPro } = useProStatus();
-  const c = COPY[uiLang];
+  const baseCopy = pickLocalized(COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        compressBtn: `${actions.compress} (PDF)`,
+        downloadBtn: `${actions.download} (PDF)`,
+      }
+    : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/pdf-compressor')!;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 

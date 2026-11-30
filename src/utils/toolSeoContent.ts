@@ -7,7 +7,7 @@ import {
   getHomePageDescription,
   getHomePageTitle,
 } from './routes';
-import { UiLang } from './siteI18n';
+import { PartialUiMap, UiLang, pickLocalized } from './siteI18n';
 
 export interface ToolSeoBlock {
   howToTitle: string;
@@ -16,7 +16,7 @@ export interface ToolSeoBlock {
   faqs: { q: string; a: string }[];
 }
 
-type ToolSeoMap = Record<ToolRoute, Record<UiLang, ToolSeoBlock>>;
+type ToolSeoMap = Record<ToolRoute, PartialUiMap<ToolSeoBlock>>;
 
 export const TOOL_SEO_CONTENT: ToolSeoMap = {
   '/biodata-maker': {
@@ -1949,7 +1949,7 @@ export interface RouteSeoMeta {
 
 const LEGAL_SEO_META: Record<
   LegalRoute,
-  Record<UiLang, { title: string; description: string }>
+  PartialUiMap<{ title: string; description: string }>
 > = {
   '/about': {
     en: {
@@ -2050,7 +2050,7 @@ export function getRouteSeoMeta(route: AppRoute, lang: UiLang = 'en'): RouteSeoM
 
   const matchedTool = TOOL_CATALOG.find((item) => item.route === route);
   if (matchedTool) {
-    const seoBlock = TOOL_SEO_CONTENT[matchedTool.route]?.[lang];
+    const seoBlock = pickLocalized(TOOL_SEO_CONTENT[matchedTool.route], lang);
     const fallbackFaqAnswer = seoBlock?.faqs?.[0]?.a || '';
     const baseDesc =
       matchedTool.seoDescription[lang] ||
@@ -2065,7 +2065,7 @@ export function getRouteSeoMeta(route: AppRoute, lang: UiLang = 'en'): RouteSeoM
     };
   }
 
-  const legalEntry = LEGAL_SEO_META[route as LegalRoute]?.[lang];
+  const legalEntry = pickLocalized(LEGAL_SEO_META[route as LegalRoute], lang);
   if (legalEntry) {
     return {
       title: legalEntry.title,

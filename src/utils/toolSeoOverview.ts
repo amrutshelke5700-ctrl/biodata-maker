@@ -1,12 +1,12 @@
 import { ToolRoute } from './routes';
-import { UiLang } from './siteI18n';
+import { PartialUiMap, UiLang } from './siteI18n';
 
 export interface ToolOverviewEntry {
   heading: string;
   body: string;
 }
 
-export const TOOL_SEO_OVERVIEW: Record<ToolRoute, Record<UiLang, ToolOverviewEntry>> = {
+export const TOOL_SEO_OVERVIEW: Record<ToolRoute, PartialUiMap<ToolOverviewEntry>> = {
   '/biodata-maker': {
     en: {
       heading: 'About Free Marriage Biodata Maker (Marathi, Hindi & English PDF)',

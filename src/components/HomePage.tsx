@@ -32,7 +32,7 @@ import { AdSlot } from './AdSlot';
 import { WhatsAppShareBar, WhatsAppShareButton } from './tools/WhatsAppShareBar';
 import { AppRoute, TOOL_CATALOG } from '../utils/routes';
 import { formatDownloadCount } from '../utils/downloadCounter';
-import { UiLang, getSiteStrings } from '../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
 
 interface HomePageProps {
   uiLang: UiLang;
@@ -64,7 +64,7 @@ const TOOL_ICONS: Record<string, React.ReactNode> = {
   'pdf-to-jpg-scanner': <ScanLine className="w-5 h-5 text-cyan-600" />,
 };
 
-const HOME_FAQS_BY_LANG: Record<UiLang, { title: string; overviewTitle: string; items: { q: string; a: string }[] }> = {
+const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; items: { q: string; a: string }[] }> = {
   en: {
     title: 'Frequently Asked Questions',
     overviewTitle: 'Quick Overview of SadhanBox Tools',
@@ -141,7 +141,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
-  const faqPack = HOME_FAQS_BY_LANG[uiLang] || HOME_FAQS_BY_LANG.en;
+  const faqPack = pickLocalized(HOME_FAQS_BY_LANG, uiLang);
 
   return (
     <div lang={uiLang} dir="ltr" className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-8 sm:space-y-10 box-border">

@@ -1,12 +1,68 @@
-export type UiLang = 'en' | 'mr' | 'hi';
+import {
+  COMMON_ACTION_LABELS,
+  CommonActionLabels,
+  REGIONAL_SITE_OVERRIDES,
+  RegionalLangCode,
+} from './regionalSiteStrings';
 
-export const UI_LANG_STORAGE_KEY = 'sadhanbox_ui_lang_v1';
+export type CoreUiLang = 'en' | 'mr' | 'hi';
+
+export type UiLang =
+  | 'en'
+  | 'hi'
+  | 'mr'
+  | 'gu'
+  | 'bn'
+  | 'ta'
+  | 'te'
+  | 'kn'
+  | 'ml'
+  | 'pa'
+  | 'or';
+
+export interface UiLanguageOption {
+  code: UiLang;
+  nativeName: string;
+  englishName: string;
+  dropdownLabel: string;
+}
+
+export const UI_LANGUAGE_OPTIONS: UiLanguageOption[] = [
+  { code: 'en', nativeName: 'English', englishName: 'English', dropdownLabel: 'English' },
+  { code: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi', dropdownLabel: 'हिन्दी (Hindi)' },
+  { code: 'mr', nativeName: 'मराठी', englishName: 'Marathi', dropdownLabel: 'मराठी (Marathi)' },
+  { code: 'gu', nativeName: 'ગુજરાતી', englishName: 'Gujarati', dropdownLabel: 'ગુજરાતી (Gujarati)' },
+  { code: 'bn', nativeName: 'বাংলা', englishName: 'Bengali', dropdownLabel: 'বাংলা (Bengali)' },
+  { code: 'ta', nativeName: 'தமிழ்', englishName: 'Tamil', dropdownLabel: 'தமிழ் (Tamil)' },
+  { code: 'te', nativeName: 'తెలుగు', englishName: 'Telugu', dropdownLabel: 'తెలుగు (Telugu)' },
+  { code: 'kn', nativeName: 'ಕನ್ನಡ', englishName: 'Kannada', dropdownLabel: 'ಕನ್ನಡ (Kannada)' },
+  { code: 'ml', nativeName: 'മലയാളം', englishName: 'Malayalam', dropdownLabel: 'മലയാളം (Malayalam)' },
+  { code: 'pa', nativeName: 'ਪੰਜਾਬੀ', englishName: 'Punjabi', dropdownLabel: 'ਪੰਜਾਬੀ (Punjabi)' },
+  { code: 'or', nativeName: 'ଓଡ଼ିଆ', englishName: 'Odia', dropdownLabel: 'ଓଡ଼ିଆ (Odia)' },
+];
+
+export const VALID_UI_LANGS = new Set<string>(UI_LANGUAGE_OPTIONS.map((o) => o.code));
+
+export type PartialUiMap<T> = Record<CoreUiLang, T> & Partial<Record<UiLang, T>>;
+
+export function pickLocalized<T>(map: PartialUiMap<T>, lang: UiLang): T {
+  return map[lang] ?? map.en;
+}
+
+export function getCommonActionLabels(lang: UiLang): CommonActionLabels {
+  return COMMON_ACTION_LABELS[lang] ?? COMMON_ACTION_LABELS.en;
+}
+
+export const UI_LANG_STORAGE_KEY = 'sadhanbox_lang';
+const LEGACY_UI_LANG_STORAGE_KEY = 'sadhanbox_ui_lang_v1';
 
 export function getInitialUiLang(): UiLang {
   try {
-    const saved = localStorage.getItem(UI_LANG_STORAGE_KEY);
-    if (saved === 'en' || saved === 'mr' || saved === 'hi') {
-      return saved;
+    const saved =
+      localStorage.getItem(UI_LANG_STORAGE_KEY) ??
+      localStorage.getItem(LEGACY_UI_LANG_STORAGE_KEY);
+    if (saved && VALID_UI_LANGS.has(saved)) {
+      return saved as UiLang;
     }
   } catch {
     // Ignore storage errors
@@ -17,6 +73,7 @@ export function getInitialUiLang(): UiLang {
 export function saveUiLang(lang: UiLang): void {
   try {
     localStorage.setItem(UI_LANG_STORAGE_KEY, lang);
+    localStorage.removeItem(LEGACY_UI_LANG_STORAGE_KEY);
   } catch {
     // Ignore storage errors
   }
@@ -1796,10 +1853,25 @@ const HI_STRINGS: SiteStrings = {
   wordExamplesTitle: 'त्वरित मदद: "namaste" + Space → नमस्ते | "bharat" → भारत | "L" → ळ | "dny" → ज्ञ',
 };
 
+function mergeRegionalStrings(code: RegionalLangCode): SiteStrings {
+  return {
+    ...EN_STRINGS,
+    ...REGIONAL_SITE_OVERRIDES[code],
+  };
+}
+
 export const SITE_STRINGS: Record<UiLang, SiteStrings> = {
   en: EN_STRINGS,
   mr: MR_STRINGS,
   hi: HI_STRINGS,
+  gu: mergeRegionalStrings('gu'),
+  bn: mergeRegionalStrings('bn'),
+  ta: mergeRegionalStrings('ta'),
+  te: mergeRegionalStrings('te'),
+  kn: mergeRegionalStrings('kn'),
+  ml: mergeRegionalStrings('ml'),
+  pa: mergeRegionalStrings('pa'),
+  or: mergeRegionalStrings('or'),
 };
 
 export function getSiteStrings(lang: UiLang): SiteStrings {

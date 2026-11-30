@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, MessageCircle, Share2 } from 'lucide-react';
 import { ToolRoute } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../../utils/siteI18n';
 
 interface WhatsAppShareBarProps {
   uiLang: UiLang;
@@ -17,18 +17,15 @@ interface WhatsAppShareButtonProps {
   size?: 'sm' | 'md';
 }
 
-const SHARE_COPY: Record<
-  UiLang,
-  {
-    prompt: string;
-    whatsappBtn: string;
-    copyBtn: string;
-    copiedBtn: string;
-    messagePrefix: string;
-    messageSuffix: string;
-    homeMessage: string;
-  }
-> = {
+const SHARE_COPY: PartialUiMap<{
+  prompt: string;
+  whatsappBtn: string;
+  copyBtn: string;
+  copiedBtn: string;
+  messagePrefix: string;
+  messageSuffix: string;
+  homeMessage: string;
+}> = {
   en: {
     prompt: 'Found this helpful? Share this free browser tool with friends & family:',
     whatsappBtn: 'Share on WhatsApp',
@@ -73,7 +70,7 @@ export function buildWhatsAppShareHref(
   route: ToolRoute | '/',
   toolTitle?: string
 ): string {
-  const c = SHARE_COPY[uiLang];
+  const c = pickLocalized(SHARE_COPY, uiLang);
   const shareUrl = getSharePageUrl(route);
   if (route === '/') {
     return `https://wa.me/?text=${encodeURIComponent(`${c.homeMessage} ${shareUrl}`)}`;
@@ -89,7 +86,7 @@ export const WhatsAppShareButton: React.FC<WhatsAppShareButtonProps> = ({
   toolTitle,
   size = 'sm',
 }) => {
-  const c = SHARE_COPY[uiLang];
+  const c = pickLocalized(SHARE_COPY, uiLang);
   const whatsappHref = buildWhatsAppShareHref(uiLang, route, toolTitle);
 
   return (
@@ -113,7 +110,8 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
   toolTitle,
   compact = false,
 }) => {
-  const c = SHARE_COPY[uiLang];
+  const c = pickLocalized(SHARE_COPY, uiLang);
+  const s = getSiteStrings(uiLang);
   const [copied, setCopied] = useState(false);
 
   const shareUrl = getSharePageUrl(route);
@@ -161,12 +159,12 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
           {copied ? (
             <>
               <Check className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{c.copiedBtn}</span>
+              <span>{s.supportCopiedBtn}</span>
             </>
           ) : (
             <>
               <Copy className="w-3.5 h-3.5" />
-              <span>{c.copyBtn}</span>
+              <span>{c.copyBtn === 'Copy Link' ? s.supportCopyBtn : c.copyBtn}</span>
             </>
           )}
         </button>

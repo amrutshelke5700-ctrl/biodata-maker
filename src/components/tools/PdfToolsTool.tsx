@@ -22,12 +22,15 @@ import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang, getSiteStrings } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../../utils/siteI18n';
 
-const IMG_ACTION_COPY: Record<
-  UiLang,
-  { cropBtn: string; rotateBtn: string; rotateAria: string; cropAria: string; rotateError: string }
-> = {
+const IMG_ACTION_COPY: PartialUiMap<{
+  cropBtn: string;
+  rotateBtn: string;
+  rotateAria: string;
+  cropAria: string;
+  rotateError: string;
+}> = {
   en: {
     cropBtn: 'Crop',
     rotateBtn: 'Rotate',
@@ -154,7 +157,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
 }) => {
   const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
-  const imgActionCopy = IMG_ACTION_COPY[uiLang];
+  const imgActionCopy = pickLocalized(IMG_ACTION_COPY, uiLang);
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/pdf-tools')!;
   const [activeTab, setActiveTab] = useState<PdfToolTab>('merge');
   const [isWorking, setIsWorking] = useState(false);

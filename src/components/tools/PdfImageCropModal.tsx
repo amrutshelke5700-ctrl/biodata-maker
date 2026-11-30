@@ -8,7 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { cropAndRotateRegionToFile, NormalizedCropRegion } from '../../utils/cropImage';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 type AspectPreset = 'free' | 'original' | 'a4-portrait' | 'a4-landscape' | 'square';
 type DragHandle = 'move' | 'nw' | 'ne' | 'sw' | 'se' | 'n' | 's' | 'e' | 'w';
@@ -24,9 +24,7 @@ interface PdfImageCropModalProps {
 
 const MIN_REGION = 0.06;
 
-const MODAL_COPY: Record<
-  UiLang,
-  {
+const MODAL_COPY: PartialUiMap<{
     title: string;
     subtitle: string;
     aspectLabel: string;
@@ -45,8 +43,7 @@ const MODAL_COPY: Record<
     errorMsg: string;
     closeAria: string;
     selectionLabel: string;
-  }
-> = {
+}> = {
   en: {
     title: 'Crop & Rotate Image',
     subtitle: 'Drag corners or edges to select any region and rotate in 90° steps.',
@@ -156,7 +153,15 @@ export const PdfImageCropModal: React.FC<PdfImageCropModalProps> = ({
   onClose,
   onApply,
 }) => {
-  const c = MODAL_COPY[uiLang];
+  const baseCopy = pickLocalized(MODAL_COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        resetBtn: actions.clear,
+      }
+    : baseCopy;
   const [rotation, setRotation] = useState<number>(0);
   const [aspectPreset, setAspectPreset] = useState<AspectPreset>('free');
   const [region, setRegion] = useState<NormalizedCropRegion>({ x: 0.06, y: 0.06, w: 0.88, h: 0.88 });

@@ -1,4 +1,6 @@
 import { UiLang } from './siteI18n';
+import { REGIONAL_TOOL_TRANSLATIONS } from './regionalToolCatalog';
+import { RegionalLangCode } from './regionalSiteStrings';
 
 export type ToolRoute =
   | '/biodata-maker'
@@ -25,6 +27,8 @@ export type LegalRoute = '/about' | '/privacy-policy' | '/terms' | '/refund-poli
 
 export type AppRoute = '/' | ToolRoute | LegalRoute;
 
+type CoreLangMap = Record<'en' | 'mr' | 'hi', string>;
+
 export interface ToolCatalogItem {
   route: ToolRoute;
   id: string;
@@ -39,7 +43,53 @@ export interface ToolCatalogItem {
   seoDescription: Record<UiLang, string>;
 }
 
-export const TOOL_CATALOG: ToolCatalogItem[] = [
+interface RawToolCatalogItem {
+  route: ToolRoute;
+  id: string;
+  isProOnly?: boolean;
+  title: CoreLangMap;
+  shortDesc: CoreLangMap;
+  metaLabel: CoreLangMap;
+  accentBg: string;
+  accentText: string;
+  seoTitle: CoreLangMap;
+  h1Title: CoreLangMap;
+  seoDescription: CoreLangMap;
+}
+
+const REGIONAL_CODES: RegionalLangCode[] = ['gu', 'bn', 'ta', 'te', 'kn', 'ml', 'pa', 'or'];
+
+function enrichToolCatalogItem(raw: RawToolCatalogItem): ToolCatalogItem {
+  const regional = REGIONAL_TOOL_TRANSLATIONS[raw.id];
+  const title = { ...raw.title } as Record<UiLang, string>;
+  const shortDesc = { ...raw.shortDesc } as Record<UiLang, string>;
+  const metaLabel = { ...raw.metaLabel } as Record<UiLang, string>;
+  const seoTitle = { ...raw.seoTitle } as Record<UiLang, string>;
+  const h1Title = { ...raw.h1Title } as Record<UiLang, string>;
+  const seoDescription = { ...raw.seoDescription } as Record<UiLang, string>;
+
+  for (const code of REGIONAL_CODES) {
+    const t = regional?.[code];
+    title[code] = t?.title ?? raw.title.en;
+    shortDesc[code] = t?.shortDesc ?? raw.shortDesc.en;
+    metaLabel[code] = t?.metaLabel ?? raw.metaLabel.en;
+    seoTitle[code] = t ? `${t.title} | SadhanBox` : raw.seoTitle.en;
+    h1Title[code] = t?.title ?? raw.h1Title.en;
+    seoDescription[code] = t?.shortDesc ?? raw.seoDescription.en;
+  }
+
+  return {
+    ...raw,
+    title,
+    shortDesc,
+    metaLabel,
+    seoTitle,
+    h1Title,
+    seoDescription,
+  };
+}
+
+const RAW_TOOL_CATALOG: RawToolCatalogItem[] = [
   {
     route: '/biodata-maker',
     id: 'biodata-maker',
@@ -726,6 +776,8 @@ export const TOOL_CATALOG: ToolCatalogItem[] = [
     },
   },
 ];
+
+export const TOOL_CATALOG: ToolCatalogItem[] = RAW_TOOL_CATALOG.map(enrichToolCatalogItem);
 
 export const LEGAL_ROUTES: LegalRoute[] = ['/about', '/privacy-policy', '/terms', '/refund-policy', '/contact'];
 

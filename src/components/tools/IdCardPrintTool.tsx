@@ -18,7 +18,7 @@ import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface IdCardPrintToolProps {
   uiLang: UiLang;
@@ -36,9 +36,7 @@ interface CardSide {
 type LayoutDirection = 'side-by-side' | 'stacked';
 type CopyCount = 1 | 2 | 4;
 
-const COPY: Record<
-  UiLang,
-  {
+const COPY: PartialUiMap<{
     frontLabel: string;
     backLabel: string;
     uploadFrontBtn: string;
@@ -64,8 +62,7 @@ const COPY: Record<
     minOneSideError: string;
     invalidImgError: string;
     exportError: string;
-  }
-> = {
+}> = {
   en: {
     frontLabel: 'Front Side (e.g. Aadhaar / PAN Front)',
     backLabel: 'Back Side (Optional — e.g. Address Side)',
@@ -195,7 +192,17 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
   onToolDownload,
 }) => {
   const { isPro } = useProStatus();
-  const c = COPY[uiLang];
+  const baseCopy = pickLocalized(COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        downloadPdfBtn: `${actions.download} (A4 PDF)`,
+        downloadJpgBtn: `${actions.download} (A4 JPG)`,
+        removeBtn: actions.clear,
+      }
+    : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/id-card-print')!;
 
   const frontInputRef = useRef<HTMLInputElement | null>(null);

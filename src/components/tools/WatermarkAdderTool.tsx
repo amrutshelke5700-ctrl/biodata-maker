@@ -22,7 +22,7 @@ import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface WatermarkAdderToolProps {
   uiLang: UiLang;
@@ -115,7 +115,7 @@ interface CopyPack {
   videoExportNote: string;
 }
 
-const COPY: Record<UiLang, CopyPack> = {
+const COPY: PartialUiMap<CopyPack> = {
   en: {
     paidBadge: 'Pro Tool · Paid',
     paidGateTitle: 'Watermark Adder is a SadhanBox Pro Tool',
@@ -414,7 +414,17 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
   onToolDownload,
 }) => {
   const { isPro, singleCredits, consumeSingleCredit } = useProStatus();
-  const c = COPY[uiLang] || COPY.en;
+  const baseCopy = pickLocalized(COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        applyDownloadBtn: actions.download,
+        unlockToDownloadBtn: `${actions.goPro} · ${actions.download}`,
+        paidGateCta: actions.goPro,
+      }
+    : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/watermark-adder')!;
   const canExport = isPro || singleCredits > 0;
 

@@ -20,7 +20,7 @@ import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
-import { UiLang } from '../../utils/siteI18n';
+import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -43,9 +43,7 @@ interface RenderedPageItem {
   height: number;
 }
 
-const COPY: Record<
-  UiLang,
-  {
+const COPY: PartialUiMap<{
     tabPdfToJpg: string;
     tabScanCleaner: string;
     pdfUploadTitle: string;
@@ -80,8 +78,7 @@ const COPY: Record<
     downloadCleanPdf: string;
     scanInvalidError: string;
     scanProcessError: string;
-  }
-> = {
+}> = {
   en: {
     tabPdfToJpg: 'PDF to JPG',
     tabScanCleaner: 'Document Scan Cleaner',
@@ -282,7 +279,18 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
   onToolDownload,
 }) => {
   const { isPro } = useProStatus();
-  const c = COPY[uiLang];
+  const baseCopy = pickLocalized(COPY, uiLang);
+  const actions = getCommonActionLabels(uiLang);
+  const isRegional = uiLang !== 'en' && uiLang !== 'mr' && uiLang !== 'hi';
+  const c = isRegional
+    ? {
+        ...baseCopy,
+        downloadPageBtn: `${actions.download} (JPG)`,
+        downloadAllBtn: `${actions.download} (All)`,
+        downloadCleanJpg: `${actions.download} (JPG)`,
+        downloadCleanPdf: `${actions.download} (A4 PDF)`,
+      }
+    : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/pdf-to-jpg-scanner')!;
 
   const [activeTab, setActiveTab] = useState<ToolTab>('pdf-to-jpg');
