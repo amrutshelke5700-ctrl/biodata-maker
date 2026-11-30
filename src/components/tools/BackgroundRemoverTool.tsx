@@ -442,6 +442,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                       }`}
                     >
                       <span
+                        data-preserve-light="true"
                         className={`w-4 h-4 rounded-sm border border-slate-300 shrink-0 ${cfg.swatchClass}`}
                       />
                       <span>{cfg.label}</span>

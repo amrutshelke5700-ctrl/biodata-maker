@@ -136,6 +136,17 @@ const STORAGE_KEY_MARRIAGE = 'marathi_biodata_marriage_v4';
 const STORAGE_KEY_JOB = 'marathi_biodata_job_v2';
 const STORAGE_KEY_LANG = 'marathi_biodata_lang_v1';
 const STORAGE_KEY_RESUME_CUSTOMIZATION = 'sadhanbox_resume_customization_v1';
+const THEME_STORAGE_KEY = 'sadhanbox_theme';
+
+type ThemeMode = 'light' | 'dark';
+
+function getInitialTheme(): ThemeMode {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
 
 const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'biodata-maker': <Heart className="w-4 h-4 text-rose-600 shrink-0" />,
@@ -358,8 +369,20 @@ async function downloadBrandLogoPng(): Promise<void> {
 
 export default function App() {
   const [activeRoute, setActiveRoute] = useState<AppRoute>(getInitialRoute);
+  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [uiLang, setUiLang] = useState<UiLang>(getInitialUiLang);
   const [language, setLanguage] = useState<AppLanguage>(getInitialDocumentLanguage);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
   const {
     isPro: proActive,
     singleCredits,
@@ -1093,6 +1116,20 @@ export default function App() {
                 </>
               )}
             </div>
+
+            {/* Compact Light / Dark Mode Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-pressed={theme === 'dark'}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="inline-flex items-center justify-center px-2 sm:px-2.5 py-1.5 sm:py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors shrink-0 cursor-pointer"
+            >
+              <span aria-hidden="true" className="text-xs sm:text-sm leading-none">
+                {theme === 'dark' ? '☀️' : '🌙'}
+              </span>
+            </button>
 
             {/* Glowing Go Pro (₹49) / Active Pro Pass Header Button */}
             <button
