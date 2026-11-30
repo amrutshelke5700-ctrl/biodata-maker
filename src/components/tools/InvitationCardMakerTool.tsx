@@ -13,7 +13,7 @@ import {
   Type,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar, estimateDataUrlBytes } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -648,7 +648,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
   const [content, setContent] = useState<CardContent>(() => getDefaultContent('wedding', uiLang));
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const cardCaptureRef = useRef<HTMLDivElement | null>(null);
@@ -715,7 +715,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
       a.click();
       document.body.removeChild(a);
 
-      setHasDownloaded(true);
+      setDownloadedBytes(estimateDataUrlBytes(dataUrl));
       pushDataLayerEvent('file_download', {
         document_type: `invitation_${category}_${templateLayout}`,
         file_extension: format,
@@ -1294,11 +1294,12 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
             </button>
           </div>
 
-          {hasDownloaded && (
-            <WhatsAppShareBar
+          {downloadedBytes !== null && (
+            <PostDownloadSuccessBar
               uiLang={uiLang}
               route="/invitation-card-maker"
               toolTitle={toolMeta.title[uiLang]}
+              fileSizeBytes={downloadedBytes}
             />
           )}
         </div>

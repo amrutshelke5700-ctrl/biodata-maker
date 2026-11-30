@@ -11,7 +11,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
@@ -318,7 +318,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
   const [state, setState] = useState<InvoiceState>(getDefaultInvoiceState);
   const [isExporting, setIsExporting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
   const [previewScale, setPreviewScale] = useState<number>(0.65);
 
   const logoInputRef = useRef<HTMLInputElement | null>(null);
@@ -401,12 +401,12 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
     setIsExporting(true);
     try {
       const safeDocNo = (state.docNumber || state.docType).replace(/[^a-zA-Z0-9_-]/g, '-');
-      await exportA4Pdf({
+      const pdfBytes = await exportA4Pdf({
         element: captureRef.current,
         filename: `${safeDocNo}.pdf`,
         language: 'en',
       });
-      setHasDownloaded(true);
+      setDownloadedBytes(pdfBytes);
       pushDataLayerEvent('file_download', {
         document_type: state.docType === 'invoice' ? 'gst_invoice' : 'quotation',
         file_extension: 'pdf',
@@ -1065,11 +1065,12 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
             )}
           </button>
 
-          {hasDownloaded && (
-            <WhatsAppShareBar
+          {downloadedBytes !== null && (
+            <PostDownloadSuccessBar
               uiLang={uiLang}
               route="/gst-invoice-maker"
               toolTitle={toolMeta.title[uiLang]}
+              fileSizeBytes={downloadedBytes}
             />
           )}
         </div>

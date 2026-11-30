@@ -12,7 +12,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -110,6 +110,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
   const [progress, setProgress] = useState(0);
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const itemsRef = useRef<BgBatchItem[]>([]);
   itemsRef.current = items;
@@ -232,6 +233,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
     const baseName = item.file.name.replace(/\.[^.]+$/, '') || 'sadhanbox-photo';
     const suffix = selectedBg === 'transparent' ? 'transparent' : selectedBg;
     triggerBlobDownload(finalBlob, `${baseName}-${suffix}.png`);
+    setDownloadedBytes(finalBlob.size);
 
     pushDataLayerEvent('file_download', {
       document_type: 'background_removed_png',
@@ -525,9 +527,17 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
             </div>
           )}
 
-          {/* Cross-Promotion & WhatsApp Share below Download once result is ready */}
+          {/* Post-Download Success Strip & Cross-Promotion below Download */}
           {hasAnyResult && primaryItem?.transparentBlob && (
             <div className="space-y-3">
+              {downloadedBytes !== null && (
+                <PostDownloadSuccessBar
+                  uiLang={uiLang}
+                  route="/background-remover"
+                  toolTitle={toolMeta.title[uiLang]}
+                  fileSizeBytes={downloadedBytes}
+                />
+              )}
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <p className="text-xs sm:text-sm font-semibold text-slate-800">{s.crossPromoTitle}</p>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -549,12 +559,6 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                   </button>
                 </div>
               </div>
-              <WhatsAppShareBar
-                uiLang={uiLang}
-                route="/background-remover"
-                toolTitle={toolMeta.title[uiLang]}
-                compact
-              />
             </div>
           )}
         </div>

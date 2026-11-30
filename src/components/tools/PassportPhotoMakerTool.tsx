@@ -13,7 +13,7 @@ import {
   UserSquare2,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -298,7 +298,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
   const [bgProgress, setBgProgress] = useState(0);
   const [bgStatus, setBgStatus] = useState('');
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
-  const [hasDownloaded, setHasDownloaded] = useState(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
 
   const urlsRef = useRef<{ sourceUrl: string; cutoutUrl: string }>({
@@ -490,7 +490,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
     });
     trackToolDownload('passport_photo_maker', 'jpg', isPro);
     onToolDownload();
-    setHasDownloaded(true);
+    setDownloadedBytes(blob.size);
   };
 
   const handleDownloadA4Pdf = async () => {
@@ -520,7 +520,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
       });
       trackToolDownload('passport_photo_maker', 'pdf', isPro);
       onToolDownload();
-      setHasDownloaded(true);
+      setDownloadedBytes(pdfBlob.size);
     } catch {
       setErrorMsg(s.passFileTypeError);
     } finally {
@@ -563,7 +563,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
     });
     trackToolDownload('passport_photo_maker', 'jpg', isPro);
     onToolDownload();
-    setHasDownloaded(true);
+    setDownloadedBytes(blob.size);
   };
 
   return (
@@ -870,12 +870,12 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
                   <span>{s.passDownloadSingleBtn}</span>
                 </button>
               </div>
-              {hasDownloaded && (
-                <WhatsAppShareBar
+              {downloadedBytes !== null && (
+                <PostDownloadSuccessBar
                   uiLang={uiLang}
                   route="/passport-photo-maker"
                   toolTitle={toolMeta.title[uiLang]}
-                  compact
+                  fileSizeBytes={downloadedBytes}
                 />
               )}
             </div>

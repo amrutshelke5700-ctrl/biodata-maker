@@ -10,7 +10,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -172,6 +172,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
   const [jpgBgColor, setJpgBgColor] = useState<string>('#FFFFFF');
   const [isConverting, setIsConverting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const itemsRef = useRef<ConvItem[]>([]);
   itemsRef.current = items;
@@ -234,6 +235,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
     }
     setItems([]);
     setErrorMsg('');
+    setDownloadedBytes(null);
   };
 
   const handleConvert = async () => {
@@ -274,6 +276,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
     const base = item.file.name.replace(/\.[^.]+$/, '') || 'sadhanbox-image';
     const filename = `${base}-converted.${ext}`;
     triggerBlobDownload(item.resultBlob, filename);
+    setDownloadedBytes(item.resultBlob.size);
 
     pushDataLayerEvent('file_download', {
       document_type: 'converted_image',
@@ -643,12 +646,12 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
             </div>
           )}
 
-          {readyCount > 0 && (
-            <WhatsAppShareBar
+          {downloadedBytes !== null && (
+            <PostDownloadSuccessBar
               uiLang={uiLang}
               route="/image-converter"
               toolTitle={toolMeta.title[uiLang]}
-              compact
+              fileSizeBytes={downloadedBytes}
             />
           )}
         </div>

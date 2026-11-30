@@ -12,8 +12,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { PdfImageCropModal } from './PdfImageCropModal';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
@@ -218,7 +218,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
   const [editingSide, setEditingSide] = useState<'front' | 'back' | null>(null);
   const [isWorking, setIsWorking] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const urlsRef = useRef<{ front?: string; back?: string }>({});
   urlsRef.current = { front: front?.previewUrl, back: back?.previewUrl };
@@ -460,7 +460,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
       document.body.removeChild(a);
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-      setHasDownloaded(true);
+      setDownloadedBytes(blob.size);
       pushDataLayerEvent('file_download', {
         document_type: 'id_card_a4_pdf',
         file_extension: 'pdf',
@@ -496,7 +496,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
         document.body.removeChild(a);
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        setHasDownloaded(true);
+        setDownloadedBytes(blob.size);
         pushDataLayerEvent('file_download', {
           document_type: 'id_card_a4_jpg',
           file_extension: 'jpg',
@@ -725,11 +725,12 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
             </button>
           </div>
 
-          {hasDownloaded && (
-            <WhatsAppShareBar
+          {downloadedBytes !== null && (
+            <PostDownloadSuccessBar
               uiLang={uiLang}
               route="/id-card-print"
               toolTitle={toolMeta.title[uiLang]}
+              fileSizeBytes={downloadedBytes}
             />
           )}
         </div>

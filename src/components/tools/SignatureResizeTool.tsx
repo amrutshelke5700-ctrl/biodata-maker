@@ -10,7 +10,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -319,6 +319,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
   const [resultUrl, setResultUrl] = useState<string>('');
   const [resultDims, setResultDims] = useState<{ w: number; h: number } | null>(null);
   const [errorMsg, setErrorMsg] = useState<string>('');
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const urlsRef = useRef<{ sourceUrl: string; resultUrl: string }>({
     sourceUrl: '',
@@ -449,6 +450,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
     const prefix = preset === 'thumb-240x240' ? 'sadhanbox-thumb' : 'sadhanbox-signature';
     const filename = `${prefix}-${resultDims.w}x${resultDims.h}.jpg`;
     triggerBlobDownload(resultBlob, filename);
+    setDownloadedBytes(resultBlob.size);
 
     pushDataLayerEvent('file_download', {
       document_type: preset === 'thumb-240x240' ? 'thumb_resized_jpg' : 'signature_resized_jpg',
@@ -820,12 +822,12 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
             </div>
           </div>
 
-          {resultBlob && (
-            <WhatsAppShareBar
+          {downloadedBytes !== null && (
+            <PostDownloadSuccessBar
               uiLang={uiLang}
               route="/signature-resize"
               toolTitle={toolMeta.title[uiLang]}
-              compact
+              fileSizeBytes={downloadedBytes}
             />
           )}
         </div>

@@ -11,7 +11,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -222,13 +222,13 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [resultBytes, setResultBytes] = useState<Uint8Array | null>(null);
   const [metTarget, setMetTarget] = useState<boolean>(true);
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const handleSelectFile = async (file: File | undefined) => {
     if (!file) return;
     setErrorMsg('');
     setResultBytes(null);
-    setHasDownloaded(false);
+    setDownloadedBytes(null);
 
     if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
       setErrorMsg(c.invalidFileError);
@@ -257,7 +257,7 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
 
     setErrorMsg('');
     setResultBytes(null);
-    setHasDownloaded(false);
+    setDownloadedBytes(null);
     setIsWorking(true);
 
     try {
@@ -343,7 +343,7 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
     if (!resultBytes || !sourceFile) return;
     const baseName = sourceFile.name.replace(/\.pdf$/i, '');
     downloadPdfBytes(resultBytes, `${baseName}-compressed.pdf`);
-    setHasDownloaded(true);
+    setDownloadedBytes(resultBytes.byteLength);
     pushDataLayerEvent('file_download', {
       document_type: 'pdf_compress',
       file_extension: 'pdf',
@@ -519,11 +519,12 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
                 </button>
               </div>
 
-              {hasDownloaded && (
-                <WhatsAppShareBar
+              {downloadedBytes !== null && (
+                <PostDownloadSuccessBar
                   uiLang={uiLang}
                   route="/pdf-compressor"
                   toolTitle={toolMeta.title[uiLang]}
+                  fileSizeBytes={downloadedBytes}
                 />
               )}
             </div>

@@ -8,7 +8,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
@@ -732,7 +732,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
   const captureRef = useRef<HTMLDivElement | null>(null);
   const [previewScale, setPreviewScale] = useState<number>(0.62);
   const [isExporting, setIsExporting] = useState<boolean>(false);
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
   const [exportError, setExportError] = useState<string>('');
 
   useEffect(() => {
@@ -773,7 +773,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
         activeTab === 'rent'
           ? `sadhanbox-rent-receipt-${rentData.startMonth}.pdf`
           : `sadhanbox-salary-slip-${salaryData.salaryMonth}.pdf`;
-      await exportA4Pdf({
+      const pdfBytes = await exportA4Pdf({
         element: captureRef.current,
         filename,
         language: uiLang,
@@ -788,7 +788,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
         isPro
       );
       onToolDownload();
-      setHasDownloaded(true);
+      setDownloadedBytes(pdfBytes);
     } catch {
       setExportError(s.pdfImgFailed);
     } finally {
@@ -1339,12 +1339,12 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
               </button>
             </div>
 
-            {hasDownloaded && (
-              <WhatsAppShareBar
+            {downloadedBytes !== null && (
+              <PostDownloadSuccessBar
                 uiLang={uiLang}
                 route="/rent-receipt-generator"
                 toolTitle={toolMeta.title[uiLang]}
-                compact
+                fileSizeBytes={downloadedBytes}
               />
             )}
 

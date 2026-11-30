@@ -29,17 +29,21 @@ import {
 } from 'lucide-react';
 import { useProStatus } from '../context/ProContext';
 import { AdSlot } from './AdSlot';
+import { UserReviewsSection } from './UserReviewsSection';
 import { WhatsAppShareBar, WhatsAppShareButton } from './tools/WhatsAppShareBar';
 import { AppRoute, TOOL_CATALOG } from '../utils/routes';
 import { formatDownloadCount } from '../utils/downloadCounter';
 import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
+import { UserReview } from '../utils/userReviews';
 
 interface HomePageProps {
   uiLang: UiLang;
   isPro?: boolean;
   downloadCount: number;
+  userReviews: UserReview[];
   onNavigate: (route: AppRoute) => void;
   onOpenProModal: () => void;
+  onOpenFeedbackModal: () => void;
 }
 
 const TOOL_ICONS: Record<string, React.ReactNode> = {
@@ -136,8 +140,10 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
 export const HomePage: React.FC<HomePageProps> = ({
   uiLang,
   downloadCount,
+  userReviews,
   onNavigate,
   onOpenProModal,
+  onOpenFeedbackModal,
 }) => {
   const { isPro } = useProStatus();
   const s = getSiteStrings(uiLang);
@@ -361,6 +367,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* User Reviews & Feedback Section */}
+      <UserReviewsSection
+        uiLang={uiLang}
+        userReviews={userReviews}
+        onOpenFeedbackModal={onOpenFeedbackModal}
+      />
     </div>
   );
 };

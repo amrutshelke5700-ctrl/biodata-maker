@@ -6,7 +6,14 @@ import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/si
 interface SeoGuideFooterProps {
   uiLang: UiLang;
   onNavigate: (route: AppRoute) => void;
+  onOpenFeedbackModal?: () => void;
 }
+
+const FOOTER_FEEDBACK_LABEL: PartialUiMap<string> = {
+  en: '💬 Feedback / Review',
+  mr: '💬 Feedback / Review',
+  hi: '💬 Feedback / Review',
+};
 
 const FOOTER_FAQS_BY_LANG: PartialUiMap<{
   toggleLabel: string;
@@ -76,9 +83,14 @@ const FOOTER_FAQS_BY_LANG: PartialUiMap<{
   },
 };
 
-export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNavigate }) => {
+export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({
+  uiLang,
+  onNavigate,
+  onOpenFeedbackModal,
+}) => {
   const s = getSiteStrings(uiLang);
   const content = pickLocalized(FOOTER_FAQS_BY_LANG, uiLang);
+  const feedbackLabel = pickLocalized(FOOTER_FEEDBACK_LABEL, uiLang);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
   return (
@@ -145,6 +157,15 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({ uiLang, onNaviga
             >
               {s.footerContact}
             </a>
+            {onOpenFeedbackModal && (
+              <button
+                type="button"
+                onClick={onOpenFeedbackModal}
+                className="py-1 font-semibold text-[#1E40AF] hover:text-[#2563EB] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                {feedbackLabel}
+              </button>
+            )}
           </nav>
 
           <button

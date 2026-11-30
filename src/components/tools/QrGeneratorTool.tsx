@@ -11,7 +11,7 @@ import {
   Type,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar, estimateDataUrlBytes } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -57,7 +57,7 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [copiedPayload, setCopiedPayload] = useState(false);
-  const [hasDownloaded, setHasDownloaded] = useState(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const qrTabs: { id: QrMode; label: string; icon: React.ReactNode }[] = [
     { id: 'url', label: s.qrTabUrl, icon: <Globe className="w-4 h-4" /> },
@@ -163,7 +163,7 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
     });
     trackToolDownload('qr_code_generator', 'png', isPro);
     onToolDownload();
-    setHasDownloaded(true);
+    setDownloadedBytes(estimateDataUrlBytes(qrDataUrl));
   };
 
   const handleCopyPayload = async () => {
@@ -436,13 +436,13 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
                 <Download className="w-4 h-4" />
                 <span>{s.qrDownloadBtn}</span>
               </button>
-              {hasDownloaded && (
+              {downloadedBytes !== null && (
                 <div className="w-full text-left">
-                  <WhatsAppShareBar
+                  <PostDownloadSuccessBar
                     uiLang={uiLang}
                     route="/qr-generator"
                     toolTitle={toolMeta.title[uiLang]}
-                    compact
+                    fileSizeBytes={downloadedBytes}
                   />
                 </div>
               )}

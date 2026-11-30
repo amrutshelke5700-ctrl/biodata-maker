@@ -14,8 +14,8 @@ import {
   ScanLine,
 } from 'lucide-react';
 import { PdfImageCropModal } from './PdfImageCropModal';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
 import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
@@ -295,7 +295,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
 
   const [activeTab, setActiveTab] = useState<ToolTab>('pdf-to-jpg');
   const [errorMsg, setErrorMsg] = useState<string>('');
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   // Tab 1: PDF to JPG state
   const pdfInputRef = useRef<HTMLInputElement | null>(null);
@@ -337,7 +337,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
   const renderPdfToJpgs = async (file: File, scale: number) => {
     setErrorMsg('');
     setIsRenderingPdf(true);
-    setHasDownloaded(false);
+    setDownloadedBytes(null);
 
     for (const old of renderedPagesRef.current) {
       URL.revokeObjectURL(old.previewUrl);
@@ -402,7 +402,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
     if (!pdfFile) return;
     const base = pdfFile.name.replace(/\.pdf$/i, '');
     triggerBlobDownload(item.blob, `${base}-page-${item.pageNumber}.jpg`);
-    setHasDownloaded(true);
+    setDownloadedBytes(item.blob.size);
     pushDataLayerEvent('file_download', {
       document_type: 'pdf_to_jpg_page',
       file_extension: 'jpg',
@@ -419,7 +419,8 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
         triggerBlobDownload(item.blob, `${base}-page-${item.pageNumber}.jpg`);
       }, idx * 140);
     });
-    setHasDownloaded(true);
+    const totalBytes = renderedPages.reduce((sum, p) => sum + p.blob.size, 0);
+    setDownloadedBytes(totalBytes);
     pushDataLayerEvent('file_download', {
       document_type: 'pdf_to_jpg_all',
       file_extension: 'jpg',
@@ -439,7 +440,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
   const handleSelectScanFile = (file: File | undefined) => {
     if (!file) return;
     setErrorMsg('');
-    setHasDownloaded(false);
+    setDownloadedBytes(null);
     const isValid = file.type.startsWith('image/') || /\.(jpe?g|png|webp)$/i.test(file.name);
     if (!isValid) {
       setErrorMsg(c.scanInvalidError);
@@ -527,7 +528,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
       const blob = await buildFullResProcessedBlob();
       const base = scanFile.name.replace(/\.[^.]+$/, '');
       triggerBlobDownload(blob, `${base}-scanned.jpg`);
-      setHasDownloaded(true);
+      setDownloadedBytes(blob.size);
       pushDataLayerEvent('file_download', {
         document_type: 'document_scan_jpg',
         file_extension: 'jpg',
@@ -570,7 +571,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
       const pdfBlob = new Blob([new Uint8Array(outBytes).buffer], { type: 'application/pdf' });
       const base = scanFile.name.replace(/\.[^.]+$/, '');
       triggerBlobDownload(pdfBlob, `${base}-scanned.pdf`);
-      setHasDownloaded(true);
+      setDownloadedBytes(pdfBlob.size);
       pushDataLayerEvent('file_download', {
         document_type: 'document_scan_pdf',
         file_extension: 'pdf',
@@ -953,12 +954,13 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
         </div>
       )}
 
-      {hasDownloaded && (
+      {downloadedBytes !== null && (
         <div className="mt-5">
-          <WhatsAppShareBar
+          <PostDownloadSuccessBar
             uiLang={uiLang}
             route="/pdf-to-jpg-scanner"
             toolTitle={toolMeta.title[uiLang]}
+            fileSizeBytes={downloadedBytes}
           />
         </div>
       )}

@@ -4,7 +4,6 @@ import {
   AlertCircle,
   ArrowDown,
   ArrowUp,
-  Check,
   Crop,
   Download,
   FilePlus2,
@@ -17,7 +16,7 @@ import {
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { PdfImageCropModal } from './PdfImageCropModal';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
@@ -162,7 +161,11 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
   const [activeTab, setActiveTab] = useState<PdfToolTab>('merge');
   const [isWorking, setIsWorking] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [downloadedInfo, setDownloadedInfo] = useState<{
+    tab: PdfToolTab;
+    bytes: number;
+    detail?: string;
+  } | null>(null);
 
   // Merge state
   const mergeInputRef = useRef<HTMLInputElement | null>(null);
@@ -193,7 +196,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
 
   const clearFeedback = () => {
     setErrorMsg('');
-    setSuccessMsg('');
+    setDownloadedInfo(null);
   };
 
   // --- Merge handlers ---
@@ -250,7 +253,11 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
       }
       const outBytes = await mergedPdf.save();
       downloadUint8ArrayAsPdf(outBytes, 'sadhanbox-merged.pdf');
-      setSuccessMsg(`${s.pdfMergeSuccess} (${mergeFiles.length} PDF)`);
+      setDownloadedInfo({
+        tab: 'merge',
+        bytes: outBytes.byteLength,
+        detail: `${mergeFiles.length} PDF`,
+      });
       pushDataLayerEvent('file_download', {
         document_type: 'pdf_merge',
         file_extension: 'pdf',
@@ -302,7 +309,11 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
       const outBytes = await newDoc.save();
       const base = splitFile.file.name.replace(/\.pdf$/i, '');
       downloadUint8ArrayAsPdf(outBytes, `${base}-pages.pdf`);
-      setSuccessMsg(`${s.pdfSplitSuccess} (${indices.length} ${s.pdfMergePagesUnit})`);
+      setDownloadedInfo({
+        tab: 'split',
+        bytes: outBytes.byteLength,
+        detail: `${indices.length} ${s.pdfMergePagesUnit}`,
+      });
       pushDataLayerEvent('file_download', {
         document_type: 'pdf_split',
         file_extension: 'pdf',
@@ -445,7 +456,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
       }
       const outBytes = await pdfDoc.save();
       downloadUint8ArrayAsPdf(outBytes, 'sadhanbox-images.pdf');
-      setSuccessMsg(`${s.pdfImgSuccess} (${imageEntries.length})`);
+      setDownloadedInfo({
+        tab: 'images',
+        bytes: outBytes.byteLength,
+      });
       pushDataLayerEvent('file_download', {
         document_type: 'images_to_pdf',
         file_extension: 'pdf',
@@ -534,20 +548,6 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
           <span>{errorMsg}</span>
         </div>
       )}
-      {successMsg && (
-        <div className="mb-4 space-y-2.5">
-          <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-emerald-800">
-            <Check className="w-4 h-4 shrink-0 text-emerald-600" />
-            <span>{successMsg}</span>
-          </div>
-          <WhatsAppShareBar
-            uiLang={uiLang}
-            route="/pdf-tools"
-            toolTitle={toolMeta.title[uiLang]}
-            compact
-          />
-        </div>
-      )}
 
       {/* TAB A: MERGE PDF */}
       {activeTab === 'merge' && (
@@ -623,7 +623,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                 </div>
               ))}
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-3">
                 <button
                   type="button"
                   onClick={handleMergeAndDownload}
@@ -644,6 +644,15 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                     </>
                   )}
                 </button>
+                {downloadedInfo?.tab === 'merge' && (
+                  <PostDownloadSuccessBar
+                    uiLang={uiLang}
+                    route="/pdf-tools"
+                    toolTitle={toolMeta.title[uiLang]}
+                    fileSizeBytes={downloadedInfo.bytes}
+                    detailText={downloadedInfo.detail}
+                  />
+                )}
               </div>
             </div>
           )}
@@ -720,6 +729,15 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                   </>
                 )}
               </button>
+              {downloadedInfo?.tab === 'split' && (
+                <PostDownloadSuccessBar
+                  uiLang={uiLang}
+                  route="/pdf-tools"
+                  toolTitle={toolMeta.title[uiLang]}
+                  fileSizeBytes={downloadedInfo.bytes}
+                  detailText={downloadedInfo.detail}
+                />
+              )}
             </div>
           )}
         </div>
@@ -884,6 +902,14 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                   </>
                 )}
               </button>
+              {downloadedInfo?.tab === 'images' && (
+                <PostDownloadSuccessBar
+                  uiLang={uiLang}
+                  route="/pdf-tools"
+                  toolTitle={toolMeta.title[uiLang]}
+                  fileSizeBytes={downloadedInfo.bytes}
+                />
+              )}
             </div>
           )}
         </div>

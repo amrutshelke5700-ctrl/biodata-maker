@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import {
   AlertCircle,
-  Check,
   Crown,
   Download,
   FileText,
@@ -18,7 +17,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -478,7 +477,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
   const pendingDownloadAfterUnlockRef = useRef<boolean>(false);
 
   // Cleanup object URLs on unmount
@@ -495,7 +494,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
 
   const clearFeedback = () => {
     setErrorMsg('');
-    setSuccessMsg('');
+    setDownloadedBytes(null);
   };
 
   // Handle logo upload
@@ -672,7 +671,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
     const baseName = imageFile.name.replace(/\.[^.]+$/, '') || 'sadhanbox-image';
     const ext = imageExportFormat === 'image/jpeg' ? 'jpg' : 'png';
     triggerDownload(blob, `${baseName}-watermarked.${ext}`);
-    setSuccessMsg(c.doneImageMsg);
+    setDownloadedBytes(blob.size);
   };
 
   const handleExportPdf = async () => {
@@ -726,7 +725,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
     const blob = new Blob([safeBuffer], { type: 'application/pdf' });
     const baseName = pdfFile.name.replace(/\.[^.]+$/, '') || 'sadhanbox-document';
     triggerDownload(blob, `${baseName}-watermarked.pdf`);
-    setSuccessMsg(c.donePdfMsg);
+    setDownloadedBytes(blob.size);
   };
 
   const handleExportVideo = async () => {
@@ -894,7 +893,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
       const baseName = videoFile.name.replace(/\.[^.]+$/, '') || 'sadhanbox-video';
       const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
       triggerDownload(outBlob, `${baseName}-watermarked.${ext}`);
-      setSuccessMsg(c.doneVideoMsg);
+      setDownloadedBytes(outBlob.size);
     } finally {
       if (combinedStream) {
         combinedStream.getTracks().forEach((t) => t.stop());
@@ -1490,21 +1489,6 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                 </div>
               )}
 
-              {successMsg && (
-                <div className="space-y-2.5">
-                  <div className="flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-xs font-medium text-emerald-800">
-                    <Check className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" />
-                    <span>{successMsg}</span>
-                  </div>
-                  <WhatsAppShareBar
-                    uiLang={uiLang}
-                    route="/watermark-adder"
-                    toolTitle={toolMeta.title[uiLang]}
-                    compact
-                  />
-                </div>
-              )}
-
               {/* Video Export Progress */}
               {isProcessing && mediaKind === 'video' && (
                 <div className="space-y-1.5">
@@ -1563,6 +1547,15 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                   </button>
                 )}
               </div>
+
+              {downloadedBytes !== null && (
+                <PostDownloadSuccessBar
+                  uiLang={uiLang}
+                  route="/watermark-adder"
+                  toolTitle={toolMeta.title[uiLang]}
+                  fileSizeBytes={downloadedBytes}
+                />
+              )}
             </div>
           </div>
 

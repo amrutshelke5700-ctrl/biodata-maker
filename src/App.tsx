@@ -36,6 +36,7 @@ import {
 } from 'lucide-react';
 import { A4PreviewSheet } from './components/A4PreviewSheet';
 import { BiodataForm } from './components/BiodataForm';
+import { FeedbackReviewModal } from './components/FeedbackReviewModal';
 import { HomePage } from './components/HomePage';
 import { LegalPageView } from './components/LegalPageView';
 import { ProPricingModal, SelectedCheckoutPlan } from './components/ProPricingModal';
@@ -60,6 +61,7 @@ import { RentReceiptSalarySlipTool } from './components/tools/RentReceiptSalaryS
 import { SignatureResizeTool } from './components/tools/SignatureResizeTool';
 import { ToolSeoSection } from './components/tools/ToolSeoSection';
 import { WatermarkAdderTool } from './components/tools/WatermarkAdderTool';
+import { PostDownloadSuccessBar } from './components/tools/PostDownloadSuccessBar';
 import { WhatsAppShareBar, WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
 import { WordCounterTypingTool } from './components/tools/WordCounterTypingTool';
 import {
@@ -128,6 +130,7 @@ import {
 } from './utils/smartFieldOptions';
 import { getLocalizedTemplateCopy } from './utils/templateTranslations';
 import { getCopy } from './utils/translations';
+import { FEEDBACK_MODAL_EVENT, UserReview, loadSavedUserReviews } from './utils/userReviews';
 
 const STORAGE_KEY_MARRIAGE = 'marathi_biodata_marriage_v4';
 const STORAGE_KEY_JOB = 'marathi_biodata_job_v2';
@@ -367,6 +370,9 @@ export default function App() {
   const [proStatusModalMode, setProStatusModalMode] = useState<ProStatusModalMode | null>(null);
   const [proModalInitialPlan, setProModalInitialPlan] =
     useState<SelectedCheckoutPlan>('monthly');
+  const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
+  const [feedbackInitialToolId, setFeedbackInitialToolId] = useState<string>('general');
+  const [userReviews, setUserReviews] = useState<UserReview[]>(() => loadSavedUserReviews());
 
   const [mode, setMode] = useState<BiodataMode>(() =>
     getInitialRoute() === '/resume-maker' ? 'job' : 'marriage'
@@ -408,12 +414,22 @@ export default function App() {
 
   const [isExportingSample, setIsExportingSample] = useState(false);
   const [isExportingHd, setIsExportingHd] = useState(false);
-  const [hasBiodataDownloaded, setHasBiodataDownloaded] = useState(false);
+  const [lastBiodataDownloadBytes, setLastBiodataDownloadBytes] = useState<number | null>(null);
   const [resumeWatermarkEnabled, setResumeWatermarkEnabled] = useState(false);
   const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
   const [exportError, setExportError] = useState('');
   const [showInAppBanner, setShowInAppBanner] = useState<boolean>(isSocialInAppBrowser);
   const [downloadCount, setDownloadCount] = useState<number>(getInitialDownloadCount);
+
+  useEffect(() => {
+    const handleOpenFeedbackEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ toolId?: string }>).detail;
+      setFeedbackInitialToolId(detail?.toolId || 'general');
+      setIsFeedbackModalOpen(true);
+    };
+    window.addEventListener(FEEDBACK_MODAL_EVENT, handleOpenFeedbackEvent);
+    return () => window.removeEventListener(FEEDBACK_MODAL_EVENT, handleOpenFeedbackEvent);
+  }, []);
 
   useEffect(() => {
     refreshProStatus();
@@ -756,7 +772,7 @@ export default function App() {
     setExportError('');
     setIsExportingSample(true);
     try {
-      await exportA4Pdf({
+      const pdfBytes = await exportA4Pdf({
         element: sampleCaptureRef.current,
         filename,
         language,
@@ -770,7 +786,7 @@ export default function App() {
       });
       trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'pdf', false);
       handleToolDownload();
-      setHasBiodataDownloaded(true);
+      setLastBiodataDownloadBytes(pdfBytes);
     } catch {
       setExportError(copy.exportErrorMsg);
     } finally {
@@ -792,7 +808,7 @@ export default function App() {
         template_id: templateId,
         language,
       });
-      await exportA4Pdf({
+      const pdfBytes = await exportA4Pdf({
         element: hdCaptureRef.current,
         filename,
         language,
@@ -807,7 +823,7 @@ export default function App() {
       });
       trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'pdf', true);
       handleToolDownload();
-      setHasBiodataDownloaded(true);
+      setLastBiodataDownloadBytes(pdfBytes);
     } catch {
       setExportError(copy.exportErrorMsg);
       throw new Error('HD PDF export failed');
@@ -1107,8 +1123,13 @@ export default function App() {
             uiLang={uiLang}
             isPro={proActive}
             downloadCount={downloadCount}
+            userReviews={userReviews}
             onNavigate={navigateTo}
             onOpenProModal={() => openProModal('monthly')}
+            onOpenFeedbackModal={() => {
+              setFeedbackInitialToolId('general');
+              setIsFeedbackModalOpen(true);
+            }}
           />
         )}
 
@@ -1574,12 +1595,18 @@ export default function App() {
 
                   {exportError && <p className="text-xs font-medium text-rose-600">{exportError}</p>}
 
-                  {hasBiodataDownloaded && (
-                    <WhatsAppShareBar
+                  {lastBiodataDownloadBytes !== null && (
+                    <PostDownloadSuccessBar
                       uiLang={uiLang}
                       route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
                       toolTitle={modeLabel}
-                      compact
+                      fileSizeBytes={lastBiodataDownloadBytes}
+                      onRate={() => {
+                        setFeedbackInitialToolId(
+                          activeRoute === '/resume-maker' ? 'resume-maker' : 'biodata-maker'
+                        );
+                        setIsFeedbackModalOpen(true);
+                      }}
                     />
                   )}
                 </div>
@@ -1638,7 +1665,14 @@ export default function App() {
 
       {/* SadhanBox Footer & Legal Navigation + Quick FAQs */}
       <footer lang={uiLang} dir="ltr" className="w-full max-w-full box-border border-t border-[#E2E8F0] bg-[#FFFFFF] mt-12">
-        <SeoGuideFooter uiLang={uiLang} onNavigate={navigateTo} />
+        <SeoGuideFooter
+          uiLang={uiLang}
+          onNavigate={navigateTo}
+          onOpenFeedbackModal={() => {
+            setFeedbackInitialToolId('general');
+            setIsFeedbackModalOpen(true);
+          }}
+        />
         <div className="border-t border-[#E2E8F0] w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs font-medium text-slate-600 box-border">
           <span>© 2026 SadhanBox. All rights reserved.</span>
           <button
@@ -1742,6 +1776,15 @@ export default function App() {
         mode={proStatusModalMode ?? 'status'}
         uiLang={uiLang}
         onClose={() => setProStatusModalMode(null)}
+      />
+
+      {/* User Reviews & Feedback Modal */}
+      <FeedbackReviewModal
+        isOpen={isFeedbackModalOpen}
+        uiLang={uiLang}
+        initialToolId={feedbackInitialToolId}
+        onClose={() => setIsFeedbackModalOpen(false)}
+        onReviewSubmitted={(updatedReviews) => setUserReviews(updatedReviews)}
       />
     </div>
   );

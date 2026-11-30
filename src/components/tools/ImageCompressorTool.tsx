@@ -13,7 +13,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
-import { WhatsAppShareBar } from './WhatsAppShareBar';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
@@ -228,6 +228,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
   const [isCompressing, setIsCompressing] = useState(false);
   const [infoNote, setInfoNote] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const itemsRef = useRef<CompItem[]>([]);
   itemsRef.current = items;
@@ -341,6 +342,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
     const base = item.file.name.replace(/\.[^.]+$/, '') || 'sadhanbox-image';
     const filename = `${base}-${targetKB}kb.${ext}`;
     triggerBlobDownload(item.resultBlob, filename);
+    setDownloadedBytes(item.resultBlob.size);
 
     pushDataLayerEvent('file_download', {
       document_type: 'compressed_image',
@@ -654,9 +656,17 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
             </div>
           )}
 
-          {/* Cross-Promotion & WhatsApp Share below Download once result is ready */}
+          {/* Post-Download Success Strip & Cross-Promotion below Download */}
           {hasAnyResult && primaryItem?.resultBlob && (
             <div className="space-y-3">
+              {downloadedBytes !== null && (
+                <PostDownloadSuccessBar
+                  uiLang={uiLang}
+                  route="/image-compressor"
+                  toolTitle={toolMeta.title[uiLang]}
+                  fileSizeBytes={downloadedBytes}
+                />
+              )}
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <p className="text-xs sm:text-sm font-semibold text-slate-800">{s.crossPromoTitle}</p>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -678,12 +688,6 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                   </button>
                 </div>
               </div>
-              <WhatsAppShareBar
-                uiLang={uiLang}
-                route="/image-compressor"
-                toolTitle={toolMeta.title[uiLang]}
-                compact
-              />
             </div>
           )}
         </div>

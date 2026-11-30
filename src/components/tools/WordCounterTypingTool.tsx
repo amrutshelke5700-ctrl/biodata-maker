@@ -10,6 +10,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import {
   TypingPadLang,
@@ -105,6 +106,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
   const [text, setText] = useState<string>('');
   const [cursorPos, setCursorPos] = useState<number>(0);
   const [copied, setCopied] = useState(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   const stats = useMemo(() => computeTextStats(text), [text]);
 
@@ -222,6 +224,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
     });
     trackToolDownload('word_counter_typing_pad', 'txt', isPro);
     onToolDownload();
+    setDownloadedBytes(blob.size);
   };
 
   const placeholderText =
@@ -450,6 +453,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
             onClick={() => {
               setText('');
               setCursorPos(0);
+              setDownloadedBytes(null);
               textareaRef.current?.focus();
             }}
             disabled={!text}
@@ -459,6 +463,15 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
             <span>{s.wordClearBtn}</span>
           </button>
         </div>
+
+        {downloadedBytes !== null && (
+          <PostDownloadSuccessBar
+            uiLang={uiLang}
+            route="/word-counter-typing"
+            toolTitle={toolMeta.title[uiLang]}
+            fileSizeBytes={downloadedBytes}
+          />
+        )}
       </div>
     </ToolShell>
   );

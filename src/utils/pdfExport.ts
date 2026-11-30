@@ -199,7 +199,7 @@ async function captureA4Canvas(
   });
 }
 
-export async function exportA4Pdf({ element, filename, language }: ExportPdfParams): Promise<void> {
+export async function exportA4Pdf({ element, filename, language }: ExportPdfParams): Promise<number> {
   // Ensure the active language's Google Noto Font & embedded portrait photo are fully ready before capture
   await Promise.all([ensureLanguageFontLoaded(language), waitForImagesInElement(element)]);
 
@@ -234,5 +234,7 @@ export async function exportA4Pdf({ element, filename, language }: ExportPdfPara
   });
 
   pdf.addImage(imgData, 'JPEG', 0, 0, A4_WIDTH_MM, A4_HEIGHT_MM, undefined, 'FAST');
+  const sizeBytes = pdf.output('arraybuffer').byteLength;
   pdf.save(filename);
+  return sizeBytes;
 }
