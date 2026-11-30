@@ -112,13 +112,25 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
     >
       {/* Header Row + Primary CTA */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <h2
-            id="sadhanbox-user-reviews-heading"
-            className="text-lg sm:text-xl font-bold text-[#0F172A] break-words"
-          >
-            {copy.heading}
-          </h2>
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2
+              id="sadhanbox-user-reviews-heading"
+              className="text-lg sm:text-xl font-bold text-[#0F172A] break-words"
+            >
+              {copy.heading}
+            </h2>
+            <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm">
+              <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-500" />
+                ))}
+              </span>
+              <span className="font-extrabold text-[#0F172A] tabular-nums">
+                4.9 ★ (28 Verified Reviews)
+              </span>
+            </div>
+          </div>
           <p className="text-xs sm:text-sm text-slate-600 break-words">{copy.subtitle}</p>
         </div>
 
