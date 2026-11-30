@@ -280,10 +280,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {TOOL_ICONS[tool.id]}
                   </div>
                   <div className="flex flex-col items-end gap-1 min-w-0 flex-1">
-                    {tool.isProOnly && (
+                    {tool.isProOnly ? (
                       <span className="inline-flex items-center gap-1 rounded bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309] shrink-0">
                         <Crown className="w-2.5 h-2.5 text-[#D97706]" />
                         {s.tplProBadge}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded bg-emerald-100 border border-[#16A34A]/35 px-1.5 py-0.5 text-[10px] font-extrabold text-[#15803D] shrink-0">
+                        FREE
                       </span>
                     )}
                     <span className="text-[11px] font-semibold text-slate-500 text-right leading-snug break-words max-w-full">
