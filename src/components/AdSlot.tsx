@@ -1,6 +1,7 @@
 import React from 'react';
 import { Crown } from 'lucide-react';
 import { useProStatus } from '../context/ProContext';
+import { IS_FREE_PROMO_ACTIVE } from '../utils/proState';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 
 interface AdSlotProps {
@@ -18,8 +19,8 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   className = '',
 }) => {
   const { isPro } = useProStatus();
-  // Automatically hide all ads for Pro Pass users
-  if (isPro) return null;
+  // Automatically hide all ads during free promo or for Pro Pass users
+  if (IS_FREE_PROMO_ACTIVE || isPro) return null;
 
   const s = getSiteStrings(uiLang);
 

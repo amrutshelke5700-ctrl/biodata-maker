@@ -1,5 +1,12 @@
 import { TemplateId } from '../types/biodata';
 
+export const FREE_PROMO_END_ISO = '2027-01-01T00:00:00';
+export const IS_FREE_PROMO_ACTIVE = new Date() < new Date(FREE_PROMO_END_ISO);
+
+export function isFreePromoActive(now: Date = new Date()): boolean {
+  return now < new Date(FREE_PROMO_END_ISO);
+}
+
 export type GlobalProPlan = 'free' | '49' | '299' | 'coupon';
 
 export interface SadhanBoxProStatus {

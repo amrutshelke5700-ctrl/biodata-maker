@@ -13,6 +13,7 @@ import { ToolShell } from './ToolShell';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
+import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -486,7 +487,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
               </div>
             )}
 
-            {!isPro && (
+            {!IS_FREE_PROMO_ACTIVE && !isPro && (
               <div className="flex items-center justify-between gap-2 pt-1 text-xs text-slate-600">
                 <span>{s.convBatchProHint}</span>
                 <button

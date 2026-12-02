@@ -7,6 +7,7 @@ import {
   getHomePageDescription,
   getHomePageTitle,
 } from './routes';
+import { IS_FREE_PROMO_ACTIVE } from './proState';
 import { PartialUiMap, UiLang, pickLocalized } from './siteI18n';
 
 export interface ToolSeoBlock {
@@ -23,11 +24,15 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
     en: {
       howToTitle: 'How to Use Marriage Biodata Maker',
       steps: [
-        'Choose your preferred biodata template from 110 free and Royal Pro designs above.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'Choose your preferred biodata template from 110 clean and royal designs above.'
+          : 'Choose your preferred biodata template from 110 free and Royal Pro designs above.',
         'Select your religion or community section and enter personal, education, career, and family details.',
         'Upload and crop your portrait photo cleanly inside a square or circular frame.',
         'Verify every line inside the live A4 preview sheet on the right.',
-        'Download a free sample PDF or unlock a watermark-free A4 PDF with Pro Pass or Single Download.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'Download your watermark-free, print-ready A4 PDF in one click without login.'
+          : 'Download a free sample PDF or unlock a watermark-free A4 PDF with Pro Pass or Single Download.',
       ],
       faqTitle: 'Frequently Asked Questions (FAQ)',
       faqs: [
@@ -52,11 +57,15 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
     mr: {
       howToTitle: 'लग्न बायोडाटा मेकर कसा वापरावा?',
       steps: [
-        'वर दिलेल्या ११० मोफत व रॉयल Pro टेम्प्लेट्समधून आवडीचे डिझाईन निवडा.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'वर दिलेल्या ११० स्वच्छ व आकर्षक टेम्प्लेट्समधून आवडीचे डिझाईन निवडा.'
+          : 'वर दिलेल्या ११० मोफत व रॉयल Pro टेम्प्लेट्समधून आवडीचे डिझाईन निवडा.',
         'धर्म किंवा समाज विभाग निवडून वैयक्तिक, शिक्षण, नोकरी आणि कौटुंबिक माहिती भरा.',
         'तुमचा फोटो अपलोड करून चौकोनी किंवा गोलाकार फ्रेममध्ये व्यवस्थित क्रॉप करा.',
         'उजव्या बाजूच्या लाइव्ह A4 प्रिव्ह्यूमध्ये सर्व माहिती अचूक असल्याची खात्री करा.',
-        'मोफत नमुना PDF किंवा Pro पास / सिंगल डाउनलोडद्वारे वॉटरमार्कशिवाय A4 PDF सेव्ह करा.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'एका क्लिकवर वॉटरमार्कशिवाय प्रिंट-रेडी A4 PDF मोफत डाउनलोड करा.'
+          : 'मोफत नमुना PDF किंवा Pro पास / सिंगल डाउनलोडद्वारे वॉटरमार्कशिवाय A4 PDF सेव्ह करा.',
       ],
       faqTitle: 'नेहमी विचारले जाणारे प्रश्न (FAQ)',
       faqs: [
@@ -81,11 +90,15 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
     hi: {
       howToTitle: 'मैरिज बायोडाटा मेकर का उपयोग कैसे करें?',
       steps: [
-        'ऊपर दिए गए ११० मुफ्त और रॉयल Pro टेम्प्लेट्स में से अपनी पसंद का डिज़ाइन चुनें।',
+        IS_FREE_PROMO_ACTIVE
+          ? 'ऊपर दिए गए ११० आकर्षक टेम्प्लेट्स में से अपनी पसंद का डिज़ाइन चुनें।'
+          : 'ऊपर दिए गए ११० मुफ्त और रॉयल Pro टेम्प्लेट्स में से अपनी पसंद का डिज़ाइन चुनें।',
         'अपना धर्म या समुदाय अनुभाग चुनें और व्यक्तिगत, शिक्षा, नौकरी व परिवार की जानकारी भरें।',
         'अपनी फोटो अपलोड करें और चौकोर या गोल फ्रेम में सही से क्रॉप करें।',
         'दाईं ओर लाइव A4 प्रिव्यू में सभी विवरणों की जांच करें।',
-        'मुफ्त सैंपल PDF या Pro पास / सिंगल डाउनलोड से बिना वॉटरमार्क A4 PDF डाउनलोड करें।',
+        IS_FREE_PROMO_ACTIVE
+          ? 'बिना वॉटरमार्क के प्रिंट-रेडी A4 PDF एक क्लिक में मुफ्त डाउनलोड करें।'
+          : 'मुफ्त सैंपल PDF या Pro पास / सिंगल डाउनलोड से बिना वॉटरमार्क A4 PDF डाउनलोड करें।',
       ],
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
       faqs: [
@@ -112,7 +125,9 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
     en: {
       howToTitle: 'How to Use Resume Maker',
       steps: [
-        'Pick a corporate free or Pro executive layout from the template gallery.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'Pick an executive corporate layout from the template gallery.'
+          : 'Pick a corporate free or Pro executive layout from the template gallery.',
         'Fill in your full name, target job title, phone, email, and career objective.',
         'Add your educational qualifications and work experience entries in chronological order.',
         'List your key technical skills and languages known.',
@@ -137,15 +152,21 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'Yes, everything runs 100% locally in your browser without sending your personal contact details to any server.',
         },
         {
-          q: 'How do I unlock premium executive templates without a watermark?',
-          a: 'Unlock all 20 tools and watermark-free templates with the ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) via Razorpay.',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'Are all executive resume templates free without watermark?'
+            : 'How do I unlock premium executive templates without a watermark?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'Yes! Every resume layout and HD A4 PDF download is 100% free and watermark-free with no login required.'
+            : 'Unlock all 20 tools and watermark-free templates with the ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) via Razorpay.',
         },
       ],
     },
     mr: {
       howToTitle: 'रेझ्युमे मेकर कसा वापरावा?',
       steps: [
-        'वर दिलेल्या मोफत किंवा Pro कॉर्पोरेट टेम्प्लेट्समधून व्यावसायिक डिझाईन निवडा.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'वर दिलेल्या कॉर्पोरेट टेम्प्लेट्समधून व्यावसायिक डिझाईन निवडा.'
+          : 'वर दिलेल्या मोफत किंवा Pro कॉर्पोरेट टेम्प्लेट्समधून व्यावसायिक डिझाईन निवडा.',
         'तुमचे नाव, पदनाम, मोबाईल, ईमेल आणि करिअर उद्दिष्ट (Career Objective) भरा.',
         'तुमची शैक्षणिक पात्रता आणि कामाचा अनुभव क्रमवार जोडा.',
         'तुमची प्रमुख कौशल्ये (Skills) आणि अवगत असलेल्या भाषा लिहा.',
@@ -170,15 +191,21 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'होय, सर्व माहिती तुमच्याच ब्राउझरमध्ये राहते व कोणत्याही सर्व्हरवर पाठवली जात नाही.',
         },
         {
-          q: 'वॉटरमार्कशिवाय प्रीमियम रेझ्युमे कसा मिळवावा?',
-          a: 'Razorpay द्वारे फक्त ₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) घेऊन सर्व २० टूल्स व प्रीमियम टेम्प्लेट्स अनलॉक करा.',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'सर्व रेझ्युमे टेम्प्लेट्स वॉटरमार्कशिवाय मोफत आहेत का?'
+            : 'वॉटरमार्कशिवाय प्रीमियम रेझ्युमे कसा मिळवावा?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'होय! सर्व कॉर्पोरेट टेम्प्लेट्स आणि HD A4 PDF डाउनलोड १००% मोफत व वॉटरमार्कशिवाय उपलब्ध आहेत.'
+            : 'Razorpay द्वारे फक्त ₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) घेऊन सर्व २० टूल्स व प्रीमियम टेम्प्लेट्स अनलॉक करा.',
         },
       ],
     },
     hi: {
       howToTitle: 'रिज्यूमे मेकर का उपयोग कैसे करें?',
       steps: [
-        'टेम्प्लेट गैलरी से अपनी पसंद का मुफ्त या Pro कॉर्पोरेट डिज़ाइन चुनें।',
+        IS_FREE_PROMO_ACTIVE
+          ? 'टेम्प्लेट गैलरी से अपनी पसंद का कॉर्पोरेट डिज़ाइन चुनें।'
+          : 'टेम्प्लेट गैलरी से अपनी पसंद का मुफ्त या Pro कॉर्पोरेट डिज़ाइन चुनें।',
         'अपना पूरा नाम, पदनाम, मोबाइल नंबर, ईमेल और करियर उद्देश्य भरें।',
         'अपनी शैक्षणिक योग्यता और कार्य अनुभव का विवरण क्रम से जोड़ें।',
         'अपने मुख्य कौशल (Skills) और भाषाओं की जानकारी दर्ज करें।',
@@ -203,8 +230,12 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'हां, सभी विवरण १००% आपके ब्राउज़र में रहते हैं और किसी सर्वर पर अपलोड नहीं होते।',
         },
         {
-          q: 'बिना वॉटरमार्क प्रीमियम रिज्यूमे कैसे डाउनलोड करें?',
-          a: 'आप Razorpay से ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) लेकर सभी २० टूल्स और प्रीमियम टेम्प्लेट्स अनलॉक कर सकते हैं।',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'क्या सभी रिज्यूमे टेम्प्लेट्स बिना वॉटरमार्क मुफ्त हैं?'
+            : 'बिना वॉटरमार्क प्रीमियम रिज्यूमे कैसे डाउनलोड करें?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'जी हां! सभी एग्जीक्यूटिव रिज्यूमे टेम्प्लेट्स और HD A4 PDF डाउनलोड बिना किसी शुल्क और लॉगिन के १००% मुफ्त हैं।'
+            : 'आप Razorpay से ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) लेकर सभी २० टूल्स और प्रीमियम टेम्प्लेट्स अनलॉक कर सकते हैं।',
         },
       ],
     },
@@ -234,8 +265,12 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'Yes! After removing the background, simply select White or Blue and download the crisp PNG.',
         },
         {
-          q: 'What does Pro unlock in Background Remover?',
-          a: 'Pro Pass unlocks high-precision HD model processing and multi-photo batch background removal at once.',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'Does Background Remover support HD quality and batch photos for free?'
+            : 'What does Pro unlock in Background Remover?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'Yes! High-precision HD AI background removal and multi-photo batch processing are both 100% free.'
+            : 'Pro Pass unlocks high-precision HD model processing and multi-photo batch background removal at once.',
         },
         {
           q: 'Can I use the edited photo directly in my Marriage Biodata?',
@@ -267,8 +302,12 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'होय! बॅकग्राउंड काढल्यानंतर पांढरा किंवा निळा रंग निवडून हाय-क्वालिटी PNG डाउनलोड करता येतो.',
         },
         {
-          q: 'Pro पासमध्ये कोणते अतिरिक्त फायदे मिळतात?',
-          a: 'Pro पासमुळे HD क्वालिटी मॉडेल आणि एकाच वेळी अनेक फोटोंचे बॅकग्राउंड काढण्याची (Batch) सुविधा मिळते.',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'बॅकग्राउंड रिमूव्हरमध्ये HD क्वालिटी आणि एकाच वेळी अनेक फोटो मोफत होतात का?'
+            : 'Pro पासमध्ये कोणते अतिरिक्त फायदे मिळतात?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'होय! हाय-क्वालिटी HD AI मॉडेल आणि एकाच वेळी अनेक फोटोंचे बॅकग्राउंड काढण्याची (Batch) सुविधा १००% मोफत उपलब्ध आहे.'
+            : 'Pro पासमुळे HD क्वालिटी मॉडेल आणि एकाच वेळी अनेक फोटोंचे बॅकग्राउंड काढण्याची (Batch) सुविधा मिळते.',
         },
         {
           q: 'तयार फोटो थेट लग्नाच्या बायोडाटात वापरता येतो का?',
@@ -300,8 +339,12 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'हां! बैकग्राउंड हटाने के बाद सफेद या नीला रंग चुनकर तुरंत PNG डाउनलोड करें।',
         },
         {
-          q: 'Pro पास में क्या अतिरिक्त सुविधाएं मिलती हैं?',
-          a: 'Pro पास से HD मॉडल और एक साथ कई फोटो प्रोसेस करने (Batch) की सुविधा अनलॉक होती है।',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'क्या बैकग्राउंड रिमूवर में HD क्वालिटी और बैच प्रोसेसिंग मुफ्त हैं?'
+            : 'Pro पास में क्या अतिरिक्त सुविधाएं मिलती हैं?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'हां! उच्च-गुणवत्ता वाला HD AI मॉडल और एक साथ कई फोटो प्रोसेस करने (Batch) की सुविधा पूरी तरह मुफ्त है।'
+            : 'Pro पास से HD मॉडल और एक साथ कई फोटो प्रोसेस करने (Batch) की सुविधा अनलॉक होती है।',
         },
         {
           q: 'क्या मैं इस फोटो को सीधे शादी के बायोडाटा में लगा सकता हूं?',
@@ -433,7 +476,9 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'Can I compress multiple images together?',
-          a: 'Free users can compress images 1-by-1, while All-Tools Pro Pass unlocks batch compression for multiple photos at once.',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'Yes! You can upload and batch compress multiple images at once completely free.'
+            : 'Free users can compress images 1-by-1, while All-Tools Pro Pass unlocks batch compression for multiple photos at once.',
         },
         {
           q: 'Are my documents and signatures uploaded anywhere?',
@@ -466,7 +511,9 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'एकाच वेळी अनेक फोटो कॉम्प्रेस करता येतात का?',
-          a: 'मोफत प्लॅनमध्ये १-१ फोटो कॉम्प्रेस करता येतो, तर Pro पासमध्ये एकाच वेळी अनेक फोटो (Batch) कॉम्प्रेस करण्याची सुविधा मिळते.',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'होय! तुम्ही एकाच वेळी अनेक फोटो निवडून Batch कॉम्प्रेशन १००% मोफत करू शकता.'
+            : 'मोफत प्लॅनमध्ये १-१ फोटो कॉम्प्रेस करता येतो, तर Pro पासमध्ये एकाच वेळी अनेक फोटो (Batch) कॉम्प्रेस करण्याची सुविधा मिळते.',
         },
         {
           q: 'माझे फोटो आणि सही सुरक्षित राहतात का?',
@@ -499,7 +546,9 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'क्या एक साथ कई फोटो कंप्रेस कर सकते हैं?',
-          a: 'मुफ्त प्लान में एक-एक फोटो कंप्रेस होता है, जबकि Pro पास में एक साथ कई फोटो (Batch) प्रोसेस किए जा सकते हैं।',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'हां! आप एक साथ कई फोटो अपलोड करके Batch में पूरी तरह मुफ्त कंप्रेस कर सकते हैं।'
+            : 'मुफ्त प्लान में एक-एक फोटो कंप्रेस होता है, जबकि Pro पास में एक साथ कई फोटो (Batch) प्रोसेस किए जा सकते हैं।',
         },
         {
           q: 'क्या मेरे फोटो व हस्ताक्षर सुरक्षित रहते हैं?',
@@ -1328,13 +1377,19 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         'Upload your photo (JPG, PNG, WebP), multi-page PDF document, or video file (MP4, WebM, MOV).',
         'Select Custom Text or upload a transparent Logo watermark, then adjust placement, size, opacity, rotation, and color.',
         'Inspect the live watermark preview on the right to verify alignment and contrast.',
-        'Unlock SadhanBox Pro Pass and click Apply Watermark & Download to save your protected file.',
+        IS_FREE_PROMO_ACTIVE
+          ? 'Click Apply Watermark & Download to export your protected file instantly for free.'
+          : 'Unlock SadhanBox Pro Pass and click Apply Watermark & Download to save your protected file.',
       ],
       faqTitle: 'Frequently Asked Questions',
       faqs: [
         {
-          q: 'Is Watermark Adder a paid Pro tool?',
-          a: 'Yes, Watermark Adder is part of SadhanBox Pro Pass (₹49 for 30 days or ₹299 for 1 year). You can preview watermarks freely and unlock Pro anytime to export watermarked images, PDFs, and videos.',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'Is the Image, PDF & Video Watermark Adder free to use?'
+            : 'Is Watermark Adder a paid Pro tool?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'Yes! All Watermark Adder features—including image, multi-page PDF, and video watermarking—are 100% free with no login or extra SadhanBox watermarks.'
+            : 'Yes, Watermark Adder is part of SadhanBox Pro Pass (₹49 for 30 days or ₹299 for 1 year). You can preview watermarks freely and unlock Pro anytime to export watermarked images, PDFs, and videos.',
         },
         {
           q: 'Are my photos, PDFs, or videos uploaded to any server?',
@@ -1361,13 +1416,19 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         'तुमचा फोटो (JPG/PNG/WebP), PDF दस्तऐवज किंवा व्हिडिओ फाईल (MP4/WebM/MOV) अपलोड करा.',
         'कस्टम मजकूर किंवा तुमचा लोगो निवडा आणि स्थान, आकार, पारदर्शकता (Opacity), कोन आणि रंग सेट करा.',
         'उजव्या बाजूच्या लाइव्ह प्रिव्ह्यूमध्ये वॉटरमार्क कसा दिसतो ते तपासा.',
-        'SadhanBox Pro अनलॉक करून "वॉटरमार्क लावा व डाउनलोड करा" बटणावर क्लिक करा.',
+        IS_FREE_PROMO_ACTIVE
+          ? '"वॉटरमार्क लावा व डाउनलोड करा" बटणावर क्लिक करून तुमची फाईल मोफत सेव्ह करा.'
+          : 'SadhanBox Pro अनलॉक करून "वॉटरमार्क लावा व डाउनलोड करा" बटणावर क्लिक करा.',
       ],
       faqTitle: 'नेहमी विचारले जाणारे प्रश्न',
       faqs: [
         {
-          q: 'वॉटरमार्क ॲडर हे पेड (Pro) टूल आहे का?',
-          a: 'होय, हे टूल SadhanBox Pro Pass (३० दिवसांसाठी ₹49 किंवा १ वर्षासाठी ₹299) अंतर्गत उपलब्ध आहे. तुम्ही प्रिव्ह्यू तपासू शकता आणि Pro अनलॉक करून डाउनलोड करू शकता.',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'वॉटरमार्क ॲडर टूल पूर्णपणे मोफत आहे का?'
+            : 'वॉटरमार्क ॲडर हे पेड (Pro) टूल आहे का?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'होय! फोटो, PDF आणि व्हिडिओवर कस्टम वॉटरमार्क लावण्याची व डाउनलोड करण्याची संपूर्ण सुविधा १००% मोफत आहे.'
+            : 'होय, हे टूल SadhanBox Pro Pass (३० दिवसांसाठी ₹49 किंवा १ वर्षासाठी ₹299) अंतर्गत उपलब्ध आहे. तुम्ही प्रिव्ह्यू तपासू शकता आणि Pro अनलॉक करून डाउनलोड करू शकता.',
         },
         {
           q: 'माझे फोटो, PDF किंवा व्हिडिओ सर्व्हरवर अपलोड होतात का?',
@@ -1394,13 +1455,19 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         'अपनी फोटो (JPG/PNG/WebP), PDF फाइल या वीडियो फाइल (MP4/WebM/MOV) अपलोड करें।',
         'कस्टम टेक्स्ट या अपना लोगो चुनें और प्लेसमेंट, आकार, पारदर्शिता (Opacity), रोटेशन व रंग सेट करें।',
         'दाईं ओर लाइव प्रीव्यू में अपना वॉटरमार्क जांचें।',
-        'SadhanBox Pro अनलॉक करके "वॉटरमार्क लगाएं और डाउनलोड करें" पर क्लिक करें।',
+        IS_FREE_PROMO_ACTIVE
+          ? '"वॉटरमार्क लगाएं और डाउनलोड करें" पर क्लिक करके तुरंत मुफ्त फाइल सेव करें।'
+          : 'SadhanBox Pro अनलॉक करके "वॉटरमार्क लगाएं और डाउनलोड करें" पर क्लिक करें।',
       ],
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
       faqs: [
         {
-          q: 'क्या वॉटरमार्क ऐडर एक पेड (Pro) टूल है?',
-          a: 'जी हां, यह SadhanBox Pro Pass (३० दिनों के लिए ₹49 या १ वर्ष के लिए ₹299) का हिस्सा है। आप लाइव प्रीव्यू देख सकते हैं और Pro अनलॉक करके फाइल डाउनलोड कर सकते हैं।',
+          q: IS_FREE_PROMO_ACTIVE
+            ? 'क्या इमेज, PDF और वीडियो वॉटरमार्क ऐडर मुफ्त है?'
+            : 'क्या वॉटरमार्क ऐडर एक पेड (Pro) टूल है?',
+          a: IS_FREE_PROMO_ACTIVE
+            ? 'जी हां! इमेज, मल्टी-पेज PDF और वीडियो पर कस्टम टेक्स्ट या लोगो वॉटरमार्क जोड़ना और डाउनलोड करना १००% मुफ्त है।'
+            : 'जी हां, यह SadhanBox Pro Pass (३० दिनों के लिए ₹49 या १ वर्ष के लिए ₹299) का हिस्सा है। आप लाइव प्रीव्यू देख सकते हैं और Pro अनलॉक करके फाइल डाउनलोड कर सकते हैं।',
         },
         {
           q: 'क्या मेरी फोटो, PDF या वीडियो किसी सर्वर पर अपलोड होते हैं?',

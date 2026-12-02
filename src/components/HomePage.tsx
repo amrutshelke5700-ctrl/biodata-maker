@@ -32,6 +32,7 @@ import { useProStatus } from '../context/ProContext';
 import { AdSlot } from './AdSlot';
 import { UserReviewsSection } from './UserReviewsSection';
 import { WhatsAppShareBar, WhatsAppShareButton } from './tools/WhatsAppShareBar';
+import { IS_FREE_PROMO_ACTIVE } from '../utils/proState';
 import { AppRoute, TOOL_CATALOG } from '../utils/routes';
 import { formatDownloadCount } from '../utils/downloadCounter';
 import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
@@ -81,7 +82,9 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
       },
       {
         q: 'Are Background Remover, PDF Tools, and Image Compressor free?',
-        a: 'Yes! Everyday use of all 19 core tools is completely free. Optional All-Tools Pro Pass (₹49 for 30 days or ₹299 for 1 year) unlocks the Pro Watermark Adder, watermark-free Royal templates, HD background removal, batch processing, and an ad-free interface.',
+        a: IS_FREE_PROMO_ACTIVE
+          ? 'Yes! All 20 tools on SadhanBox—including Watermark Adder, Royal Biodata & Resume templates, HD background removal, and batch compression—are 100% free with zero watermarks or sign-up.'
+          : 'Yes! Everyday use of all 19 core tools is completely free. Optional All-Tools Pro Pass (₹49 for 30 days or ₹299 for 1 year) unlocks the Pro Watermark Adder, watermark-free Royal templates, HD background removal, batch processing, and an ad-free interface.',
       },
       {
         q: 'How can I compress a photo to 20KB or 50KB for MPSC or UPSC forms?',
@@ -103,7 +106,9 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
       },
       {
         q: 'बॅकग्राउंड रिमूव्हर, PDF टूल्स व इमेज कॉम्प्रेसर मोफत आहेत का?',
-        a: 'होय! मुख्य १९ साधनांचा दैनंदिन वापर पूर्णपणे मोफत आहे. तसेच ₹49 (३० दिवस) किंवा ₹299 (१ वर्ष) All-Tools Pro Pass मध्ये Pro वॉटरमार्क ॲडर, जाहिरातमुक्त अनुभव, रॉयल टेम्प्लेट्स आणि बॅच प्रोसेसिंग मिळते.',
+        a: IS_FREE_PROMO_ACTIVE
+          ? 'होय! SadhanBox वरील सर्व २० साधने, सर्व रॉयल टेम्प्लेट्स, वॉटरमार्क ॲडर, HD बॅकग्राउंड रिमूव्हर व बॅच प्रोसेसिंग सध्या १००% मोफत व वॉटरमार्कशिवाय उपलब्ध आहेत.'
+          : 'होय! मुख्य १९ साधनांचा दैनंदिन वापर पूर्णपणे मोफत आहे. तसेच ₹49 (३० दिवस) किंवा ₹299 (१ वर्ष) All-Tools Pro Pass मध्ये Pro वॉटरमार्क ॲडर, जाहिरातमुक्त अनुभव, रॉयल टेम्प्लेट्स आणि बॅच प्रोसेसिंग मिळते.',
       },
       {
         q: 'MPSC / UPSC फॉर्मसाठी फोटो 20KB किंवा 50KB मध्ये कसा कॉम्प्रेस करायचा?',
@@ -125,7 +130,9 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
       },
       {
         q: 'क्या बैकग्राउंड रिमूवर, PDF टूल्स और इमेज कंप्रेसर मुफ्त हैं?',
-        a: 'हां! मुख्य १९ टूल्स का दैनिक उपयोग पूरी तरह मुफ्त है। ₹49 (३० दिन) या ₹299 (१ वर्ष) All-Tools Pro Pass से Pro वॉटरमार्क ऐडर, विज्ञापन-मुक्त अनुभव, रॉयल टेम्प्लेट्स और बैच प्रोसेसिंग अनलॉक होती है।',
+        a: IS_FREE_PROMO_ACTIVE
+          ? 'हां! SadhanBox के सभी २० टूल्स, सभी रॉयल टेम्प्लेट्स, वॉटरमार्क ऐडर, HD बैकग्राउंड रिमूवर और बैच प्रोसेसिंग बिना किसी वॉटरमार्क या लॉगिन के १००% मुफ्त हैं।'
+          : 'हां! मुख्य १९ टूल्स का दैनिक उपयोग पूरी तरह मुफ्त है। ₹49 (३० दिन) या ₹299 (१ वर्ष) All-Tools Pro Pass से Pro वॉटरमार्क ऐडर, विज्ञापन-मुक्त अनुभव, रॉयल टेम्प्लेट्स और बैच प्रोसेसिंग अनलॉक होती है।',
       },
       {
         q: 'MPSC / UPSC फॉर्म के लिए फोटो 20KB या 50KB में कैसे कंप्रेस करें?',
@@ -288,7 +295,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {TOOL_ICONS[tool.id]}
                   </div>
                   <div className="flex flex-col items-end gap-1 min-w-0 flex-1">
-                    {tool.isProOnly ? (
+                    {!IS_FREE_PROMO_ACTIVE && tool.isProOnly ? (
                       <span className="inline-flex items-center gap-1 rounded bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309] shrink-0">
                         <Crown className="w-2.5 h-2.5 text-[#D97706]" />
                         {s.tplProBadge}

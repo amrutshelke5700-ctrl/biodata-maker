@@ -98,7 +98,7 @@ import {
   incrementDownloadCount,
 } from './utils/downloadCounter';
 import { useProStatus } from './context/ProContext';
-import { isTemplatePro } from './utils/proState';
+import { IS_FREE_PROMO_ACTIVE, isTemplatePro } from './utils/proState';
 import {
   getReligionConfig,
   isKnownReligionDefaultTitle,
@@ -444,6 +444,7 @@ export default function App() {
   const [resumeWatermarkEnabled, setResumeWatermarkEnabled] = useState(false);
   const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
   const [exportError, setExportError] = useState('');
+  const [showFreePromoBanner, setShowFreePromoBanner] = useState<boolean>(IS_FREE_PROMO_ACTIVE);
   const [showInAppBanner, setShowInAppBanner] = useState<boolean>(isSocialInAppBrowser);
   const [downloadCount, setDownloadCount] = useState<number>(getInitialDownloadCount);
 
@@ -887,6 +888,32 @@ export default function App() {
       }}
       className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] box-border"
     >
+      {/* Sleek Dismissible Free Access Announcement Bar (Active until Jan 1, 2027) */}
+      {IS_FREE_PROMO_ACTIVE && showFreePromoBanner && (
+        <div
+          role="region"
+          aria-label="Free tools announcement"
+          lang={uiLang}
+          dir="ltr"
+          className="w-full max-w-full box-border bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#1E40AF] text-white border-b border-blue-700/40 px-3 sm:px-6 py-2"
+        >
+          <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2">
+            <div className="w-6 shrink-0 hidden sm:block" aria-hidden="true" />
+            <p className="flex-1 text-center text-xs sm:text-sm font-bold tracking-tight leading-snug break-words min-w-0">
+              🎉 All Tools &amp; Templates are 100% FREE
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowFreePromoBanner(false)}
+              aria-label="Dismiss announcement"
+              className="p-1 rounded-md text-blue-100 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Instagram / Facebook In-App Browser Guidance Banner */}
       {showInAppBanner && (
         <div
@@ -1035,7 +1062,7 @@ export default function App() {
                                 <span className="text-xs font-bold text-slate-900 truncate">
                                   {tool.title[uiLang]}
                                 </span>
-                                {tool.isProOnly && (
+                                {!IS_FREE_PROMO_ACTIVE && tool.isProOnly && (
                                   <span className="inline-flex items-center gap-0.5 rounded bg-amber-100 border border-[#F59E0B]/40 px-1 py-0.2 text-[9px] font-extrabold text-[#B45309] shrink-0">
                                     <Crown className="w-2.5 h-2.5 text-[#D97706]" />
                                     {s.tplProBadge}
@@ -1134,24 +1161,26 @@ export default function App() {
               </span>
             </button>
 
-            {/* Glowing Go Pro (₹49) / Active Pro Pass Header Button */}
-            <button
-              type="button"
-              onClick={() =>
-                proActive ? setProStatusModalMode('status') : openProModal('monthly')
-              }
-              className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                proActive
-                  ? 'bg-emerald-50 text-[#16A34A] border border-emerald-300 hover:bg-emerald-100'
-                  : 'bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white shadow-md shadow-amber-500/25 hover:brightness-105'
-              }`}
-            >
-              <Crown className="w-3.5 h-3.5 shrink-0" />
-              <span className="hidden sm:inline">
-                {proActive ? s.proActiveHeaderBadge : s.goProHeaderBtn}
-              </span>
-              <span className="sm:hidden">{proActive ? 'Pro' : '₹49'}</span>
-            </button>
+            {/* Glowing Go Pro (₹49) / Active Pro Pass Header Button (hidden during free promo) */}
+            {!IS_FREE_PROMO_ACTIVE && (
+              <button
+                type="button"
+                onClick={() =>
+                  proActive ? setProStatusModalMode('status') : openProModal('monthly')
+                }
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  proActive
+                    ? 'bg-emerald-50 text-[#16A34A] border border-emerald-300 hover:bg-emerald-100'
+                    : 'bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white shadow-md shadow-amber-500/25 hover:brightness-105'
+                }`}
+              >
+                <Crown className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">
+                  {proActive ? s.proActiveHeaderBadge : s.goProHeaderBtn}
+                </span>
+                <span className="sm:hidden">{proActive ? 'Pro' : '₹49'}</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -1545,21 +1574,25 @@ export default function App() {
                       <h2 className="text-sm font-bold text-slate-900 break-words">
                         {copy.previewHeading} ({activeTemplateName})
                       </h2>
-                      <p className="text-xs text-slate-500 mt-0.5 break-words">{copy.previewWatermarkHint}</p>
+                      {!IS_FREE_PROMO_ACTIVE && (
+                        <p className="text-xs text-slate-500 mt-0.5 break-words">
+                          {copy.previewWatermarkHint}
+                        </p>
+                      )}
                     </div>
                     <span className="text-xs font-medium text-slate-500 tabular-nums shrink-0">
                       {copy.a4SizeLabel}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {IS_FREE_PROMO_ACTIVE ? (
                     <button
                       type="button"
-                      onClick={handleDownloadSample}
-                      disabled={isExportingSample}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                      onClick={() => void handleDownloadHd('promo_code')}
+                      disabled={isExportingHd}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
                     >
-                      {isExportingSample ? (
+                      {isExportingHd ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                           <span>{copy.exportingBtn}</span>
@@ -1567,33 +1600,54 @@ export default function App() {
                       ) : (
                         <>
                           <Download className="w-4 h-4 shrink-0" />
-                          <span>{copy.freeSampleBtn}</span>
+                          <span>{copy.headerDownloadCta}</span>
                         </>
                       )}
                     </button>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={handleDownloadSample}
+                        disabled={isExportingSample}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                      >
+                        {isExportingSample ? (
+                          <>
+                            <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                            <span>{copy.exportingBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Download className="w-4 h-4 shrink-0" />
+                            <span>{copy.freeSampleBtn}</span>
+                          </>
+                        )}
+                      </button>
 
-                    <button
-                      type="button"
-                      onClick={handleOpenHdModal}
-                      disabled={isExportingHd}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
-                    >
-                      {isExportingHd ? (
-                        <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                      ) : proActive || singleCredits > 0 ? (
-                        <Crown className="w-4 h-4 shrink-0" />
-                      ) : (
-                        <QrCode className="w-4 h-4 shrink-0" />
-                      )}
-                      <span>
-                        {proActive || singleCredits > 0
-                          ? copy.headerDownloadCta
-                          : copy.hdPdfBtn}
-                      </span>
-                    </button>
-                  </div>
+                      <button
+                        type="button"
+                        onClick={handleOpenHdModal}
+                        disabled={isExportingHd}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+                      >
+                        {isExportingHd ? (
+                          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                        ) : proActive || singleCredits > 0 ? (
+                          <Crown className="w-4 h-4 shrink-0" />
+                        ) : (
+                          <QrCode className="w-4 h-4 shrink-0" />
+                        )}
+                        <span>
+                          {proActive || singleCredits > 0
+                            ? copy.headerDownloadCta
+                            : copy.hdPdfBtn}
+                        </span>
+                      </button>
+                    </div>
+                  )}
 
-                  {mode === 'job' && (
+                  {!IS_FREE_PROMO_ACTIVE && mode === 'job' && (
                     <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
@@ -1690,9 +1744,17 @@ export default function App() {
                           marriageData={marriageData}
                           jobData={jobData}
                           showWatermark={
-                            mode === 'job' && proActive ? resumeWatermarkEnabled : !proActive
+                            IS_FREE_PROMO_ACTIVE
+                              ? false
+                              : mode === 'job' && proActive
+                              ? resumeWatermarkEnabled
+                              : !proActive
                           }
-                          watermarkText={mode === 'job' && proActive ? 'SadhanBox' : undefined}
+                          watermarkText={
+                            !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive
+                              ? 'SadhanBox'
+                              : undefined
+                          }
                           resumeCustomization={resumeCustomization}
                         />
                       </div>
@@ -1784,49 +1846,61 @@ export default function App() {
               templateId={templateId}
               marriageData={marriageData}
               jobData={jobData}
-              showWatermark={mode === 'job' && proActive ? resumeWatermarkEnabled : false}
-              watermarkText={mode === 'job' && proActive ? 'SadhanBox' : undefined}
+              showWatermark={
+                IS_FREE_PROMO_ACTIVE
+                  ? false
+                  : mode === 'job' && proActive
+                  ? resumeWatermarkEnabled
+                  : false
+              }
+              watermarkText={
+                !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive ? 'SadhanBox' : undefined
+              }
               resumeCustomization={resumeCustomization}
             />
           </div>
         </>
       )}
 
-      {/* Promo Code Popup for HD PDF Download */}
-      <PromoCodeModal
-        isOpen={isPromoModalOpen}
-        isExporting={isExportingHd}
-        language={language}
-        uiLang={uiLang}
-        templateName={activeTemplateName}
-        modeLabel={modeLabel}
-        onClose={() => setIsPromoModalOpen(false)}
-        onVerifyAndDownload={(method) => handleDownloadHd(method ?? 'promo_code')}
-        onSwitchToProUpgrade={() => {
-          setIsPromoModalOpen(false);
-          openProModal('monthly');
-        }}
-      />
+      {!IS_FREE_PROMO_ACTIVE && (
+        <>
+          {/* Promo Code Popup for HD PDF Download */}
+          <PromoCodeModal
+            isOpen={isPromoModalOpen}
+            isExporting={isExportingHd}
+            language={language}
+            uiLang={uiLang}
+            templateName={activeTemplateName}
+            modeLabel={modeLabel}
+            onClose={() => setIsPromoModalOpen(false)}
+            onVerifyAndDownload={(method) => handleDownloadHd(method ?? 'promo_code')}
+            onSwitchToProUpgrade={() => {
+              setIsPromoModalOpen(false);
+              openProModal('monthly');
+            }}
+          />
 
-      {/* Pro Pricing & Checkout Modal (₹0 Free, ₹49 30-Day Pro Pass, ₹299 1-Year Pro Pass via Razorpay) */}
-      <ProPricingModal
-        isOpen={isProModalOpen}
-        uiLang={uiLang}
-        initialPlan={proModalInitialPlan}
-        onClose={() => setIsProModalOpen(false)}
-        onPaymentActivated={() => {
-          setIsProModalOpen(false);
-          setProStatusModalMode('activated');
-        }}
-      />
+          {/* Pro Pricing & Checkout Modal (₹0 Free, ₹49 30-Day Pro Pass, ₹299 1-Year Pro Pass via Razorpay) */}
+          <ProPricingModal
+            isOpen={isProModalOpen}
+            uiLang={uiLang}
+            initialPlan={proModalInitialPlan}
+            onClose={() => setIsProModalOpen(false)}
+            onPaymentActivated={() => {
+              setIsProModalOpen(false);
+              setProStatusModalMode('activated');
+            }}
+          />
 
-      {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
-      <ProStatusModal
-        isOpen={proStatusModalMode !== null}
-        mode={proStatusModalMode ?? 'status'}
-        uiLang={uiLang}
-        onClose={() => setProStatusModalMode(null)}
-      />
+          {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
+          <ProStatusModal
+            isOpen={proStatusModalMode !== null}
+            mode={proStatusModalMode ?? 'status'}
+            uiLang={uiLang}
+            onClose={() => setProStatusModalMode(null)}
+          />
+        </>
+      )}
 
       {/* User Reviews & Feedback Modal */}
       <FeedbackReviewModal

@@ -15,6 +15,7 @@ import { ToolShell } from './ToolShell';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
+import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
@@ -101,7 +102,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
 
   const [items, setItems] = useState<BgBatchItem[]>([]);
   const [selectedBg, setSelectedBg] = useState<BgOption>('transparent');
-  const [useHdModel, setUseHdModel] = useState(isPro);
+  const [useHdModel, setUseHdModel] = useState(IS_FREE_PROMO_ACTIVE || isPro);
 
   useEffect(() => {
     if (isPro) setUseHdModel(true);
@@ -178,7 +179,8 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
     setStatusMsg(s.bgLoadingModel);
 
     try {
-      const modelChoice = isPro && useHdModel ? 'isnet_fp16' : 'isnet_quint8';
+      const modelChoice =
+        IS_FREE_PROMO_ACTIVE || (isPro && useHdModel) ? 'isnet_fp16' : 'isnet_quint8';
       const updated = [...items];
 
       for (let idx = 0; idx < updated.length; idx++) {
@@ -357,25 +359,27 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                 <span>{s.bgChooseAnotherBtn}</span>
               </button>
 
-              {/* Pro HD Model Toggle */}
-              <button
-                type="button"
-                onClick={() => {
-                  if (!isPro) {
-                    onOpenProModal();
-                    return;
-                  }
-                  setUseHdModel((prev) => !prev);
-                }}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
-                  isPro && useHdModel
-                    ? 'bg-amber-100 border-amber-400 text-amber-950'
-                    : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'
-                }`}
-              >
-                <Crown className="w-3.5 h-3.5 text-amber-600" />
-                <span>{s.bgHdModeLabel}</span>
-              </button>
+              {/* Pro HD Model Toggle (hidden during free promo) */}
+              {!IS_FREE_PROMO_ACTIVE && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isPro) {
+                      onOpenProModal();
+                      return;
+                    }
+                    setUseHdModel((prev) => !prev);
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border transition-colors cursor-pointer ${
+                    isPro && useHdModel
+                      ? 'bg-amber-100 border-amber-400 text-amber-950'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'
+                  }`}
+                >
+                  <Crown className="w-3.5 h-3.5 text-amber-600" />
+                  <span>{s.bgHdModeLabel}</span>
+                </button>
+              )}
             </div>
 
             {hasAnyResult && primaryItem && (

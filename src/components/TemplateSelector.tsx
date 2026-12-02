@@ -26,7 +26,7 @@ import {
 } from '../types/biodata';
 import { useProStatus } from '../context/ProContext';
 import { getModernTemplateSpec } from '../utils/modernTemplates';
-import { isTemplatePro } from '../utils/proState';
+import { IS_FREE_PROMO_ACTIVE, isTemplatePro } from '../utils/proState';
 import { getSampleBundle } from '../utils/sampleData';
 import { UiLang, getSiteStrings } from '../utils/siteI18n';
 import { getCopy } from '../utils/translations';
@@ -438,7 +438,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
             {visibleTemplates.map((tpl) => {
               const isSelected = selectedTemplate === tpl.id;
               const isQuickPreviewed = quickPreviewId === tpl.id;
-              const tplPro = isTemplatePro(tpl.id);
+              const tplPro = !IS_FREE_PROMO_ACTIVE && isTemplatePro(tpl.id);
               const tplCopy = getLocalizedTemplateCopy(tpl.id, language);
               const primaryTitle = tplCopy.name;
               const subLabel =
@@ -518,7 +518,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
       )}
 
       {/* Selected Pro Template Banner for Free Users */}
-      {selectedIsPro && !isPro && (
+      {!IS_FREE_PROMO_ACTIVE && selectedIsPro && !isPro && (
         <div
           lang={uiLang}
           dir="ltr"
@@ -568,7 +568,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
       {/* High-Fidelity Quick Preview Modal */}
       {quickPreviewTemplate && (() => {
         const previewCopy = getLocalizedTemplateCopy(quickPreviewTemplate.id, language);
-        const previewIsPro = isTemplatePro(quickPreviewTemplate.id);
+        const previewIsPro = !IS_FREE_PROMO_ACTIVE && isTemplatePro(quickPreviewTemplate.id);
         const previewIsSelected = selectedTemplate === quickPreviewTemplate.id;
         const hasPrev = quickPreviewIndex > 0;
         const hasNext = quickPreviewIndex >= 0 && quickPreviewIndex < previewNavList.length - 1;
@@ -701,7 +701,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  {previewIsPro && !isPro && (
+                  {!IS_FREE_PROMO_ACTIVE && previewIsPro && !isPro && (
                     <button
                       type="button"
                       onClick={() => {

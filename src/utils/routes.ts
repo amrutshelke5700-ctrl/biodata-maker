@@ -1,4 +1,5 @@
 import { UiLang } from './siteI18n';
+import { IS_FREE_PROMO_ACTIVE } from './proState';
 import { REGIONAL_TOOL_TRANSLATIONS } from './regionalToolCatalog';
 import { RegionalLangCode } from './regionalSiteStrings';
 
@@ -64,7 +65,15 @@ function enrichToolCatalogItem(raw: RawToolCatalogItem): ToolCatalogItem {
   const regional = REGIONAL_TOOL_TRANSLATIONS[raw.id];
   const title = { ...raw.title } as Record<UiLang, string>;
   const shortDesc = { ...raw.shortDesc } as Record<UiLang, string>;
-  const metaLabel = { ...raw.metaLabel } as Record<UiLang, string>;
+  const baseMetaLabel: CoreLangMap =
+    IS_FREE_PROMO_ACTIVE && raw.id === 'watermark-adder'
+      ? {
+          en: 'Image · PDF · Video',
+          mr: 'इमेज · PDF · व्हिडिओ',
+          hi: 'इमेज · PDF · वीडियो',
+        }
+      : raw.metaLabel;
+  const metaLabel = { ...baseMetaLabel } as Record<UiLang, string>;
   const seoTitle = { ...raw.seoTitle } as Record<UiLang, string>;
   const h1Title = { ...raw.h1Title } as Record<UiLang, string>;
   const seoDescription = { ...raw.seoDescription } as Record<UiLang, string>;
@@ -73,7 +82,7 @@ function enrichToolCatalogItem(raw: RawToolCatalogItem): ToolCatalogItem {
     const t = regional?.[code];
     title[code] = t?.title ?? raw.title.en;
     shortDesc[code] = t?.shortDesc ?? raw.shortDesc.en;
-    metaLabel[code] = t?.metaLabel ?? raw.metaLabel.en;
+    metaLabel[code] = t?.metaLabel ?? baseMetaLabel.en;
     seoTitle[code] = t ? `${t.title} | SadhanBox` : raw.seoTitle.en;
     h1Title[code] = t?.title ?? raw.h1Title.en;
     seoDescription[code] = t?.shortDesc ?? raw.seoDescription.en;

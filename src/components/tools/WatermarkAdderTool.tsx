@@ -20,6 +20,7 @@ import { ToolShell } from './ToolShell';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
+import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
@@ -425,7 +426,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
       }
     : baseCopy;
   const toolMeta = TOOL_CATALOG.find((t) => t.route === '/watermark-adder')!;
-  const canExport = isPro || singleCredits > 0;
+  const canExport = IS_FREE_PROMO_ACTIVE || isPro || singleCredits > 0;
 
   const [mediaKind, setMediaKind] = useState<MediaKind>('image');
   const [config, setConfig] = useState<WatermarkConfig>({
@@ -923,7 +924,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
         await handleExportVideo();
       }
       if (!cancelVideoRef.current) {
-        if (!isPro && singleCredits > 0) {
+        if (!IS_FREE_PROMO_ACTIVE && !isPro && singleCredits > 0) {
           consumeSingleCredit();
           onConsumeSingleCredit?.();
         }
@@ -991,41 +992,44 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
       onOpenProModal={onOpenProModal}
     >
       <div className="space-y-5">
-        {/* Paid / Pro Status Banner */}
-        {!canExport ? (
-          <div className="bg-amber-50 border border-[#F59E0B]/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0">
-                <Crown className="w-4 h-4 text-[#D97706]" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                    {c.paidGateTitle}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded bg-amber-200/80 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309]">
-                    <Crown className="w-2.5 h-2.5 text-[#D97706]" />
-                    {c.paidBadge}
-                  </span>
+        {/* Paid / Pro Status Banner (hidden during free promo) */}
+        {!IS_FREE_PROMO_ACTIVE &&
+          (!canExport ? (
+            <div className="bg-amber-50 border border-[#F59E0B]/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0">
+                  <Crown className="w-4 h-4 text-[#D97706]" />
                 </div>
-                <p className="text-xs text-slate-700 mt-0.5">{c.paidGateDesc}</p>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs sm:text-sm font-bold text-[#0F172A]">
+                      {c.paidGateTitle}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded bg-amber-200/80 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309]">
+                      <Crown className="w-2.5 h-2.5 text-[#D97706]" />
+                      {c.paidBadge}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-700 mt-0.5">{c.paidGateDesc}</p>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={onOpenProModal}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 rounded-xl shadow-xs transition-all max-w-full sm:whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Crown className="w-3.5 h-3.5 shrink-0" />
+                <span className="break-words">{c.paidGateCta}</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onOpenProModal}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 rounded-xl shadow-xs transition-all max-w-full sm:whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Crown className="w-3.5 h-3.5 shrink-0" />
-              <span className="break-words">{c.paidGateCta}</span>
-            </button>
-          </div>
-        ) : (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800">
-            <Crown className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="break-words min-w-0">{isPro ? c.proUnlockedBanner : c.singleCreditBanner}</span>
-          </div>
-        )}
+          ) : (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800">
+              <Crown className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span className="break-words min-w-0">
+                {isPro ? c.proUnlockedBanner : c.singleCreditBanner}
+              </span>
+            </div>
+          ))}
 
         {/* Media Type Tabs: Image | PDF | Video */}
         <div
@@ -1563,7 +1567,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
           <div className="lg:col-span-7 min-w-0 bg-slate-100 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-xs sm:text-sm font-bold text-slate-900">{c.previewHeading}</h2>
-              {!canExport && (
+              {!IS_FREE_PROMO_ACTIVE && !canExport && (
                 <span className="inline-flex items-center gap-1 rounded bg-amber-100 border border-[#F59E0B]/40 px-2 py-0.5 text-[10px] font-extrabold text-[#B45309]">
                   <Crown className="w-3 h-3 text-[#D97706]" />
                   {c.paidBadge}

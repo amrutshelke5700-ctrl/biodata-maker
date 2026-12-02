@@ -9,6 +9,7 @@ import React, {
 import {
   DEFAULT_PRO_STATUS,
   GlobalProPlan,
+  IS_FREE_PROMO_ACTIVE,
   STORAGE_KEY_PRO_PASS_EXPIRY,
   STORAGE_KEY_RECOVERY_KEY,
   SadhanBoxProStatus,
@@ -205,15 +206,15 @@ export const ProProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     broadcastUpdate(DEFAULT_PRO_STATUS);
   }, [broadcastUpdate]);
 
-  const isPro = isProStatusActive(status);
+  const isPro = IS_FREE_PROMO_ACTIVE || isProStatusActive(status);
 
   const value = useMemo<ProContextValue>(
     () => ({
       status,
       isPro,
-      plan: isPro ? status.plan : 'free',
-      expiresAt: isPro ? status.expiresAt : null,
-      recoveryKey: isPro ? status.recoveryKey : undefined,
+      plan: IS_FREE_PROMO_ACTIVE ? 'free' : isPro ? status.plan : 'free',
+      expiresAt: IS_FREE_PROMO_ACTIVE ? null : isPro ? status.expiresAt : null,
+      recoveryKey: IS_FREE_PROMO_ACTIVE ? undefined : isPro ? status.recoveryKey : undefined,
       singleCredits: status.singleCredits,
       unlockProPass,
       applyCouponCode,
