@@ -563,16 +563,25 @@ function loadInitialCardData(): VisitingCardData {
 }
 
 function normalizeTelHref(phone: string): string | null {
-  const cleaned = phone.trim().replace(/[^\d+]/g, '');
-  if (!cleaned) return null;
-  return `tel:${cleaned}`;
+  const trimmed = phone.trim();
+  if (!trimmed) return null;
+  const cleanedPhone = trimmed.replace(/\D/g, '').replace(/^0+/, '');
+  if (!cleanedPhone) return null;
+  if (cleanedPhone.length === 10) {
+    return `tel:+91${cleanedPhone}`;
+  }
+  if (trimmed.startsWith('+') || (cleanedPhone.length === 12 && cleanedPhone.startsWith('91'))) {
+    return `tel:+${cleanedPhone}`;
+  }
+  return `tel:${cleanedPhone}`;
 }
 
 function normalizeWhatsappHref(whatsapp: string): string | null {
-  const digits = whatsapp.replace(/\D/g, '');
-  if (!digits) return null;
-  const finalDigits = digits.length === 10 ? `91${digits}` : digits;
-  return `https://wa.me/${finalDigits}`;
+  const cleanedNumber = whatsapp.replace(/\D/g, '').replace(/^0+/, '');
+  if (!cleanedNumber) return null;
+  const formattedNumber =
+    cleanedNumber.length === 10 ? `91${cleanedNumber}` : cleanedNumber;
+  return `https://api.whatsapp.com/send?phone=${formattedNumber}`;
 }
 
 function normalizeMailtoHref(email: string): string | null {
@@ -880,31 +889,81 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
       const rootEl = captureRef.current;
       const rootRect = rootEl.getBoundingClientRect();
 
+      const pdfWidthMm = 210;
+      const pdfHeightMm = Number(((CARD_HEIGHT_PX / CARD_WIDTH_PX) * pdfWidthMm).toFixed(2));
+
       const linkElements = Array.from(
         rootEl.querySelectorAll<HTMLElement>('[data-pdf-link-url]')
       );
-      const collectedLinks = linkElements
+      const rawLinksMm = linkElements
         .map((el) => {
           const url = el.getAttribute('data-pdf-link-url') || '';
           const rect = el.getBoundingClientRect();
-          if (!url || rootRect.width <= 0 || rootRect.height <= 0) return null;
+          if (!url || rootRect.width <= 0 || rootRect.height <= 0 || rect.width <= 0 || rect.height <= 0) {
+            return null;
+          }
           return {
             url,
-            relX: (rect.left - rootRect.left) / rootRect.width,
-            relY: (rect.top - rootRect.top) / rootRect.height,
-            relW: rect.width / rootRect.width,
-            relH: rect.height / rootRect.height,
+            x: ((rect.left - rootRect.left) / rootRect.width) * pdfWidthMm,
+            y: ((rect.top - rootRect.top) / rootRect.height) * pdfHeightMm,
+            w: (rect.width / rootRect.width) * pdfWidthMm,
+            h: (rect.height / rootRect.height) * pdfHeightMm,
           };
         })
         .filter(
           (item): item is {
             url: string;
-            relX: number;
-            relY: number;
-            relW: number;
-            relH: number;
-          } => item !== null && item.relW > 0 && item.relH > 0
+            x: number;
+            y: number;
+            w: number;
+            h: number;
+          } => item !== null
         );
+
+      // Expand each clickable PDF link area by up to 4mm padding while preventing sibling overlap
+      const TARGET_PAD_MM = 4;
+      const paddedLinks = rawLinksMm.map((item, idx) => {
+        let padLeft = Math.min(TARGET_PAD_MM, item.x);
+        let padRight = Math.min(TARGET_PAD_MM, pdfWidthMm - (item.x + item.w));
+        let padTop = Math.min(TARGET_PAD_MM, item.y);
+        let padBottom = Math.min(TARGET_PAD_MM, pdfHeightMm - (item.y + item.h));
+
+        rawLinksMm.forEach((other, otherIdx) => {
+          if (idx === otherIdx) return;
+
+          const overlapsVertBand =
+            other.y < item.y + item.h + TARGET_PAD_MM &&
+            other.y + other.h > item.y - TARGET_PAD_MM;
+          if (overlapsVertBand) {
+            if (other.x + other.w <= item.x) {
+              padLeft = Math.min(padLeft, Math.max(0, (item.x - (other.x + other.w)) / 2));
+            }
+            if (other.x >= item.x + item.w) {
+              padRight = Math.min(padRight, Math.max(0, (other.x - (item.x + item.w)) / 2));
+            }
+          }
+
+          const overlapsHorizBand =
+            other.x < item.x + item.w + TARGET_PAD_MM &&
+            other.x + other.w > item.x - TARGET_PAD_MM;
+          if (overlapsHorizBand) {
+            if (other.y + other.h <= item.y) {
+              padTop = Math.min(padTop, Math.max(0, (item.y - (other.y + other.h)) / 2));
+            }
+            if (other.y >= item.y + item.h) {
+              padBottom = Math.min(padBottom, Math.max(0, (other.y - (item.y + item.h)) / 2));
+            }
+          }
+        });
+
+        return {
+          url: item.url,
+          x: item.x - padLeft,
+          y: item.y - padTop,
+          w: item.w + padLeft + padRight,
+          h: item.h + padTop + padBottom,
+        };
+      });
 
       const canvas = await html2canvas(rootEl, {
         scale: 2,
@@ -914,8 +973,6 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
       });
 
       const imgData = canvas.toDataURL('image/png', 1);
-      const pdfWidthMm = 210;
-      const pdfHeightMm = Number(((CARD_HEIGHT_PX / CARD_WIDTH_PX) * pdfWidthMm).toFixed(2));
       const pdf = new jsPDF({
         orientation: 'landscape',
         unit: 'mm',
@@ -927,14 +984,8 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
       const pageH = pdf.internal.pageSize.getHeight();
       pdf.addImage(imgData, 'PNG', 0, 0, pageW, pageH, undefined, 'FAST');
 
-      for (const link of collectedLinks) {
-        pdf.link(
-          link.relX * pageW,
-          link.relY * pageH,
-          link.relW * pageW,
-          link.relH * pageH,
-          { url: link.url }
-        );
+      for (const link of paddedLinks) {
+        pdf.link(link.x, link.y, link.w, link.h, { url: link.url });
       }
 
       const pdfBlob = pdf.output('blob');
@@ -1280,132 +1331,271 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
               gap: '11px',
             }}
           >
-            {cardData.phone.trim() && (
-              <div
-                data-pdf-link-url={telHref || undefined}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  fontSize: '18px',
-                  fontWeight: 600,
-                  color: t.bodyTextColor,
-                }}
-              >
-                <span
+            {cardData.phone.trim() &&
+              (isCaptureNode || !telHref ? (
+                <div
+                  data-pdf-link-url={telHref || undefined}
                   style={{
-                    width: '34px',
-                    height: '34px',
-                    borderRadius: '10px',
-                    backgroundColor: withHexAlpha(accent, 0.16),
-                    color: accent,
-                    display: 'inline-flex',
+                    display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    gap: '12px',
+                    fontSize: '18px',
+                    fontWeight: 600,
+                    color: t.bodyTextColor,
                   }}
                 >
-                  <Phone style={{ width: '17px', height: '17px' }} />
-                </span>
-                <span style={{ wordBreak: 'break-word' }}>{cardData.phone.trim()}</span>
-              </div>
-            )}
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Phone style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-word' }}>{cardData.phone.trim()}</span>
+                </div>
+              ) : (
+                <a
+                  href={telHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    fontSize: '18px',
+                    fontWeight: 600,
+                    color: t.bodyTextColor,
+                    textDecoration: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Phone style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-word' }}>{cardData.phone.trim()}</span>
+                </a>
+              ))}
 
-            {cardData.email.trim() && (
-              <div
-                data-pdf-link-url={mailHref || undefined}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  fontSize: '18px',
-                  fontWeight: 500,
-                  color: t.bodyTextColor,
-                }}
-              >
-                <span
+            {cardData.email.trim() &&
+              (isCaptureNode || !mailHref ? (
+                <div
+                  data-pdf-link-url={mailHref || undefined}
                   style={{
-                    width: '34px',
-                    height: '34px',
-                    borderRadius: '10px',
-                    backgroundColor: withHexAlpha(accent, 0.16),
-                    color: accent,
-                    display: 'inline-flex',
+                    display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    gap: '12px',
+                    fontSize: '18px',
+                    fontWeight: 500,
+                    color: t.bodyTextColor,
                   }}
                 >
-                  <Mail style={{ width: '17px', height: '17px' }} />
-                </span>
-                <span style={{ wordBreak: 'break-all' }}>{cardData.email.trim()}</span>
-              </div>
-            )}
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Mail style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-all' }}>{cardData.email.trim()}</span>
+                </div>
+              ) : (
+                <a
+                  href={mailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    fontSize: '18px',
+                    fontWeight: 500,
+                    color: t.bodyTextColor,
+                    textDecoration: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Mail style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-all' }}>{cardData.email.trim()}</span>
+                </a>
+              ))}
 
-            {cardData.website.trim() && (
-              <div
-                data-pdf-link-url={webHref || undefined}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  fontSize: '18px',
-                  fontWeight: 500,
-                  color: t.bodyTextColor,
-                }}
-              >
-                <span
+            {cardData.website.trim() &&
+              (isCaptureNode || !webHref ? (
+                <div
+                  data-pdf-link-url={webHref || undefined}
                   style={{
-                    width: '34px',
-                    height: '34px',
-                    borderRadius: '10px',
-                    backgroundColor: withHexAlpha(accent, 0.16),
-                    color: accent,
-                    display: 'inline-flex',
+                    display: 'flex',
                     alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    gap: '12px',
+                    fontSize: '18px',
+                    fontWeight: 500,
+                    color: t.bodyTextColor,
                   }}
                 >
-                  <Globe style={{ width: '17px', height: '17px' }} />
-                </span>
-                <span style={{ wordBreak: 'break-all' }}>{cardData.website.trim()}</span>
-              </div>
-            )}
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Globe style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-all' }}>{cardData.website.trim()}</span>
+                </div>
+              ) : (
+                <a
+                  href={webHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '12px',
+                    fontSize: '18px',
+                    fontWeight: 500,
+                    color: t.bodyTextColor,
+                    textDecoration: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Globe style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-all' }}>{cardData.website.trim()}</span>
+                </a>
+              ))}
 
-            {cardData.address.trim() && (
-              <div
-                data-pdf-link-url={mapsHref || undefined}
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '12px',
-                  fontSize: '17px',
-                  fontWeight: 500,
-                  lineHeight: 1.38,
-                  color: t.bodyTextColor,
-                }}
-              >
-                <span
+            {cardData.address.trim() &&
+              (isCaptureNode || !mapsHref ? (
+                <div
+                  data-pdf-link-url={mapsHref || undefined}
                   style={{
-                    width: '34px',
-                    height: '34px',
-                    borderRadius: '10px',
-                    backgroundColor: withHexAlpha(accent, 0.16),
-                    color: accent,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '12px',
+                    fontSize: '17px',
+                    fontWeight: 500,
+                    lineHeight: 1.38,
+                    color: t.bodyTextColor,
                   }}
                 >
-                  <MapPin style={{ width: '17px', height: '17px' }} />
-                </span>
-                <span style={{ wordBreak: 'break-word', paddingTop: '4px' }}>
-                  {cardData.address.trim()}
-                </span>
-              </div>
-            )}
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <MapPin style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-word', paddingTop: '4px' }}>
+                    {cardData.address.trim()}
+                  </span>
+                </div>
+              ) : (
+                <a
+                  href={mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '12px',
+                    fontSize: '17px',
+                    fontWeight: 500,
+                    lineHeight: 1.38,
+                    color: t.bodyTextColor,
+                    textDecoration: 'none',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span
+                    style={{
+                      width: '34px',
+                      height: '34px',
+                      borderRadius: '10px',
+                      backgroundColor: withHexAlpha(accent, 0.16),
+                      color: accent,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <MapPin style={{ width: '17px', height: '17px' }} />
+                  </span>
+                  <span style={{ wordBreak: 'break-word', paddingTop: '4px' }}>
+                    {cardData.address.trim()}
+                  </span>
+                </a>
+              ))}
           </div>
 
           {/* Right Side: Scannable vCard QR + Optional UPI Payment QR Badge */}
@@ -1556,7 +1746,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                 <a
                   key={btn.id}
                   href={btn.href}
-                  target={btn.id === 'call' || btn.id === 'email' ? undefined : '_blank'}
+                  target="_blank"
                   rel="noopener noreferrer"
                   style={{
                     display: 'inline-flex',
@@ -1571,6 +1761,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                     fontWeight: 700,
                     lineHeight: 1,
                     textDecoration: 'none',
+                    cursor: 'pointer',
                   }}
                 >
                   {btn.icon}
