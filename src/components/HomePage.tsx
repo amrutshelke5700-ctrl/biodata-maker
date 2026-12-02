@@ -7,6 +7,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronDown,
+  Contact,
   Crown,
   Eraser,
   FileCheck2,
@@ -66,6 +67,7 @@ const TOOL_ICONS: Record<string, React.ReactNode> = {
   'invitation-card-maker': <PartyPopper className="w-5 h-5 text-rose-600" />,
   'gst-invoice-maker': <FileCheck2 className="w-5 h-5 text-indigo-600" />,
   'pdf-to-jpg-scanner': <ScanLine className="w-5 h-5 text-cyan-600" />,
+  'visiting-card-maker': <Contact className="w-5 h-5 text-sky-600" />,
 };
 
 const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; items: { q: string; a: string }[] }> = {
@@ -75,11 +77,11 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
     items: [
       {
         q: 'Are SadhanBox tools safe and private? Is my data uploaded to any server?',
-        a: 'All 19 tools on SadhanBox run 100% locally inside your browser (Client-Side). Your photos, PDFs, ID cards, invoices, videos, marriage biodata, and resumes are never uploaded or stored on any server.',
+        a: 'All 20 tools on SadhanBox run 100% locally inside your browser (Client-Side). Your photos, PDFs, ID cards, invoices, videos, marriage biodata, and resumes are never uploaded or stored on any server.',
       },
       {
         q: 'Are Background Remover, PDF Tools, and Image Compressor free?',
-        a: 'Yes! Everyday use of all 18 core tools is completely free. Optional All-Tools Pro Pass (₹49 for 30 days or ₹299 for 1 year) unlocks the Pro Watermark Adder, watermark-free Royal templates, HD background removal, batch processing, and an ad-free interface.',
+        a: 'Yes! Everyday use of all 19 core tools is completely free. Optional All-Tools Pro Pass (₹49 for 30 days or ₹299 for 1 year) unlocks the Pro Watermark Adder, watermark-free Royal templates, HD background removal, batch processing, and an ad-free interface.',
       },
       {
         q: 'How can I compress a photo to 20KB or 50KB for MPSC or UPSC forms?',
@@ -97,11 +99,11 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
     items: [
       {
         q: 'SadhanBox वरील टूल्स सुरक्षित आहेत का? माझा डेटा सर्व्हरवर सेव्ह होतो का?',
-        a: 'SadhanBox वरील सर्व १९ साधने १००% तुमच्या ब्राउझरमध्ये चालतात. तुमचे फोटो, PDF फाईल्स, आधार/पॅन कार्ड्स, बिले, व्हिडिओ, लग्नाचा बायोडाटा किंवा रेझ्युमे कोणत्याही सर्व्हरवर अपलोड केला जात नाही.',
+        a: 'SadhanBox वरील सर्व २० साधने १००% तुमच्या ब्राउझरमध्ये चालतात. तुमचे फोटो, PDF फाईल्स, आधार/पॅन कार्ड्स, बिले, व्हिडिओ, लग्नाचा बायोडाटा किंवा रेझ्युमे कोणत्याही सर्व्हरवर अपलोड केला जात नाही.',
       },
       {
         q: 'बॅकग्राउंड रिमूव्हर, PDF टूल्स व इमेज कॉम्प्रेसर मोफत आहेत का?',
-        a: 'होय! मुख्य १८ साधनांचा दैनंदिन वापर पूर्णपणे मोफत आहे. तसेच ₹49 (३० दिवस) किंवा ₹299 (१ वर्ष) All-Tools Pro Pass मध्ये Pro वॉटरमार्क ॲडर, जाहिरातमुक्त अनुभव, रॉयल टेम्प्लेट्स आणि बॅच प्रोसेसिंग मिळते.',
+        a: 'होय! मुख्य १९ साधनांचा दैनंदिन वापर पूर्णपणे मोफत आहे. तसेच ₹49 (३० दिवस) किंवा ₹299 (१ वर्ष) All-Tools Pro Pass मध्ये Pro वॉटरमार्क ॲडर, जाहिरातमुक्त अनुभव, रॉयल टेम्प्लेट्स आणि बॅच प्रोसेसिंग मिळते.',
       },
       {
         q: 'MPSC / UPSC फॉर्मसाठी फोटो 20KB किंवा 50KB मध्ये कसा कॉम्प्रेस करायचा?',
@@ -119,11 +121,11 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; it
     items: [
       {
         q: 'क्या SadhanBox के टूल्स सुरक्षित हैं? क्या मेरा डेटा सर्वर पर सेव होता है?',
-        a: 'SadhanBox के सभी १९ टूल्स १००% आपके ब्राउज़र में चलते हैं। आपकी फोटो, PDF फाइलें, आधार/पैन कार्ड, बिल, वीडियो, शादी का बायोडाटा या रिज्यूमे किसी भी सर्वर पर अपलोड नहीं होता।',
+        a: 'SadhanBox के सभी २० टूल्स १००% आपके ब्राउज़र में चलते हैं। आपकी फोटो, PDF फाइलें, आधार/पैन कार्ड, बिल, वीडियो, शादी का बायोडाटा या रिज्यूमे किसी भी सर्वर पर अपलोड नहीं होता।',
       },
       {
         q: 'क्या बैकग्राउंड रिमूवर, PDF टूल्स और इमेज कंप्रेसर मुफ्त हैं?',
-        a: 'हां! मुख्य १८ टूल्स का दैनिक उपयोग पूरी तरह मुफ्त है। ₹49 (३० दिन) या ₹299 (१ वर्ष) All-Tools Pro Pass से Pro वॉटरमार्क ऐडर, विज्ञापन-मुक्त अनुभव, रॉयल टेम्प्लेट्स और बैच प्रोसेसिंग अनलॉक होती है।',
+        a: 'हां! मुख्य १९ टूल्स का दैनिक उपयोग पूरी तरह मुफ्त है। ₹49 (३० दिन) या ₹299 (१ वर्ष) All-Tools Pro Pass से Pro वॉटरमार्क ऐडर, विज्ञापन-मुक्त अनुभव, रॉयल टेम्प्लेट्स और बैच प्रोसेसिंग अनलॉक होती है।',
       },
       {
         q: 'MPSC / UPSC फॉर्म के लिए फोटो 20KB या 50KB में कैसे कंप्रेस करें?',
@@ -258,7 +260,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       <WhatsAppShareBar uiLang={uiLang} route="/" />
 
-      {/* 19 Tools Responsive Grid */}
+      {/* 20 Tools Responsive Grid */}
       <section id="all-tools-grid" className="w-full max-w-full space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div className="min-w-0">

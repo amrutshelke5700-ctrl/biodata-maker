@@ -273,4 +273,18 @@ export const TOOL_SEO_OVERVIEW: Record<ToolRoute, PartialUiMap<ToolOverviewEntry
       body: 'निबंध, आर्टिकल या फॉर्म के लिए रियल-टाइम में शब्द, अक्षर और वाक्य गिनें। यदि आप हिंदी या मराठी लिखना चाहते हैं तो इंग्लिश कीबोर्ड से फोनेटिक टाइपिंग चालू करें—जैसे "namaste" लिखते ही तुरंत यूनिकोड देवनागरी में बदल जाएगा और एक क्लिक में कॉपी हो जाएगा।',
     },
   },
+  '/visiting-card-maker': {
+    en: {
+      heading: 'About Free Digital Visiting Card Maker (Clickable PDF & vCard QR)',
+      body: 'Create a modern digital visiting card online in Marathi, Hindi, English, and all Indian languages. Choose from 8 crisp templates with custom accent colors, circular or square logo crop, auto vCard QR code, optional UPI Payment QR badge, and instant zero-watermark exports as Clickable PDF, PNG, and .vcf contact file.',
+    },
+    mr: {
+      heading: 'मोफत डिजिटल व्हिजिटिंग कार्ड मेकर (क्लिकेबल PDF व vCard QR) माहिती',
+      body: 'मराठी, हिंदी, इंग्रजी व सर्व भारतीय भाषांमध्ये आकर्षक डिजिटल व्हिजिटिंग कार्ड मोफत बनवा. ८ व्यावसायिक टेम्प्लेट्स, कस्टम रंग, गोल/चौकोनी लोगो क्रॉप, ऑटो vCard QR कोड, ऐच्छिक UPI पेमेंट QR आणि वॉटरमार्कशिवाय थेट क्लिकेबल PDF, PNG व .vcf डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री डिजिटल विजिटिंग कार्ड मेकर (क्लिकेबल PDF व vCard QR) के बारे में',
+      body: 'मराठी, हिंदी, अंग्रेजी और सभी भारतीय भाषाओं में प्रोफेशनल डिजिटल विजिटिंग कार्ड मुफ्त ऑनलाइन बनाएं। 8 आधुनिक टेम्प्लेट्स, कस्टम रंग, सर्कल/स्क्वायर लोगो क्रॉप, ऑटो vCard QR कोड, वैकल्पिक UPI पेमेंट QR और बिना वॉटरमार्क क्लिकेबल PDF, PNG व .vcf तुरंत डाउनलोड करें।',
+    },
+  },
 };

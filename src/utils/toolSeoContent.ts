@@ -138,7 +138,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'How do I unlock premium executive templates without a watermark?',
-          a: 'Unlock all 19 tools and watermark-free templates with the ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) via Razorpay.',
+          a: 'Unlock all 20 tools and watermark-free templates with the ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) via Razorpay.',
         },
       ],
     },
@@ -171,7 +171,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'वॉटरमार्कशिवाय प्रीमियम रेझ्युमे कसा मिळवावा?',
-          a: 'Razorpay द्वारे फक्त ₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) घेऊन सर्व १९ टूल्स व प्रीमियम टेम्प्लेट्स अनलॉक करा.',
+          a: 'Razorpay द्वारे फक्त ₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) घेऊन सर्व २० टूल्स व प्रीमियम टेम्प्लेट्स अनलॉक करा.',
         },
       ],
     },
@@ -204,7 +204,7 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
         },
         {
           q: 'बिना वॉटरमार्क प्रीमियम रिज्यूमे कैसे डाउनलोड करें?',
-          a: 'आप Razorpay से ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) लेकर सभी १९ टूल्स और प्रीमियम टेम्प्लेट्स अनलॉक कर सकते हैं।',
+          a: 'आप Razorpay से ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) लेकर सभी २० टूल्स और प्रीमियम टेम्प्लेट्स अनलॉक कर सकते हैं।',
         },
       ],
     },
@@ -1926,6 +1926,92 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       ],
     },
   },
+  '/visiting-card-maker': {
+    en: {
+      howToTitle: 'How to Create a Free Digital Visiting Card Online?',
+      steps: [
+        'Enter your name, designation, company or shop name, tagline, and contact details.',
+        'Upload your profile photo or business logo with circular or square cropping.',
+        'Choose from 8 modern templates and customize the accent color.',
+        'Download your Interactive Clickable PDF, 1004×650 PNG image, or .vcf Contact file.',
+      ],
+      faqTitle: 'Frequently Asked Questions (FAQ)',
+      faqs: [
+        {
+          q: 'How does a clickable PDF visiting card work?',
+          a: 'When you download the Interactive PDF and share it on WhatsApp or email, recipients can tap directly on your phone number to call, tap the WhatsApp button to start a chat, or tap your address to open Google Maps.',
+        },
+        {
+          q: 'Can I create a digital visiting card in Marathi, Hindi, or other Indian languages?',
+          a: 'Yes. You can type your name, shop name, and services in English, Marathi (मराठी), Hindi (हिंदी), Gujarati, Tamil, Telugu, or any Indian language, and it will render clearly in the downloaded PDF and PNG.',
+        },
+        {
+          q: 'What is the vCard QR code on the visiting card?',
+          a: 'The tool automatically generates a scannable vCard QR code from your details. When someone scans it with their phone camera, your name, phone number, email, and company are instantly ready to save in their contacts.',
+        },
+        {
+          q: 'Is my business data saved on SadhanBox servers?',
+          a: 'No. Everything runs 100% inside your browser. Your contact details, logo, and UPI ID are never uploaded or stored on any server.',
+        },
+      ],
+    },
+    mr: {
+      howToTitle: 'मोफत डिजिटल व्हिजिटिंग कार्ड ऑनलाइन कसे बनवावे?',
+      steps: [
+        'तुमचे नाव, पद, कंपनी किंवा दुकानाचे नाव, सेवा आणि संपर्क माहिती भरा.',
+        'प्रोफाइल फोटो किंवा बिझनेस लोगो अपलोड करून गोलाकार किंवा चौकोनी आकारात क्रॉप करा.',
+        '८ आधुनिक टेम्प्लेट्समधून डिझाईन निवडा आणि मुख्य रंग बदला.',
+        'क्लिकेबल PDF, 1004×650 PNG फोटो किंवा .vcf कॉन्टॅक्ट फाईल डाउनलोड करा.',
+      ],
+      faqTitle: 'नेहमी विचारले जाणारे प्रश्न (FAQ)',
+      faqs: [
+        {
+          q: 'क्लिकेबल PDF व्हिजिटिंग कार्ड कसे काम करते?',
+          a: 'तुम्ही Interactive PDF डाउनलोड करून WhatsApp किंवा ईमेलवर शेअर केल्यास, समोरची व्यक्ती थेट तुमच्या फोन नंबरवर क्लिक करून कॉल करू शकते, WhatsApp बटणाने चॅट सुरू करू शकते किंवा पत्त्यावर टॅप करून Google Maps उघडू शकते.',
+        },
+        {
+          q: 'मराठी, हिंदी किंवा इतर भारतीय भाषांमध्ये डिजिटल व्हिजिटिंग कार्ड बनवता येते का?',
+          a: 'होय. तुम्ही तुमचे नाव, दुकानाचे नाव आणि सेवा इंग्रजी, मराठी, हिंदी, गुजराती, तमिळ, तेलुगू किंवा कोणत्याही भारतीय भाषेत टाईप करू शकता; डाउनलोड केलेल्या PDF आणि PNG मध्ये ते स्वच्छ दिसते.',
+        },
+        {
+          q: 'व्हिजिटिंग कार्डवरील vCard QR कोड काय असतो?',
+          a: 'हे टूल तुमच्या माहितीवरून आपोआप स्कॅन करता येणारा vCard QR कोड तयार करते. कोणीही फोन कॅमेऱ्याने तो स्कॅन केल्यास तुमचे नाव, नंबर, ईमेल आणि कंपनी थेट कॉन्टॅक्ट्समध्ये सेव्ह करण्यासाठी तयार होते.',
+        },
+        {
+          q: 'माझी व्यवसायाची माहिती SadhanBox सर्व्हरवर सेव्ह होते का?',
+          a: 'नाही. सर्व प्रक्रिया १००% तुमच्या ब्राउझरमध्ये होते. तुमचे संपर्क तपशील, लोगो किंवा UPI आयडी कोणत्याही सर्व्हरवर अपलोड किंवा साठवला जात नाही.',
+        },
+      ],
+    },
+    hi: {
+      howToTitle: 'मुफ्त डिजिटल विजिटिंग कार्ड ऑनलाइन कैसे बनाएं?',
+      steps: [
+        'अपना नाम, पद, कंपनी या दुकान का नाम, सेवाएं और संपर्क विवरण दर्ज करें।',
+        'प्रोफाइल फोटो या बिजनेस लोगो अपलोड करके गोल या चौकोर आकार में क्रॉप करें।',
+        '8 प्रोफेशनल टेम्प्लेट्स में से चुनें और मनचाहा एक्सेंट रंग सेट करें।',
+        'इंटरैक्टिव क्लिकेबल PDF, 1004×650 PNG इमेज या .vcf कॉन्टैक्ट फाइल डाउनलोड करें।',
+      ],
+      faqTitle: 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
+      faqs: [
+        {
+          q: 'क्लिकेबल PDF विजिटिंग कार्ड कैसे काम करता है?',
+          a: 'जब आप Interactive PDF डाउनलोड करके WhatsApp या ईमेल पर शेयर करते हैं, तो प्राप्तकर्ता सीधे आपके फोन नंबर पर टैप करके कॉल कर सकता है, WhatsApp बटन से चैट शुरू कर सकता है या पते पर टैप करके Google Maps खोल सकता है।',
+        },
+        {
+          q: 'क्या मैं मराठी, हिंदी या अन्य भारतीय भाषाओं में डिजिटल विजिटिंग कार्ड बना सकता हूँ?',
+          a: 'जी हाँ। आप अपना नाम, दुकान का नाम और सेवाएं अंग्रेजी, मराठी, हिंदी, गुजराती, तमिल, तेलुगु या किसी भी भारतीय भाषा में टाइप कर सकते हैं, और यह डाउनलोड की गई PDF व PNG में साफ दिखता है।',
+        },
+        {
+          q: 'विजिटिंग कार्ड पर vCard QR कोड क्या है?',
+          a: 'यह टूल आपके विवरण से अपने आप स्कैन करने योग्य vCard QR कोड बनाता है। जब कोई इसे फोन कैमरे से स्कैन करता है, तो आपका नाम, फोन नंबर, ईमेल और कंपनी तुरंत उनके कॉन्टैक्ट्स में सेव होने के लिए तैयार हो जाती है।',
+        },
+        {
+          q: 'क्या मेरा बिजनेस डेटा SadhanBox सर्वर पर सेव होता है?',
+          a: 'नहीं। सब कुछ 100% आपके ब्राउज़र के अंदर चलता है। आपका संपर्क विवरण, लोगो और UPI आईडी कभी भी किसी सर्वर पर अपलोड या स्टोर नहीं होता।',
+        },
+      ],
+    },
+  },
 };
 
 export interface RouteSeoMeta {
@@ -2011,7 +2097,7 @@ const LEGAL_SEO_META: Record<
     en: {
       title: 'Contact Us | SadhanBox',
       description:
-        'Contact SadhanBox support (sadhanboxtool@gmail.com) for help with all 19 tools, Pro Pass activation, refunds, or feedback. Response within 24 hours.',
+        'Contact SadhanBox support (sadhanboxtool@gmail.com) for help with all 20 tools, Pro Pass activation, refunds, or feedback. Response within 24 hours.',
     },
     mr: {
       title: 'संपर्क साधा | SadhanBox',

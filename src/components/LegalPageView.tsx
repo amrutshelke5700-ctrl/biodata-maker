@@ -75,7 +75,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           heading: 'Who We Are',
           paragraphs: [
             'SadhanBox (https://sadhanbox.in) is a privacy-first online utility platform built to simplify everyday digital paperwork for students, job seekers, families, professionals, and small businesses across India.',
-            'All 19 tools on SadhanBox — including Marriage Biodata Maker, Resume Maker, Passport Photo Maker, ID Card A4 Print, PDF Tools (Merge, Split & Compressor), Document Scan Cleaner, Image Compressor & Converter, Signature Resizer, Background Remover, GST Invoice & Quotation Maker, Rent Receipt & Salary Slip Generator, GST & EMI Calculator, Age Calculator, QR Code Generator, Digital Invitation Cards, Word Counter & Marathi/Hindi Typing Pad, and Watermark Adder — run locally inside your web browser.',
+            'All 20 tools on SadhanBox — including Marriage Biodata Maker, Resume Maker, Digital Visiting Card Maker, Passport Photo Maker, ID Card A4 Print, PDF Tools (Merge, Split & Compressor), Document Scan Cleaner, Image Compressor & Converter, Signature Resizer, Background Remover, GST Invoice & Quotation Maker, Rent Receipt & Salary Slip Generator, GST & EMI Calculator, Age Calculator, QR Code Generator, Digital Invitation Cards, Word Counter & Marathi/Hindi Typing Pad, and Watermark Adder — run locally inside your web browser.',
           ],
         },
         {
@@ -94,7 +94,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           heading: 'SadhanBox म्हणजे काय?',
           paragraphs: [
             'SadhanBox (https://sadhanbox.in) हे विद्यार्थी, नोकरी शोधणारे तरुण, कुटुंबे आणि लहान व्यावसायिकांच्या दैनंदिन डिजिटल कामांसाठी तयार केलेले गोपनीयता-प्रथम ऑनलाइन व्यासपीठ आहे.',
-            'लग्न बायोडाटा मेकर, रेझ्युमे मेकर, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF टूल्स व कॉम्प्रेसर, डॉक्युमेंट स्कॅन क्लीनर, इमेज कॉम्प्रेसर व कन्व्हर्टर, सही रिसाईझ, बॅकग्राउंड रिमूव्हर, GST बिल व कोटेशन, घरभाडे पावती व पगार स्लिप, GST व EMI कॅल्क्युलेटर, वय कॅल्क्युलेटर, QR Code जनरेटर, डिजिटल निमंत्रण कार्ड, मराठी/हिंदी टायपिंग व वॉटरमार्क ॲडर ही सर्व १९ साधने थेट तुमच्या ब्राउझरमध्ये चालतात.',
+            'लग्न बायोडाटा मेकर, रेझ्युमे मेकर, डिजिटल व्हिजिटिंग कार्ड मेकर, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF टूल्स व कॉम्प्रेसर, डॉक्युमेंट स्कॅन क्लीनर, इमेज कॉम्प्रेसर व कन्व्हर्टर, सही रिसाईझ, बॅकग्राउंड रिमूव्हर, GST बिल व कोटेशन, घरभाडे पावती व पगार स्लिप, GST व EMI कॅल्क्युलेटर, वय कॅल्क्युलेटर, QR Code जनरेटर, डिजिटल निमंत्रण कार्ड, मराठी/हिंदी टायपिंग व वॉटरमार्क ॲडर ही सर्व २० साधने थेट तुमच्या ब्राउझरमध्ये चालतात.',
           ],
         },
         {
@@ -113,7 +113,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           heading: 'SadhanBox क्या है?',
           paragraphs: [
             'SadhanBox (https://sadhanbox.in) छात्रों, नौकरी तलाशने वालों, परिवारों और छोटे व्यवसायों के दैनिक डिजिटल कामों को आसान बनाने वाला एक सुरक्षित ऑनलाइन प्लेटफॉर्म है।',
-            'मैरिज बायोडाटा मेकर, रिज्यूमे मेकर, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF टूल्स व कंप्रेसर, डॉक्यूमेंट स्कैन क्लीनर, इमेज कंप्रेसर व कन्वर्टर, सिग्नेचर रिसाइज़, बैकग्राउंड रिमूवर, GST बिल व कोटेशन, रेंट रसीद व सैलरी स्लिप, GST व EMI कैलकुलेटर, आयु कैलकुलेटर, QR कोड, डिजिटल निमंत्रण कार्ड, मराठी/हिंदी टाइपिंग और वॉटरमार्क ऐडर — ये सभी १९ टूल्स सीधे आपके ब्राउज़र में काम करते हैं।',
+            'मैरिज बायोडाटा मेकर, रिज्यूमे मेकर, डिजिटल विजिटिंग कार्ड मेकर, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF टूल्स व कंप्रेसर, डॉक्यूमेंट स्कैन क्लीनर, इमेज कंप्रेसर व कन्वर्टर, सिग्नेचर रिसाइज़, बैकग्राउंड रिमूवर, GST बिल व कोटेशन, रेंट रसीद व सैलरी स्लिप, GST व EMI कैलकुलेटर, आयु कैलकुलेटर, QR कोड, डिजिटल निमंत्रण कार्ड, मराठी/हिंदी टाइपिंग और वॉटरमार्क ऐडर — ये सभी २० टूल्स सीधे आपके ब्राउज़र में काम करते हैं।',
           ],
         },
         {
@@ -131,9 +131,9 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
       updatedAt: 'Effective Date: November 28, 2026',
       sections: [
         {
-          heading: '1. Zero Server Uploads (100% Client-Side Processing Across All 19 Tools)',
+          heading: '1. Zero Server Uploads (100% Client-Side Processing Across All 20 Tools)',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) is built with a strict privacy-first architecture. Across all 19 tools on our platform—including Biodata Maker, Resume Maker, Passport Photo, ID Card Print, PDF Merge/Split/Compressor, Image Compressor/Converter, Signature Resizer, Background Remover, GST Invoice, Rent Receipt, Salary Slip, Scan Cleaner, and Watermark Adder—all files, images, PDFs, and personal text inputs are processed locally inside your web browser.',
+            'SadhanBox (https://sadhanbox.in) is built with a strict privacy-first architecture. Across all 20 tools on our platform—including Biodata Maker, Resume Maker, Digital Visiting Card Maker, Passport Photo, ID Card Print, PDF Merge/Split/Compressor, Image Compressor/Converter, Signature Resizer, Background Remover, GST Invoice, Rent Receipt, Salary Slip, Scan Cleaner, and Watermark Adder—all files, images, PDFs, and personal text inputs are processed locally inside your web browser.',
             'Your uploaded photos, documents, signatures, or personal details are never transmitted to, stored on, or accessed by SadhanBox servers.',
           ],
         },
@@ -170,9 +170,9 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
       updatedAt: 'लागू तारीख: २८ नोव्हेंबर २०२६',
       sections: [
         {
-          heading: '१. कोणताही सर्व्हर अपलोड नाही (सर्व १९ टूल्समध्ये १००% ब्राउझर प्रक्रिया)',
+          heading: '१. कोणताही सर्व्हर अपलोड नाही (सर्व २० टूल्समध्ये १००% ब्राउझर प्रक्रिया)',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) वरील सर्व १९ साधने—बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF टूल्स व कॉम्प्रेसर, इमेज कॉम्प्रेसर, सही रिसाईझ, बॅकग्राउंड रिमूव्हर, GST बिल, घरभाडे पावती व पगार स्लिप—तुमच्याच ब्राउझरमध्ये चालतात.',
+            'SadhanBox (https://sadhanbox.in) वरील सर्व २० साधने—बायोडाटा, रेझ्युमे, डिजिटल व्हिजिटिंग कार्ड, पासपोर्ट फोटो, आधार/पॅन ID प्रिंट, PDF टूल्स व कॉम्प्रेसर, इमेज कॉम्प्रेसर, सही रिसाईझ, बॅकग्राउंड रिमूव्हर, GST बिल, घरभाडे पावती व पगार स्लिप—तुमच्याच ब्राउझरमध्ये चालतात.',
             'तुमचे फोटो, PDF फाईल्स, स्वाक्षऱ्या किंवा वैयक्तिक माहिती कधीही SadhanBox च्या सर्व्हरवर पाठवली किंवा साठवली जात नाही.',
           ],
         },
@@ -202,9 +202,9 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
       updatedAt: 'प्रभावी तिथि: २८ नवंबर २०२६',
       sections: [
         {
-          heading: '१. कोई सर्वर अपलोड नहीं (सभी १९ टूल्स में १००% ब्राउज़र प्रोसेसिंग)',
+          heading: '१. कोई सर्वर अपलोड नहीं (सभी २० टूल्स में १००% ब्राउज़र प्रोसेसिंग)',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) के सभी १९ टूल्स—बायोडाटा, रिज्यूमे, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF टूल्स व कंप्रेसर, इमेज कंप्रेसर, सिग्नेचर रिसाइज़, बैकग्राउंड रिमूवर, GST बिल, रेंट रसीद व सैलरी स्लिप—पूरी तरह आपके ब्राउज़र में काम करते हैं।',
+            'SadhanBox (https://sadhanbox.in) के सभी २० टूल्स—बायोडाटा, रिज्यूमे, डिजिटल विजिटिंग कार्ड, पासपोर्ट फोटो, आधार/पैन ID प्रिंट, PDF टूल्स व कंप्रेसर, इमेज कंप्रेसर, सिग्नेचर रिसाइज़, बैकग्राउंड रिमूवर, GST बिल, रेंट रसीद व सैलरी स्लिप—पूरी तरह आपके ब्राउज़र में काम करते हैं।',
             'आपकी फोटो, PDF दस्तावेज, हस्ताक्षर या व्यक्तिगत विवरण कभी भी SadhanBox के सर्वर पर अपलोड या स्टोर नहीं किए जाते।',
           ],
         },
@@ -245,8 +245,8 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '2. Free Plan (₹0) & Paid Pro Pass Plans (₹49 / ₹299)',
           paragraphs: [
-            'SadhanBox provides a Free Plan (₹0) covering daily access to 18 free browser utilities and standard free templates in Marriage Biodata Maker and Resume Maker.',
-            'Users may optionally upgrade via automated Razorpay Live Checkout to our All-Tools Pro Pass plans: 30 Days Pro Pass (₹49 for 30 days validity) or 1 Year Pro Pass (₹299 for 365 days validity). All-Tools Pro Pass unlocks all 19 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
+            'SadhanBox provides a Free Plan (₹0) covering daily access to 19 free browser utilities and standard free templates in Marriage Biodata Maker and Resume Maker.',
+            'Users may optionally upgrade via automated Razorpay Live Checkout to our All-Tools Pro Pass plans: 30 Days Pro Pass (₹49 for 30 days validity) or 1 Year Pro Pass (₹299 for 365 days validity). All-Tools Pro Pass unlocks all 20 tools simultaneously across your browser, including watermark-free HD PDF exports, Royal & Golden templates, HD background removal, multi-file batch processing, the Pro Watermark Adder, and an ad-free interface.',
             'All prices are one-time payments displayed in Indian Rupees (INR) with no auto-renewal, and passes are activated automatically upon successful Razorpay payment confirmation.',
           ],
         },
@@ -278,8 +278,8 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '२. मोफत प्लॅन (₹0) आणि ₹49 (३०-दिवस Pro पास) / ₹299 (१-वर्ष Pro पास)',
           paragraphs: [
-            'SadhanBox वरील मोफत प्लॅन (₹0) अंतर्गत १८ मुख्य साधने व प्राथमिक बायोडाटा/रेझ्युमे टेम्प्लेट्स दैनंदिन वापरासाठी मोफत आहेत.',
-            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या स्वयंचलित Razorpay Live Checkout द्वारे ३० दिवस Pro पास (₹49 — ३० दिवसांची वैधता) किंवा १ वर्ष Pro पास (₹299 — ३६५ दिवसांची वैधता) घेऊ शकतात. कोणतेही ऑटो-रिन्यूअल नाही व पेमेंट पूर्ण होताच सर्व १९ साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
+            'SadhanBox वरील मोफत प्लॅन (₹0) अंतर्गत १९ मुख्य साधने व प्राथमिक बायोडाटा/रेझ्युमे टेम्प्लेट्स दैनंदिन वापरासाठी मोफत आहेत.',
+            'अधिक सुविधांसाठी युझर्स ऐच्छिकरित्या स्वयंचलित Razorpay Live Checkout द्वारे ३० दिवस Pro पास (₹49 — ३० दिवसांची वैधता) किंवा १ वर्ष Pro पास (₹299 — ३६५ दिवसांची वैधता) घेऊ शकतात. कोणतेही ऑटो-रिन्यूअल नाही व पेमेंट पूर्ण होताच सर्व २० साधने, वॉटरमार्क-रहित HD PDF, रॉयल टेम्प्लेट्स, बॅच प्रोसेसिंग, वॉटरमार्क ॲडर आणि जाहिरातमुक्त अनुभव त्वरित अनलॉक होतो.',
           ],
         },
         {
@@ -304,8 +304,8 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '२. मुफ्त प्लान (₹0) और ₹49 (३०-दिन Pro पास) / ₹299 (१-वर्ष Pro पास)',
           paragraphs: [
-            'SadhanBox के मुफ्त प्लान (₹0) के तहत १८ मुख्य टूल्स और बेसिक बायोडाटा/रिज्यूमे टेम्प्लेट्स दैनिक व्यक्तिगत उपयोग के लिए मुफ्त हैं।',
-            'अतिरिक्त सुविधाओं के लिए आप स्वचालित Razorpay Live Checkout से ३० दिन Pro पास (₹49 — ३० दिनों की वैधता) या १ वर्ष Pro पास (₹299 — ३६५ दिनों की वैधता) ले सकते हैं। कोई ऑटो-रिन्यूअल नहीं है और भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
+            'SadhanBox के मुफ्त प्लान (₹0) के तहत १९ मुख्य टूल्स और बेसिक बायोडाटा/रिज्यूमे टेम्प्लेट्स दैनिक व्यक्तिगत उपयोग के लिए मुफ्त हैं।',
+            'अतिरिक्त सुविधाओं के लिए आप स्वचालित Razorpay Live Checkout से ३० दिन Pro पास (₹49 — ३० दिनों की वैधता) या १ वर्ष Pro पास (₹299 — ३६५ दिनों की वैधता) ले सकते हैं। कोई ऑटो-रिन्यूअल नहीं है और भुगतान सफल होते ही आपके ब्राउज़र में सभी २० टूल्स, बिना वॉटरमार्क HD PDF, रॉयल टेम्प्लेट्स, बैच प्रोसेसिंग, वॉटरमार्क ऐडर और विज्ञापन-मुक्त अनुभव तुरंत सक्रिय हो जाता है।',
           ],
         },
         {
@@ -326,7 +326,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           heading: '1. Digital Product Nature & Instant Access',
           paragraphs: [
             'All paid offerings on SadhanBox—namely the ₹49 (30 Days Pro Pass) and ₹299 (1 Year Pro Pass)—are instant digital services unlocked automatically inside your browser immediately after Razorpay payment confirmation.',
-            'Because full digital access to Pro templates, watermark-free exports, and all 19 Pro tools is delivered instantaneously upon purchase, completed digital passes are generally non-cancellable and non-refundable once activated and used.',
+            'Because full digital access to Pro templates, watermark-free exports, and all 20 Pro tools is delivered instantaneously upon purchase, completed digital passes are generally non-cancellable and non-refundable once activated and used.',
           ],
         },
         {
@@ -360,7 +360,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '१. डिजिटल सेवा व त्वरित अनलॉक',
           paragraphs: [
-            'SadhanBox वरील ₹49 (३०-दिवस Pro पास) व ₹299 (१-वर्ष Pro पास) ही त्वरित मिळणारी डिजिटल सेवा आहे. Razorpay पेमेंट पूर्ण होताच तुमच्या ब्राउझरमध्ये सर्व १९ टूल्स व Pro सुविधा लगेच सक्रिय होतात.',
+            'SadhanBox वरील ₹49 (३०-दिवस Pro पास) व ₹299 (१-वर्ष Pro पास) ही त्वरित मिळणारी डिजिटल सेवा आहे. Razorpay पेमेंट पूर्ण होताच तुमच्या ब्राउझरमध्ये सर्व २० टूल्स व Pro सुविधा लगेच सक्रिय होतात.',
             'डिजिटल पास एकदा सक्रिय करून वापरल्यानंतर ऑर्डर रद्द (Cancel) किंवा रिफंड करता येत नाही.',
           ],
         },
@@ -389,7 +389,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '१. डिजिटल सेवा और तुरंत एक्सेस',
           paragraphs: [
-            'SadhanBox पर ₹49 (३०-दिन Pro पास) और ₹299 (१-वर्ष Pro पास) तुरंत सक्रिय होने वाली डिजिटल सेवाएं हैं। Razorpay भुगतान सफल होते ही आपके ब्राउज़र में सभी १९ टूल्स के Pro फीचर्स तुरंत अनलॉक हो जाते हैं।',
+            'SadhanBox पर ₹49 (३०-दिन Pro पास) और ₹299 (१-वर्ष Pro पास) तुरंत सक्रिय होने वाली डिजिटल सेवाएं हैं। Razorpay भुगतान सफल होते ही आपके ब्राउज़र में सभी २० टूल्स के Pro फीचर्स तुरंत अनलॉक हो जाते हैं।',
             'डिजिटल सेवा तुरंत प्रदान किए जाने के कारण, एक बार पास सक्रिय और उपयोग हो जाने के बाद ऑर्डर रद्द या रिफंड नहीं किया जा सकता।',
           ],
         },

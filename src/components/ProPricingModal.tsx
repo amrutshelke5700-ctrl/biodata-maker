@@ -64,7 +64,7 @@ const MODAL_RAZORPAY_COPY: PartialUiMap<{
     pass30Duration: 'Valid for 30 days · One-time payment',
     pass30Btn: 'Pay ₹49 via Razorpay',
     pass30Features: [
-      'Unlock all 19 SadhanBox tools simultaneously',
+      'Unlock all 20 SadhanBox tools simultaneously',
       'All Royal & Golden Biodata + Resume templates unlocked',
       'Watermark-free A4 PDFs + Pro Watermark Adder',
       '100% Ad-Free + HD Background Removal & Batch Tools',
@@ -76,14 +76,14 @@ const MODAL_RAZORPAY_COPY: PartialUiMap<{
     passYearBadge: 'Best Value',
     passYearBtn: 'Pay ₹299 via Razorpay',
     passYearFeatures: [
-      'Full 1-year access across all 19 SadhanBox tools',
+      'Full 1-year access across all 20 SadhanBox tools',
       'All Royal & Golden Biodata + Resume templates unlocked',
       'Unlimited watermark-free HD exports & Batch Processing',
       '100% Ad-Free workspace + No auto-renewal',
     ],
     openingCheckout: 'Opening Razorpay...',
     loadError: 'Unable to open Razorpay Checkout right now. Please check your internet connection and try again.',
-    securityNote: 'Secured by Razorpay Live Checkout · Instant Pro activation across all 19 tools · No auto-renewal',
+    securityNote: 'Secured by Razorpay Live Checkout · Instant Pro activation across all 20 tools · No auto-renewal',
     recoverySectionTitle: 'Save Your Pro Pass Recovery Key',
     recoverySectionHint:
       'Keep this recovery key safe to restore your active Pro Pass on another browser or device until its expiry date.',
@@ -101,7 +101,7 @@ const MODAL_RAZORPAY_COPY: PartialUiMap<{
     pass30Duration: '३० दिवसांची वैधता · एक-वेळ पेमेंट',
     pass30Btn: 'Razorpay ने ₹49 भरा',
     pass30Features: [
-      'सर्व १९ SadhanBox साधने एकाच वेळी अनलॉक',
+      'सर्व २० SadhanBox साधने एकाच वेळी अनलॉक',
       'सर्व रॉयल व गोल्डन बायोडाटा व रेझ्युमे टेम्प्लेट्स',
       'वॉटरमार्कशिवाय A4 PDF + Pro वॉटरमार्क ॲडर',
       '१००% जाहिरातमुक्त + HD बॅकग्राउंड रिमूव्हल व बॅच मोड',
@@ -113,14 +113,14 @@ const MODAL_RAZORPAY_COPY: PartialUiMap<{
     passYearBadge: 'सर्वोत्तम मूल्य',
     passYearBtn: 'Razorpay ने ₹299 भरा',
     passYearFeatures: [
-      'संपूर्ण १ वर्षासाठी सर्व १९ SadhanBox साधने अनलॉक',
+      'संपूर्ण १ वर्षासाठी सर्व २० SadhanBox साधने अनलॉक',
       'सर्व रॉयल व गोल्डन बायोडाटा व रेझ्युमे टेम्प्लेट्स',
       'अमर्यादित वॉटरमार्कशिवाय HD PDF व बॅच प्रोसेसिंग',
       '१००% जाहिरातमुक्त अनुभव · कोणतेही ऑटो-रिन्यूअल नाही',
     ],
     openingCheckout: 'Razorpay उघडत आहे...',
     loadError: 'Razorpay पेमेंट गेटवे लोड होऊ शकला नाही. कृपया इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.',
-    securityNote: 'Razorpay Live Checkout द्वारे सुरक्षित · सर्व १९ टूल्स त्वरित अनलॉक · ऑटो-रिन्यूअल नाही',
+    securityNote: 'Razorpay Live Checkout द्वारे सुरक्षित · सर्व २० टूल्स त्वरित अनलॉक · ऑटो-रिन्यूअल नाही',
     recoverySectionTitle: 'तुमची Pro Pass रिकव्हरी की (Recovery Key) जतन करा',
     recoverySectionHint:
       'दुसऱ्या ब्राउझर किंवा डिव्हाइसवर तुमचा Pro पास मुदत संपेपर्यंत पुन्हा सुरू करण्यासाठी ही की जतन करून ठेवा.',
@@ -138,7 +138,7 @@ const MODAL_RAZORPAY_COPY: PartialUiMap<{
     pass30Duration: '३० दिनों की वैधता · एक बार भुगतान',
     pass30Btn: 'Razorpay से ₹49 भुगतान करें',
     pass30Features: [
-      'सभी १९ SadhanBox टूल्स एक साथ अनलॉक',
+      'सभी २० SadhanBox टूल्स एक साथ अनलॉक',
       'सभी रॉयल व गोल्डन बायोडाटा और रिज्यूमे टेम्प्लेट्स',
       'बिना वॉटरमार्क A4 PDF + Pro वॉटरमार्क ऐडर',
       '१००% विज्ञापन-मुक्त + HD बैकग्राउंड रिमूवल व बैच मोड',
@@ -150,14 +150,14 @@ const MODAL_RAZORPAY_COPY: PartialUiMap<{
     passYearBadge: 'सबसे किफायती',
     passYearBtn: 'Razorpay से ₹299 भुगतान करें',
     passYearFeatures: [
-      'पूरे १ साल के लिए सभी १९ SadhanBox टूल्स अनलॉक',
+      'पूरे १ साल के लिए सभी २० SadhanBox टूल्स अनलॉक',
       'सभी रॉयल व गोल्डन बायोडाटा और रिज्यूमे टेम्प्लेट्स',
       'असीमित बिना वॉटरमार्क HD PDF व बैच प्रोसेसिंग',
       '१००% विज्ञापन-मुक्त अनुभव · कोई ऑटो-रिन्यूअल नहीं',
     ],
     openingCheckout: 'Razorpay खुल रहा है...',
     loadError: 'अभी Razorpay Checkout लोड नहीं हो सका। कृपया इंटरनेट कनेक्शन जांचकर पुनः प्रयास करें।',
-    securityNote: 'Razorpay Live Checkout द्वारा सुरक्षित · सभी १९ टूल्स तुरंत अनलॉक · कोई ऑटो-रिन्यूअल नहीं',
+    securityNote: 'Razorpay Live Checkout द्वारा सुरक्षित · सभी २० टूल्स तुरंत अनलॉक · कोई ऑटो-रिन्यूअल नहीं',
     recoverySectionTitle: 'अपनी Pro Pass रिकवरी की (Recovery Key) सहेजें',
     recoverySectionHint:
       'दूसरे ब्राउज़र या डिवाइस पर अपने सक्रिय Pro पास को वैधता समाप्त होने तक बहाल करने के लिए यह की सहेजकर रखें।',

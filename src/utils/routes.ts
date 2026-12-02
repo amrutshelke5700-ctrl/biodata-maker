@@ -21,7 +21,8 @@ export type ToolRoute =
   | '/id-card-print'
   | '/invitation-card-maker'
   | '/gst-invoice-maker'
-  | '/pdf-to-jpg-scanner';
+  | '/pdf-to-jpg-scanner'
+  | '/visiting-card-maker';
 
 export type LegalRoute = '/about' | '/privacy-policy' | '/terms' | '/refund-policy' | '/contact';
 
@@ -773,6 +774,42 @@ const RAW_TOOL_CATALOG: RawToolCatalogItem[] = [
       en: 'Clean dark, shadowed mobile document photos into crisp white scanner-ready PDF or JPG files, and extract PDF pages to high-resolution JPG online free.',
       mr: 'मोबाईलने काढलेले अंधुक व काळपट कागदपत्रे स्वच्छ पांढऱ्या स्कॅन (Clean Scan) मध्ये बदलून PDF किंवा JPG मध्ये रूपांतरित करा.',
       hi: 'मोबाइल से खींची गई अंधेरी या धुंधली डॉक्यूमेंट फोटो को साफ सफेद स्कैन बनाकर PDF या JPG में मुफ्त बदलें।',
+    },
+  },
+  {
+    route: '/visiting-card-maker',
+    id: 'visiting-card-maker',
+    title: {
+      en: 'Digital Visiting Card Maker',
+      mr: 'डिजिटल व्हिजिटिंग कार्ड मेकर',
+      hi: 'डिजिटल विजिटिंग कार्ड मेकर',
+    },
+    shortDesc: {
+      en: 'Design an interactive digital visiting card with 8 modern templates, auto vCard QR, optional UPI QR, clickable PDF links, 1004×650 PNG & .vcf download.',
+      mr: '८ आधुनिक टेम्प्लेट्स, ऑटो vCard QR, ऐच्छिक UPI QR, क्लिकेबल PDF लिंक्स, 1004×650 PNG व .vcf सह डिजिटल व्हिजिटिंग कार्ड बनवा.',
+      hi: '८ प्रोफेशनल टेम्प्लेट्स, ऑटो vCard QR, वैकल्पिक UPI QR, क्लिकेबल PDF लिंक्स, 1004×650 PNG व .vcf के साथ डिजिटल विजिटिंग कार्ड बनाएं।',
+    },
+    metaLabel: {
+      en: 'Clickable PDF · vCard QR · 1004×650 PNG',
+      mr: 'क्लिकेबल PDF · vCard QR · PNG',
+      hi: 'क्लिकेबल PDF · vCard QR · PNG',
+    },
+    accentBg: 'bg-sky-50 border-sky-200',
+    accentText: 'text-sky-700',
+    seoTitle: {
+      en: 'Free Digital Visiting Card Maker Online (Clickable PDF & QR) | SadhanBox',
+      mr: 'मोफत डिजिटल व्हिजिटिंग कार्ड मेकर ऑनलाइन (क्लिकेबल PDF व QR) | SadhanBox',
+      hi: 'फ्री डिजिटल विजिटिंग कार्ड मेकर ऑनलाइन (क्लिकेबल PDF व QR) | SadhanBox',
+    },
+    h1Title: {
+      en: 'Free Digital Visiting Card Maker Online',
+      mr: 'मोफत डिजिटल व्हिजिटिंग कार्ड मेकर ऑनलाइन',
+      hi: 'फ्री डिजिटल विजिटिंग कार्ड मेकर ऑनलाइन',
+    },
+    seoDescription: {
+      en: 'Create a professional digital visiting card online for free in Marathi, Hindi & English. Download interactive clickable PDF with WhatsApp, call links & vCard QR.',
+      mr: 'मराठी, हिंदी आणि इंग्रजीत मोफत व्यावसायिक डिजिटल व्हिजिटिंग कार्ड बनवा. WhatsApp, कॉल लिंक्स व vCard QR सह इंटरअ‍ॅक्टिव्ह क्लिकेबल PDF डाउनलोड करा.',
+      hi: 'मराठी, हिंदी और अंग्रेजी में मुफ्त डिजिटल विजिटिंग कार्ड बनाएं। WhatsApp, कॉल लिंक और vCard QR के साथ इंटरैक्टिव क्लिकेबल PDF डाउनलोड करें।',
     },
   },
 ];

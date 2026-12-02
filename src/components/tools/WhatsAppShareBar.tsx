@@ -34,7 +34,7 @@ const SHARE_COPY: PartialUiMap<{
     messagePrefix: 'Check out this free & private online tool on SadhanBox',
     messageSuffix: '100% browser-based, no sign-up needed:',
     homeMessage:
-      'Check out SadhanBox — 19 free & private online tools (Biodata, Resume, Passport Photo, PDF Tools, Image Compressor, GST Bill, QR Code & more):',
+      'Check out SadhanBox — 20 free & private online tools (Biodata, Resume, Digital Visiting Card, Passport Photo, PDF Tools, Image Compressor, GST Bill, QR Code & more):',
   },
   mr: {
     prompt: 'हे टूल उपयुक्त वाटले का? मित्र व कुटुंबियांसोबत WhatsApp वर शेअर करा:',
@@ -44,7 +44,7 @@ const SHARE_COPY: PartialUiMap<{
     messagePrefix: 'SadhanBox वरील हे मोफत व सुरक्षित ऑनलाइन टूल नक्की वापरून पहा',
     messageSuffix: '१००% ब्राउझर-आधारित, लॉगिनची गरज नाही:',
     homeMessage:
-      'SadhanBox (साधनबॉक्स) पहा — बायोडाटा, रेझ्युमे, पासपोर्ट फोटो, PDF टूल्स, इमेज कॉम्प्रेसर, GST बिल, निमंत्रण कार्ड आणि १९ मोफत साधने एकाच ठिकाणी:',
+      'SadhanBox (साधनबॉक्स) पहा — बायोडाटा, रेझ्युमे, व्हिजिटिंग कार्ड, पासपोर्ट फोटो, PDF टूल्स, इमेज कॉम्प्रेसर, GST बिल, निमंत्रण कार्ड आणि २० मोफत साधने एकाच ठिकाणी:',
   },
   hi: {
     prompt: 'यह टूल उपयोगी लगा? दोस्तों और परिवार के साथ WhatsApp पर शेयर करें:',
@@ -54,7 +54,7 @@ const SHARE_COPY: PartialUiMap<{
     messagePrefix: 'SadhanBox पर यह मुफ्त और सुरक्षित ऑनलाइन टूल जरूर आजमाएं',
     messageSuffix: '१००% ब्राउज़र-आधारित, बिना साइन-अप के:',
     homeMessage:
-      'SadhanBox (साधनबॉक्स) देखें — बायोडाटा, रिज्यूमे, पासपोर्ट फोटो, PDF टूल्स, इमेज कंप्रेसर, GST बिल, निमंत्रण कार्ड और १९ मुफ्त ऑनलाइन टूल्स एक ही जगह:',
+      'SadhanBox (साधनबॉक्स) देखें — बायोडाटा, रिज्यूमे, विजिटिंग कार्ड, पासपोर्ट फोटो, PDF टूल्स, इमेज कंप्रेसर, GST बिल, निमंत्रण कार्ड और २० मुफ्त ऑनलाइन टूल्स एक ही जगह:',
   },
 };
 

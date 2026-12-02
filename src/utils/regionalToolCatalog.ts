@@ -797,7 +797,7 @@ export const REGIONAL_TOOL_TRANSLATIONS: Record<
       shortDesc: 'PDF പേജുകൾ HD JPG ആക്കി മാറ്റുകയും മൊബൈൽ രേഖാ ഫോട്ടോകൾ തെളിഞ്ഞ സ്കാൻ PDF ആക്കുകയും ചെയ്യൂ.',
       metaLabel: 'PDF → JPG · ക്ലീൻ സ്കാൻ',
     },
-    pa: {
+      pa: {
       title: 'PDF ਤੋਂ JPG ਤੇ ਡਾਕੂਮੈਂਟ ਸਕੈਨਰ',
       shortDesc: 'PDF ਪੰਨਿਆਂ ਨੂੰ HD JPG ਵਿੱਚ ਬਦਲੋ ਅਤੇ ਮੋਬਾਈਲ ਡਾਕੂਮੈਂਟ ਫੋਟੋਆਂ ਨੂੰ ਸਾਫ਼ ਸਕੈਨ PDF ਬਣਾਓ।',
       metaLabel: 'PDF → JPG · ਕਲੀਨ ਸਕੈਨ',
@@ -806,6 +806,48 @@ export const REGIONAL_TOOL_TRANSLATIONS: Record<
       title: 'PDF ରୁ JPG ଓ ଡକ୍ୟୁମେଣ୍ଟ୍ ସ୍କାନର୍',
       shortDesc: 'PDF ପୃଷ୍ଠାଗୁଡ଼ିକୁ HD JPG କୁ ବଦଳାନ୍ତୁ ଏବଂ ମୋବାଇଲ୍ ଡକ୍ୟୁମେଣ୍ଟ୍ ଫଟୋକୁ ସଫା ସ୍କ୍ୟାନ୍ PDF କରନ୍ତୁ।',
       metaLabel: 'PDF → JPG · କ୍ଲିନ୍ ସ୍କ୍ୟାନ୍',
+    },
+  },
+  'visiting-card-maker': {
+    gu: {
+      title: 'ડિજિટલ વિઝિટિંગ કાર્ડ મેકર',
+      shortDesc: 'ક્લિકેબલ PDF (Call, WhatsApp, Maps), vCard QR કોડ અને 1004×650 PNG સાથે ડિજિટલ વિઝિટિંગ કાર્ડ બનાવો.',
+      metaLabel: 'ક્લિકેબલ PDF · vCard QR · PNG',
+    },
+    bn: {
+      title: 'ডিজিটাল ভিজিটিং কার্ড মেকার',
+      shortDesc: 'ক্লিকেবল PDF (Call, WhatsApp, Maps), vCard QR কোড এবং 1004×650 PNG সহ ডিজিটাল ভিজিটিং কার্ড তৈরি করুন।',
+      metaLabel: 'ক্লিকেবল PDF · vCard QR · PNG',
+    },
+    ta: {
+      title: 'டிஜிட்டல் விசிட்டிங் கார்டு மேக்கர்',
+      shortDesc: 'கிளிக் செய்யக்கூடிய PDF (Call, WhatsApp, Maps), vCard QR மற்றும் 1004×650 PNG உடன் டிஜிட்டல் கார்டு உருவாக்குங்கள்.',
+      metaLabel: 'கிளிக் PDF · vCard QR · PNG',
+    },
+    te: {
+      title: 'డిజిటల్ విజిటింగ్ కార్డ్ మేకర్',
+      shortDesc: 'క్లిక్ చేయగల PDF (Call, WhatsApp, Maps), vCard QR మరియు 1004×650 PNG తో డిజిటల్ విజిటింగ్ కార్డ్ తయారుచేయండి.',
+      metaLabel: 'క్లికబుల్ PDF · vCard QR · PNG',
+    },
+    kn: {
+      title: 'ಡಿಜಿಟಲ್ ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್ ಮೇಕರ್',
+      shortDesc: 'ಕ್ಲಿಕ್ ಮಾಡಬಹುದಾದ PDF (Call, WhatsApp, Maps), vCard QR ಮತ್ತು 1004×650 PNG ನೊಂದಿಗೆ ವಿಸಿಟಿಂಗ್ ಕಾರ್ಡ್ ರಚಿಸಿ.',
+      metaLabel: 'ಕ್ಲಿಕಬಲ್ PDF · vCard QR · PNG',
+    },
+    ml: {
+      title: 'ഡിജിറ്റൽ വിസിറ്റിംഗ് കാർഡ് മേക്കർ',
+      shortDesc: 'ക്ലിക്കബിൾ PDF (Call, WhatsApp, Maps), vCard QR, 1004×650 PNG എന്നിവയോടുകൂടി ഡിജിറ്റൽ കാർഡ് നിർമ്മിക്കൂ.',
+      metaLabel: 'ക്ലിക്കബിൾ PDF · vCard QR · PNG',
+    },
+    pa: {
+      title: 'ਡਿਜੀਟਲ ਵਿਜ਼ਿਟਿੰਗ ਕਾਰਡ ਮੇਕਰ',
+      shortDesc: 'ਕਲਿੱਕ ਕਰਨ ਯੋਗ PDF (Call, WhatsApp, Maps), vCard QR ਅਤੇ 1004×650 PNG ਨਾਲ ਡਿਜੀਟਲ ਵਿਜ਼ਿਟਿੰਗ ਕਾਰਡ ਬਣਾਓ।',
+      metaLabel: 'ਕਲਿੱਕੇਬਲ PDF · vCard QR · PNG',
+    },
+    or: {
+      title: 'ଡିଜିଟାଲ୍ ଭିଜିଟିଂ କାର୍ଡ ମೇಕର୍',
+      shortDesc: 'କ୍ଲିକେବଲ୍ PDF (Call, WhatsApp, Maps), vCard QR ଓ 1004×650 PNG ସହିତ ଡିଜିଟାଲ୍ ଭିଜିଟିଂ କାର୍ଡ ତିଆରି କରନ୍ତୁ।',
+      metaLabel: 'କ୍ଲିକେବଲ୍ PDF · vCard QR · PNG',
     },
   },
 };

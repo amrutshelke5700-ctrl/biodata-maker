@@ -8,6 +8,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  Contact,
   Crown,
   Download,
   Eraser,
@@ -60,6 +61,7 @@ import { QrGeneratorTool } from './components/tools/QrGeneratorTool';
 import { RentReceiptSalarySlipTool } from './components/tools/RentReceiptSalarySlipTool';
 import { SignatureResizeTool } from './components/tools/SignatureResizeTool';
 import { ToolSeoSection } from './components/tools/ToolSeoSection';
+import { VisitingCardMakerTool } from './components/tools/VisitingCardMakerTool';
 import { WatermarkAdderTool } from './components/tools/WatermarkAdderTool';
 import { PostDownloadSuccessBar } from './components/tools/PostDownloadSuccessBar';
 import { WhatsAppShareBar, WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
@@ -168,6 +170,7 @@ const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'invitation-card-maker': <PartyPopper className="w-4 h-4 text-rose-600 shrink-0" />,
   'gst-invoice-maker': <FileCheck2 className="w-4 h-4 text-indigo-600 shrink-0" />,
   'pdf-to-jpg-scanner': <ScanLine className="w-4 h-4 text-cyan-600 shrink-0" />,
+  'visiting-card-maker': <Contact className="w-4 h-4 text-sky-600 shrink-0" />,
 };
 
 const IN_APP_BANNER_COPY: PartialUiMap<{
@@ -1331,6 +1334,16 @@ export default function App() {
 
         {activeRoute === '/pdf-to-jpg-scanner' && (
           <PdfToJpgScannerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/visiting-card-maker' && (
+          <VisitingCardMakerTool
             uiLang={uiLang}
             isPro={proActive}
             onBackHome={() => navigateTo('/')}

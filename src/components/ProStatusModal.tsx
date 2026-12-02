@@ -42,9 +42,9 @@ const STATUS_MODAL_COPY: PartialUiMap<{
 }> = {
   en: {
     activatedTitle: 'Pro Pass Activated!',
-    activatedSubtitle: 'All 19 SadhanBox tools, Royal templates, and watermark-free HD exports are now unlocked.',
+    activatedSubtitle: 'All 20 SadhanBox tools, Royal templates, and watermark-free HD exports are now unlocked.',
     statusTitle: 'Pro Pass Active',
-    statusSubtitle: 'Your All-Tools Pro Pass is active across all 19 tools on this browser.',
+    statusSubtitle: 'Your All-Tools Pro Pass is active across all 20 tools on this browser.',
     planYearly: '1 Year Pro Pass (₹299)',
     planMonthly: '30 Days Pro Pass (₹49)',
     planPromo: '30 Days Pro Pass',
@@ -59,9 +59,9 @@ const STATUS_MODAL_COPY: PartialUiMap<{
   },
   mr: {
     activatedTitle: 'Pro Pass Activated!',
-    activatedSubtitle: 'सर्व १९ SadhanBox साधने, रॉयल टेम्प्लेट्स आणि वॉटरमार्कशिवाय HD PDF अनलॉक झाले आहेत.',
+    activatedSubtitle: 'सर्व २० SadhanBox साधने, रॉयल टेम्प्लेट्स आणि वॉटरमार्कशिवाय HD PDF अनलॉक झाले आहेत.',
     statusTitle: 'Pro Pass Active',
-    statusSubtitle: 'या ब्राउझरमध्ये सर्व १९ साधनांसाठी तुमचा Pro पास सक्रिय आहे.',
+    statusSubtitle: 'या ब्राउझरमध्ये सर्व २० साधनांसाठी तुमचा Pro पास सक्रिय आहे.',
     planYearly: '१ वर्ष Pro पास (₹299)',
     planMonthly: '३० दिवस Pro पास (₹49)',
     planPromo: '३० दिवस Pro पास',
@@ -76,9 +76,9 @@ const STATUS_MODAL_COPY: PartialUiMap<{
   },
   hi: {
     activatedTitle: 'Pro Pass Activated!',
-    activatedSubtitle: 'सभी १९ SadhanBox टूल्स, रॉयल टेम्प्लेट्स और बिना वॉटरमार्क HD PDF अनलॉक हो गए हैं।',
+    activatedSubtitle: 'सभी २० SadhanBox टूल्स, रॉयल टेम्प्लेट्स और बिना वॉटरमार्क HD PDF अनलॉक हो गए हैं।',
     statusTitle: 'Pro Pass Active',
-    statusSubtitle: 'इस ब्राउज़र पर सभी १९ टूल्स के लिए आपका Pro पास सक्रिय है।',
+    statusSubtitle: 'इस ब्राउज़र पर सभी २० टूल्स के लिए आपका Pro पास सक्रिय है।',
     planYearly: '१ वर्ष Pro पास (₹299)',
     planMonthly: '३० दिन Pro पास (₹49)',
     planPromo: '३० दिन Pro पास',

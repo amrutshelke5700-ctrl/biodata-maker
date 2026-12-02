@@ -127,6 +127,31 @@ const BIODATA_SEO_GUIDE: PartialUiMap<BiodataSeoGuidePack> = {
   },
 };
 
+const VISITING_CARD_SEO_GUIDE: PartialUiMap<{
+  guideHeading: string;
+  guideParagraph: string;
+  faqHeading: string;
+}> = {
+  en: {
+    guideHeading: 'How to Create a Free Digital Visiting Card Online?',
+    guideParagraph:
+      'Create a modern, interactive digital business card in minutes using SadhanBox. Enter your business details, upload your logo or photo, choose from 8 professional templates, and download a clickable PDF with direct Call, WhatsApp, Email, and Google Maps links—100% free with zero watermarks.',
+    faqHeading: 'Frequently Asked Questions (FAQ)',
+  },
+  mr: {
+    guideHeading: 'मोफत डिजिटल व्हिजिटिंग कार्ड ऑनलाइन कसे बनवावे?',
+    guideParagraph:
+      'SadhanBox वापरून काही मिनिटांत आधुनिक, इंटरअ‍ॅक्टिव्ह डिजिटल बिझनेस कार्ड तयार करा. तुमचा व्यवसाय व संपर्क तपशील भरा, लोगो किंवा फोटो अपलोड करा, ८ व्यावसायिक टेम्प्लेट्समधून निवडा आणि थेट कॉल, WhatsApp, ईमेल आणि Google Maps लिंक्ससह क्लिकेबल PDF डाउनलोड करा—१००% मोफत व वॉटरमार्कशिवाय.',
+    faqHeading: 'नेहमी विचारले जाणारे प्रश्न (FAQ)',
+  },
+  hi: {
+    guideHeading: 'मुफ्त डिजिटल विजिटिंग कार्ड ऑनलाइन कैसे बनाएं?',
+    guideParagraph:
+      'SadhanBox की मदद से कुछ ही मिनटों में आधुनिक, इंटरैक्टिव डिजिटल बिजनेस कार्ड बनाएं। अपना व्यवसाय विवरण भरें, लोगो या फोटो अपलोड करें, 8 प्रोफेशनल टेम्प्लेट्स में से चुनें और सीधे कॉल, WhatsApp, ईमेल और Google Maps लिंक के साथ क्लिकेबल PDF डाउनलोड करें—100% मुफ्त और बिना किसी वॉटरमार्क के।',
+    faqHeading: 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
+  },
+};
+
 export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
   route,
   uiLang,
@@ -138,6 +163,60 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
     ? pickLocalized(TOOL_SEO_OVERVIEW[route], uiLang)
     : undefined;
   if (!seoBlock) return null;
+
+  if (route === '/visiting-card-maker') {
+    const vGuide = pickLocalized(VISITING_CARD_SEO_GUIDE, uiLang);
+    return (
+      <div lang={uiLang} dir="ltr" className="w-full max-w-full box-border space-y-6 mt-6">
+        <AdSlot
+          slotId={`sadhanbox-${route.replace('/', '')}`}
+          isPro={isPro}
+          uiLang={uiLang}
+          onOpenProModal={onOpenProModal}
+        />
+
+        <section
+          aria-label="Digital Visiting Card Guide and FAQ"
+          className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-7 space-y-6"
+        >
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 min-w-0">
+              <BookOpen className="w-5 h-5 text-[#1E40AF] shrink-0" aria-hidden="true" />
+              <h2 className="text-base sm:text-xl font-bold text-slate-900 break-words">
+                {vGuide.guideHeading}
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
+              {vGuide.guideParagraph}
+            </p>
+          </div>
+
+          <div className="pt-5 border-t border-slate-200 space-y-4">
+            <div className="flex items-center gap-2 min-w-0">
+              <HelpCircle className="w-5 h-5 text-[#1E40AF] shrink-0" aria-hidden="true" />
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 break-words">
+                {vGuide.faqHeading}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {seoBlock.faqs.map((item, idx) => (
+                <article
+                  key={idx}
+                  className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5"
+                >
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">
+                    {item.q}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   if (route === '/biodata-maker') {
     const guide = pickLocalized(BIODATA_SEO_GUIDE, uiLang);
