@@ -574,24 +574,20 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqTitle: 'Frequently Asked Questions',
       faqs: [
         {
-          q: 'Do SadhanBox QR Codes expire over time?',
-          a: 'No! All generated QR Codes are static and work permanently without any scan limits or expiry.',
+          q: 'Does this Universal UPI QR code work with Google Pay, PhonePe, Paytm & BHIM?',
+          a: 'Yes! The generated QR uses the official NPCI UPI payment URI format, making it universally scannable across Google Pay, PhonePe, Paytm, BHIM, Amazon Pay, and all Indian banking apps.',
         },
         {
-          q: 'Can I create a UPI payment QR Code for my shop or business?',
-          a: 'Yes! Switch to the UPI tab, enter your UPI ID and shop name (plus optional fixed amount), and download the PNG for printing.',
+          q: 'Can I add my shop name and a fixed custom payment amount to the UPI QR?',
+          a: 'Yes! Select the UPI tab, enter your UPI ID (e.g., name@okaxis), add your Shop / Payee Name, and optionally specify a fixed amount or transaction note before downloading.',
         },
         {
-          q: 'How does the WhatsApp QR Code work?',
-          a: 'When anyone scans it with their phone camera, it opens WhatsApp chat directly with your number and pre-filled message.',
+          q: 'Do generated UPI, WhatsApp, and Website QR codes expire?',
+          a: 'No. All QR codes generated on SadhanBox are permanent static QR codes with zero scan limits, zero expiry dates, and instant 512px or 1024px high-resolution PNG download.',
         },
         {
-          q: 'Which resolution should I download for printing?',
-          a: 'Select 1024×1024 px for posters, visiting cards, or shop counter stands.',
-        },
-        {
-          q: 'Is my UPI ID or phone number saved on any server?',
-          a: 'No. Your QR Code is generated completely inside your browser and never stored externally.',
+          q: 'Is my UPI ID, bank VPA, or phone number saved on any server?',
+          a: 'No. Your UPI QR code, WhatsApp link QR, and URL QR are generated 100% locally inside your browser and are never uploaded or stored externally.',
         },
       ],
     },
@@ -607,24 +603,20 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqTitle: 'नेहमी विचारले जाणारे प्रश्न',
       faqs: [
         {
-          q: 'येथे तयार केलेले QR Code नंतर बंद (Expire) होतात का?',
-          a: 'नाही! हे स्टॅटिक QR Code कायमस्वरूपी मोफत काम करतात आणि स्कॅनची कोणतीही मर्यादा नसते.',
+          q: 'हा युनिव्हर्सल UPI QR कोड Google Pay, PhonePe, Paytm आणि BHIM वर चालतो का?',
+          a: 'होय! हा QR कोड अधिकृत NPCI UPI फॉरमॅट वापरतो, त्यामुळे तो Google Pay, PhonePe, Paytm, BHIM आणि सर्व भारतीय बँकिंग अ‍ॅप्सवर सहज स्कॅन होतो.',
         },
         {
-          q: 'दुकानासाठी UPI पेमेंट QR Code बनवता येतो का?',
-          a: 'होय! UPI टॅबमध्ये तुमचा UPI आयडी आणि नाव टाकून प्रिंट-रेडी PNG त्वरित डाउनलोड करा.',
+          q: 'मी UPI QR कोडमध्ये दुकानाचे नाव आणि निश्चित रक्कम जोडू शकतो का?',
+          a: 'होय! UPI टॅबमध्ये तुमचा UPI आयडी, दुकानाचे/पेयीचे नाव आणि ऐच्छिक निश्चित रक्कम टाकून प्रिंट-रेडी PNG त्वरित डाउनलोड करता येतो.',
         },
         {
-          q: 'WhatsApp QR Code कसा काम करतो?',
-          a: 'हा QR Code स्कॅन करताच समोरच्या व्यक्तीच्या फोनवर थेट तुमच्या नंबरची WhatsApp चॅट प्री-फिल्ड मेसेजसह उघडते.',
+          q: 'तयार केलेले UPI, WhatsApp आणि वेबसाइट QR कोड कधी बंद (Expire) होतात का?',
+          a: 'नाही! हे स्टॅटिक QR कोड कायमस्वरूपी काम करतात, स्कॅनची कोणतीही मर्यादा नाही आणि 512px किंवा 1024px HD PNG मध्ये मोफत डाउनलोड होतात.',
         },
         {
-          q: 'प्रिंटिंगसाठी कोणती PNG गुणवत्ता निवडावी?',
-          a: 'व्हिजिटिंग कार्ड, बॅनर किंवा दुकानाच्या काऊंटरवर लावण्यासाठी 1024×1024 px निवडा.',
-        },
-        {
-          q: 'माझा UPI आयडी किंवा नंबर कुठे सेव्ह होतो का?',
-          a: 'नाही. संपूर्ण QR Code निर्मिती थेट तुमच्या ब्राउझरमध्ये होते.',
+          q: 'माझा UPI आयडी किंवा फोन नंबर कोणत्याही सर्व्हरवर सेव्ह होतो का?',
+          a: 'नाही. तुमचा UPI QR कोड आणि इतर सर्व QR कोड १००% तुमच्याच ब्राउझरमध्ये तयार होतात व कुठेही सेव्ह होत नाहीत.',
         },
       ],
     },
@@ -640,24 +632,20 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
       faqs: [
         {
-          q: 'क्या यहाँ बनाए गए QR Code कभी एक्सपायर होते हैं?',
-          a: 'नहीं! ये स्टैटिक QR Code हैं जो बिना किसी स्कैन सीमा के हमेशा काम करते हैं।',
+          q: 'क्या यह यूनिवर्सल UPI QR कोड Google Pay, PhonePe, Paytm और BHIM पर काम करता है?',
+          a: 'हां! यह आधिकारिक NPCI UPI पेमेंट URI फॉर्मेट का उपयोग करता है, इसलिए Google Pay, PhonePe, Paytm, BHIM और सभी बैंकिंग ऐप्स से आसानी से स्कैन होता है।',
         },
         {
-          q: 'क्या मैं अपनी दुकान के लिए UPI पेमेंट QR Code बना सकता हूं?',
-          a: 'हां! UPI टैब में अपनी UPI आईडी और नाम दर्ज करके तुरंत प्रिंट-रेडी PNG डाउनलोड करें।',
+          q: 'क्या मैं UPI QR कोड में दुकान का नाम और कस्टम पेमेंट राशि जोड़ सकता हूं?',
+          a: 'जी हां! UPI टैब में अपनी UPI आईडी, दुकान या प्राप्तकर्ता का नाम और वैकल्पिक निश्चित राशि दर्ज करके तुरंत हाई-रेज़ोल्यूशन PNG डाउनलोड करें।',
         },
         {
-          q: 'WhatsApp QR Code कैसे काम करता है?',
-          a: 'इसे स्कैन करने पर ग्राहक के फोन में सीधे आपके नंबर की WhatsApp चैट पहले से लिखे संदेश के साथ खुलती है।',
+          q: 'क्या यहाँ बनाए गए UPI, WhatsApp और वेबसाइट QR कोड कभी एक्सपायर होते हैं?',
+          a: 'नहीं। ये स्थायी स्टैटिक QR कोड हैं जो बिना किसी स्कैन सीमा और बिना एक्सपायरी के हमेशा काम करते हैं।',
         },
         {
-          q: 'प्रिंटिंग के लिए कौन-सा रिजॉल्यूशन चुनें?',
-          a: 'पोस्टर, विजिटिंग कार्ड या काउंटर स्टैंड के लिए 1024×1024 px चुनें।',
-        },
-        {
-          q: 'क्या मेरी UPI आईडी या नंबर किसी सर्वर पर सेव होता है?',
-          a: 'नहीं। QR Code सीधे आपके ब्राउज़र में बनता है और कहीं स्टोर नहीं होता।',
+          q: 'क्या मेरी UPI आईडी या फोन नंबर किसी सर्वर पर स्टोर होता है?',
+          a: 'नहीं। आपका UPI QR कोड पूरी तरह आपके ब्राउज़र के भीतर जनरेट होता है और कहीं अपलोड या स्टोर नहीं किया जाता।',
         },
       ],
     },
@@ -877,24 +865,20 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqTitle: 'Frequently Asked Questions',
       faqs: [
         {
-          q: 'Which pixel sizes work for MPSC, UPSC, SSC, and IBPS signature & thumb uploads?',
-          a: 'Most Indian portals require 140×60 px for Signatures and 240×240 px for Left Thumb Impressions within 10 KB to 20 KB JPG.',
+          q: 'Which pixel dimensions and KB sizes are used for MPSC, UPSC, SSC & IBPS forms?',
+          a: 'Most Indian government exam portals require 140×60 px for Signatures and 240×240 px for Left Thumb Impressions in JPG format strictly within 10KB–20KB or 50KB limits.',
         },
         {
-          q: 'How does Auto-Crop work on a phone photo of a signature?',
-          a: 'It scans your image inside the browser to locate the ink or thumb ridges, removes blank borders, and centers your mark without stretching.',
+          q: 'How does Auto-Crop and Clean White Paper work on mobile signature photos?',
+          a: 'Auto-Crop detects ink boundaries directly in your browser to trim blank margins without stretching, while Clean White Paper removes gray camera shadows for a crisp white (#FFFFFF) background.',
         },
         {
-          q: 'What if a tiny 140×60 px JPG compresses smaller than 10 KB?',
-          a: 'Government portals reject files under 10 KB as well as over 20 KB. This tool ensures your valid JPG stays strictly inside your chosen Min–Max KB range (e.g. 10–20 KB).',
+          q: 'What if a 140×60 px signature JPG compresses smaller than 10KB?',
+          a: 'Many exam portals reject files below 10KB as well as above 20KB or 50KB. SadhanBox keeps your resized JPG strictly inside your selected Min–Max KB range (such as 10KB–20KB).',
         },
         {
-          q: 'Can I enter custom width, height, and KB limits?',
-          a: 'Yes! Select Custom Size (px) to specify any pixel width, height, minimum KB, and maximum KB required by your exam portal.',
-        },
-        {
-          q: 'Are my signature and thumb impression kept private?',
-          a: 'Yes. All cropping, ink cleanup, and JPEG encoding happen 100% inside your browser without uploading files anywhere.',
+          q: 'Can I set custom pixel width, height, and KB limits safely?',
+          a: 'Yes! Switch to Custom Size (px) to specify any pixel dimensions and KB limits, and all cropping and JPEG compression happen 100% privately inside your browser.',
         },
       ],
     },
@@ -911,23 +895,19 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqs: [
         {
           q: 'MPSC, UPSC, SSC व IBPS फॉर्मसाठी सही व अंगठ्याची साईझ किती लागते?',
-          a: 'बहुतांश सरकारी फॉर्मसाठी सही 140×60 px आणि डाव्या अंगठ्याचा ठसा 240×240 px व 10KB ते 20KB JPG स्वरूपात लागतो.',
+          a: 'बहुतांश सरकारी फॉर्मसाठी सही 140×60 px आणि डाव्या अंगठ्याचा ठसा 240×240 px व 10KB ते 20KB किंवा 50KB JPG स्वरूपात लागतो.',
         },
         {
-          q: 'मोबाईलने काढलेल्या फोटोमधून सही आपोआप कशी क्रॉप होते?',
-          a: 'ब्राउझरमधील Auto-Crop तंत्रज्ञान कागदावरील शाई किंवा अंगठ्याच्या रेषा ओळखून आजूबाजूची रिकामी जागा आपोआप कापते.',
+          q: 'मोबाईलने काढलेल्या फोटोवर Auto-Crop आणि Clean White Paper कसे काम करते?',
+          a: 'Auto-Crop कागदावरील शाई ओळखून रिकाम्या कडा आपोआप कापते, तर Clean White Paper पर्याय फोटोतील करडापणा काढून स्वच्छ पांढरे (#FFFFFF) बॅकग्राउंड देतो.',
         },
         {
-          q: '140×60 px इमेज 10KB पेक्षा कमी झाली तर फॉर्म स्वीकारत नाही, यावर उपाय काय?',
-          a: 'सरकारी पोर्टलवर किमान 10KB व कमाल 20KB मर्यादा असते. हे टूल तुमचा वैध JPG अचूक 10KB ते 20KB च्या दरम्यानच तयार करते.',
+          q: '140×60 px सही JPG 10KB पेक्षा कमी झाल्यास काय होते?',
+          a: 'बरेच परीक्षा पोर्टल 10KB पेक्षा कमी किंवा 20KB–50KB पेक्षा जास्त फाईल नाकारतात. SadhanBox तुमचा JPG अचूक निवडलेल्या किमान-कमाल KB मर्यादेत ठेवते.',
         },
         {
-          q: 'मी स्वतःचे कस्टम पिक्सेल आणि KB मर्यादा देऊ शकतो का?',
-          a: 'होय! Custom Size पर्याय निवडून तुम्ही हवी ती रुंदी, उंची आणि किमान-कमाल KB साईझ सेट करू शकता.',
-        },
-        {
-          q: 'माझी सही आणि अंगठ्याचा ठसा सुरक्षित राहतो का?',
-          a: 'होय, क्रॉपिंग व कॉम्प्रेशनची संपूर्ण प्रक्रिया १००% तुमच्या ब्राउझरमध्ये होते; कोणताही डेटा सर्व्हरवर जात नाही.',
+          q: 'मी स्वतःचे कस्टम पिक्सेल आणि KB मर्यादा सुरक्षितपणे सेट करू शकतो का?',
+          a: 'होय! Custom Size पर्याय वापरून तुम्ही कोणतेही पिक्सेल व KB मर्यादा सेट करू शकता आणि सर्व प्रक्रिया १००% तुमच्याच ब्राउझरमध्ये होते.',
         },
       ],
     },
@@ -944,23 +924,19 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqs: [
         {
           q: 'MPSC, UPSC, SSC और IBPS में सिग्नेचर व अंगूठे का साइज कितना मांगा जाता है?',
-          a: 'अधिकतर सरकारी परीक्षाओं में सिग्नेचर 140×60 px और बाएं अंगूठे का निशान 240×240 px व 10KB से 20KB JPG में मांगा जाता है।',
+          a: 'अधिकतर सरकारी परीक्षाओं में सिग्नेचर 140×60 px और बाएं अंगूठे का निशान 240×240 px व 10KB–20KB या 50KB JPG में मांगा जाता है।',
         },
         {
-          q: 'मोबाइल से खींचे फोटो में Auto-Crop कैसे काम करता है?',
-          a: 'यह ब्राउज़र में स्याही और अंगूठे के निशान की सीमाएं पहचानकर चारों तरफ के खाली सफेद हिस्से को अपने आप काट देता है।',
+          q: 'मोबाइल से खींचे गए सिग्नेचर फोटो पर Auto-Crop और Clean White Paper कैसे काम करता है?',
+          a: 'Auto-Crop ब्राउज़र में स्याही पहचानकर अतिरिक्त खाली किनारों को काटता है, और Clean White Paper ग्रे छाया हटाकर शुद्ध सफेद (#FFFFFF) बैकग्राउंड बनाता है।',
         },
         {
-          q: 'यदि 140×60 px फोटो 10KB से छोटा बने तो क्या वह मान्य होगा?',
-          a: 'कई सरकारी पोर्टल 10KB से कम और 20KB से अधिक की फाइल अस्वीकार करते हैं। यह टूल आपकी वैध JPG फाइल को ठीक 10KB–20KB के बीच तैयार करता है।',
+          q: 'यदि 140×60 px सिग्नेचर JPG 10KB से कम बने तो क्या होगा?',
+          a: 'कई पोर्टल 10KB से कम और 20KB या 50KB से बड़ी फाइल स्वीकार नहीं करते। यह टूल आपकी JPG फाइल को ठीक तय मिनिमम-मैक्सिमम KB रेंज में रखता है।',
         },
         {
-          q: 'क्या मैं अपनी जरूरत के अनुसार कस्टम पिक्सेल और KB सीमा चुन सकता हूं?',
-          a: 'जी हां! Custom Size चुनकर आप कोई भी पिक्सेल चौड़ाई, ऊंचाई और न्यूनतम-अधिकतम KB सीमा सेट कर सकते हैं।',
-        },
-        {
-          q: 'क्या मेरा सिग्नेचर और अंगूठे का निशान सुरक्षित रहता है?',
-          a: 'हां। क्रॉपिंग और कंप्रेशन १००% आपके ब्राउज़र में ही होता है, कोई भी इमेज सर्वर पर अपलोड नहीं होती।',
+          q: 'क्या मैं सुरक्षित रूप से कस्टम पिक्सेल और KB सीमा चुन सकता हूं?',
+          a: 'जी हां! Custom Size (px) चुनकर आप कोई भी पिक्सेल आकार और KB सीमा तय कर सकते हैं, और सारी प्रोसेसिंग १००% आपके ब्राउज़र में ही होती है।',
         },
       ],
     },
@@ -1080,23 +1056,19 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       faqs: [
         {
           q: 'What is the difference between GST Exclusive and GST Inclusive?',
-          a: 'GST Exclusive adds GST on top of your base price (Base × Rate%), while GST Inclusive extracts the embedded GST from a GST-included MRP or bill amount.',
-        },
-        {
-          q: 'Which GST tax slabs are supported?',
-          a: 'All standard Indian GST slabs — 3% (gold/jewellery), 5%, 12%, 18%, and 28% — plus any custom percentage.',
+          a: 'GST Exclusive adds GST on top of your base price (Base × Rate%), while GST Inclusive extracts the embedded GST from a GST-included MRP or total bill amount.',
         },
         {
           q: 'How is CGST + SGST vs IGST calculated?',
-          a: 'For Intra-State sales, GST splits equally into 50% CGST and 50% SGST. For Inter-State sales, 100% applies as IGST.',
+          a: 'For intra-state transactions within the same state, GST splits equally into 50% CGST and 50% SGST across 3%, 5%, 12%, 18%, or 28% slabs. For inter-state sales, 100% applies as IGST.',
         },
         {
-          q: 'How is Monthly Loan EMI calculated?',
-          a: 'It uses the standard reducing-balance banking formula: EMI = P × r × (1+r)^n / ((1+r)^n - 1), matching Indian bank Home and Car loans.',
+          q: 'How is Monthly Loan EMI and total interest calculated?',
+          a: 'The calculator uses the standard reducing-balance banking formula: EMI = P × r × (1+r)^n / ((1+r)^n - 1), giving accurate monthly installments and total interest payable for Home, Vehicle, and Personal Loans.',
         },
         {
-          q: 'Can I view a year-by-year principal and interest breakup?',
-          a: 'Yes! The EMI tab automatically generates a complete year-by-year repayment schedule showing Principal Paid, Interest Paid, and Closing Balance.',
+          q: 'Can I view a year-by-year repayment schedule and is my financial data private?',
+          a: 'Yes! The EMI tab automatically generates a complete year-by-year Principal and Interest repayment schedule, and all GST and EMI calculations run 100% locally inside your browser.',
         },
       ],
     },
@@ -1116,20 +1088,16 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'GST Exclusive मध्ये मूळ किमतीवर GST जोडला जातो, तर GST Inclusive मध्ये आधीच GST समाविष्ट असलेल्या एकूण बिलातून मूळ रक्कम व GST वेगळा काढला जातो.',
         },
         {
-          q: 'यामध्ये कोणते GST दर उपलब्ध आहेत?',
-          a: 'सोन्यासाठी 3% तसेच 5%, 12%, 18%, 28% हे सर्व भारतीय GST दर आणि कस्टम टक्केवारी उपलब्ध आहे.',
-        },
-        {
           q: 'CGST + SGST आणि IGST कसे मोजले जातात?',
-          a: 'राज्यांतर्गत व्यवहारात एकूण GST चे समसमान ५०% CGST व ५०% SGST होतात, तर आंतरराज्य व्यवहारात १००% IGST लागतो.',
+          a: 'राज्यांतर्गत व्यवहारात 3%, 5%, 12%, 18% किंवा 28% दराचा एकूण GST समसमान ५०% CGST व ५०% SGST मध्ये विभागला जातो, तर आंतरराज्य व्यवहारात १००% IGST लागतो.',
         },
         {
-          q: 'कर्जाचा मासिक हप्ता (EMI) कोणत्या सूत्राने मोजला जातो?',
-          a: 'हा कॅल्क्युलेटर भारतीय बँकांच्या मानक Reducing-Balance EMI सूत्रानुसार अचूक मासिक हप्ता व व्याज मोजतो.',
+          q: 'कर्जाचा मासिक हप्ता (EMI) आणि एकूण व्याज कसे मोजले जाते?',
+          a: 'हा कॅल्क्युलेटर भारतीय बँकांच्या मानक Reducing-Balance EMI सूत्रानुसार गृहकर्ज, वाहन कर्ज व वैयक्तिक कर्जाचा अचूक मासिक हप्ता आणि एकूण व्याज मोजतो.',
         },
         {
-          q: 'दरवर्षी किती मुद्दल व व्याज भरले जाईल हे पाहता येते का?',
-          a: 'होय! EMI टॅबमध्ये खाली संपूर्ण वार्षिक परतफेड तक्ता (Amortization Schedule) आपोआप तयार होतो.',
+          q: 'वार्षिक परतफेड तक्ता पाहता येतो का आणि माझी माहिती सुरक्षित राहते का?',
+          a: 'होय! EMI टॅबमध्ये दरवर्षीचे मुद्दल व व्याज दाखवणारा संपूर्ण तक्ता तयार होतो आणि सर्व गणना तुमच्याच ब्राउझरमध्ये पूर्णपणे खाजगी राहते.',
         },
       ],
     },
@@ -1149,20 +1117,16 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
           a: 'GST Exclusive में मूल कीमत के ऊपर GST जोड़ा जाता है, जबकि GST Inclusive में GST सहित कुल बिल राशि से मूल मूल्य और GST अलग किया जाता है।',
         },
         {
-          q: 'इसमें कौन-कौन से GST टैक्स स्लैब मिलते हैं?',
-          a: 'इसमें 3% (सोना/ज्वेलरी), 5%, 12%, 18%, और 28% सभी भारतीय GST दरें व कस्टम % की सुविधा है।',
+          q: 'CGST + SGST और IGST कैसे कैलकुलेट होते हैं?',
+          a: 'राज्य के भीतर बिक्री पर 3%, 5%, 12%, 18% या 28% स्लैब का GST बराबर ५०% CGST और ५०% SGST में बंटता है, जबकि अंतरराज्यीय बिक्री पर १००% IGST लगता है।',
         },
         {
-          q: 'CGST + SGST और IGST कैसे अलग होते हैं?',
-          a: 'राज्य के भीतर बिक्री पर GST बराबर ५०% CGST और ५०% SGST में बंटता है, जबकि अंतरराज्यीय बिक्री पर १००% IGST लगता है।',
+          q: 'लोन की मासिक EMI और कुल ब्याज किस फॉर्मूले से निकलता है?',
+          a: 'यह कैलकुलेटर भारतीय बैंकों के मानक Reducing-Balance EMI फॉर्मूले से होम लोन, कार लोन और पर्सनल लोन की सटीक किस्त व कुल ब्याज गिनता है।',
         },
         {
-          q: 'लोन की मासिक EMI किस फॉर्मूले से निकलती है?',
-          a: 'यह भारतीय बैंकों के मानक Reducing Balance EMI फॉर्मूले से होम लोन, कार लोन और पर्सनल लोन की सटीक किस्त गिनता है।',
-        },
-        {
-          q: 'क्या हर साल के मूलधन और ब्याज का विवरण दिखता है?',
-          a: 'हां! EMI टैब में नीचे पूरा वार्षिक भुगतान शेड्यूल (Principal Paid, Interest Paid और Balance) अपने आप दिखता है।',
+          q: 'क्या वार्षिक रीपेमेंट शेड्यूल दिखता है और क्या मेरा डेटा सुरक्षित रहता है?',
+          a: 'हां! EMI टैब में हर साल के मूलधन व ब्याज का पूरा शेड्यूल बनता है और सभी गणनाएं १००% आपके ब्राउज़र में ही सुरक्षित रहती हैं।',
         },
       ],
     },
