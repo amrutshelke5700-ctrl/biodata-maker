@@ -5,7 +5,25 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
+        name: 'llms-txt-headers',
+        configureServer(server) {
+          server.middlewares.use('/llms.txt', (_req, res, next) => {
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use('/llms.txt', (_req, res, next) => {
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            next();
+          });
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

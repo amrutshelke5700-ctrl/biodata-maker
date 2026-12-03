@@ -1,0 +1,32 @@
+# SadhanBox
+
+> SadhanBox (sadhanbox.in) is a free, browser-based collection of 20 everyday utility tools for document processing, image editing, QR generation, financial calculation, and personal formatting—requiring no login or payment.
+
+All tools run securely in the user's browser and are completely free to use without watermarks.
+
+## Core Utility Tools
+- [Digital Visiting Card Maker](https://sadhanbox.in/visiting-card-maker): Create clickable PDF digital business cards with vCard QR codes and direct contact links.
+- [Marriage Biodata Maker](https://sadhanbox.in/biodata-maker): Generate formatted Indian marriage biodata PDFs in Marathi and English with custom templates.
+- [UPI QR Code Generator](https://sadhanbox.in/qr-generator): Generate universal UPI payment QR codes compatible with Google Pay, PhonePe, Paytm, and BHIM.
+- [Photo & Signature Resize in KB](https://sadhanbox.in/signature-resize): Resize signatures, thumb impressions, and photos to exact pixel dimensions and target KB sizes for exam forms.
+- [GST & EMI Calculator](https://sadhanbox.in/gst-emi-calculator): Calculate loan EMIs, total interest, and GST inclusive or exclusive breakdowns with CGST and SGST splits.
+- [Background Remover](https://sadhanbox.in/background-remover): Remove image backgrounds automatically in the browser and export transparent, white, or blue backdrop PNGs.
+- [PDF Tools](https://sadhanbox.in/pdf-tools): Merge multiple PDFs, split selected pages, or convert JPG, PNG, and WEBP images into a single PDF.
+- [Resume Maker](https://sadhanbox.in/resume-maker): Build clean, recruiter-ready A4 job resumes with custom sections and instant PDF download.
+- [Image Compressor (KB)](https://sadhanbox.in/image-compressor): Compress photos to 20KB, 50KB, 100KB, or any custom KB size for MPSC, UPSC, and online forms.
+- [PDF Compressor (Target KB)](https://sadhanbox.in/pdf-compressor): Reduce PDF file size cleanly to 100KB, 200KB, 500KB, or custom KB targets for portals and submissions.
+- [Passport Photo Maker](https://sadhanbox.in/passport-photo-maker): Create 8 or 12 passport-size photo A4 sheets in PDF or JPG with name, date strip, and background color options.
+- [ID Card A4 Print Maker](https://sadhanbox.in/id-card-print): Arrange front and back photos of Aadhaar, PAN, or Voter ID cards onto a white-background A4 print sheet.
+- [PDF to JPG & Document Scan Cleaner](https://sadhanbox.in/pdf-to-jpg-scanner): Extract PDF pages as crisp JPGs or whiten dark mobile document photos into clean scanner-ready PDFs.
+- [Image Format Converter](https://sadhanbox.in/image-converter): Convert photos between JPG, PNG, WEBP, and BMP formats directly in the browser with quality control.
+- [Watermark Adder](https://sadhanbox.in/watermark-adder): Add custom text or logo watermarks onto images, PDFs, and videos with opacity, rotation, and tiling controls.
+- [GST Invoice & Quotation Maker](https://sadhanbox.in/gst-invoice-maker): Generate GST tax invoices with CGST, SGST, IGST, and HSN codes or business quotations as A4 PDFs.
+- [Rent Receipt & Salary Slip Generator](https://sadhanbox.in/rent-receipt-generator): Create printable HRA rent receipts and monthly employee salary slips ready for A4 PDF download.
+- [Digital Invitation & Festival Card Maker](https://sadhanbox.in/invitation-card-maker): Design shareable wedding, birthday, festival, and shop offer greeting cards in Marathi, Hindi, and English.
+- [Word Counter & Marathi/Hindi Typing Pad](https://sadhanbox.in/word-counter-typing): Count words, characters, and sentences in real time and type Marathi or Hindi phonetically using English keys.
+- [Age Calculator](https://sadhanbox.in/age-calculator): Calculate exact chronological age in years, months, and days by date of birth, cutoff dates, and next birthday countdown.
+
+## Optional
+- [About SadhanBox](https://sadhanbox.in/about): Learn about SadhanBox, its privacy-first browser architecture, and utility tool suite.
+- [Contact](https://sadhanbox.in/contact): Reach the SadhanBox Team at sadhanboxtool@gmail.com for support, feedback, or inquiries.
+- [Privacy Policy](https://sadhanbox.in/privacy-policy): Read how SadhanBox processes files locally in the browser without uploading personal documents.
