@@ -31,7 +31,7 @@ const CONTACT_UI_LABELS: PartialUiMap<{
     businessLabel: 'Business Name',
     businessValue: 'SadhanBox',
     operatedByLabel: 'Operated by',
-    operatedByValue: 'Amrut Anandrao Shelke',
+    operatedByValue: 'SadhanBox Team',
     locationLabel: 'Location',
     locationValue: 'Kolhapur, Maharashtra, India',
     emailLabel: 'Support Email',
@@ -43,7 +43,7 @@ const CONTACT_UI_LABELS: PartialUiMap<{
     businessLabel: 'व्यवसायाचे नाव',
     businessValue: 'SadhanBox (साधनबॉक्स)',
     operatedByLabel: 'संचालक (Operated by)',
-    operatedByValue: 'Amrut Anandrao Shelke',
+    operatedByValue: 'SadhanBox Team',
     locationLabel: 'ठिकाण (Location)',
     locationValue: 'Kolhapur, Maharashtra, India',
     emailLabel: 'सपोर्ट ईमेल',
@@ -55,7 +55,7 @@ const CONTACT_UI_LABELS: PartialUiMap<{
     businessLabel: 'व्यवसाय का नाम',
     businessValue: 'SadhanBox (साधनबॉक्स)',
     operatedByLabel: 'संचालक (Operated by)',
-    operatedByValue: 'Amrut Anandrao Shelke',
+    operatedByValue: 'SadhanBox Team',
     locationLabel: 'स्थान (Location)',
     locationValue: 'Kolhapur, Maharashtra, India',
     emailLabel: 'सहायता ईमेल',
@@ -160,7 +160,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '5. Policy Updates & Contact',
           paragraphs: [
-            'If you have any privacy-related questions or wish to request support regarding a transaction, please write to us at sadhanboxtool@gmail.com. We respond to all queries within 24 hours.',
+            'SadhanBox is operated by SadhanBox Team in Kolhapur, Maharashtra, India. If you have any privacy-related questions or wish to request support regarding a transaction, please write to us at sadhanboxtool@gmail.com. We respond to all queries within 24 hours.',
           ],
         },
       ],
@@ -192,7 +192,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           heading: '४. पेमेंट गेटवे व व्यवहार डेटा सुरक्षा',
           paragraphs: [
             '₹49 (३०-दिवस Pro पास) किंवा ₹299 (१-वर्ष Pro पास) खरेदी करताना सर्व पेमेंट व्यवहार स्वयंचलित Razorpay Live Checkout पेमेंट गेटवेद्वारे सुरक्षितपणे पार पडतात.',
-            'SadhanBox तुमचा कार्ड क्रमांक, CVV, बँक पासवर्ड किंवा UPI PIN कधीही साठवत नाही. केवळ पास सक्रिय करण्यासाठी व मदतीसाठी Razorpay Payment ID आणि पेमेंट स्थिती वापरली जाते. अधिक मदतीसाठी sadhanboxtool@gmail.com वर ईमेल करा.',
+            'SadhanBox तुमचा कार्ड क्रमांक, CVV, बँक पासवर्ड किंवा UPI PIN कधीही साठवत नाही. केवळ पास सक्रिय करण्यासाठी व मदतीसाठी Razorpay Payment ID आणि पेमेंट स्थिती वापरली जाते. SadhanBox Team (Kolhapur, Maharashtra, India) कडून अधिक मदतीसाठी sadhanboxtool@gmail.com वर ईमेल करा.',
           ],
         },
       ],
@@ -224,7 +224,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           heading: '४. पेमेंट गेटवे और लेन-देन डेटा सुरक्षा',
           paragraphs: [
             'जब आप ₹49 (३०-दिन Pro पास) या ₹299 (१-वर्ष Pro पास) खरीदते हैं, तो भुगतान स्वचालित Razorpay Live Checkout गेटवे के माध्यम से सुरक्षित रूप से प्रोसेस होता है।',
-            'SadhanBox कभी भी आपका कार्ड नंबर, CVV, नेटबैंकिंग पासवर्ड या UPI PIN स्टोर नहीं करता। केवल पास अनलॉक करने और सहायता देने के लिए Razorpay Payment ID और भुगतान स्थिति का उपयोग किया जाता है। सहायता के लिए sadhanboxtool@gmail.com पर लिखें।',
+            'SadhanBox कभी भी आपका कार्ड नंबर, CVV, नेटबैंकिंग पासवर्ड या UPI PIN स्टोर नहीं करता। केवल पास अनलॉक करने और सहायता देने के लिए Razorpay Payment ID और भुगतान स्थिति का उपयोग किया जाता है। SadhanBox Team (Kolhapur, Maharashtra, India) से सहायता के लिए sadhanboxtool@gmail.com पर लिखें।',
           ],
         },
       ],
@@ -238,7 +238,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '1. Acceptance of Terms & Operator Details',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) is operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox (https://sadhanbox.in) is operated by SadhanBox Team (Kolhapur, Maharashtra, India).',
             'By accessing and using SadhanBox, you agree to abide by these Terms & Conditions and use all utilities lawfully for personal, educational, or legitimate commercial purposes.',
           ],
         },
@@ -253,13 +253,13 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '3. Acceptable Use & Intellectual Property',
           paragraphs: [
-            'You must not use SadhanBox tools to forge official government identity documents, create fraudulent financial records, or violate applicable Indian laws. All website branding, templates, and software logic belong to SadhanBox (operated by Amrut Anandrao Shelke), while you retain 100% ownership of the content and files you generate.',
+            'You must not use SadhanBox tools to forge official government identity documents, create fraudulent financial records, or violate applicable Indian laws. All website branding, templates, and software logic belong to SadhanBox (SadhanBox Team), while you retain 100% ownership of the content and files you generate.',
           ],
         },
         {
-          heading: '4. User Responsibility & Governing Law',
+          heading: '4. User Responsibility, Governing Law & Contact',
           paragraphs: [
-            'Because all processing occurs locally in your browser and files are not backed up on SadhanBox servers, you are solely responsible for saving and verifying your exported PDFs and images. Services are provided on an "as-is" basis and governed by the laws of India, subject to the jurisdiction of Kolhapur, Maharashtra.',
+            'Because all processing occurs locally in your browser and files are not backed up on SadhanBox servers, you are solely responsible for saving and verifying your exported PDFs and images. Services are provided on an "as-is" basis and governed by the laws of India, subject to the jurisdiction of Kolhapur, Maharashtra, India. For any legal or support inquiries, contact us at sadhanboxtool@gmail.com.',
           ],
         },
       ],
@@ -271,7 +271,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '१. सेवेच्या अटींची स्वीकृती व संचालक माहिती',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) चे संचालन: Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox (https://sadhanbox.in) चे संचालन SadhanBox Team (Kolhapur, Maharashtra, India) मार्फत केले जाते.',
             'SadhanBox वापरताना तुम्ही वैयक्तिक, शैक्षणिक किंवा कायदेशीर व्यावसायिक कामांसाठीच या साधनांचा वापर करण्यास सहमत आहात.',
           ],
         },
@@ -283,9 +283,9 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           ],
         },
         {
-          heading: '३. युझरची जबाबदारी व कायदा',
+          heading: '३. युझरची जबाबदारी, कायदा व संपर्क',
           paragraphs: [
-            'कोणत्याही सरकारी ओळखपत्राची किंवा बिलाची बनावट प्रत तयार करण्यासाठी या साधनांचा वापर करू नये. तयार केलेल्या सर्व फाईल्सची मालकी व सुरक्षित जतन करण्याची जबाबदारी युझरची राहील. ही सेवा भारतीय कायद्याच्या व कोल्हापूर, महाराष्ट्र कार्यक्षेत्राच्या अधीन असेल.',
+            'कोणत्याही सरकारी ओळखपत्राची किंवा बिलाची बनावट प्रत तयार करण्यासाठी या साधनांचा वापर करू नये. तयार केलेल्या सर्व फाईल्सची मालकी व सुरक्षित जतन करण्याची जबाबदारी युझरची राहील. ही सेवा भारतीय कायद्याच्या व Kolhapur, Maharashtra, India कार्यक्षेत्राच्या अधीन असेल. मदतीसाठी sadhanboxtool@gmail.com वर संपर्क साधा.',
           ],
         },
       ],
@@ -297,7 +297,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: '१. नियमों की स्वीकृति व संचालक विवरण',
           paragraphs: [
-            'SadhanBox (https://sadhanbox.in) का संचालन: Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox (https://sadhanbox.in) का संचालन SadhanBox Team (Kolhapur, Maharashtra, India) द्वारा किया जाता है।',
             'SadhanBox का उपयोग करके आप इन नियम व शर्तों से सहमत होते हैं और सभी टूल्स का उपयोग केवल वैध व्यक्तिगत, शैक्षणिक या व्यावसायिक कार्यों के लिए करने की पुष्टि करते हैं।',
           ],
         },
@@ -309,9 +309,9 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
           ],
         },
         {
-          heading: '३. उपयोगकर्ता की जिम्मेदारी व कानून',
+          heading: '३. उपयोगकर्ता की जिम्मेदारी, कानून व संपर्क',
           paragraphs: [
-            'किसी भी फर्जी सरकारी पहचान पत्र या जाली दस्तावेज बनाने के लिए टूल्स का उपयोग वर्जित है। चूंकि सभी फाइलें आपके ब्राउज़र में बनती हैं, उन्हें सेव रखने की जिम्मेदारी आपकी होगी। यह सेवा भारत के कानूनों और कोल्हापुर, महाराष्ट्र के न्यायक्षेत्र के अधीन है।',
+            'किसी भी फर्जी सरकारी पहचान पत्र या जाली दस्तावेज बनाने के लिए टूल्स का उपयोग वर्जित है। चूंकि सभी फाइलें आपके ब्राउज़र में बनती हैं, उन्हें सेव रखने की जिम्मेदारी आपकी होगी। यह सेवा भारत के कानूनों और Kolhapur, Maharashtra, India के न्यायक्षेत्र के अधीन है। किसी भी सहायता के लिए sadhanboxtool@gmail.com पर ईमेल करें।',
           ],
         },
       ],
@@ -420,7 +420,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: 'Business & Operator Information',
           paragraphs: [
-            'SadhanBox is operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'SadhanBox is operated by SadhanBox Team (Kolhapur, Maharashtra, India).',
             'Have questions about our free tools, ₹49 (30 Days Pro Pass) or ₹299 (1 Year Pro Pass) activation, payment verification, refunds, or feature requests? Reach out to our official support team directly.',
           ],
         },
@@ -439,7 +439,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: 'व्यवसाय व संचालक माहिती',
           paragraphs: [
-            'Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'Operated by: SadhanBox Team (Kolhapur, Maharashtra, India).',
             'SadhanBox मोफत टूल्स, ₹49 (३०-दिवस Pro पास) / ₹299 (१-वर्ष Pro पास) सक्रियता, पेमेंट तपासणी, परतावा (Refund) किंवा नवीन सुविधांबाबत काही प्रश्न असल्यास आमच्याशी थेट संपर्क साधा.',
           ],
         },
@@ -458,7 +458,7 @@ const LEGAL_DOCS: Record<LegalRoute, PartialUiMap<LegalDocContent>> = {
         {
           heading: 'व्यवसाय व संचालक विवरण',
           paragraphs: [
-            'Operated by: Amrut Anandrao Shelke (Kolhapur, Maharashtra, India).',
+            'Operated by: SadhanBox Team (Kolhapur, Maharashtra, India).',
             'यदि आपको SadhanBox मुफ्त टूल्स, ₹49 (३०-दिन Pro पास) / ₹299 (१-वर्ष Pro पास) एक्टिवेशन, पेमेंट सत्यापन, रिफंड या किसी सुझाव के बारे में पूछना है, तो सीधे हमारी सहायता टीम से संपर्क करें।',
           ],
         },
