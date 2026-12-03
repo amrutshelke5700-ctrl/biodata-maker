@@ -284,24 +284,25 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
 
         <div className="relative w-full sm:w-64">
           <Search
-            className="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
+            className="w-3.5 h-3.5 text-slate-500 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
             aria-hidden="true"
           />
           <input
             type="text"
+            aria-label={copy.tplSearchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={copy.tplSearchPlaceholder}
-            className="w-full pl-8 pr-8 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
+            className="w-full pl-8 pr-8 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-slate-400"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label={copy.closeAriaLabel}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-slate-600 hover:text-slate-900 cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -483,7 +484,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                             {s.tplProBadge}
                           </span>
                         ) : (
-                          <span className="text-[10px] font-semibold text-[#16A34A] shrink-0">
+                          <span className="text-[10px] font-semibold text-[#15803D] shrink-0">
                             {s.tplFreeBadge}
                           </span>
                         )}
@@ -611,7 +612,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                           {s.tplProBadge}
                         </span>
                       ) : (
-                        <span className="text-[11px] font-semibold text-[#16A34A] shrink-0">
+                        <span className="text-[11px] font-semibold text-[#15803D] shrink-0">
                           {s.tplFreeBadge}
                         </span>
                       )}
@@ -626,9 +627,9 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                   type="button"
                   onClick={() => setQuickPreviewId(null)}
                   aria-label={copy.closeAriaLabel}
-                  className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors shrink-0 cursor-pointer"
+                  className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors shrink-0 cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 

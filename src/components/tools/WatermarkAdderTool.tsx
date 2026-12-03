@@ -1205,9 +1205,9 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                       }
                     }}
                     aria-label="Remove file"
-                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer shrink-0"
+                    className="p-1.5 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer shrink-0"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
               )}
@@ -1315,6 +1315,8 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                       <img
                         src={logoUrl}
                         alt="Watermark Logo"
+                        width={48}
+                        height={48}
                         className="w-12 h-12 rounded-lg border border-slate-200 object-contain bg-slate-50 p-1 shrink-0"
                       />
                     )}
@@ -1375,6 +1377,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                     </div>
                     <input
                       type="range"
+                      aria-label={c.wmSizeLabel}
                       min={14}
                       max={96}
                       step={2}
@@ -1393,6 +1396,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                     </div>
                     <input
                       type="range"
+                      aria-label={c.wmLogoScaleLabel}
                       min={10}
                       max={55}
                       step={1}
@@ -1412,6 +1416,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                   </div>
                   <input
                     type="range"
+                    aria-label={c.wmOpacityLabel}
                     min={10}
                     max={95}
                     step={5}
@@ -1426,13 +1431,14 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                 <div>
                   <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
                     <span className="inline-flex items-center gap-1">
-                      <RotateCw className="w-3.5 h-3.5 text-slate-500" />
+                      <RotateCw className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                       <span>{c.wmRotationLabel}</span>
                     </span>
                     <span className="tabular-nums text-slate-900">{config.rotation}°</span>
                   </div>
                   <input
                     type="range"
+                    aria-label={c.wmRotationLabel}
                     min={-60}
                     max={60}
                     step={5}
@@ -1517,7 +1523,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
                   onClick={() => void handleApplyAndDownload()}
                   className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                     canExport
-                      ? 'text-white bg-[#16A34A] hover:bg-[#15803D] shadow-xs'
+                      ? 'text-white bg-[#15803D] hover:bg-[#166534] shadow-xs'
                       : 'text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 shadow-xs'
                   }`}
                 >
@@ -1577,7 +1583,7 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
 
             {!hasCurrentMedia ? (
               <div className="min-h-[340px] bg-white border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-8 text-center text-xs text-slate-500">
-                <Stamp className="w-8 h-8 text-slate-300 mb-2" />
+                <Stamp className="w-8 h-8 text-slate-500 mb-2" aria-hidden="true" />
                 <p className="max-w-xs">{c.previewEmptyHint}</p>
               </div>
             ) : mediaKind === 'image' ? (

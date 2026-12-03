@@ -130,9 +130,53 @@ export function getLanguageMeta(language: AppLanguage): LanguageFontMeta {
   return LANGUAGE_LIST.find((item) => item.code === language) || LANGUAGE_LIST[0];
 }
 
+const LANGUAGE_GOOGLE_FONT_QUERIES: Partial<Record<AppLanguage, string>> = {
+  mr: 'family=Noto+Serif+Devanagari:wght@500;600;700',
+  hi: 'family=Noto+Serif+Devanagari:wght@500;600;700',
+  gu: 'family=Noto+Sans+Gujarati:wght@400;500;600;700',
+  bn: 'family=Noto+Sans+Bengali:wght@400;500;600;700',
+  ta: 'family=Noto+Sans+Tamil:wght@400;500;600;700',
+  te: 'family=Noto+Sans+Telugu:wght@400;500;600;700',
+  kn: 'family=Noto+Sans+Kannada:wght@400;500;600;700',
+  ml: 'family=Noto+Sans+Malayalam:wght@400;500;600;700',
+  pa: 'family=Noto+Sans+Gurmukhi:wght@400;500;600;700',
+  or: 'family=Noto+Sans+Oriya:wght@400;500;600;700',
+  ur: 'family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700',
+};
+
+const DECORATIVE_FONTS_QUERY =
+  'family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Kalam:wght@400;700&family=Outfit:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Rozha+One&family=Tillana:wght@500;700&family=Yatra+One';
+
+function injectFontStylesheet(id: string, query: string): Promise<void> {
+  if (typeof document === 'undefined') return Promise.resolve();
+  const existing = document.getElementById(id);
+  if (existing) return Promise.resolve();
+
+  return new Promise<void>((resolve) => {
+    const link = document.createElement('link');
+    link.id = id;
+    link.rel = 'stylesheet';
+    link.href = `https://fonts.googleapis.com/css2?${query}&display=swap`;
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.appendChild(link);
+  });
+}
+
+export async function ensureDecorativeFontsLoaded(): Promise<void> {
+  await injectFontStylesheet('sadhanbox-decorative-fonts', DECORATIVE_FONTS_QUERY);
+}
+
 export async function ensureLanguageFontLoaded(language: AppLanguage): Promise<void> {
-  if (typeof document === 'undefined' || !document.fonts) return;
+  if (typeof document === 'undefined') return;
   const meta = getLanguageMeta(language);
+  const query = LANGUAGE_GOOGLE_FONT_QUERIES[language];
+
+  if (query) {
+    await injectFontStylesheet(`sadhanbox-font-${language}`, query);
+  }
+
+  if (!document.fonts) return;
 
   try {
     await Promise.allSettled([

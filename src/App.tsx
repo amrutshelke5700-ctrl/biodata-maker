@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -35,37 +35,114 @@ import {
   UserSquare2,
   X,
 } from 'lucide-react';
-import { A4PreviewSheet } from './components/A4PreviewSheet';
-import { BiodataForm } from './components/BiodataForm';
-import { FeedbackReviewModal } from './components/FeedbackReviewModal';
 import { HomePage } from './components/HomePage';
-import { LegalPageView } from './components/LegalPageView';
-import { ProPricingModal, SelectedCheckoutPlan } from './components/ProPricingModal';
-import { ProStatusModal, ProStatusModalMode } from './components/ProStatusModal';
-import { PromoCodeModal } from './components/PromoCodeModal';
 import { SeoGuideFooter } from './components/SeoGuideFooter';
-import { TemplateSelector } from './components/TemplateSelector';
-import { AgeCalculatorTool } from './components/tools/AgeCalculatorTool';
-import { BackgroundRemoverTool } from './components/tools/BackgroundRemoverTool';
-import { GstEmiCalculatorTool } from './components/tools/GstEmiCalculatorTool';
-import { GstInvoiceMakerTool } from './components/tools/GstInvoiceMakerTool';
-import { IdCardPrintTool } from './components/tools/IdCardPrintTool';
-import { ImageCompressorTool } from './components/tools/ImageCompressorTool';
-import { ImageFormatConverterTool } from './components/tools/ImageFormatConverterTool';
-import { InvitationCardMakerTool } from './components/tools/InvitationCardMakerTool';
-import { PassportPhotoMakerTool } from './components/tools/PassportPhotoMakerTool';
-import { PdfCompressorTool } from './components/tools/PdfCompressorTool';
-import { PdfToJpgScannerTool } from './components/tools/PdfToJpgScannerTool';
-import { PdfToolsTool } from './components/tools/PdfToolsTool';
-import { QrGeneratorTool } from './components/tools/QrGeneratorTool';
-import { RentReceiptSalarySlipTool } from './components/tools/RentReceiptSalarySlipTool';
-import { SignatureResizeTool } from './components/tools/SignatureResizeTool';
-import { ToolSeoSection } from './components/tools/ToolSeoSection';
-import { VisitingCardMakerTool } from './components/tools/VisitingCardMakerTool';
-import { WatermarkAdderTool } from './components/tools/WatermarkAdderTool';
-import { PostDownloadSuccessBar } from './components/tools/PostDownloadSuccessBar';
-import { WhatsAppShareBar, WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
-import { WordCounterTypingTool } from './components/tools/WordCounterTypingTool';
+import { WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
+import type { SelectedCheckoutPlan } from './components/ProPricingModal';
+import type { ProStatusModalMode } from './components/ProStatusModal';
+
+const A4PreviewSheet = lazy(() =>
+  import('./components/A4PreviewSheet').then((m) => ({ default: m.A4PreviewSheet }))
+);
+const BiodataForm = lazy(() =>
+  import('./components/BiodataForm').then((m) => ({ default: m.BiodataForm }))
+);
+const FeedbackReviewModal = lazy(() =>
+  import('./components/FeedbackReviewModal').then((m) => ({ default: m.FeedbackReviewModal }))
+);
+const LegalPageView = lazy(() =>
+  import('./components/LegalPageView').then((m) => ({ default: m.LegalPageView }))
+);
+const ProPricingModal = lazy(() =>
+  import('./components/ProPricingModal').then((m) => ({ default: m.ProPricingModal }))
+);
+const ProStatusModal = lazy(() =>
+  import('./components/ProStatusModal').then((m) => ({ default: m.ProStatusModal }))
+);
+const PromoCodeModal = lazy(() =>
+  import('./components/PromoCodeModal').then((m) => ({ default: m.PromoCodeModal }))
+);
+const TemplateSelector = lazy(() =>
+  import('./components/TemplateSelector').then((m) => ({ default: m.TemplateSelector }))
+);
+const AgeCalculatorTool = lazy(() =>
+  import('./components/tools/AgeCalculatorTool').then((m) => ({ default: m.AgeCalculatorTool }))
+);
+const BackgroundRemoverTool = lazy(() =>
+  import('./components/tools/BackgroundRemoverTool').then((m) => ({
+    default: m.BackgroundRemoverTool,
+  }))
+);
+const GstEmiCalculatorTool = lazy(() =>
+  import('./components/tools/GstEmiCalculatorTool').then((m) => ({
+    default: m.GstEmiCalculatorTool,
+  }))
+);
+const GstInvoiceMakerTool = lazy(() =>
+  import('./components/tools/GstInvoiceMakerTool').then((m) => ({ default: m.GstInvoiceMakerTool }))
+);
+const IdCardPrintTool = lazy(() =>
+  import('./components/tools/IdCardPrintTool').then((m) => ({ default: m.IdCardPrintTool }))
+);
+const ImageCompressorTool = lazy(() =>
+  import('./components/tools/ImageCompressorTool').then((m) => ({ default: m.ImageCompressorTool }))
+);
+const ImageFormatConverterTool = lazy(() =>
+  import('./components/tools/ImageFormatConverterTool').then((m) => ({
+    default: m.ImageFormatConverterTool,
+  }))
+);
+const InvitationCardMakerTool = lazy(() =>
+  import('./components/tools/InvitationCardMakerTool').then((m) => ({
+    default: m.InvitationCardMakerTool,
+  }))
+);
+const PassportPhotoMakerTool = lazy(() =>
+  import('./components/tools/PassportPhotoMakerTool').then((m) => ({
+    default: m.PassportPhotoMakerTool,
+  }))
+);
+const PdfCompressorTool = lazy(() =>
+  import('./components/tools/PdfCompressorTool').then((m) => ({ default: m.PdfCompressorTool }))
+);
+const PdfToJpgScannerTool = lazy(() =>
+  import('./components/tools/PdfToJpgScannerTool').then((m) => ({ default: m.PdfToJpgScannerTool }))
+);
+const PdfToolsTool = lazy(() =>
+  import('./components/tools/PdfToolsTool').then((m) => ({ default: m.PdfToolsTool }))
+);
+const QrGeneratorTool = lazy(() =>
+  import('./components/tools/QrGeneratorTool').then((m) => ({ default: m.QrGeneratorTool }))
+);
+const RentReceiptSalarySlipTool = lazy(() =>
+  import('./components/tools/RentReceiptSalarySlipTool').then((m) => ({
+    default: m.RentReceiptSalarySlipTool,
+  }))
+);
+const SignatureResizeTool = lazy(() =>
+  import('./components/tools/SignatureResizeTool').then((m) => ({ default: m.SignatureResizeTool }))
+);
+const ToolSeoSection = lazy(() =>
+  import('./components/tools/ToolSeoSection').then((m) => ({ default: m.ToolSeoSection }))
+);
+const VisitingCardMakerTool = lazy(() =>
+  import('./components/tools/VisitingCardMakerTool').then((m) => ({
+    default: m.VisitingCardMakerTool,
+  }))
+);
+const WatermarkAdderTool = lazy(() =>
+  import('./components/tools/WatermarkAdderTool').then((m) => ({ default: m.WatermarkAdderTool }))
+);
+const PostDownloadSuccessBar = lazy(() =>
+  import('./components/tools/PostDownloadSuccessBar').then((m) => ({
+    default: m.PostDownloadSuccessBar,
+  }))
+);
+const WordCounterTypingTool = lazy(() =>
+  import('./components/tools/WordCounterTypingTool').then((m) => ({
+    default: m.WordCounterTypingTool,
+  }))
+);
 import {
   AppLanguage,
   BiodataMode,
@@ -84,7 +161,6 @@ import {
   ensureLanguageFontLoaded,
   getLanguageMeta,
 } from './utils/languageFonts';
-import { exportA4Pdf } from './utils/pdfExport';
 import {
   pushDataLayerEvent,
   trackFileDownloadEvent,
@@ -799,6 +875,7 @@ export default function App() {
     setExportError('');
     setIsExportingSample(true);
     try {
+      const { exportA4Pdf } = await import('./utils/pdfExport');
       const pdfBytes = await exportA4Pdf({
         element: sampleCaptureRef.current,
         filename,
@@ -835,6 +912,7 @@ export default function App() {
         template_id: templateId,
         language,
       });
+      const { exportA4Pdf } = await import('./utils/pdfExport');
       const pdfBytes = await exportA4Pdf({
         element: hdCaptureRef.current,
         filename,
@@ -972,7 +1050,7 @@ export default function App() {
               <div className="text-sm sm:text-lg font-extrabold text-[#1E40AF] tracking-tight truncate">
                 {s.brandName}
               </div>
-              <div className="hidden lg:block text-[11px] font-medium text-slate-500 truncate">
+              <div className="hidden lg:block text-[11px] font-medium text-slate-600 truncate">
                 {s.brandTaglineShort}
               </div>
             </div>
@@ -993,7 +1071,7 @@ export default function App() {
                     : 'text-[#0F172A] hover:bg-blue-50 hover:text-[#1E40AF]'
                 }`}
               >
-                <Home className="w-3.5 h-3.5 shrink-0" />
+                <Home className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{s.navHome}</span>
               </a>
 
@@ -1004,16 +1082,18 @@ export default function App() {
                   onClick={() => setIsToolsMenuOpen((prev) => !prev)}
                   aria-expanded={isToolsMenuOpen}
                   aria-haspopup="menu"
+                  aria-label={s.navAllTools}
                   className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap cursor-pointer ${
                     activeRoute !== '/'
                       ? 'bg-slate-100 border-slate-300 text-slate-900'
                       : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  <LayoutGrid className="w-3.5 h-3.5 shrink-0 text-slate-600" />
+                  <LayoutGrid className="w-3.5 h-3.5 shrink-0 text-slate-600" aria-hidden="true" />
                   <span className="hidden md:inline">{s.navAllTools}</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-slate-500 transition-transform ${
+                    aria-hidden="true"
+                    className={`w-3.5 h-3.5 text-slate-600 transition-transform ${
                       isToolsMenuOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -1031,7 +1111,7 @@ export default function App() {
                       aria-label="SadhanBox Tools Menu"
                       className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-md md:absolute md:inset-x-auto md:top-auto md:right-0 md:mt-2 md:w-80 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 max-h-[80vh] overflow-y-auto"
                     >
-                      <div className="px-3 py-1.5 text-[11px] font-bold text-slate-400">
+                      <div className="px-3 py-1.5 text-[11px] font-bold text-slate-600">
                         {s.navAllToolsSubheading}
                       </div>
                     <div className="space-y-0.5 mt-1">
@@ -1165,16 +1245,17 @@ export default function App() {
             {!IS_FREE_PROMO_ACTIVE && (
               <button
                 type="button"
+                aria-label={proActive ? s.proActiveHeaderBadge : s.goProHeaderBtn}
                 onClick={() =>
                   proActive ? setProStatusModalMode('status') : openProModal('monthly')
                 }
                 className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   proActive
-                    ? 'bg-emerald-50 text-[#16A34A] border border-emerald-300 hover:bg-emerald-100'
+                    ? 'bg-emerald-50 text-[#15803D] border border-emerald-300 hover:bg-emerald-100'
                     : 'bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white shadow-md shadow-amber-500/25 hover:brightness-105'
                 }`}
               >
-                <Crown className="w-3.5 h-3.5 shrink-0" />
+                <Crown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">
                   {proActive ? s.proActiveHeaderBadge : s.goProHeaderBtn}
                 </span>
@@ -1187,6 +1268,16 @@ export default function App() {
 
       {/* Main Content Area by Route */}
       <main id="top" className="flex-1 w-full max-w-full overflow-x-hidden box-border">
+        <Suspense
+          fallback={
+            <div className="w-full max-w-7xl mx-auto px-4 py-16 flex items-center justify-center">
+              <div className="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-600">
+                <Loader2 className="w-5 h-5 animate-spin text-[#1E40AF]" aria-hidden="true" />
+                <span>Loading tool...</span>
+              </div>
+            </div>
+          }
+        >
         {activeRoute === '/' && (
           <HomePage
             uiLang={uiLang}
@@ -1590,7 +1681,7 @@ export default function App() {
                       type="button"
                       onClick={() => void handleDownloadHd('promo_code')}
                       disabled={isExportingHd}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
                     >
                       {isExportingHd ? (
                         <>
@@ -1629,7 +1720,7 @@ export default function App() {
                         type="button"
                         onClick={handleOpenHdModal}
                         disabled={isExportingHd}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
                       >
                         {isExportingHd ? (
                           <Loader2 className="w-4 h-4 animate-spin shrink-0" />
@@ -1682,7 +1773,7 @@ export default function App() {
                           !proActive
                             ? 'bg-slate-300 opacity-60 cursor-not-allowed'
                             : resumeWatermarkEnabled
-                            ? 'bg-[#16A34A] cursor-pointer'
+                            ? 'bg-[#15803D] cursor-pointer'
                             : 'bg-slate-300 cursor-pointer'
                         }`}
                       >
@@ -1773,6 +1864,7 @@ export default function App() {
             />
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* SadhanBox Footer & Legal Navigation + Quick FAQs */}
@@ -1799,117 +1891,129 @@ export default function App() {
       </footer>
 
       {/* Offscreen Unscaled Capture Nodes for Crisp 1:1 A4 PDF Export */}
-      {isBiodataOrResumeRoute && (
-        <>
-          <div
-            ref={sampleCaptureRef}
-            aria-hidden="true"
-            style={{
-              position: 'fixed',
-              left: '-10000px',
-              top: 0,
-              width: '794px',
-              height: '1122px',
-              overflow: 'hidden',
-              pointerEvents: 'none',
-              opacity: 1,
-            }}
-          >
-            <A4PreviewSheet
-              mode={mode}
-              language={language}
-              templateId={templateId}
-              marriageData={marriageData}
-              jobData={jobData}
-              showWatermark={mode === 'job' && proActive ? resumeWatermarkEnabled : true}
-              watermarkText={mode === 'job' && proActive ? 'SadhanBox' : undefined}
-              resumeCustomization={resumeCustomization}
-            />
-          </div>
-          <div
-            ref={hdCaptureRef}
-            aria-hidden="true"
-            style={{
-              position: 'fixed',
-              left: '-10000px',
-              top: 0,
-              width: '794px',
-              height: '1122px',
-              overflow: 'hidden',
-              pointerEvents: 'none',
-              opacity: 1,
-            }}
-          >
-            <A4PreviewSheet
-              mode={mode}
-              language={language}
-              templateId={templateId}
-              marriageData={marriageData}
-              jobData={jobData}
-              showWatermark={
-                IS_FREE_PROMO_ACTIVE
-                  ? false
-                  : mode === 'job' && proActive
-                  ? resumeWatermarkEnabled
-                  : false
-              }
-              watermarkText={
-                !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive ? 'SadhanBox' : undefined
-              }
-              resumeCustomization={resumeCustomization}
-            />
-          </div>
-        </>
-      )}
+      <Suspense fallback={null}>
+        {isBiodataOrResumeRoute && (
+          <>
+            <div
+              ref={sampleCaptureRef}
+              aria-hidden="true"
+              style={{
+                position: 'fixed',
+                left: '-10000px',
+                top: 0,
+                width: '794px',
+                height: '1122px',
+                overflow: 'hidden',
+                pointerEvents: 'none',
+                opacity: 1,
+              }}
+            >
+              <A4PreviewSheet
+                mode={mode}
+                language={language}
+                templateId={templateId}
+                marriageData={marriageData}
+                jobData={jobData}
+                showWatermark={mode === 'job' && proActive ? resumeWatermarkEnabled : true}
+                watermarkText={mode === 'job' && proActive ? 'SadhanBox' : undefined}
+                resumeCustomization={resumeCustomization}
+              />
+            </div>
+            <div
+              ref={hdCaptureRef}
+              aria-hidden="true"
+              style={{
+                position: 'fixed',
+                left: '-10000px',
+                top: 0,
+                width: '794px',
+                height: '1122px',
+                overflow: 'hidden',
+                pointerEvents: 'none',
+                opacity: 1,
+              }}
+            >
+              <A4PreviewSheet
+                mode={mode}
+                language={language}
+                templateId={templateId}
+                marriageData={marriageData}
+                jobData={jobData}
+                showWatermark={
+                  IS_FREE_PROMO_ACTIVE
+                    ? false
+                    : mode === 'job' && proActive
+                    ? resumeWatermarkEnabled
+                    : false
+                }
+                watermarkText={
+                  !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive ? 'SadhanBox' : undefined
+                }
+                resumeCustomization={resumeCustomization}
+              />
+            </div>
+          </>
+        )}
+      </Suspense>
 
-      {!IS_FREE_PROMO_ACTIVE && (
-        <>
-          {/* Promo Code Popup for HD PDF Download */}
-          <PromoCodeModal
-            isOpen={isPromoModalOpen}
-            isExporting={isExportingHd}
-            language={language}
+      <Suspense fallback={null}>
+        {!IS_FREE_PROMO_ACTIVE && (
+          <>
+            {/* Promo Code Popup for HD PDF Download */}
+            {isPromoModalOpen && (
+              <PromoCodeModal
+                isOpen={isPromoModalOpen}
+                isExporting={isExportingHd}
+                language={language}
+                uiLang={uiLang}
+                templateName={activeTemplateName}
+                modeLabel={modeLabel}
+                onClose={() => setIsPromoModalOpen(false)}
+                onVerifyAndDownload={(method) => handleDownloadHd(method ?? 'promo_code')}
+                onSwitchToProUpgrade={() => {
+                  setIsPromoModalOpen(false);
+                  openProModal('monthly');
+                }}
+              />
+            )}
+
+            {/* Pro Pricing & Checkout Modal (₹0 Free, ₹49 30-Day Pro Pass, ₹299 1-Year Pro Pass via Razorpay) */}
+            {isProModalOpen && (
+              <ProPricingModal
+                isOpen={isProModalOpen}
+                uiLang={uiLang}
+                initialPlan={proModalInitialPlan}
+                onClose={() => setIsProModalOpen(false)}
+                onPaymentActivated={() => {
+                  setIsProModalOpen(false);
+                  setProStatusModalMode('activated');
+                }}
+              />
+            )}
+
+            {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
+            {proStatusModalMode !== null && (
+              <ProStatusModal
+                isOpen={proStatusModalMode !== null}
+                mode={proStatusModalMode ?? 'status'}
+                uiLang={uiLang}
+                onClose={() => setProStatusModalMode(null)}
+              />
+            )}
+          </>
+        )}
+
+        {/* User Reviews & Feedback Modal */}
+        {isFeedbackModalOpen && (
+          <FeedbackReviewModal
+            isOpen={isFeedbackModalOpen}
             uiLang={uiLang}
-            templateName={activeTemplateName}
-            modeLabel={modeLabel}
-            onClose={() => setIsPromoModalOpen(false)}
-            onVerifyAndDownload={(method) => handleDownloadHd(method ?? 'promo_code')}
-            onSwitchToProUpgrade={() => {
-              setIsPromoModalOpen(false);
-              openProModal('monthly');
-            }}
+            initialToolId={feedbackInitialToolId}
+            onClose={() => setIsFeedbackModalOpen(false)}
+            onReviewSubmitted={(updatedReviews) => setUserReviews(updatedReviews)}
           />
-
-          {/* Pro Pricing & Checkout Modal (₹0 Free, ₹49 30-Day Pro Pass, ₹299 1-Year Pro Pass via Razorpay) */}
-          <ProPricingModal
-            isOpen={isProModalOpen}
-            uiLang={uiLang}
-            initialPlan={proModalInitialPlan}
-            onClose={() => setIsProModalOpen(false)}
-            onPaymentActivated={() => {
-              setIsProModalOpen(false);
-              setProStatusModalMode('activated');
-            }}
-          />
-
-          {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
-          <ProStatusModal
-            isOpen={proStatusModalMode !== null}
-            mode={proStatusModalMode ?? 'status'}
-            uiLang={uiLang}
-            onClose={() => setProStatusModalMode(null)}
-          />
-        </>
-      )}
-
-      {/* User Reviews & Feedback Modal */}
-      <FeedbackReviewModal
-        isOpen={isFeedbackModalOpen}
-        uiLang={uiLang}
-        initialToolId={feedbackInitialToolId}
-        onClose={() => setIsFeedbackModalOpen(false)}
-        onReviewSubmitted={(updatedReviews) => setUserReviews(updatedReviews)}
-      />
+        )}
+      </Suspense>
     </div>
   );
 }

@@ -162,6 +162,7 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star
                         key={star}
+                        aria-hidden="true"
                         className={`w-4 h-4 ${
                           star <= review.rating
                             ? 'fill-amber-400 text-amber-500'
@@ -171,7 +172,7 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
                     ))}
                   </div>
                   {review.isUserSubmitted && (
-                    <span className="text-[11px] font-bold text-[#16A34A]">
+                    <span className="text-[11px] font-bold text-[#15803D]">
                       {copy.yourReviewLabel}
                     </span>
                   )}

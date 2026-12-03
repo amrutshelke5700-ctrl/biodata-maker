@@ -398,7 +398,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                   >
                     {copiedGst ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#16A34A]" />
+                        <Check className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
                         <span>{s.gstCopiedBtn}</span>
                       </>
                     ) : (
@@ -556,6 +556,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                   </div>
                   <input
                     type="range"
+                    aria-label={s.emiLoanAmountLabel}
                     min={50000}
                     max={15000000}
                     step={50000}
@@ -589,6 +590,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                   </div>
                   <input
                     type="range"
+                    aria-label={s.emiInterestRateLabel}
                     min={4}
                     max={24}
                     step={0.1}
@@ -652,6 +654,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                   </div>
                   <input
                     type="range"
+                    aria-label={s.emiTenureLabel}
                     min={1}
                     max={tenureUnit === 'years' ? 30 : 360}
                     step={1}
@@ -675,7 +678,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                 <div className="space-y-1.5">
                   <div className="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden flex">
                     <div
-                      className="h-full bg-[#16A34A] transition-all duration-200"
+                      className="h-full bg-[#15803D] transition-all duration-200"
                       style={{ width: `${emiPrincipalPct}%` }}
                     />
                     <div
@@ -684,7 +687,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                     />
                   </div>
                   <div className="flex flex-wrap justify-between gap-2 text-[11px] font-semibold text-slate-600 tabular-nums">
-                    <span className="text-[#16A34A]">
+                    <span className="text-[#15803D]">
                       {s.emiPrincipalLabel}: {emiPrincipalPct.toFixed(1)}%
                     </span>
                     <span className="text-[#D97706]">
@@ -714,7 +717,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                     <div className="text-[11px] font-semibold text-emerald-800">
                       {s.emiTotalPayableLabel}
                     </div>
-                    <div className="text-sm sm:text-base font-extrabold text-[#16A34A] tabular-nums mt-1">
+                    <div className="text-sm sm:text-base font-extrabold text-[#15803D] tabular-nums mt-1">
                       {formatMoneyRound(emiResult.totalPayable)}
                     </div>
                   </div>
@@ -742,7 +745,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                       {emiResult.yearlyRows.map((row) => (
                         <tr key={row.year} className="hover:bg-slate-50/80">
                           <td className="px-4 py-2 font-bold text-[#0F172A]">{row.year}</td>
-                          <td className="px-4 py-2 text-[#16A34A] font-semibold">
+                          <td className="px-4 py-2 text-[#15803D] font-semibold">
                             {formatMoneyRound(row.principalPaid)}
                           </td>
                           <td className="px-4 py-2 text-[#D97706] font-semibold">

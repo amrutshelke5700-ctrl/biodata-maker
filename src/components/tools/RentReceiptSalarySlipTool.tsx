@@ -856,6 +856,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.rentTenantNameLabel}
                       value={rentData.tenantName}
                       onChange={(e) =>
                         setRentData((p) => ({ ...p, tenantName: e.target.value }))
@@ -870,6 +871,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.rentLandlordNameLabel}
                       value={rentData.landlordName}
                       onChange={(e) =>
                         setRentData((p) => ({ ...p, landlordName: e.target.value }))
@@ -887,6 +889,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="number"
+                      aria-label={s.rentMonthlyAmountLabel}
                       min={0}
                       value={rentData.monthlyRent}
                       onChange={(e) =>
@@ -901,6 +904,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="month"
+                      aria-label={s.rentStartMonthLabel}
                       value={rentData.startMonth}
                       onChange={(e) =>
                         setRentData((p) => ({ ...p, startMonth: e.target.value }))
@@ -916,6 +920,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                   </label>
                   <input
                     type="text"
+                    aria-label={s.rentLandlordPanLabel}
                     maxLength={10}
                     value={rentData.landlordPan}
                     onChange={(e) =>
@@ -935,6 +940,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                   </label>
                   <textarea
                     rows={2}
+                    aria-label={s.rentAddressLabel}
                     value={rentData.address}
                     onChange={(e) =>
                       setRentData((p) => ({ ...p, address: e.target.value }))
@@ -972,6 +978,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       {s.rentPayModeLabel}
                     </label>
                     <select
+                      aria-label={s.rentPayModeLabel}
                       value={rentData.paymentMode}
                       onChange={(e) =>
                         setRentData((p) => ({ ...p, paymentMode: e.target.value }))
@@ -991,6 +998,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.rentReceiptNoLabel}
                       value={rentData.startReceiptNo}
                       onChange={(e) =>
                         setRentData((p) => ({ ...p, startReceiptNo: e.target.value }))
@@ -1030,6 +1038,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salCompanyLabel}
                       value={salaryData.companyName}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, companyName: e.target.value }))
@@ -1044,6 +1053,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salCompanyAddrLabel}
                       value={salaryData.companyAddress}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, companyAddress: e.target.value }))
@@ -1061,6 +1071,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salEmpNameLabel}
                       value={salaryData.employeeName}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, employeeName: e.target.value }))
@@ -1075,6 +1086,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="month"
+                      aria-label={s.salMonthLabel}
                       value={salaryData.salaryMonth}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, salaryMonth: e.target.value }))
@@ -1088,6 +1100,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salEmpIdLabel}
                       value={salaryData.employeeId}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, employeeId: e.target.value }))
@@ -1101,6 +1114,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salDesignationLabel}
                       value={salaryData.designation}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, designation: e.target.value }))
@@ -1115,6 +1129,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salDepartmentLabel}
                       value={salaryData.department}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, department: e.target.value }))
@@ -1129,6 +1144,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                     </label>
                     <input
                       type="text"
+                      aria-label={s.salPaidDaysLabel}
                       value={salaryData.paidDays}
                       onChange={(e) =>
                         setSalaryData((p) => ({ ...p, paidDays: e.target.value }))
@@ -1144,6 +1160,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                   </label>
                   <input
                     type="text"
+                    aria-label={s.salPanUanLabel}
                     value={salaryData.panUan}
                     onChange={(e) =>
                       setSalaryData((p) => ({ ...p, panUan: e.target.value }))
@@ -1162,6 +1179,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salBasicLabel}
                         min={0}
                         value={salaryData.basic}
                         onChange={(e) =>
@@ -1176,6 +1194,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salHraLabel}
                         min={0}
                         value={salaryData.hra}
                         onChange={(e) =>
@@ -1190,6 +1209,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salAllowanceLabel}
                         min={0}
                         value={salaryData.allowance}
                         onChange={(e) =>
@@ -1204,6 +1224,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salBonusLabel}
                         min={0}
                         value={salaryData.bonus}
                         onChange={(e) =>
@@ -1225,6 +1246,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salPfLabel}
                         min={0}
                         value={salaryData.pf}
                         onChange={(e) =>
@@ -1239,6 +1261,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salPtLabel}
                         min={0}
                         value={salaryData.pt}
                         onChange={(e) =>
@@ -1253,6 +1276,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salTdsLabel}
                         min={0}
                         value={salaryData.tds}
                         onChange={(e) =>
@@ -1267,6 +1291,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                       </label>
                       <input
                         type="number"
+                        aria-label={s.salOtherDedLabel}
                         min={0}
                         value={salaryData.otherDed}
                         onChange={(e) =>
@@ -1294,7 +1319,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                   </div>
                   <div>
                     <div className="text-[10px] font-semibold text-slate-500">{s.salNetPayLabel}</div>
-                    <div className="text-xs font-extrabold text-[#16A34A] tabular-nums">
+                    <div className="text-xs font-extrabold text-[#15803D] tabular-nums">
                       {formatInr(netSalary)}
                     </div>
                   </div>
@@ -1305,7 +1330,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                   onClick={() => setSalaryData(DEFAULT_SALARY_DATA)}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1E40AF] cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{s.rentSampleFillBtn}</span>
                 </button>
               </>
@@ -1323,7 +1348,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
                 type="button"
                 onClick={() => void handleDownloadPdf()}
                 disabled={isExporting}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
               >
                 {isExporting ? (
                   <>

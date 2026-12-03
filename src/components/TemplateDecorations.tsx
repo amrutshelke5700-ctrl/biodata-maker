@@ -18,7 +18,7 @@ export const RoyalGoldCorner: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> 
   };
 
   return (
-    <svg viewBox="0 0 80 80" fill="none" style={posStyle} aria-hidden="true">
+    <svg width={64} height={64} viewBox="0 0 80 80" fill="none" style={posStyle} aria-hidden="true">
       <path d="M4 4 H44 C26 4 14 16 14 34 V76" stroke="#B8860B" strokeWidth="2" />
       <path d="M10 10 H36 C24 10 18 18 18 30 V58" stroke="#D4AF37" strokeWidth="1.2" />
       <circle cx="10" cy="10" r="3.5" fill="#7C2D12" stroke="#D4AF37" strokeWidth="1.2" />
@@ -30,7 +30,7 @@ export const RoyalGoldCorner: React.FC<{ position: 'tl' | 'tr' | 'bl' | 'br' }> 
 };
 
 export const RoyalKalashEmblem: React.FC = () => (
-  <svg viewBox="0 0 64 56" fill="none" style={{ width: '44px', height: '38px' }} aria-hidden="true">
+  <svg width={44} height={38} viewBox="0 0 64 56" fill="none" style={{ width: '44px', height: '38px' }} aria-hidden="true">
     {/* Decorative aura arch */}
     <path d="M10 46 C10 24 54 24 54 46" stroke="#D4AF37" strokeWidth="1.2" strokeDasharray="3 3" />
     {/* Mango leaves */}
@@ -71,7 +71,7 @@ export const PaithaniBorderPattern: React.FC<{ side: 'top' | 'bottom' }> = ({ si
       aria-hidden="true"
     >
       {units.map((_, idx) => (
-        <svg key={idx} viewBox="0 0 28 18" style={{ width: '28px', height: '16px', flexShrink: 0 }}>
+        <svg key={idx} width={28} height={16} viewBox="0 0 28 18" style={{ width: '28px', height: '16px', flexShrink: 0 }}>
           {/* Classic Paithani Zari Diamond + Lotus Motif */}
           <polygon points="14,1 24,9 14,17 4,9" fill="#0F5C53" stroke="#EAB308" strokeWidth="1.2" />
           <circle cx="14" cy="9" r="3" fill="#FDE047" />
@@ -121,7 +121,7 @@ export const OrnateCorner: React.FC<{
   };
 
   return (
-    <svg viewBox="0 0 80 80" fill="none" style={posStyle} aria-hidden="true">
+    <svg width={58} height={58} viewBox="0 0 80 80" fill="none" style={posStyle} aria-hidden="true">
       <path d="M4 4 H52 C32 4 16 18 16 38 V76" stroke={primaryColor} strokeWidth="2.2" />
       <path d="M12 12 H40 C26 12 20 20 20 34 V62" stroke={accentColor} strokeWidth="1.3" />
       <polygon points="12,5 17,12 12,19 7,12" fill={accentColor} />
@@ -151,7 +151,7 @@ export const LotusCorner: React.FC<{
   };
 
   return (
-    <svg viewBox="0 0 80 80" fill="none" style={posStyle} aria-hidden="true">
+    <svg width={62} height={62} viewBox="0 0 80 80" fill="none" style={posStyle} aria-hidden="true">
       <path d="M6 6 C24 6 38 14 48 24 C34 22 22 34 24 48 C14 38 6 24 6 6 Z" fill="#FCE7F3" stroke="#BE185D" strokeWidth="1.6" />
       <path d="M10 10 C22 12 28 18 32 28 C20 24 12 20 10 10 Z" fill="#FBCFE8" stroke="#9D174D" strokeWidth="1.2" />
       <circle cx="12" cy="12" r="3" fill="#9D174D" />

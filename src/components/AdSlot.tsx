@@ -31,10 +31,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
       className={`w-full max-w-full box-border bg-slate-50 border border-dashed border-slate-300 rounded-xl px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left ${className}`}
     >
       <div className="space-y-0.5 min-w-0 max-w-full">
-        <div className="text-[10px] font-bold tracking-wider uppercase text-slate-400">
+        <div className="text-[10px] font-bold tracking-wider uppercase text-slate-600">
           {s.adLabel}
         </div>
-        <p className="text-xs font-medium text-slate-500 break-words">{s.adPlaceholderTitle}</p>
+        <p className="text-xs font-medium text-slate-600 break-words">{s.adPlaceholderTitle}</p>
       </div>
       <button
         type="button"

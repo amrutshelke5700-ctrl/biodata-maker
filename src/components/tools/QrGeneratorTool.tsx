@@ -425,13 +425,15 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
                 <img
                   src={qrDataUrl}
                   alt="Generated QR Code"
+                  width={256}
+                  height={256}
                   className="w-52 h-52 sm:w-64 sm:h-64 max-w-full object-contain"
                 />
               </div>
               <button
                 type="button"
                 onClick={handleDownloadPng}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>{s.qrDownloadBtn}</span>

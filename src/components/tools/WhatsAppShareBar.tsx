@@ -94,11 +94,11 @@ export const WhatsAppShareButton: React.FC<WhatsAppShareButtonProps> = ({
       href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center justify-center gap-1.5 font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors whitespace-nowrap shrink-0 max-w-full shadow-xs ${
+      className={`inline-flex items-center justify-center gap-1.5 font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors whitespace-nowrap shrink-0 max-w-full shadow-xs ${
         size === 'md' ? 'px-4 py-2.5 text-xs sm:text-sm' : 'px-3 py-1.5 text-xs'
       }`}
     >
-      <MessageCircle className={size === 'md' ? 'w-4 h-4 shrink-0' : 'w-3.5 h-3.5 shrink-0'} />
+      <MessageCircle className={size === 'md' ? 'w-4 h-4 shrink-0' : 'w-3.5 h-3.5 shrink-0'} aria-hidden="true" />
       <span>{c.whatsappBtn}</span>
     </a>
   );
@@ -145,9 +145,9 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap shrink-0"
         >
-          <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+          <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{c.whatsappBtn}</span>
         </a>
 

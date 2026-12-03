@@ -59,7 +59,7 @@ interface BiodataFormProps {
 }
 
 const inputBaseClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 transition-colors focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
 
 const labelBaseClass = 'block text-xs font-semibold text-slate-700 mb-1.5';
 
@@ -294,10 +294,12 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                 <img
                   src={currentPhoto}
                   alt={copy.photoAlt}
+                  width={currentShape === 'circle' ? 112 : 96}
+                  height={currentShape === 'circle' ? 112 : 144}
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <Camera className="w-6 h-6 text-slate-400" />
+                <Camera className="w-6 h-6 text-slate-500" aria-hidden="true" />
               )}
             </div>
 
@@ -1027,6 +1029,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
                         type="text"
+                        aria-label={copy.degreePlaceholder}
                         value={edu.degree}
                         onChange={(e) => updateEduItem(edu.id, 'degree', e.target.value)}
                         placeholder={copy.degreePlaceholder}
@@ -1034,6 +1037,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       />
                       <input
                         type="text"
+                        aria-label={copy.institutePlaceholder}
                         value={edu.institute}
                         onChange={(e) => updateEduItem(edu.id, 'institute', e.target.value)}
                         placeholder={copy.institutePlaceholder}
@@ -1041,6 +1045,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       />
                       <input
                         type="text"
+                        aria-label={copy.yearPlaceholder}
                         value={edu.year}
                         onChange={(e) => updateEduItem(edu.id, 'year', e.target.value)}
                         placeholder={copy.yearPlaceholder}
@@ -1048,6 +1053,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       />
                       <input
                         type="text"
+                        aria-label={copy.scorePlaceholder}
                         value={edu.score}
                         onChange={(e) => updateEduItem(edu.id, 'score', e.target.value)}
                         placeholder={copy.scorePlaceholder}
@@ -1095,6 +1101,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
                         type="text"
+                        aria-label={copy.rolePlaceholder}
                         value={exp.role}
                         onChange={(e) => updateExpItem(exp.id, 'role', e.target.value)}
                         placeholder={copy.rolePlaceholder}
@@ -1102,6 +1109,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       />
                       <input
                         type="text"
+                        aria-label={copy.durationPlaceholder}
                         value={exp.duration}
                         onChange={(e) => updateExpItem(exp.id, 'duration', e.target.value)}
                         placeholder={copy.durationPlaceholder}
@@ -1110,6 +1118,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       <div className="sm:col-span-2">
                         <input
                           type="text"
+                          aria-label={copy.companyPlaceholder}
                           value={exp.company}
                           onChange={(e) => updateExpItem(exp.id, 'company', e.target.value)}
                           placeholder={copy.companyPlaceholder}
@@ -1119,6 +1128,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       <div className="sm:col-span-2">
                         <textarea
                           rows={2}
+                          aria-label={copy.detailsPlaceholder}
                           value={exp.details}
                           onChange={(e) => updateExpItem(exp.id, 'details', e.target.value)}
                           placeholder={copy.detailsPlaceholder}

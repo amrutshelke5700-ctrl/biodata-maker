@@ -139,7 +139,7 @@ export const PostDownloadSuccessBar: React.FC<PostDownloadSuccessBarProps> = ({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1 min-h-[32px] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1 min-h-[32px] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap"
         >
           <span>{copy.shareLabel}</span>
         </a>

@@ -126,9 +126,9 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
             onClick={onClose}
             disabled={isExporting}
             aria-label={copy.closeAriaLabel}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+            className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -154,7 +154,7 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
               autoComplete="off"
               autoCapitalize="characters"
               autoFocus
-              className={`w-full rounded-xl border bg-white px-4 py-3 text-sm font-semibold tracking-wide text-slate-900 placeholder:text-slate-400 placeholder:font-normal placeholder:tracking-normal focus:outline-none ${
+              className={`w-full rounded-xl border bg-white px-4 py-3 text-sm font-semibold tracking-wide text-slate-900 placeholder:text-slate-500 placeholder:font-normal placeholder:tracking-normal focus:outline-none ${
                 errorMsg
                   ? 'border-rose-500 focus:ring-2 focus:ring-rose-500/20'
                   : 'border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15'
@@ -209,7 +209,7 @@ export const PromoCodeModal: React.FC<PromoCodeModalProps> = ({
             </button>
 
             <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 break-words">
-              <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+              <Mail className="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true" />
               <span>
                 Need help with Pro Pass? Contact:{' '}
                 <a

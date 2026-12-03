@@ -17,6 +17,7 @@ import { PostDownloadSuccessBar, estimateDataUrlBytes } from './PostDownloadSucc
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { ensureDecorativeFontsLoaded } from '../../utils/languageFonts';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface InvitationCardMakerToolProps {
@@ -737,6 +738,10 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
         : { w: 380, h: 475 };
 
   useEffect(() => {
+    void ensureDecorativeFontsLoaded();
+  }, []);
+
+  useEffect(() => {
     const el = previewWrapRef.current;
     if (!el) return;
     const updateScale = () => {
@@ -1141,6 +1146,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                 </label>
                 <input
                   type="text"
+                  aria-label={c.topInvocationLabel}
                   value={content.topInvocation}
                   onChange={(e) => setContent((p) => ({ ...p, topInvocation: e.target.value }))}
                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1152,6 +1158,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                 </label>
                 <input
                   type="text"
+                  aria-label={c.eventTitleLabel}
                   value={content.eventTitle}
                   onChange={(e) => setContent((p) => ({ ...p, eventTitle: e.target.value }))}
                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1165,6 +1172,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
               </label>
               <input
                 type="text"
+                aria-label={c.mainNamesLabel}
                 value={content.mainNames}
                 onChange={(e) => setContent((p) => ({ ...p, mainNames: e.target.value }))}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1177,6 +1185,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
               </label>
               <input
                 type="text"
+                aria-label={c.dateTimeLabel}
                 value={content.dateTimeLine}
                 onChange={(e) => setContent((p) => ({ ...p, dateTimeLine: e.target.value }))}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1189,6 +1198,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
               </label>
               <input
                 type="text"
+                aria-label={c.venueLabel}
                 value={content.venueLine}
                 onChange={(e) => setContent((p) => ({ ...p, venueLine: e.target.value }))}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1201,6 +1211,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
               </label>
               <textarea
                 rows={2}
+                aria-label={c.messageLabel}
                 value={content.messageLine}
                 onChange={(e) => setContent((p) => ({ ...p, messageLine: e.target.value }))}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1213,6 +1224,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
               </label>
               <input
                 type="text"
+                aria-label={c.hostLabel}
                 value={content.hostLine}
                 onChange={(e) => setContent((p) => ({ ...p, hostLine: e.target.value }))}
                 className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:outline-none focus:border-slate-500"
@@ -1278,7 +1290,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
               type="button"
               onClick={() => void handleExport('png')}
               disabled={isExporting}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
             >
               {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               <span>{isExporting ? c.workingBtn : c.downloadPngBtn}</span>
@@ -1509,6 +1521,8 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                       <img
                         src={content.photoDataUrl}
                         alt=""
+                        width={templateLayout === 'spotlight-ribbon' ? 98 : 84}
+                        height={templateLayout === 'spotlight-ribbon' ? 98 : 84}
                         style={{
                           width: '100%',
                           height: '100%',
@@ -1816,6 +1830,8 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
                   <img
                     src={content.photoDataUrl}
                     alt=""
+                    width={templateLayout === 'spotlight-ribbon' ? 98 : 84}
+                    height={templateLayout === 'spotlight-ribbon' ? 98 : 84}
                     style={{
                       width: '100%',
                       height: '100%',

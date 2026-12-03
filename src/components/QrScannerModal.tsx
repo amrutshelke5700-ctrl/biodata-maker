@@ -277,9 +277,9 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={copy.closeAriaLabel}
-            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 

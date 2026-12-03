@@ -729,8 +729,8 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
               )}
 
               {!isRemovingBg && bgStatus && bgMode !== 'original' && cutoutImg && (
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16A34A]">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{bgStatus}</span>
                 </div>
               )}
@@ -771,6 +771,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
                   </div>
                   <input
                     type="range"
+                    aria-label={s.passZoomLabel}
                     min={0.9}
                     max={1.75}
                     step={0.05}
@@ -787,6 +788,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
                   </div>
                   <input
                     type="range"
+                    aria-label={s.passOffsetYLabel}
                     min={-45}
                     max={45}
                     step={1}
@@ -837,7 +839,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
                   type="button"
                   onClick={() => void handleDownloadA4Pdf()}
                   disabled={isGeneratingPdf}
-                  className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isGeneratingPdf ? (
                     <>

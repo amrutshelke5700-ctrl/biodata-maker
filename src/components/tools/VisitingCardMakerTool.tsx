@@ -1228,6 +1228,8 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                 <img
                   src={cardData.photoDataUrl}
                   alt={displayName}
+                  width={124}
+                  height={124}
                   style={{
                     width: '100%',
                     height: '100%',
@@ -1632,6 +1634,8 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   <img
                     src={upiQrDataUrl}
                     alt="UPI Payment QR"
+                    width={104}
+                    height={104}
                     style={{ width: '104px', height: '104px', display: 'block' }}
                   />
                 </div>
@@ -1674,6 +1678,8 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   <img
                     src={vcardQrDataUrl}
                     alt="vCard QR Code"
+                    width={showUpiBadge ? 114 : 142}
+                    height={showUpiBadge ? 114 : 142}
                     style={{
                       width: showUpiBadge ? '114px' : '142px',
                       height: showUpiBadge ? '114px' : '142px',
@@ -1968,10 +1974,12 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                     <img
                       src={cardData.photoDataUrl}
                       alt="Uploaded Logo"
+                      width={64}
+                      height={64}
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <ImageIcon className="w-6 h-6 text-slate-400" />
+                    <ImageIcon className="w-6 h-6 text-slate-500" aria-hidden="true" />
                   )}
                 </div>
 
@@ -2009,6 +2017,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="text"
+                    aria-label={c.fullNameLabel}
                     value={cardData.fullName}
                     onChange={(e) => updateField('fullName', e.target.value)}
                     placeholder={c.fullNamePh}
@@ -2023,6 +2032,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="text"
+                    aria-label={c.designationLabel}
                     value={cardData.designation}
                     onChange={(e) => updateField('designation', e.target.value)}
                     placeholder={c.designationPh}
@@ -2037,6 +2047,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="text"
+                    aria-label={c.companyLabel}
                     value={cardData.companyName}
                     onChange={(e) => updateField('companyName', e.target.value)}
                     placeholder={c.companyPh}
@@ -2051,6 +2062,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="text"
+                    aria-label={c.taglineLabel}
                     value={cardData.tagline}
                     onChange={(e) => updateField('tagline', e.target.value)}
                     placeholder={c.taglinePh}
@@ -2072,6 +2084,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="tel"
+                    aria-label={c.phoneLabel}
                     value={cardData.phone}
                     onChange={(e) => updateField('phone', e.target.value)}
                     placeholder={c.phonePh}
@@ -2085,6 +2098,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="tel"
+                    aria-label={c.whatsappLabel}
                     value={cardData.whatsapp}
                     onChange={(e) => updateField('whatsapp', e.target.value)}
                     placeholder={c.whatsappPh}
@@ -2100,6 +2114,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="email"
+                    aria-label={c.emailLabel}
                     value={cardData.email}
                     onChange={(e) => updateField('email', e.target.value)}
                     placeholder={c.emailPh}
@@ -2113,6 +2128,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="url"
+                    aria-label={c.websiteLabel}
                     value={cardData.website}
                     onChange={(e) => updateField('website', e.target.value)}
                     placeholder={c.websitePh}
@@ -2127,6 +2143,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                 </label>
                 <textarea
                   rows={2}
+                  aria-label={c.addressLabel}
                   value={cardData.address}
                   onChange={(e) => updateField('address', e.target.value)}
                   placeholder={c.addressPh}
@@ -2141,6 +2158,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                 </label>
                 <input
                   type="url"
+                  aria-label={c.mapsLabel}
                   value={cardData.mapsUrl}
                   onChange={(e) => updateField('mapsUrl', e.target.value)}
                   placeholder={c.mapsPh}
@@ -2155,6 +2173,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   </label>
                   <input
                     type="text"
+                    aria-label={c.upiLabel}
                     value={cardData.upiId}
                     onChange={(e) => updateField('upiId', e.target.value)}
                     placeholder={c.upiPh}
@@ -2165,13 +2184,14 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                 <label className="flex items-start justify-between gap-3 bg-white border border-slate-200 rounded-xl p-3 cursor-pointer">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                      <QrCode className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />
+                      <QrCode className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" aria-hidden="true" />
                       <span>{c.upiToggleLabel}</span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">{c.upiToggleHint}</p>
                   </div>
                   <input
                     type="checkbox"
+                    aria-label={c.upiToggleLabel}
                     checked={cardData.showUpiQr}
                     onChange={(e) => updateField('showUpiQr', e.target.checked)}
                     className="mt-0.5 h-4 w-4 rounded accent-[#1E40AF] cursor-pointer shrink-0"
@@ -2215,7 +2235,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   type="button"
                   onClick={() => void handleDownloadPng()}
                   disabled={isExporting !== null}
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-3 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-3 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
                 >
                   {isExporting === 'png' ? (
                     <Loader2 className="w-4 h-4 animate-spin shrink-0" />
@@ -2317,10 +2337,11 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
               </div>
               <button
                 type="button"
+                aria-label="Close crop dialog"
                 onClick={() => !isCropping && setIsCropOpen(false)}
                 className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -2378,9 +2399,10 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
               </div>
 
               <div className="flex items-center gap-3">
-                <ZoomOut className="w-4 h-4 text-slate-500 shrink-0" />
+                <ZoomOut className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
                 <input
                   type="range"
+                  aria-label="Zoom level"
                   min={1}
                   max={3}
                   step={0.05}
@@ -2388,7 +2410,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                   onChange={(e) => setCropZoom(Number(e.target.value))}
                   className="flex-1 accent-[#1E40AF]"
                 />
-                <ZoomIn className="w-4 h-4 text-slate-500 shrink-0" />
+                <ZoomIn className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">

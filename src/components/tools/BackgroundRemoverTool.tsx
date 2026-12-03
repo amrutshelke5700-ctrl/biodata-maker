@@ -390,7 +390,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                     ? void handleDownloadAllBatch()
                     : void handleDownloadSingle(primaryItem)
                 }
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>
@@ -468,6 +468,8 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                   <img
                     src={primaryItem.sourceUrl}
                     alt={s.bgOriginalLabel}
+                    width={400}
+                    height={340}
                     className="max-h-[340px] w-auto object-contain rounded-lg"
                   />
                 </div>
@@ -485,6 +487,8 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                     <img
                       src={primaryItem.transparentUrl}
                       alt={s.bgResultLabel}
+                      width={400}
+                      height={340}
                       className="max-h-[340px] w-auto object-contain"
                     />
                   ) : (
@@ -512,6 +516,8 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                     <img
                       src={item.transparentUrl || item.sourceUrl}
                       alt={item.file.name}
+                      width={220}
+                      height={176}
                       className="max-h-44 w-auto object-contain rounded"
                     />
                   </div>
@@ -520,7 +526,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                       <button
                         type="button"
                         onClick={() => void handleDownloadSingle(item)}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>{s.bgDownloadPngBtn}</span>

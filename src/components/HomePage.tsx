@@ -165,22 +165,22 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 min-w-0 space-y-4">
             <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2 text-xs font-semibold text-slate-600">
-              <span className="inline-flex items-center gap-1.5 text-[#16A34A]">
-                <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+              <span className="inline-flex items-center gap-1.5 text-[#15803D]">
+                <ShieldCheck className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
                 <span className="break-words">{s.heroTrustPrivacy}</span>
               </span>
               <span className="text-slate-300" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0F172A]">
-                <Lock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
+                <Lock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" aria-hidden="true" />
                 <span className="break-words">{s.heroTrustNoUpload}</span>
               </span>
               <span className="text-slate-300" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5 text-[#0F172A]">
-                <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
                 <span className="break-words">
                   <strong className="tabular-nums font-bold">
                     {formatDownloadCount(downloadCount, uiLang)}
@@ -208,7 +208,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('/biodata-maker')}
                 className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer shadow-xs max-w-full"
               >
-                <Heart className="w-4 h-4 text-rose-300 shrink-0" />
+                <Heart className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
                 <span className="break-words">{s.heroPrimaryCta}</span>
               </button>
               <a
@@ -216,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1E40AF] bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition-colors max-w-full"
               >
                 <span className="break-words">{s.heroSecondaryCta}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" />
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
               <WhatsAppShareButton uiLang={uiLang} route="/" size="md" />
             </div>
@@ -258,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="text-xs text-slate-600 leading-relaxed flex items-start gap-2">
-              <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+              <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
               <span className="break-words min-w-0">{s.heroNoSignupNote}</span>
             </div>
           </div>
@@ -324,7 +324,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-[#1E40AF] w-full">
                 <span className="break-words min-w-0">{s.openToolCta}</span>
-                <ArrowRight className="w-4 h-4 text-[#2563EB] group-hover:translate-x-1 transition-transform shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#2563EB] group-hover:translate-x-1 transition-transform shrink-0" aria-hidden="true" />
               </div>
             </button>
           ))}
@@ -355,7 +355,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-3">
           <div className="flex items-center gap-2 min-w-0">
-            <HelpCircle className="w-4 h-4 text-slate-500 shrink-0" />
+            <HelpCircle className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
             <h2 className="text-lg font-bold text-slate-900 break-words">{faqPack.title}</h2>
           </div>
 
@@ -368,7 +368,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               >
                 <summary className="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer list-none">
                   <span className="break-words min-w-0">{item.q}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
+                  <ChevronDown className="w-4 h-4 text-slate-600 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
               </details>

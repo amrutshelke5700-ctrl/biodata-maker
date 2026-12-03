@@ -1054,6 +1054,8 @@ const MarriageContent: React.FC<{
               <img
                 src={data.photoDataUrl}
                 alt={data.fullName || copy.photoAlt}
+                width={data.photoShape === 'circle' ? 184 : 200}
+                height={data.photoShape === 'circle' ? 184 : 300}
                 loading="eager"
                 decoding="sync"
                 style={{
@@ -1289,6 +1291,8 @@ const JobContent: React.FC<{
                 <img
                   src={qrDataUrl}
                   alt={copy.a4JobQrLabel}
+                  width={62}
+                  height={62}
                   loading="eager"
                   decoding="sync"
                   style={{
@@ -1329,6 +1333,8 @@ const JobContent: React.FC<{
                 <img
                   src={data.photoDataUrl}
                   alt={data.fullName || copy.photoAlt}
+                  width={data.photoShape === 'circle' ? 124 : 104}
+                  height={data.photoShape === 'circle' ? 124 : 156}
                   loading="eager"
                   decoding="sync"
                   style={{

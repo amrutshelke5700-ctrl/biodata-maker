@@ -191,10 +191,11 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({
             aria-controls="seo-marathi-guide-panel"
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer text-left max-w-full"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+            <HelpCircle className="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true" />
             <span className="break-words">{content.toggleLabel}</span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform ${
+              aria-hidden="true"
+              className={`w-3.5 h-3.5 text-slate-600 shrink-0 transition-transform ${
                 isGuideOpen ? 'rotate-180' : ''
               }`}
             />
@@ -218,7 +219,7 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({
               >
                 <summary className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800 cursor-pointer list-none">
                   <span className="break-words min-w-0">{faq.q}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
+                  <ChevronDown className="w-3.5 h-3.5 text-slate-600 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed break-words">{faq.a}</p>
               </details>

@@ -43,12 +43,12 @@ export const ToolShell: React.FC<ToolShellProps> = ({
           onClick={onBackHome}
           className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl transition-colors cursor-pointer max-w-full"
         >
-          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span className="truncate">{s.backToHome}</span>
         </button>
 
-        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#16A34A] min-w-0 max-w-full">
-          <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" aria-hidden="true" />
+        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#15803D] min-w-0 max-w-full">
+          <ShieldCheck className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
           <span className="break-words">{s.privacyBadge}</span>
         </div>
       </div>

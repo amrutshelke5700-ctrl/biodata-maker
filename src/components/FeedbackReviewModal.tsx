@@ -413,9 +413,9 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
             type="button"
             onClick={handleClose}
             aria-label="Close"
-            className="p-2 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
+            className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

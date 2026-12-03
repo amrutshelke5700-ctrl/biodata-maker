@@ -544,6 +544,8 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
             <img
               src={data.previewUrl}
               alt={label}
+              width={320}
+              height={128}
               className="w-full h-full object-contain"
               style={
                 enhanceText
@@ -582,7 +584,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
               aria-label={c.removeBtn}
               className="ml-auto p-1.5 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-lg cursor-pointer"
             >
-              <Trash2 className="w-3.5 h-3.5" />
+              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -699,7 +701,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
               type="button"
               onClick={() => void handleDownloadPdf()}
               disabled={isWorking || (!front && !back)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
             >
               {isWorking ? (
                 <>
@@ -745,7 +747,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
           <div className="bg-slate-200/80 border border-slate-300 rounded-xl p-4 flex items-center justify-center min-h-[380px]">
             {!front && !back ? (
               <div className="text-center space-y-2 max-w-xs py-10">
-                <IdCard className="w-10 h-10 text-slate-400 mx-auto" />
+                <IdCard className="w-10 h-10 text-slate-500 mx-auto" aria-hidden="true" />
                 <p className="text-xs text-slate-500 leading-relaxed">{c.emptyPreviewHint}</p>
               </div>
             ) : (

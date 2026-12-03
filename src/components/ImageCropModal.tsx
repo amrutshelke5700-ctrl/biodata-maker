@@ -118,9 +118,9 @@ export const ImageCropModal: React.FC<ImageCropModalProps> = ({
             onClick={onClose}
             disabled={isSaving}
             aria-label={copy.closeAriaLabel}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+            className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

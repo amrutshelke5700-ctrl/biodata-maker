@@ -617,7 +617,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                       aria-label="Remove"
                       className="p-1.5 text-rose-500 hover:text-rose-700 rounded-lg hover:bg-rose-50 cursor-pointer"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -628,7 +628,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                   type="button"
                   onClick={handleMergeAndDownload}
                   disabled={isWorking || mergeFiles.length < 2}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isWorking ? (
                     <>
@@ -715,7 +715,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                 type="button"
                 onClick={handleSplitAndDownload}
                 disabled={isWorking}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isWorking ? (
                   <>
@@ -811,6 +811,8 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                         <img
                           src={item.previewUrl}
                           alt={item.file.name}
+                          width={240}
+                          height={144}
                           className="w-full h-full object-contain"
                         />
                         {isRotating && (
@@ -856,25 +858,25 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                             aria-label="Move up"
                             className="p-1 text-slate-500 hover:text-slate-900 rounded hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                           >
-                            <ArrowUp className="w-3.5 h-3.5" />
+                            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                           <button
                             type="button"
                             onClick={() => moveImageEntry(idx, 1)}
                             disabled={idx === imageEntries.length - 1}
                             aria-label="Move down"
-                            className="p-1 text-slate-500 hover:text-slate-900 rounded hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
+                            className="p-1 text-slate-600 hover:text-slate-900 rounded hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                           >
-                            <ArrowDown className="w-3.5 h-3.5" />
+                            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                           </button>
                         </div>
                         <button
                           type="button"
                           onClick={() => removeImageEntry(item.id)}
                           aria-label="Remove"
-                          className="p-1 text-rose-500 hover:text-rose-700 rounded hover:bg-rose-50 cursor-pointer"
+                          className="p-1 text-rose-600 hover:text-rose-700 rounded hover:bg-rose-50 cursor-pointer"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -886,7 +888,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                 type="button"
                 onClick={handleImagesToPdfDownload}
                 disabled={isWorking}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isWorking ? (
                   <>

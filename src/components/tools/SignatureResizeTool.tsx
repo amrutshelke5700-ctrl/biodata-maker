@@ -676,6 +676,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input
                     type="checkbox"
+                    aria-label={s.sigCleanPaperLabel}
                     checked={cleanPaper}
                     onChange={(e) => {
                       const next = e.target.checked;
@@ -767,6 +768,8 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
                 <img
                   src={sourceUrl}
                   alt={s.sigOriginalLabel}
+                  width={sourceDims?.w || 320}
+                  height={sourceDims?.h || 180}
                   className="max-h-[240px] w-auto object-contain rounded-lg border border-slate-200 bg-white"
                 />
               </div>
@@ -777,7 +780,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
               <div className="px-4 py-2.5 border-b border-[#E2E8F0] bg-white flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-700">{s.sigResultLabel}</span>
                 {resultBlob && resultDims && (
-                  <span className="text-xs font-bold text-[#16A34A] tabular-nums">
+                  <span className="text-xs font-bold text-[#15803D] tabular-nums">
                     {formatKb(resultBlob.size)} · {resultDims.w}×{resultDims.h} px
                   </span>
                 )}
@@ -790,6 +793,8 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
                       <img
                         src={resultUrl}
                         alt={s.sigResultLabel}
+                        width={resultDims.w}
+                        height={resultDims.h}
                         style={{
                           width: `${Math.max(resultDims.w, 140)}px`,
                           maxWidth: '100%',
@@ -800,7 +805,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
                     </div>
 
                     <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
-                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#16A34A]">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D]">
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
                         <span>{s.sigReadyBadge}</span>
                       </div>
@@ -808,7 +813,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
                       <button
                         type="button"
                         onClick={handleDownloadJpg}
-                        className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
                       >
                         <Download className="w-4 h-4" />
                         <span>{s.sigDownloadJpgBtn}</span>
@@ -816,7 +821,7 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
                     </div>
                   </>
                 ) : (
-                  <Loader2 className="w-6 h-6 animate-spin text-slate-400" />
+                  <Loader2 className="w-6 h-6 animate-spin text-slate-500" aria-hidden="true" />
                 )}
               </div>
             </div>

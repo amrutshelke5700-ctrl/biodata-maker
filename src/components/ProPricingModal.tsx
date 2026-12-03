@@ -474,9 +474,9 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
             onClick={onClose}
             disabled={Boolean(loadingPlan)}
             aria-label="Close"
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+            className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -580,7 +580,7 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
                 <ul className="space-y-2 text-xs text-slate-600">
                   {s.proFreeFeatures.map((feat, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-slate-600 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -731,7 +731,7 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
                 placeholder={s.proCodePlaceholder}
                 autoComplete="off"
                 autoCapitalize="characters"
-                className="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/15"
+                className="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-500 placeholder:font-normal focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/15"
               />
               <button
                 type="submit"
@@ -758,7 +758,7 @@ export const ProPricingModal: React.FC<ProPricingModalProps> = ({
               <span className="break-words">{copy.securityNote}</span>
             </div>
             <div className="flex items-center justify-center gap-1.5 text-xs text-slate-600 break-words">
-              <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+              <Mail className="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true" />
               <span>
                 Need help with Pro Pass? Contact:{' '}
                 <a

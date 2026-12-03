@@ -256,7 +256,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
             {
               label: s.wordReadTimeLabel,
               val: `${stats.readingMinutes} ${s.wordMinUnit}`,
-              accent: 'text-[#16A34A]',
+              accent: 'text-[#15803D]',
             },
           ].map((stat) => (
             <div
@@ -406,6 +406,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
         <div>
           <textarea
             ref={textareaRef}
+            aria-label={s.wordModeLabel}
             lang={typingMode}
             value={text}
             onChange={(e) => {
@@ -441,7 +442,7 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
               type="button"
               onClick={handleDownloadTxt}
               disabled={!text.trim()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{s.wordDownloadTxtBtn}</span>

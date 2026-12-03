@@ -512,7 +512,7 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shrink-0"
                 >
                   <Download className="w-4 h-4" />
                   <span>{c.downloadBtn}</span>

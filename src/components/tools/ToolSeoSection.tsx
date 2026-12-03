@@ -257,7 +257,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
               {guide.features.map((feat, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 break-words">
                   <CheckCircle2
-                    className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span className="min-w-0 break-words">
@@ -335,7 +335,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
 
         <div className="lg:col-span-7 min-w-0 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 box-border">
           <div className="flex items-center gap-2 min-w-0">
-            <HelpCircle className="w-4 h-4 text-slate-500 shrink-0" />
+            <HelpCircle className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
             <h2 className="text-base font-bold text-slate-900 break-words">{seoBlock.faqTitle}</h2>
           </div>
 
@@ -348,7 +348,7 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
               >
                 <summary className="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer list-none break-words">
                   <span className="min-w-0 break-words">{item.q}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-180" />
+                  <ChevronDown className="w-4 h-4 text-slate-600 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <p className="mt-2 text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
               </details>

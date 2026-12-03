@@ -530,9 +530,9 @@ export const PdfImageCropModal: React.FC<PdfImageCropModalProps> = ({
             onClick={onClose}
             disabled={isSaving}
             aria-label={c.closeAria}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
+            className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -551,6 +551,8 @@ export const PdfImageCropModal: React.FC<PdfImageCropModalProps> = ({
                 <img
                   src={rotatedPreviewUrl}
                   alt={file.name}
+                  width={Math.round(displayW)}
+                  height={Math.round(displayH)}
                   draggable={false}
                   className="w-full h-full object-fill block pointer-events-none select-none"
                 />

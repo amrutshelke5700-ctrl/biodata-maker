@@ -440,17 +440,19 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   title={s.convAddMoreBtn}
+                  aria-label={s.convAddMoreBtn}
                   className="px-3 py-2.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition-colors cursor-pointer"
                 >
-                  <RefreshCw className="w-4 h-4" />
+                  <RefreshCw className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={handleClear}
                   title={s.convClearBtn}
+                  aria-label={s.convClearBtn}
                   className="px-3 py-2.5 text-xs font-semibold text-rose-700 bg-white hover:bg-rose-50 border border-slate-300 rounded-xl transition-colors cursor-pointer"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -527,6 +529,8 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                   <img
                     src={primaryItem.sourceUrl}
                     alt={s.convOriginalLabel}
+                    width={primaryItem.origDims?.w || 400}
+                    height={primaryItem.origDims?.h || 300}
                     className="max-h-[300px] w-auto object-contain rounded-lg"
                   />
                 </div>
@@ -542,7 +546,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                       {formatFileSize(primaryItem.resultBlob.size)}
                     </span>
                   ) : (
-                    <span className="text-xs text-slate-400">{s.convWaitingLabel}</span>
+                    <span className="text-xs text-slate-600">{s.convWaitingLabel}</span>
                   )}
                 </div>
 
@@ -552,11 +556,13 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                       <img
                         src={primaryItem.resultUrl}
                         alt={s.convOutputLabel}
+                        width={primaryItem.origDims?.w || 400}
+                        height={primaryItem.origDims?.h || 260}
                         className="max-h-[260px] w-auto object-contain rounded-lg"
                       />
                       <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
                         <div className="flex items-center gap-1.5 text-xs text-emerald-800 font-semibold">
-                          <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
                           <span className="tabular-nums">
                             {mimeToExt(primaryItem.resultMime).toUpperCase()} ·{' '}
                             {formatFileSize(primaryItem.resultBlob.size)}
@@ -568,7 +574,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                         <button
                           type="button"
                           onClick={() => handleDownloadItem(primaryItem)}
-                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
                           <span>
@@ -592,7 +598,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                   <button
                     type="button"
                     onClick={handleDownloadAll}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-xl cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>
@@ -624,6 +630,8 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                       <img
                         src={item.resultUrl || item.sourceUrl}
                         alt={item.file.name}
+                        width={item.origDims?.w || 220}
+                        height={item.origDims?.h || 144}
                         className="max-h-36 w-auto object-contain rounded"
                       />
                     </div>
@@ -632,7 +640,7 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                         <button
                           type="button"
                           onClick={() => handleDownloadItem(item)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>

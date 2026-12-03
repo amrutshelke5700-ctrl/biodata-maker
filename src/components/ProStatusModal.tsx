@@ -202,9 +202,9 @@ export const ProStatusModal: React.FC<ProStatusModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -279,7 +279,7 @@ export const ProStatusModal: React.FC<ProStatusModalProps> = ({
           </button>
 
           <div className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs text-slate-600 break-words">
-            <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+            <Mail className="w-3.5 h-3.5 text-slate-600 shrink-0" aria-hidden="true" />
             <span>
               Need help with Pro Pass? Contact:{' '}
               <a
