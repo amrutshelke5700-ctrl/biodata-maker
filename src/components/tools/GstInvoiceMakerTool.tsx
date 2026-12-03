@@ -950,7 +950,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
             </div>
 
             <div className="space-y-2.5">
-              {state.items.map((item) => (
+              {state.items.map((item, idx) => (
                 <div
                   key={item.id}
                   className="bg-white border border-slate-200 rounded-xl p-3 space-y-2"
@@ -958,7 +958,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
-                      aria-label={c.itemDesc}
+                      aria-label={`${c.itemDesc} ${idx + 1}`}
                       placeholder={c.itemDesc}
                       value={item.description}
                       onChange={(e) => updateItem(item.id, { description: e.target.value })}
@@ -968,7 +968,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
                       type="button"
                       onClick={() => removeItem(item.id)}
                       disabled={state.items.length === 1}
-                      aria-label="Remove item"
+                      aria-label={`Remove item ${idx + 1}`}
                       className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg disabled:opacity-30 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

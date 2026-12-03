@@ -597,24 +597,24 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                       type="button"
                       onClick={() => moveMergeFile(idx, -1)}
                       disabled={idx === 0}
-                      aria-label="Move up"
+                      aria-label={`Move ${item.file.name} up`}
                       className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                     >
-                      <ArrowUp className="w-4 h-4" />
+                      <ArrowUp className="w-4 h-4" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => moveMergeFile(idx, 1)}
                       disabled={idx === mergeFiles.length - 1}
-                      aria-label="Move down"
+                      aria-label={`Move ${item.file.name} down`}
                       className="p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                     >
-                      <ArrowDown className="w-4 h-4" />
+                      <ArrowDown className="w-4 h-4" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setMergeFiles((prev) => prev.filter((f) => f.id !== item.id))}
-                      aria-label="Remove"
+                      aria-label={`Remove ${item.file.name}`}
                       className="p-1.5 text-rose-500 hover:text-rose-700 rounded-lg hover:bg-rose-50 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" aria-hidden="true" />
@@ -855,7 +855,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                             type="button"
                             onClick={() => moveImageEntry(idx, -1)}
                             disabled={idx === 0}
-                            aria-label="Move up"
+                            aria-label={`Move ${item.file.name} up`}
                             className="p-1 text-slate-500 hover:text-slate-900 rounded hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                           >
                             <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -864,7 +864,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                             type="button"
                             onClick={() => moveImageEntry(idx, 1)}
                             disabled={idx === imageEntries.length - 1}
-                            aria-label="Move down"
+                            aria-label={`Move ${item.file.name} down`}
                             className="p-1 text-slate-600 hover:text-slate-900 rounded hover:bg-slate-100 disabled:opacity-30 cursor-pointer"
                           >
                             <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -873,7 +873,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
                         <button
                           type="button"
                           onClick={() => removeImageEntry(item.id)}
-                          aria-label="Remove"
+                          aria-label={`Remove ${item.file.name}`}
                           className="p-1 text-rose-600 hover:text-rose-700 rounded hover:bg-rose-50 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

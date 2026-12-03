@@ -267,9 +267,9 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
               <Camera className="w-4 h-4" />
             </div>
             <div>
-              <h3 id="qr-scanner-modal-title" className="text-sm font-bold text-slate-900">
+              <h2 id="qr-scanner-modal-title" className="text-sm font-bold text-slate-900">
                 {copy.scanQrModalTitle}
-              </h3>
+              </h2>
               <p className="text-xs text-slate-500 mt-0.5">{copy.scanQrModalSubtitle}</p>
             </div>
           </div>
@@ -337,6 +337,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
             ref={fileInputRef}
             type="file"
             accept="image/*"
+            aria-label={copy.scanQrUploadBtn || 'Upload QR code image'}
             onChange={handleImageFileSelect}
             className="hidden"
           />

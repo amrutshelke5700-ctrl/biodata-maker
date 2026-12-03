@@ -49,26 +49,26 @@ interface HomePageProps {
 }
 
 const TOOL_ICONS: Record<string, React.ReactNode> = {
-  'biodata-maker': <Heart className="w-5 h-5 text-rose-600" />,
-  'resume-maker': <Briefcase className="w-5 h-5 text-blue-600" />,
-  'background-remover': <Eraser className="w-5 h-5 text-violet-600" />,
-  'pdf-tools': <Files className="w-5 h-5 text-amber-600" />,
-  'image-compressor': <FileDown className="w-5 h-5 text-emerald-600" />,
-  'qr-generator': <QrCode className="w-5 h-5 text-cyan-600" />,
-  'age-calculator': <Cake className="w-5 h-5 text-indigo-600" />,
-  'passport-photo-maker': <UserSquare2 className="w-5 h-5 text-sky-600" />,
-  'signature-resize': <PenTool className="w-5 h-5 text-teal-600" />,
-  'rent-receipt-generator': <ReceiptText className="w-5 h-5 text-orange-600" />,
-  'gst-emi-calculator': <Calculator className="w-5 h-5 text-purple-600" />,
-  'image-converter': <ArrowLeftRight className="w-5 h-5 text-pink-600" />,
-  'word-counter-typing': <Type className="w-5 h-5 text-lime-700" />,
-  'watermark-adder': <Stamp className="w-5 h-5 text-amber-600" />,
-  'pdf-compressor': <FileDown className="w-5 h-5 text-emerald-600" />,
-  'id-card-print': <IdCard className="w-5 h-5 text-sky-600" />,
-  'invitation-card-maker': <PartyPopper className="w-5 h-5 text-rose-600" />,
-  'gst-invoice-maker': <FileCheck2 className="w-5 h-5 text-indigo-600" />,
-  'pdf-to-jpg-scanner': <ScanLine className="w-5 h-5 text-cyan-600" />,
-  'visiting-card-maker': <Contact className="w-5 h-5 text-sky-600" />,
+  'biodata-maker': <Heart className="w-5 h-5 text-rose-600" aria-hidden="true" />,
+  'resume-maker': <Briefcase className="w-5 h-5 text-blue-600" aria-hidden="true" />,
+  'background-remover': <Eraser className="w-5 h-5 text-violet-600" aria-hidden="true" />,
+  'pdf-tools': <Files className="w-5 h-5 text-amber-600" aria-hidden="true" />,
+  'image-compressor': <FileDown className="w-5 h-5 text-emerald-600" aria-hidden="true" />,
+  'qr-generator': <QrCode className="w-5 h-5 text-cyan-600" aria-hidden="true" />,
+  'age-calculator': <Cake className="w-5 h-5 text-indigo-600" aria-hidden="true" />,
+  'passport-photo-maker': <UserSquare2 className="w-5 h-5 text-sky-600" aria-hidden="true" />,
+  'signature-resize': <PenTool className="w-5 h-5 text-teal-600" aria-hidden="true" />,
+  'rent-receipt-generator': <ReceiptText className="w-5 h-5 text-orange-600" aria-hidden="true" />,
+  'gst-emi-calculator': <Calculator className="w-5 h-5 text-purple-600" aria-hidden="true" />,
+  'image-converter': <ArrowLeftRight className="w-5 h-5 text-pink-600" aria-hidden="true" />,
+  'word-counter-typing': <Type className="w-5 h-5 text-lime-700" aria-hidden="true" />,
+  'watermark-adder': <Stamp className="w-5 h-5 text-amber-600" aria-hidden="true" />,
+  'pdf-compressor': <FileDown className="w-5 h-5 text-emerald-600" aria-hidden="true" />,
+  'id-card-print': <IdCard className="w-5 h-5 text-sky-600" aria-hidden="true" />,
+  'invitation-card-maker': <PartyPopper className="w-5 h-5 text-rose-600" aria-hidden="true" />,
+  'gst-invoice-maker': <FileCheck2 className="w-5 h-5 text-indigo-600" aria-hidden="true" />,
+  'pdf-to-jpg-scanner': <ScanLine className="w-5 h-5 text-cyan-600" aria-hidden="true" />,
+  'visiting-card-maker': <Contact className="w-5 h-5 text-sky-600" aria-hidden="true" />,
 };
 
 const HOME_FAQS_BY_LANG: PartialUiMap<{ title: string; overviewTitle: string; items: { q: string; a: string }[] }> = {
@@ -281,11 +281,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {TOOL_CATALOG.map((tool) => (
-            <button
+            <article
               key={tool.id}
-              type="button"
-              onClick={() => onNavigate(tool.route)}
-              className="group w-full max-w-full min-w-0 box-border text-left bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-sm cursor-pointer overflow-hidden"
+              className="group relative w-full max-w-full min-w-0 box-border text-left bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB] focus-within:ring-2 focus-within:ring-[#2563EB] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:shadow-sm overflow-hidden"
             >
               <div className="space-y-3 min-w-0 w-full">
                 <div className="flex items-start justify-between gap-2.5 min-w-0">
@@ -297,7 +295,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="flex flex-col items-end gap-1 min-w-0 flex-1">
                     {!IS_FREE_PROMO_ACTIVE && tool.isProOnly ? (
                       <span className="inline-flex items-center gap-1 rounded bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309] shrink-0">
-                        <Crown className="w-2.5 h-2.5 text-[#D97706]" />
+                        <Crown className="w-2.5 h-2.5 text-[#D97706]" aria-hidden="true" />
                         {s.tplProBadge}
                       </span>
                     ) : (
@@ -313,7 +311,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="min-w-0">
                   <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#1E40AF] transition-colors break-words">
-                    {tool.title[uiLang]}
+                    <a
+                      href={tool.route}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(tool.route);
+                      }}
+                      className="after:absolute after:inset-0 focus:outline-none"
+                    >
+                      {tool.title[uiLang]}
+                    </a>
                   </h3>
                 </div>
 
@@ -322,11 +329,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-[#1E40AF] w-full">
+              <div
+                aria-hidden="true"
+                className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-bold text-[#1E40AF] w-full"
+              >
                 <span className="break-words min-w-0">{s.openToolCta}</span>
                 <ArrowRight className="w-4 h-4 text-[#2563EB] group-hover:translate-x-1 transition-transform shrink-0" aria-hidden="true" />
               </div>
-            </button>
+            </article>
           ))}
         </div>
       </section>

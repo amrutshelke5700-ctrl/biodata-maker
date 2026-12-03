@@ -986,7 +986,7 @@ export default function App() {
               aria-label="Dismiss announcement"
               className="p-1 rounded-md text-blue-100 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -1021,7 +1021,7 @@ export default function App() {
               aria-label={bannerStrings.dismiss}
               className="p-1 rounded-md text-amber-800 hover:text-amber-950 hover:bg-amber-200/70 transition-colors shrink-0 cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -1111,10 +1111,10 @@ export default function App() {
                       aria-label="SadhanBox Tools Menu"
                       className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-md md:absolute md:inset-x-auto md:top-auto md:right-0 md:mt-2 md:w-80 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 max-h-[80vh] overflow-y-auto"
                     >
-                      <div className="px-3 py-1.5 text-[11px] font-bold text-slate-600">
+                      <div role="presentation" className="px-3 py-1.5 text-[11px] font-bold text-slate-600">
                         {s.navAllToolsSubheading}
                       </div>
-                    <div className="space-y-0.5 mt-1">
+                    <div role="group" aria-label={s.navAllToolsSubheading} className="space-y-0.5 mt-1">
                       {TOOL_CATALOG.map((tool) => {
                         const isCurrent = activeRoute === tool.route;
                         return (
@@ -1173,14 +1173,15 @@ export default function App() {
                 }}
                 aria-expanded={isLangMenuOpen}
                 aria-haspopup="menu"
-                aria-label="Select website language"
+                aria-label={`${activeLangOption.code === 'en' ? 'Language' : activeLangOption.nativeName} — Select website language`}
                 className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />
+                <Globe className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" aria-hidden="true" />
                 <span className="max-w-[74px] sm:max-w-none truncate">
                   {activeLangOption.code === 'en' ? 'Language' : activeLangOption.nativeName}
                 </span>
                 <ChevronDown
+                  aria-hidden="true"
                   className={`w-3.5 h-3.5 text-slate-500 shrink-0 transition-transform ${
                     isLangMenuOpen ? 'rotate-180' : ''
                   }`}
@@ -1218,7 +1219,7 @@ export default function App() {
                           }`}
                         >
                           <span className="truncate">{item.dropdownLabel}</span>
-                          {active && <Check className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />}
+                          {active && <Check className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" aria-hidden="true" />}
                         </button>
                       );
                     })}
@@ -1490,7 +1491,7 @@ export default function App() {
                 onClick={() => navigateTo('/')}
                 className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl transition-colors cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4 shrink-0" />
+                <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{s.backToHome}</span>
               </button>
 
@@ -1571,7 +1572,7 @@ export default function App() {
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <Heart className="w-4 h-4 text-rose-600 shrink-0" />
+                    <Heart className="w-4 h-4 text-rose-600 shrink-0" aria-hidden="true" />
                     <span className="truncate">{copy.marriageTab}</span>
                   </button>
 
@@ -1586,7 +1587,7 @@ export default function App() {
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    <Briefcase className="w-4 h-4 text-blue-600 shrink-0" />
+                    <Briefcase className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
                     <span className="truncate">{copy.jobTab}</span>
                   </button>
                 </div>
@@ -1617,7 +1618,7 @@ export default function App() {
                   mobilePane === 'editor' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                 }`}
               >
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4" aria-hidden="true" />
                 {copy.mobileFormTab}
               </button>
               <button
@@ -1627,7 +1628,7 @@ export default function App() {
                   mobilePane === 'preview' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                 }`}
               >
-                <Eye className="w-4 h-4" />
+                <Eye className="w-4 h-4" aria-hidden="true" />
                 {copy.mobilePreviewTab}
               </button>
             </div>
@@ -1884,7 +1885,7 @@ export default function App() {
             onClick={() => void downloadBrandLogoPng()}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Download className="w-3.5 h-3.5 text-[#1E40AF]" />
+            <Download className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
             <span>Download Logo (PNG)</span>
           </button>
         </div>

@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
@@ -9,17 +10,41 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       {
-        name: 'llms-txt-headers',
+        name: 'llms-and-ard-headers',
         configureServer(server) {
           server.middlewares.use('/llms.txt', (_req, res, next) => {
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             next();
+          });
+          server.middlewares.use('/.well-known/ard.json', (_req, res) => {
+            const ardPath = path.resolve(__dirname, 'public/.well-known/ard.json');
+            if (fs.existsSync(ardPath)) {
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Access-Control-Allow-Origin', '*');
+              res.end(fs.readFileSync(ardPath, 'utf8'));
+            } else {
+              res.statusCode = 404;
+              res.end('Not found');
+            }
           });
         },
         configurePreviewServer(server) {
           server.middlewares.use('/llms.txt', (_req, res, next) => {
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             next();
+          });
+          server.middlewares.use('/.well-known/ard.json', (_req, res) => {
+            const ardPath = path.resolve(__dirname, 'dist/.well-known/ard.json');
+            if (fs.existsSync(ardPath)) {
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.setHeader('Access-Control-Allow-Origin', '*');
+              res.end(fs.readFileSync(ardPath, 'utf8'));
+            } else {
+              res.statusCode = 404;
+              res.end('Not found');
+            }
           });
         },
       },

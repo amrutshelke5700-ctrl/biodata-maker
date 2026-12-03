@@ -1960,8 +1960,9 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
                 ref={fileInputRef}
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
+                aria-label={c.uploadPhotoBtn}
                 onChange={handlePhotoFileChange}
-                className="sr-only"
+                className="hidden"
               />
 
               <div className="flex items-center gap-3">

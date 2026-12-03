@@ -330,11 +330,12 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer group"
             >
               <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+                <GraduationCap className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
                 <span>{copy.toggleEducationalIconsLabel}</span>
               </span>
               <span
                 dir="ltr"
+                aria-hidden="true"
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                   resumeCustomization.showEducationalIcons ? 'bg-[#1E40AF]' : 'bg-slate-300'
                 }`}
@@ -360,11 +361,12 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer group"
             >
               <span className="inline-flex items-center gap-1.5">
-                <GitCommitVertical className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+                <GitCommitVertical className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
                 <span>{copy.toggleExperienceTimelineLabel}</span>
               </span>
               <span
                 dir="ltr"
+                aria-hidden="true"
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                   resumeCustomization.showExperienceTimeline ? 'bg-[#1E40AF]' : 'bg-slate-300'
                 }`}
@@ -600,12 +602,12 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3
+                      <h2
                         id="quick-preview-modal-title"
                         className="text-sm sm:text-base font-bold text-slate-900 truncate"
                       >
                         {previewCopy.name}
-                      </h3>
+                      </h2>
                       {previewIsPro ? (
                         <span className="inline-flex items-center gap-0.5 text-[10px] font-extrabold text-[#B45309] bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 rounded shrink-0">
                           <Crown className="w-2.5 h-2.5 text-[#D97706]" />

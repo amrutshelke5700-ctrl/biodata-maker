@@ -983,6 +983,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
               </h3>
               <textarea
                 id="j-objective"
+                aria-label={copy.careerObjectiveSection}
                 rows={3}
                 value={jobData.careerObjective}
                 onChange={(e) => updateJobField('careerObjective', e.target.value)}
@@ -1019,9 +1020,10 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                         <button
                           type="button"
                           onClick={() => removeEduItem(edu.id)}
+                          aria-label={`${copy.removeBtn} ${copy.educationEntryPrefix}${toLocalizedDigits(index + 1, language)}`}
                           className="text-xs text-rose-600 hover:text-rose-800 inline-flex items-center gap-1 cursor-pointer"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                           {copy.removeBtn}
                         </button>
                       )}
@@ -1092,9 +1094,10 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                       <button
                         type="button"
                         onClick={() => removeExpItem(exp.id)}
+                        aria-label={`${copy.removeBtn} ${copy.experienceEntryPrefix}${toLocalizedDigits(index + 1, language)}`}
                         className="text-xs text-rose-600 hover:text-rose-800 inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         {copy.removeBtn}
                       </button>
                     </div>

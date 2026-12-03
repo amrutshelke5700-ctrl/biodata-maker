@@ -1,0 +1,315 @@
+{
+  "@context": "https://agenticresourcediscovery.org/context/v1",
+  "specVersion": "0.91",
+  "name": "SadhanBox",
+  "description": "SadhanBox (sadhanbox.in) is a free, browser-based collection of 20 everyday utility tools for document processing, image editing, QR generation, financial calculation, and personal formatting—requiring no login or payment.",
+  "url": "https://sadhanbox.in",
+  "host": {
+    "displayName": "SadhanBox",
+    "identifier": "https://sadhanbox.in",
+    "url": "https://sadhanbox.in",
+    "description": "Free, privacy-first browser-based suite of 20 everyday utility tools for documents, images, QR codes, and financial calculations."
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:biodata-maker",
+      "displayName": "Marriage Biodata Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/biodata-maker",
+      "description": "Create printable A4 Indian marriage biodata PDFs in Hindi, Marathi, English, and 9 more Indian languages with 110 templates.",
+      "representativeQueries": [
+        "create Indian marriage biodata PDF online free",
+        "make Marathi lagna biodata without login"
+      ],
+      "capabilities": ["BiodataFormatting", "MultilingualSupport", "PdfExport"],
+      "tags": ["biodata", "marriage", "pdf", "multilingual"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:resume-maker",
+      "displayName": "Resume Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/resume-maker",
+      "description": "Build recruiter-ready A4 job resumes with education, work experience, skills, photo upload, and instant PDF export.",
+      "representativeQueries": [
+        "create A4 job resume PDF online free",
+        "build CV without signup"
+      ],
+      "capabilities": ["ResumeBuilder", "PdfExport"],
+      "tags": ["resume", "cv", "job", "pdf"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:visiting-card-maker",
+      "displayName": "Digital Visiting Card Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/visiting-card-maker",
+      "description": "Create interactive clickable PDF digital business cards with vCard QR codes, optional UPI QR, 1004x650 PNG, and .vcf export.",
+      "representativeQueries": [
+        "create clickable PDF digital visiting card",
+        "generate business card with vCard QR code"
+      ],
+      "capabilities": ["DigitalCardDesign", "VCardQrGeneration", "InteractivePdfExport"],
+      "tags": ["visiting-card", "business-card", "vcard", "qr", "pdf"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:background-remover",
+      "displayName": "Background Remover",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/background-remover",
+      "description": "Remove image backgrounds locally in the browser and export transparent, white, or blue backdrop PNG files.",
+      "representativeQueries": [
+        "remove photo background online free",
+        "make portrait white background transparent PNG"
+      ],
+      "capabilities": ["BackgroundRemoval", "PngExport"],
+      "tags": ["image", "background-remover", "png"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:pdf-tools",
+      "displayName": "PDF Tools (Merge & Split)",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/pdf-tools",
+      "description": "Merge multiple PDF documents, split selected pages, or convert JPG, PNG, and WEBP images into a single PDF.",
+      "representativeQueries": [
+        "merge multiple PDF files in browser",
+        "split PDF pages or convert images to PDF"
+      ],
+      "capabilities": ["PdfMerge", "PdfSplit", "ImagesToPdf"],
+      "tags": ["pdf", "merge", "split"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:image-compressor",
+      "displayName": "Image Compressor (KB)",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/image-compressor",
+      "description": "Compress photos to exact 20KB, 50KB, 100KB, or custom KB limits for MPSC, UPSC, and online exam portals.",
+      "representativeQueries": [
+        "compress photo to 20KB or 50KB online",
+        "reduce image size in KB for government forms"
+      ],
+      "capabilities": ["ImageCompression", "TargetKbControl"],
+      "tags": ["image", "compress", "kb", "exam-forms"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:qr-generator",
+      "displayName": "UPI QR Code Generator",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/qr-generator",
+      "description": "Generate universal UPI payment QR codes compatible with Google Pay, PhonePe, Paytm, and BHIM, plus URL and WhatsApp QR codes.",
+      "representativeQueries": [
+        "create universal UPI payment QR code",
+        "generate high resolution QR code PNG free"
+      ],
+      "capabilities": ["UpiQrGeneration", "UrlQrGeneration", "PngExport"],
+      "tags": ["qr", "upi", "payments"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:age-calculator",
+      "displayName": "Age Calculator",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/age-calculator",
+      "description": "Calculate exact chronological age in years, months, and days by date of birth, cutoff dates, and next birthday countdown.",
+      "representativeQueries": [
+        "calculate exact age by date of birth",
+        "check age on exam cutoff date"
+      ],
+      "capabilities": ["AgeCalculation", "CutoffDateCheck"],
+      "tags": ["age", "calculator", "date-of-birth"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:passport-photo-maker",
+      "displayName": "Passport Photo Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/passport-photo-maker",
+      "description": "Create 8 or 12 passport-size photo A4 sheets in PDF or JPG with Name, Date strip, and white or blue backdrop options.",
+      "representativeQueries": [
+        "make passport size photo A4 sheet PDF",
+        "add name and date on passport photo"
+      ],
+      "capabilities": ["PassportPhotoLayout", "A4SheetExport"],
+      "tags": ["passport-photo", "a4", "pdf", "jpg"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:signature-resize",
+      "displayName": "Photo & Signature Resize in KB",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/signature-resize",
+      "description": "Resize signatures, thumb impressions, and photos to exact pixel dimensions (140x60px, 240x240px) and 10KB-50KB JPG sizes.",
+      "representativeQueries": [
+        "resize signature to 140x60 pixels and 20KB",
+        "resize photo and thumb impression for MPSC UPSC SSC"
+      ],
+      "capabilities": ["SignatureResize", "PixelDimensionControl", "TargetKbControl"],
+      "tags": ["signature", "resize", "kb", "exam-forms"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:rent-receipt-generator",
+      "displayName": "Rent Receipt & Salary Slip Generator",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/rent-receipt-generator",
+      "description": "Generate printable HRA house rent receipts with revenue stamp and landlord PAN or monthly employee salary slips as A4 PDF.",
+      "representativeQueries": [
+        "generate HRA rent receipt PDF online",
+        "create monthly salary slip PDF free"
+      ],
+      "capabilities": ["HraRentReceiptGeneration", "SalarySlipGeneration", "PdfExport"],
+      "tags": ["rent-receipt", "hra", "salary-slip", "pdf"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:gst-emi-calculator",
+      "displayName": "GST & EMI Calculator",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/gst-emi-calculator",
+      "description": "Calculate loan EMIs, total interest, and GST inclusive or exclusive breakdowns with CGST and SGST splits.",
+      "representativeQueries": [
+        "calculate loan EMI and total interest",
+        "calculate GST inclusive exclusive with CGST SGST"
+      ],
+      "capabilities": ["LoanEmiCalculation", "GstCalculation"],
+      "tags": ["gst", "emi", "calculator", "finance"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:image-converter",
+      "displayName": "Image Format Converter",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/image-converter",
+      "description": "Convert photos between JPG, PNG, WEBP, and BMP formats directly in the browser with quality control.",
+      "representativeQueries": [
+        "convert PNG or WEBP to JPG online",
+        "convert image formats locally in browser"
+      ],
+      "capabilities": ["ImageFormatConversion", "QualityControl"],
+      "tags": ["image", "converter", "jpg", "png", "webp"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:word-counter-typing",
+      "displayName": "Word Counter & Marathi/Hindi Typing Pad",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/word-counter-typing",
+      "description": "Count words, characters, and sentences in real time and type Marathi or Hindi phonetically using English keys.",
+      "representativeQueries": [
+        "count words and characters online",
+        "type Marathi or Hindi using English keyboard"
+      ],
+      "capabilities": ["WordCounting", "PhoneticTransliteration"],
+      "tags": ["word-counter", "typing", "marathi", "hindi"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:watermark-adder",
+      "displayName": "Watermark Adder",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/watermark-adder",
+      "description": "Add custom text or logo watermarks onto images, PDF documents, and videos with opacity, rotation, and tiling controls.",
+      "representativeQueries": [
+        "add text or logo watermark to PDF and photos",
+        "watermark video online without upload"
+      ],
+      "capabilities": ["ImageWatermarking", "PdfWatermarking", "VideoWatermarking"],
+      "tags": ["watermark", "image", "pdf", "video"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:pdf-compressor",
+      "displayName": "PDF Compressor (Target KB)",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/pdf-compressor",
+      "description": "Reduce PDF file size cleanly to 100KB, 200KB, 500KB, or custom KB targets for portals and submissions.",
+      "representativeQueries": [
+        "compress PDF to 100KB or 200KB online",
+        "reduce PDF file size for scholarship and exam portals"
+      ],
+      "capabilities": ["PdfCompression", "TargetKbControl"],
+      "tags": ["pdf", "compress", "kb"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:id-card-print",
+      "displayName": "ID Card A4 Print Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/id-card-print",
+      "description": "Arrange front and back photos of Aadhaar, PAN, or Voter ID cards onto a white-background A4 print sheet.",
+      "representativeQueries": [
+        "put front and back of Aadhaar card on A4 sheet",
+        "prepare PAN or Voter ID card A4 print PDF"
+      ],
+      "capabilities": ["IdCardLayout", "WhiteBackgroundA4Export"],
+      "tags": ["id-card", "a4", "print", "pdf"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:invitation-card-maker",
+      "displayName": "Digital Invitation & Festival Card Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/invitation-card-maker",
+      "description": "Design shareable wedding, birthday, festival, and shop offer greeting cards in Marathi, Hindi, and English.",
+      "representativeQueries": [
+        "create Marathi wedding or birthday invitation card",
+        "design WhatsApp festival greeting card PNG"
+      ],
+      "capabilities": ["InvitationDesign", "GreetingCardExport"],
+      "tags": ["invitation", "festival", "greeting-card", "png"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:gst-invoice-maker",
+      "displayName": "GST Invoice & Quotation Maker",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/gst-invoice-maker",
+      "description": "Generate GST tax invoices with CGST, SGST, IGST, and HSN codes or business quotations as A4 PDFs.",
+      "representativeQueries": [
+        "create GST tax invoice PDF online free",
+        "generate business quotation with HSN code"
+      ],
+      "capabilities": ["GstInvoiceGeneration", "QuotationExport", "PdfExport"],
+      "tags": ["gst", "invoice", "quotation", "pdf"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    },
+    {
+      "identifier": "urn:air:sadhanbox.in:tools:pdf-to-jpg-scanner",
+      "displayName": "PDF to JPG & Document Scan Cleaner",
+      "type": "text/html",
+      "url": "https://sadhanbox.in/pdf-to-jpg-scanner",
+      "description": "Extract PDF pages as crisp JPGs or whiten dark mobile document photos into clean scanner-ready PDFs.",
+      "representativeQueries": [
+        "convert PDF pages to JPG images",
+        "clean dark mobile document photo to white scan PDF"
+      ],
+      "capabilities": ["PdfToJpg", "DocumentScanCleaning"],
+      "tags": ["pdf-to-jpg", "scanner", "document-cleaner"],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-03T00:00:00Z"
+    }
+  ]
+}

@@ -204,7 +204,8 @@ export const SeoGuideFooter: React.FC<SeoGuideFooterProps> = ({
 
         <div
           id="seo-marathi-guide-panel"
-          className={isGuideOpen ? 'pt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 w-full max-w-full' : 'sr-only'}
+          hidden={!isGuideOpen}
+          className={isGuideOpen ? 'pt-2 grid grid-cols-1 lg:grid-cols-12 gap-5 w-full max-w-full' : 'hidden'}
         >
           <div className="lg:col-span-5 min-w-0 box-border bg-white rounded-xl border border-slate-200/80 p-4">
             <h2 className="text-xs font-bold text-slate-800 mb-2 break-words">{content.guideTitle}</h2>
