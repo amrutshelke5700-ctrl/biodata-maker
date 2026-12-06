@@ -1,3 +1,27 @@
+[[redirects]]
+  from = "/digital visiting card"
+  to = "https://sadhanbox.in/visiting-card-maker"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/digital%20visiting%20card"
+  to = "https://sadhanbox.in/visiting-card-maker"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/digital visiting card/"
+  to = "https://sadhanbox.in/visiting-card-maker"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/digital%20visiting%20card/"
+  to = "https://sadhanbox.in/visiting-card-maker"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

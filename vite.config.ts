@@ -12,6 +12,23 @@ export default defineConfig(() => {
       {
         name: 'llms-and-ard-headers',
         configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const rawPath = (req.url || '').split('?')[0];
+            let decodedPath = rawPath;
+            try {
+              decodedPath = decodeURIComponent(rawPath);
+            } catch {
+              decodedPath = rawPath;
+            }
+            const normalizedPath = decodedPath.replace(/\/+$/, '').toLowerCase();
+            if (normalizedPath === '/digital visiting card') {
+              res.statusCode = 301;
+              res.setHeader('Location', 'https://sadhanbox.in/visiting-card-maker');
+              res.end();
+              return;
+            }
+            next();
+          });
           server.middlewares.use('/llms.txt', (_req, res, next) => {
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             next();
@@ -30,6 +47,23 @@ export default defineConfig(() => {
           });
         },
         configurePreviewServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const rawPath = (req.url || '').split('?')[0];
+            let decodedPath = rawPath;
+            try {
+              decodedPath = decodeURIComponent(rawPath);
+            } catch {
+              decodedPath = rawPath;
+            }
+            const normalizedPath = decodedPath.replace(/\/+$/, '').toLowerCase();
+            if (normalizedPath === '/digital visiting card') {
+              res.statusCode = 301;
+              res.setHeader('Location', 'https://sadhanbox.in/visiting-card-maker');
+              res.end();
+              return;
+            }
+            next();
+          });
           server.middlewares.use('/llms.txt', (_req, res, next) => {
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             next();

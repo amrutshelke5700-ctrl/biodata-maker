@@ -185,6 +185,7 @@ import {
   LEGAL_ROUTES,
   LegalRoute,
   TOOL_CATALOG,
+  getRedirectRoute,
   normalizeAppRoute,
 } from './utils/routes';
 import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
@@ -572,7 +573,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const redirectTarget = getRedirectRoute(window.location.pathname);
+    if (redirectTarget && window.location.pathname !== redirectTarget) {
+      window.history.replaceState({}, '', redirectTarget);
+    }
+
     const handlePopState = () => {
+      const popRedirectTarget = getRedirectRoute(window.location.pathname);
+      if (popRedirectTarget && window.location.pathname !== popRedirectTarget) {
+        window.history.replaceState({}, '', popRedirectTarget);
+      }
       const nextRoute = normalizeAppRoute(window.location.pathname);
       setActiveRoute(nextRoute);
       if (nextRoute === '/resume-maker') {

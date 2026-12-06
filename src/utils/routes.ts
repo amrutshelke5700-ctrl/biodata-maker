@@ -445,7 +445,7 @@ const RAW_TOOL_CATALOG: RawToolCatalogItem[] = [
     accentBg: 'bg-teal-50 border-teal-200',
     accentText: 'text-teal-700',
     seoTitle: {
-      en: 'Signature Resize in KB Online (10KB, 20KB, 50KB) - SadhanBox',
+      en: 'Resize Photo & Signature in KB Online (20KB, 50KB) | SadhanBox',
       mr: 'सही आणि फोटो 10KB, 20KB, 50KB मध्ये ऑनलाइन रिसाईझ करा | SadhanBox',
       hi: 'सिग्नेचर व फोटो 10KB, 20KB, 50KB में ऑनलाइन रिसाइज़ करें | SadhanBox',
     },
@@ -455,7 +455,7 @@ const RAW_TOOL_CATALOG: RawToolCatalogItem[] = [
       hi: 'सिग्नेचर व फोटो KB में ऑनलाइन रिसाइज़ करें',
     },
     seoDescription: {
-      en: 'Resize signature and photo in KB (10KB, 20KB, 50KB) and exact pixels (140x60) for MPSC, UPSC, SSC, and government exam forms online for free.',
+      en: 'Free online photo & signature resizer in KB (10KB, 20KB, 50KB) for MPSC, UPSC, SSC, IBPS & government exam forms. Instant, no watermark & 100% private.',
       mr: 'MPSC, UPSC, SSC आणि सरकारी परीक्षा फॉर्मसाठी सही व फोटो अचूक 10KB, 20KB, 50KB आणि 140x60 पिक्सेलमध्ये मोफत ऑनलाइन रिसाईझ करा.',
       hi: 'MPSC, UPSC, SSC और सरकारी परीक्षा फॉर्म के लिए सिग्नेचर व फोटो 10KB, 20KB, 50KB और 140x60 पिक्सेल में मुफ्त ऑनलाइन रिसाइज़ करें।',
     },
@@ -833,7 +833,24 @@ const VALID_ROUTES = new Set<string>([
   ...LEGAL_ROUTES,
 ]);
 
+const LEGACY_ROUTE_REDIRECTS: Record<string, AppRoute> = {
+  '/digital visiting card': '/visiting-card-maker',
+};
+
+export function getRedirectRoute(pathname: string): AppRoute | null {
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    decoded = pathname;
+  }
+  const cleaned = decoded.replace(/\/+$/, '').toLowerCase() || '/';
+  return LEGACY_ROUTE_REDIRECTS[cleaned] ?? null;
+}
+
 export function normalizeAppRoute(pathname: string): AppRoute {
+  const redirectRoute = getRedirectRoute(pathname);
+  if (redirectRoute) return redirectRoute;
   const cleaned = pathname.replace(/\/+$/, '') || '/';
   return VALID_ROUTES.has(cleaned) ? (cleaned as AppRoute) : '/';
 }
