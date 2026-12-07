@@ -287,4 +287,18 @@ export const TOOL_SEO_OVERVIEW: Record<ToolRoute, PartialUiMap<ToolOverviewEntry
       body: 'मराठी, हिंदी, अंग्रेजी और सभी भारतीय भाषाओं में प्रोफेशनल डिजिटल विजिटिंग कार्ड मुफ्त ऑनलाइन बनाएं। 8 आधुनिक टेम्प्लेट्स, कस्टम रंग, सर्कल/स्क्वायर लोगो क्रॉप, ऑटो vCard QR कोड, वैकल्पिक UPI पेमेंट QR और बिना वॉटरमार्क क्लिकेबल PDF, PNG व .vcf तुरंत डाउनलोड करें।',
     },
   },
+  '/ai-video-studio': {
+    en: {
+      heading: 'About AI Video & Reels Studio (Text-to-Reel & Photo-to-Promo)',
+      body: 'Create social-ready Instagram Reels, YouTube Shorts, and shop promo videos in minutes. Use Text-to-Reel with prompt enhancement and Marathi, Hindi, or Indian English voiceovers, or switch to Photo-to-Promo to animate 1–5 product photos with Smooth Zoom In, Drone Aerial Pan, or 3D Product Orbit motion.',
+    },
+    mr: {
+      heading: 'AI Video & Reels Studio (Text-to-Reel व जाहिरात व्हिडिओ) माहिती',
+      body: 'Instagram Reels, YouTube Shorts आणि दुकानाच्या जाहिरातीसाठी आकर्षक व्हिडिओ काही मिनिटांत तयार करा. Text-to-Reel मध्ये मराठी, हिंदी किंवा इंग्रजी आवाज निवडा किंवा Photo-to-Promo मध्ये १ ते ५ फोटो जोडून मोशन इफेक्टसह जाहिरात व्हिडिओ बनवा.',
+    },
+    hi: {
+      heading: 'AI Video & Reels Studio (Text-to-Reel और विज्ञापन वीडियो) के बारे में',
+      body: 'Instagram Reels, YouTube Shorts और व्यवसाय प्रचार के लिए आकर्षक वीडियो आसानी से बनाएं। Text-to-Reel में मराठी, हिंदी या अंग्रेजी वॉयसओवर चुनें या Photo-to-Promo में 1–5 फोटो से मोशन विज्ञापन वीडियो तैयार करें।',
+    },
+  },
 };

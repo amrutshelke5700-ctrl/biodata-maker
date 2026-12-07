@@ -8,6 +8,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  Clapperboard,
   Contact,
   Crown,
   Download,
@@ -24,14 +25,20 @@ import {
   IdCard,
   Languages,
   LayoutGrid,
+  Layers,
   Loader2,
+  Mail,
+  Menu,
+  Moon,
   PartyPopper,
   PenTool,
   QrCode,
   ReceiptText,
   ScanLine,
   Stamp,
+  Sun,
   Type,
+  User,
   UserSquare2,
   X,
 } from 'lucide-react';
@@ -130,6 +137,11 @@ const VisitingCardMakerTool = lazy(() =>
     default: m.VisitingCardMakerTool,
   }))
 );
+const AiVideoStudioTool = lazy(() =>
+  import('./components/tools/AiVideoStudioTool').then((m) => ({
+    default: m.AiVideoStudioTool,
+  }))
+);
 const WatermarkAdderTool = lazy(() =>
   import('./components/tools/WatermarkAdderTool').then((m) => ({ default: m.WatermarkAdderTool }))
 );
@@ -185,9 +197,11 @@ import {
   LEGAL_ROUTES,
   LegalRoute,
   TOOL_CATALOG,
+  ToolRoute,
   getRedirectRoute,
   normalizeAppRoute,
 } from './utils/routes';
+import { getRecentToolRoutes, recordRecentToolRoute } from './utils/recentTools';
 import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
 import { SAMPLE_DATA_BY_LANGUAGE, getSampleBundle } from './utils/sampleData';
 import {
@@ -248,6 +262,7 @@ const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'gst-invoice-maker': <FileCheck2 className="w-4 h-4 text-indigo-600 shrink-0" />,
   'pdf-to-jpg-scanner': <ScanLine className="w-4 h-4 text-cyan-600 shrink-0" />,
   'visiting-card-maker': <Contact className="w-4 h-4 text-sky-600 shrink-0" />,
+  'ai-video-studio': <Clapperboard className="w-4 h-4 text-amber-600 shrink-0" />,
 };
 
 const IN_APP_BANNER_COPY: PartialUiMap<{
@@ -497,8 +512,13 @@ export default function App() {
 
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
   const toolsMenuRef = useRef<HTMLDivElement | null>(null);
-  const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
-  const langMenuRef = useRef<HTMLDivElement | null>(null);
+  const [isQuickMenuOpen, setIsQuickMenuOpen] = useState(false);
+  const quickMenuRef = useRef<HTMLDivElement | null>(null);
+  const [recentToolRoutes, setRecentToolRoutes] = useState<ToolRoute[]>(() => {
+    const initial = getInitialRoute();
+    const isInitialTool = TOOL_CATALOG.some((t) => t.route === initial);
+    return isInitialTool ? recordRecentToolRoute(initial as ToolRoute) : getRecentToolRoutes();
+  });
 
   const isBiodataOrResumeRoute =
     activeRoute === '/biodata-maker' || activeRoute === '/resume-maker';
@@ -554,14 +574,14 @@ export default function App() {
       if (toolsMenuRef.current && !toolsMenuRef.current.contains(event.target as Node)) {
         setIsToolsMenuOpen(false);
       }
-      if (langMenuRef.current && !langMenuRef.current.contains(event.target as Node)) {
-        setIsLangMenuOpen(false);
+      if (quickMenuRef.current && !quickMenuRef.current.contains(event.target as Node)) {
+        setIsQuickMenuOpen(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsToolsMenuOpen(false);
-        setIsLangMenuOpen(false);
+        setIsQuickMenuOpen(false);
       }
     };
     document.addEventListener('pointerdown', handlePointerDown);
@@ -585,6 +605,9 @@ export default function App() {
       }
       const nextRoute = normalizeAppRoute(window.location.pathname);
       setActiveRoute(nextRoute);
+      if (TOOL_CATALOG.some((t) => t.route === nextRoute)) {
+        setRecentToolRoutes(recordRecentToolRoute(nextRoute as ToolRoute));
+      }
       if (nextRoute === '/resume-maker') {
         setMode('job');
         setTemplateId((prev) => {
@@ -620,13 +643,32 @@ export default function App() {
 
   const navigateTo = (nextRoute: AppRoute) => {
     setIsToolsMenuOpen(false);
-    setIsLangMenuOpen(false);
+    setIsQuickMenuOpen(false);
     syncModeForRoute(nextRoute);
     setActiveRoute(nextRoute);
+    if (TOOL_CATALOG.some((t) => t.route === nextRoute)) {
+      setRecentToolRoutes(recordRecentToolRoute(nextRoute as ToolRoute));
+    }
     if (window.location.pathname !== nextRoute) {
       window.history.pushState({}, '', nextRoute);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToHomeSection = (sectionId: string) => {
+    setIsToolsMenuOpen(false);
+    setIsQuickMenuOpen(false);
+    if (activeRoute !== '/') {
+      setActiveRoute('/');
+      if (window.location.pathname !== '/') {
+        window.history.pushState({}, '', '/');
+      }
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   const openProModal = (initialPlan: SelectedCheckoutPlan = 'monthly') => {
@@ -974,10 +1016,10 @@ export default function App() {
       style={{
         fontFamily: uiLangMeta.fontStack,
       }}
-      className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] text-[#0F172A] box-border"
+      className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#EEF2FF] text-[#0F172A] box-border pb-16 md:pb-0"
     >
-      {/* Sleek Dismissible Free Access Announcement Bar (Active until Jan 1, 2027) */}
-      {IS_FREE_PROMO_ACTIVE && showFreePromoBanner && (
+      {/* Sleek Dismissible Free Access Announcement Bar on Tool Subpages */}
+      {activeRoute !== '/' && IS_FREE_PROMO_ACTIVE && showFreePromoBanner && (
         <div
           role="region"
           aria-label="Free tools announcement"
@@ -1037,93 +1079,72 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Navigation Bar */}
-      <header lang={uiLang} dir="ltr" className="w-full max-w-full box-border bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3 box-border">
-          {/* Left: SadhanBox Logo */}
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/');
-            }}
-            className="inline-flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink"
-          >
-            <img
-              src="/sadhanbox-logo.svg"
-              alt="SadhanBox Logo"
-              width={36}
-              height={36}
-              className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl"
-            />
-            <div className="leading-tight min-w-0">
-              <div className="text-sm sm:text-lg font-extrabold text-[#1E40AF] tracking-tight truncate">
-                {s.brandName}
-              </div>
-              <div className="hidden lg:block text-[11px] font-medium text-slate-600 truncate">
-                {s.brandTaglineShort}
-              </div>
-            </div>
-          </a>
-
-          {/* Center / Right Navigation: Home, All Tools, Language Switcher, Go Pro CTA */}
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
-            <nav className="flex items-center gap-1 sm:gap-1.5" aria-label="Primary Navigation">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigateTo('/');
+      {/* 1. Top Sticky Header */}
+      <header
+        lang={uiLang}
+        dir="ltr"
+        className="sadhan-header-surface w-full max-w-full box-border bg-gradient-to-r from-[#DCE8FF] via-[#EEF4FF] to-[#E0E7FF] border-b border-blue-200/70 sticky top-0 z-30 shadow-2xs"
+      >
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 box-border">
+          {/* Left: Clean Hamburger Menu Button + Hexagonal 3D Cube Logo + SadhanBox & Tagline */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+            <div ref={toolsMenuRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsQuickMenuOpen(false);
+                  setIsToolsMenuOpen((prev) => !prev);
                 }}
-                className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap ${
-                  activeRoute === '/'
-                    ? 'bg-[#1E40AF] text-white'
-                    : 'text-[#0F172A] hover:bg-blue-50 hover:text-[#1E40AF]'
-                }`}
+                aria-expanded={isToolsMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Open navigation and all tools menu"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl hover:bg-white/60 text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
               >
-                <Home className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{s.navHome}</span>
-              </a>
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
+              </button>
 
-              {/* All Tools Dropdown Menu */}
-              <div ref={toolsMenuRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setIsToolsMenuOpen((prev) => !prev)}
-                  aria-expanded={isToolsMenuOpen}
-                  aria-haspopup="menu"
-                  aria-label={s.navAllTools}
-                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold rounded-xl border transition-colors whitespace-nowrap cursor-pointer ${
-                    activeRoute !== '/'
-                      ? 'bg-slate-100 border-slate-300 text-slate-900'
-                      : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  <LayoutGrid className="w-3.5 h-3.5 shrink-0 text-slate-600" aria-hidden="true" />
-                  <span className="hidden md:inline">{s.navAllTools}</span>
-                  <ChevronDown
+              {isToolsMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40 md:hidden bg-slate-950/35"
                     aria-hidden="true"
-                    className={`w-3.5 h-3.5 text-slate-600 transition-transform ${
-                      isToolsMenuOpen ? 'rotate-180' : ''
-                    }`}
+                    onClick={() => setIsToolsMenuOpen(false)}
                   />
-                </button>
+                  <div
+                    role="menu"
+                    aria-label="SadhanBox Navigation & Tools Menu"
+                    className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-md md:absolute md:inset-x-auto md:top-auto md:left-0 md:mt-2 md:w-80 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 max-h-[80vh] overflow-y-auto"
+                  >
+                    <div className="grid grid-cols-2 gap-1.5 p-1 mb-1.5 border-b border-slate-100 pb-2">
+                      <a
+                        href="/"
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo('/');
+                        }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-indigo-50 hover:text-indigo-700"
+                      >
+                        <Home className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{s.navHome}</span>
+                      </a>
+                      <a
+                        href="/contact"
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo('/contact');
+                        }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-slate-800 hover:bg-indigo-50 hover:text-indigo-700"
+                      >
+                        <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>{s.footerContact}</span>
+                      </a>
+                    </div>
 
-                {isToolsMenuOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-40 md:hidden"
-                      aria-hidden="true"
-                      onClick={() => setIsToolsMenuOpen(false)}
-                    />
-                    <div
-                      role="menu"
-                      aria-label="SadhanBox Tools Menu"
-                      className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-md md:absolute md:inset-x-auto md:top-auto md:right-0 md:mt-2 md:w-80 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 max-h-[80vh] overflow-y-auto"
-                    >
-                      <div role="presentation" className="px-3 py-1.5 text-[11px] font-bold text-slate-600">
-                        {s.navAllToolsSubheading}
-                      </div>
+                    <div role="presentation" className="px-3 py-1 text-[11px] font-bold text-slate-500">
+                      {s.navAllToolsSubheading}
+                    </div>
                     <div role="group" aria-label={s.navAllToolsSubheading} className="space-y-0.5 mt-1">
                       {TOOL_CATALOG.map((tool) => {
                         const isCurrent = activeRoute === tool.route;
@@ -1136,9 +1157,9 @@ export default function App() {
                               e.preventDefault();
                               navigateTo(tool.route);
                             }}
-                            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                            className={`flex items-center gap-3 px-3 py-2 rounded-xl text-left transition-colors ${
                               isCurrent
-                                ? 'bg-slate-100 text-slate-900'
+                                ? 'bg-indigo-50 text-indigo-900'
                                 : 'text-slate-700 hover:bg-slate-50'
                             }`}
                           >
@@ -1152,9 +1173,9 @@ export default function App() {
                                 <span className="text-xs font-bold text-slate-900 truncate">
                                   {tool.title[uiLang]}
                                 </span>
-                                {!IS_FREE_PROMO_ACTIVE && tool.isProOnly && (
+                                {(tool.isCreditPro || (!IS_FREE_PROMO_ACTIVE && tool.isProOnly)) && (
                                   <span className="inline-flex items-center gap-0.5 rounded bg-amber-100 border border-[#F59E0B]/40 px-1 py-0.2 text-[9px] font-extrabold text-[#B45309] shrink-0">
-                                    <Crown className="w-2.5 h-2.5 text-[#D97706]" />
+                                    <Crown className="w-2.5 h-2.5 text-[#D97706]" aria-hidden="true" />
                                     {s.tplProBadge}
                                   </span>
                                 )}
@@ -1168,111 +1189,204 @@ export default function App() {
                       })}
                     </div>
                   </div>
-                  </>
-                )}
-              </div>
-            </nav>
-
-            {/* Compact 🌐 Language ▾ Dropdown (11 Indian Languages) */}
-            <div ref={langMenuRef} className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsToolsMenuOpen(false);
-                  setIsLangMenuOpen((prev) => !prev);
-                }}
-                aria-expanded={isLangMenuOpen}
-                aria-haspopup="menu"
-                aria-label={`${activeLangOption.code === 'en' ? 'Language' : activeLangOption.nativeName} — Select website language`}
-                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <Globe className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" aria-hidden="true" />
-                <span className="max-w-[74px] sm:max-w-none truncate">
-                  {activeLangOption.code === 'en' ? 'Language' : activeLangOption.nativeName}
-                </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`w-3.5 h-3.5 text-slate-500 shrink-0 transition-transform ${
-                    isLangMenuOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-
-              {isLangMenuOpen && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40 sm:hidden"
-                    aria-hidden="true"
-                    onClick={() => setIsLangMenuOpen(false)}
-                  />
-                  <div
-                    role="menu"
-                    aria-label="Website Language"
-                    className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-xs sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-56 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-1.5 z-50 max-h-[75vh] overflow-y-auto"
-                  >
-                    {UI_LANGUAGE_OPTIONS.map((item) => {
-                      const active = uiLang === item.code;
-                      return (
-                        <button
-                          key={item.code}
-                          type="button"
-                          role="menuitemradio"
-                          aria-checked={active}
-                          onClick={() => {
-                            handleUiLangChange(item.code);
-                            setIsLangMenuOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-blue-50 text-[#1E40AF]'
-                              : 'text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          <span className="truncate">{item.dropdownLabel}</span>
-                          {active && <Check className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" aria-hidden="true" />}
-                        </button>
-                      );
-                    })}
-                  </div>
                 </>
               )}
             </div>
 
-            {/* Compact Light / Dark Mode Toggle Button */}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('/');
+              }}
+              className="inline-flex items-center gap-2 sm:gap-2.5 min-w-0"
+            >
+              {/* Official SadhanBox Brand Logo */}
+              <img
+                src="/sadhanbox-logo.svg"
+                alt=""
+                aria-hidden="true"
+                width={36}
+                height={36}
+                className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 drop-shadow-xs"
+              />
+
+              <div className="leading-tight min-w-0">
+                <div className="text-[17px] sm:text-lg font-extrabold tracking-tight truncate">
+                  <span className="text-slate-900">Sadhan</span>
+                  <span className="text-[#2563EB]">Box</span>
+                </div>
+                <div className="text-[9.5px] sm:text-[11px] font-medium text-slate-600 truncate">
+                  Smart Tools. Simple Solutions.
+                </div>
+              </div>
+            </a>
+          </div>
+
+          {/* Center Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-700" aria-label="Primary Navigation">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('/');
+              }}
+              className={`hover:text-[#1E40AF] transition-colors whitespace-nowrap ${
+                activeRoute === '/' ? 'text-[#1E40AF] font-bold' : ''
+              }`}
+            >
+              {s.navHome}
+            </a>
             <button
               type="button"
-              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-pressed={theme === 'dark'}
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="inline-flex items-center justify-center px-2 sm:px-2.5 py-1.5 sm:py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors shrink-0 cursor-pointer"
+              onClick={() => navigateToHomeSection('all-tools-grid')}
+              className="hover:text-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <span aria-hidden="true" className="text-xs sm:text-sm leading-none">
-                {theme === 'dark' ? '☀️' : '🌙'}
-              </span>
+              {s.navAllTools}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateToHomeSection('browse-categories')}
+              className="hover:text-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
+            >
+              Categories
+            </button>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('/contact');
+              }}
+              className={`hover:text-[#1E40AF] transition-colors whitespace-nowrap ${
+                activeRoute === '/contact' ? 'text-[#1E40AF] font-bold' : ''
+              }`}
+            >
+              {s.footerContact}
+            </a>
+          </nav>
+
+          {/* Right: Gold/Amber Crown Pill Badge + Dark Circular User Quick-Menu Icon */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => navigateToHomeSection('all-tools-grid')}
+              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FDE047] via-[#FACC15] to-[#F59E0B] text-slate-950 border border-yellow-200/80 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-extrabold shadow-[0_2px_10px_rgba(245,158,11,0.3)] whitespace-nowrap shrink-0 cursor-pointer hover:brightness-105 transition-all"
+            >
+              <Crown className="w-3.5 h-3.5 text-slate-900 fill-slate-900/20 shrink-0" aria-hidden="true" />
+              <span>100% Free</span>
             </button>
 
-            {/* Glowing Go Pro (₹49) / Active Pro Pass Header Button (hidden during free promo) */}
-            {!IS_FREE_PROMO_ACTIVE && (
+            <div ref={quickMenuRef} className="relative shrink-0">
               <button
                 type="button"
-                aria-label={proActive ? s.proActiveHeaderBadge : s.goProHeaderBtn}
-                onClick={() =>
-                  proActive ? setProStatusModalMode('status') : openProModal('monthly')
-                }
-                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                  proActive
-                    ? 'bg-emerald-50 text-[#15803D] border border-emerald-300 hover:bg-emerald-100'
-                    : 'bg-gradient-to-r from-[#D97706] to-[#F59E0B] text-white shadow-md shadow-amber-500/25 hover:brightness-105'
-                }`}
+                onClick={() => {
+                  setIsToolsMenuOpen(false);
+                  setIsQuickMenuOpen((prev) => !prev);
+                }}
+                aria-expanded={isQuickMenuOpen}
+                aria-haspopup="menu"
+                aria-label="Open quick settings, language, and theme menu"
+                className="w-9 h-9 rounded-full border-2 border-white/85 bg-[#1E293B] hover:bg-slate-800 text-white flex items-center justify-center transition-colors cursor-pointer shadow-xs"
               >
-                <Crown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">
-                  {proActive ? s.proActiveHeaderBadge : s.goProHeaderBtn}
-                </span>
-                <span className="sm:hidden">{proActive ? 'Pro' : '₹49'}</span>
+                <User className="w-4 h-4 text-white" aria-hidden="true" />
               </button>
-            )}
+
+              {isQuickMenuOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40 sm:hidden bg-slate-950/35"
+                    aria-hidden="true"
+                    onClick={() => setIsQuickMenuOpen(false)}
+                  />
+                  <div
+                    role="menu"
+                    aria-label="Quick Menu"
+                    className="fixed inset-x-3 top-[4.25rem] mx-auto max-w-xs sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-64 bg-white border border-[#E2E8F0] rounded-2xl shadow-xl p-2 z-50 space-y-2 max-h-[80vh] overflow-y-auto"
+                  >
+                    <div className="px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-700">Appearance</span>
+                      <button
+                        type="button"
+                        onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                        aria-pressed={theme === 'dark'}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        {theme === 'dark' ? (
+                          <>
+                            <Sun className="w-3.5 h-3.5 text-amber-500" aria-hidden="true" />
+                            <span>Light</span>
+                          </>
+                        ) : (
+                          <>
+                            <Moon className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+                            <span>Dark</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <div>
+                      <div className="px-2.5 py-1 text-[11px] font-bold text-slate-500 flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
+                        <span>Language ({activeLangOption.nativeName})</span>
+                      </div>
+                      <div className="space-y-0.5 max-h-52 overflow-y-auto">
+                        {UI_LANGUAGE_OPTIONS.map((item) => {
+                          const active = uiLang === item.code;
+                          return (
+                            <button
+                              key={item.code}
+                              type="button"
+                              role="menuitemradio"
+                              aria-checked={active}
+                              onClick={() => {
+                                handleUiLangChange(item.code);
+                                setIsQuickMenuOpen(false);
+                              }}
+                              className={`w-full flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
+                                active
+                                  ? 'bg-blue-50 text-[#1E40AF]'
+                                  : 'text-slate-700 hover:bg-slate-50'
+                              }`}
+                            >
+                              <span className="truncate">{item.dropdownLabel}</span>
+                              {active && (
+                                <Check className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" aria-hidden="true" />
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="pt-1 border-t border-slate-100 flex items-center justify-between px-1">
+                      <a
+                        href="/about"
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo('/about');
+                        }}
+                        className="px-2 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#1E40AF]"
+                      >
+                        {s.footerAbout}
+                      </a>
+                      <a
+                        href="/contact"
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo('/contact');
+                        }}
+                        className="px-2 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#1E40AF]"
+                      >
+                        {s.footerContact}
+                      </a>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -1294,6 +1408,8 @@ export default function App() {
             uiLang={uiLang}
             isPro={proActive}
             downloadCount={downloadCount}
+            recentToolRoutes={recentToolRoutes}
+            onClearRecentTools={() => setRecentToolRoutes([])}
             userReviews={userReviews}
             onNavigate={navigateTo}
             onOpenProModal={() => openProModal('monthly')}
@@ -1475,6 +1591,16 @@ export default function App() {
 
         {activeRoute === '/visiting-card-maker' && (
           <VisitingCardMakerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-video-studio' && (
+          <AiVideoStudioTool
             uiLang={uiLang}
             isPro={proActive}
             onBackHome={() => navigateTo('/')}
@@ -1900,6 +2026,65 @@ export default function App() {
           </button>
         </div>
       </footer>
+
+      {/* 6. Mobile Bottom Navigation Bar (Visible on mobile screens only) */}
+      <nav
+        lang={uiLang}
+        dir="ltr"
+        aria-label="Mobile Bottom Navigation"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200/90 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(15,23,42,0.08)]"
+      >
+        <div className="grid grid-cols-4 items-center h-16">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/');
+            }}
+            className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors ${
+              activeRoute === '/' ? 'text-[#4F46E5]' : 'text-slate-600'
+            }`}
+          >
+            <Home
+              className={`w-5 h-5 shrink-0 ${activeRoute === '/' ? 'fill-[#4F46E5]/15' : ''}`}
+              aria-hidden="true"
+            />
+            <span>Home</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => navigateToHomeSection('all-tools-grid')}
+            className="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold text-slate-600 hover:text-[#4F46E5] transition-colors cursor-pointer"
+          >
+            <LayoutGrid className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>All Tools</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigateToHomeSection('browse-categories')}
+            className="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold text-slate-600 hover:text-[#4F46E5] transition-colors cursor-pointer"
+          >
+            <Layers className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>Categories</span>
+          </button>
+
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/contact');
+            }}
+            className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors ${
+              activeRoute === '/contact' ? 'text-[#4F46E5]' : 'text-slate-600'
+            }`}
+          >
+            <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>Contact</span>
+          </a>
+        </div>
+      </nav>
 
       {/* Offscreen Unscaled Capture Nodes for Crisp 1:1 A4 PDF Export */}
       <Suspense fallback={null}>

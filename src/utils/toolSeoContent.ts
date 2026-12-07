@@ -2043,6 +2043,92 @@ export const TOOL_SEO_CONTENT: ToolSeoMap = {
       ],
     },
   },
+  '/ai-video-studio': {
+    en: {
+      howToTitle: 'How to Use AI Video & Reels Studio',
+      steps: [
+        'Start immediately with 15 Free Demo Credits in the top Credit & Auth bar.',
+        'Pick Text-to-Reel (AI रील मेकर) to write or auto-enhance your script, or Photo-to-Promo to upload 1–5 product photos.',
+        'Choose your voiceover language (Marathi, Hindi, or Indian English), aspect ratio (9:16, 16:9, 1:1), or camera motion.',
+        'Click Generate to watch the step-by-step progress bar and download your HD MP4 preview.',
+      ],
+      faqTitle: 'Frequently Asked Questions',
+      faqs: [
+        {
+          q: 'Do I need to pay or log in to use the other 20 SadhanBox tools?',
+          a: 'No! All 20 browser-based SadhanBox tools (Biodata, Resume, Visiting Card, PDF Tools, Signature Resize, etc.) remain 100% free without login or credits.',
+        },
+        {
+          q: 'How do Free Demo Credits work in AI Video & Reels Studio?',
+          a: 'You start with 15 Free Demo Credits to preview Text-to-Reel (5 Credits Standard / 15 Credits Ultra 4K) and Photo-to-Promo (10 Credits) directly inside the workspace.',
+        },
+        {
+          q: 'Which aspect ratios and regional languages are supported?',
+          a: 'You can generate previews in 9:16 (Reels/Shorts), 16:9 (YouTube), and 1:1 (Square) with Marathi Female/Male, Hindi Female/Male, and Indian English voiceover options.',
+        },
+        {
+          q: 'Can I buy additional credits with Indian Rupee UPI packs?',
+          a: 'Yes! Click + Buy Credits to view Razorpay UPI-ready INR packs starting at ₹99 (50 Credits), ₹299 Creator Pro (200 Credits), and ₹799 Business Pack (600 Credits).',
+        },
+      ],
+    },
+    mr: {
+      howToTitle: 'AI Video & Reels Studio कसे वापरावे?',
+      steps: [
+        'वरच्या बारमधील १५ मोफत डेमो क्रेडिट्ससह लगेच सुरुवात करा.',
+        'Text-to-Reel (AI रील मेकर) किंवा १ ते ५ फोटोंसाठी Photo-to-Promo (जाहिरात व्हिडिओ) टॅब निवडा.',
+        'मराठी, हिंदी किंवा इंग्रजी आवाज, 9:16 / 16:9 / 1:1 साईज किंवा कॅमेरा मोशन निवडा.',
+        'Generate बटणावर क्लिक करून प्रोग्रेस बारसह लाइव्ह व्हिडिओ प्रिव्ह्यू पहा आणि HD MP4 डाउनलोड करा.',
+      ],
+      faqTitle: 'नेहमी विचारले जाणारे प्रश्न',
+      faqs: [
+        {
+          q: 'इतर २० SadhanBox टूल्ससाठी लॉगिन किंवा पैसे द्यावे लागतात का?',
+          a: 'नाही! सध्याची सर्व २० ब्राउझर-आधारित साधने पूर्वीप्रमाणेच १००% मोफत आणि विना-लॉगिन उपलब्ध आहेत.',
+        },
+        {
+          q: '15 Free Demo Credits कसे वापरता येतात?',
+          a: 'तुम्हाला स्टुडिओमध्ये सुरुवातीला १५ मोफत डेमो क्रेडिट्स मिळतात, ज्यातून तुम्ही Standard (5 Credits), Photo-to-Promo (10 Credits) आणि Ultra 4K (15 Credits) प्रिव्ह्यू तपासू शकता.',
+        },
+        {
+          q: 'कोणत्या भारतीय भाषा आणि साईज उपलब्ध आहेत?',
+          a: 'मराठी (स्त्री/पुरुष), हिंदी (महिला/पुरुष) आणि भारतीय इंग्रजी तसेच 9:16 Reels, 16:9 YouTube आणि 1:1 पोस्ट फॉरमॅट उपलब्ध आहेत.',
+        },
+        {
+          q: 'UPI द्वारे अधिक क्रेडिट्स कसे खरेदी करता येतील?',
+          a: '+ Buy Credits बटणावर क्लिक करून ₹99 (50 Credits), ₹299 Creator Pro (200 Credits) आणि ₹799 Business Pack (600 Credits) निवडता येतात.',
+        },
+      ],
+    },
+    hi: {
+      howToTitle: 'AI Video & Reels Studio का उपयोग कैसे करें?',
+      steps: [
+        'शीर्ष बार में उपलब्ध 15 Free Demo Credits के साथ तुरंत शुरुआत करें।',
+        'Text-to-Reel (AI रील मेकर) चुनकर स्क्रिप्ट लिखें या Photo-to-Promo में 1–5 फोटो अपलोड करें।',
+        'मराठी, हिंदी या अंग्रेजी आवाज, 9:16 / 16:9 / 1:1 साइज या कैमरा मोशन चुनें।',
+        'Generate पर क्लिक करें, प्रोग्रेस बार देखें और HD MP4 वीडियो प्रीव्यू डाउनलोड करें।',
+      ],
+      faqTitle: 'अक्सर पूछे जाने वाले प्रश्न',
+      faqs: [
+        {
+          q: 'क्या SadhanBox के बाकी 20 टूल्स के लिए लॉगिन या पेमेंट जरूरी है?',
+          a: 'नहीं! सभी 20 ब्राउज़र-आधारित टूल्स पहले की तरह बिना लॉगिन और 100% मुफ्त रहेंगे।',
+        },
+        {
+          q: '15 Free Demo Credits कैसे काम करते हैं?',
+          a: 'स्टूडियो खोलते ही आपको 15 डेमो क्रेडिट्स मिलते हैं जिनसे आप Standard (5 Credits), Photo-to-Promo (10 Credits) और Ultra 4K (15 Credits) प्रीव्यू टेस्ट कर सकते हैं।',
+        },
+        {
+          q: 'कौन-सी भाषाएँ और वीडियो साइज उपलब्ध हैं?',
+          a: 'मराठी (महिला/पुरुष), हिंदी (महिला/पुरुष) और भारतीय अंग्रेजी के साथ 9:16, 16:9 और 1:1 फॉर्मेट उपलब्ध हैं।',
+        },
+        {
+          q: 'क्या मैं ₹ INR UPI से क्रेडिट्स खरीद सकता हूँ?',
+          a: 'हाँ! + Buy Credits पर क्लिक करके ₹99, ₹299 और ₹799 के Razorpay UPI पैक्स देख सकते हैं।',
+        },
+      ],
+    },
+  },
 };
 
 export interface RouteSeoMeta {

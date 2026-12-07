@@ -92,8 +92,14 @@ html.dark body {
 }
 
 /* Main App & Page Canvas */
-html.dark .bg-\[\#F8FAFC\] {
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#EEF2FF\] {
   background-color: #0f172a;
+}
+
+html.dark .sadhan-header-surface {
+  background: #1e293b;
+  border-color: #334155;
 }
 
 /* Elevated Cards, Header, Modals, Dropdowns (protect images, canvases, A4 paper & swatches) */
@@ -141,29 +147,29 @@ html.dark .divide-slate-200 > :not(:last-child) {
 }
 
 /* Primary & Secondary Typography */
-html.dark .text-\[\#0F172A\]:not(.a4-paper-root):not(.a4-paper-root *),
-html.dark .text-slate-900:not(.a4-paper-root):not(.a4-paper-root *),
-html.dark .text-slate-800:not(.a4-paper-root):not(.a4-paper-root *) {
+html.dark .text-\[\#0F172A\]:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark .text-slate-900:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark .text-slate-800:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *) {
   color: #f1f5f9;
 }
 
-html.dark .text-slate-700:not(.a4-paper-root):not(.a4-paper-root *),
-html.dark .text-slate-600:not(.a4-paper-root):not(.a4-paper-root *) {
+html.dark .text-slate-700:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark .text-slate-600:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *) {
   color: #cbd5e1;
 }
 
-html.dark .text-slate-500:not(.a4-paper-root):not(.a4-paper-root *),
-html.dark .text-slate-400:not(.a4-paper-root):not(.a4-paper-root *) {
+html.dark .text-slate-500:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark .text-slate-400:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *) {
   color: #94a3b8;
 }
 
-html.dark .text-slate-300:not(.a4-paper-root):not(.a4-paper-root *) {
+html.dark .text-slate-300:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *) {
   color: #94a3b8;
 }
 
 /* Brand & Accent Text Contrast on Dark Surfaces */
-html.dark .text-\[\#1E40AF\]:not(.a4-paper-root):not(.a4-paper-root *),
-html.dark .text-\[\#2563EB\]:not(.a4-paper-root):not(.a4-paper-root *) {
+html.dark .text-\[\#1E40AF\]:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark .text-\[\#2563EB\]:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *) {
   color: #60a5fa;
 }
 
@@ -172,39 +178,39 @@ html.dark .text-\[\#15803D\]:not(.a4-paper-root):not(.a4-paper-root *) {
   color: #4ade80;
 }
 
-html.dark .text-\[\#B45309\]:not(.a4-paper-root):not(.a4-paper-root *),
-html.dark .text-\[\#D97706\]:not(.a4-paper-root):not(.a4-paper-root *) {
+html.dark .text-\[\#B45309\]:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"] *),
+html.dark .text-\[\#D97706\]:not(.a4-paper-root):not(.a4-paper-root *):not([data-preserve-light="true"] *) {
   color: #fbbf24;
 }
 
-html.dark .text-blue-950,
-html.dark .text-blue-900,
-html.dark .text-blue-800,
-html.dark .text-blue-700,
-html.dark .text-blue-600 {
+html.dark .text-blue-950:not([data-preserve-light="true"] *),
+html.dark .text-blue-900:not([data-preserve-light="true"] *),
+html.dark .text-blue-800:not([data-preserve-light="true"] *),
+html.dark .text-blue-700:not([data-preserve-light="true"] *),
+html.dark .text-blue-600:not([data-preserve-light="true"] *) {
   color: #93c5fd;
 }
 
-html.dark .text-emerald-950,
-html.dark .text-emerald-900,
-html.dark .text-emerald-800,
-html.dark .text-emerald-700 {
+html.dark .text-emerald-950:not([data-preserve-light="true"] *),
+html.dark .text-emerald-900:not([data-preserve-light="true"] *),
+html.dark .text-emerald-800:not([data-preserve-light="true"] *),
+html.dark .text-emerald-700:not([data-preserve-light="true"] *) {
   color: #6ee7b7;
 }
 
-html.dark .text-amber-950,
-html.dark .text-amber-900,
-html.dark .text-amber-800,
-html.dark .text-amber-700 {
+html.dark .text-amber-950:not([data-preserve-light="true"] *),
+html.dark .text-amber-900:not([data-preserve-light="true"] *),
+html.dark .text-amber-800:not([data-preserve-light="true"] *),
+html.dark .text-amber-700:not([data-preserve-light="true"] *) {
   color: #fcd34d;
 }
 
-html.dark .text-rose-900,
-html.dark .text-rose-800,
-html.dark .text-rose-700,
-html.dark .text-rose-600,
-html.dark .text-red-700,
-html.dark .text-red-600 {
+html.dark .text-rose-900:not([data-preserve-light="true"] *),
+html.dark .text-rose-800:not([data-preserve-light="true"] *),
+html.dark .text-rose-700:not([data-preserve-light="true"] *),
+html.dark .text-rose-600:not([data-preserve-light="true"] *),
+html.dark .text-red-700:not([data-preserve-light="true"] *),
+html.dark .text-red-600:not([data-preserve-light="true"] *) {
   color: #fda4af;
 }
 
@@ -260,31 +266,31 @@ html.dark .text-lime-700 {
 }
 
 /* Semantic Soft Tinted Containers & Badges */
-html.dark .bg-blue-50,
-html.dark .bg-blue-50\/35,
-html.dark .bg-blue-50\/60,
-html.dark .bg-blue-50\/70,
-html.dark .bg-blue-50\/90,
-html.dark .bg-blue-100,
-html.dark .bg-\[\#DBEAFE\] {
+html.dark .bg-blue-50:not([data-preserve-light="true"] *),
+html.dark .bg-blue-50\/35:not([data-preserve-light="true"] *),
+html.dark .bg-blue-50\/60:not([data-preserve-light="true"] *),
+html.dark .bg-blue-50\/70:not([data-preserve-light="true"] *),
+html.dark .bg-blue-50\/90:not([data-preserve-light="true"] *),
+html.dark .bg-blue-100:not([data-preserve-light="true"] *),
+html.dark .bg-\[\#DBEAFE\]:not([data-preserve-light="true"] *) {
   background-color: rgba(37, 99, 235, 0.16);
 }
 
-html.dark .bg-emerald-50,
-html.dark .bg-emerald-50\/60,
-html.dark .bg-emerald-50\/70,
-html.dark .bg-emerald-100 {
+html.dark .bg-emerald-50:not([data-preserve-light="true"] *),
+html.dark .bg-emerald-50\/60:not([data-preserve-light="true"] *),
+html.dark .bg-emerald-50\/70:not([data-preserve-light="true"] *),
+html.dark .bg-emerald-100:not([data-preserve-light="true"] *) {
   background-color: rgba(16, 185, 129, 0.16);
 }
 
-html.dark .bg-amber-50,
-html.dark .bg-amber-50\/20,
-html.dark .bg-amber-50\/45,
-html.dark .bg-amber-50\/70,
-html.dark .bg-amber-100,
-html.dark .bg-amber-200,
-html.dark .bg-amber-200\/70,
-html.dark .bg-amber-200\/80 {
+html.dark .bg-amber-50:not([data-preserve-light="true"] *),
+html.dark .bg-amber-50\/20:not([data-preserve-light="true"] *),
+html.dark .bg-amber-50\/45:not([data-preserve-light="true"] *),
+html.dark .bg-amber-50\/70:not([data-preserve-light="true"] *),
+html.dark .bg-amber-100:not([data-preserve-light="true"] *),
+html.dark .bg-amber-200:not([data-preserve-light="true"] *),
+html.dark .bg-amber-200\/70:not([data-preserve-light="true"] *),
+html.dark .bg-amber-200\/80:not([data-preserve-light="true"] *) {
   background-color: rgba(245, 158, 11, 0.16);
 }
 
@@ -299,8 +305,11 @@ html.dark .bg-violet-200 {
   background-color: rgba(139, 92, 246, 0.16);
 }
 
-html.dark .bg-indigo-50,
-html.dark .bg-indigo-50\/70 {
+html.dark .bg-indigo-50:not([data-preserve-light="true"] *),
+html.dark .bg-indigo-50\/60:not([data-preserve-light="true"] *),
+html.dark .bg-indigo-50\/70:not([data-preserve-light="true"] *),
+html.dark .bg-indigo-100:not([data-preserve-light="true"] *),
+html.dark .bg-indigo-100\/70:not([data-preserve-light="true"] *) {
   background-color: rgba(99, 102, 241, 0.16);
 }
 
@@ -367,17 +376,17 @@ html.dark .border-lime-200 {
   border-color: rgba(148, 163, 184, 0.28);
 }
 
-/* Form Controls (inputs, selects, textareas outside A4 sheets) */
-html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.a4-paper-root *),
-html.dark textarea:not(.a4-paper-root *),
-html.dark select:not(.a4-paper-root *) {
+/* Form Controls (inputs, selects, textareas outside A4 sheets and preserve-light blocks) */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark textarea:not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *),
+html.dark select:not(.a4-paper-root *):not([data-preserve-light="true"]):not([data-preserve-light="true"] *) {
   background-color: #0f172a;
   color: #f8fafc;
   border-color: #334155;
 }
 
-html.dark input::placeholder,
-html.dark textarea::placeholder {
+html.dark input:not([data-preserve-light="true"]):not([data-preserve-light="true"] *)::placeholder,
+html.dark textarea:not([data-preserve-light="true"]):not([data-preserve-light="true"] *)::placeholder {
   color: #94a3b8;
 }
 

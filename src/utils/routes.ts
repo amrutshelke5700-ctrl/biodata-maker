@@ -23,7 +23,8 @@ export type ToolRoute =
   | '/invitation-card-maker'
   | '/gst-invoice-maker'
   | '/pdf-to-jpg-scanner'
-  | '/visiting-card-maker';
+  | '/visiting-card-maker'
+  | '/ai-video-studio';
 
 export type LegalRoute = '/about' | '/privacy-policy' | '/terms' | '/refund-policy' | '/contact';
 
@@ -35,6 +36,8 @@ export interface ToolCatalogItem {
   route: ToolRoute;
   id: string;
   isProOnly?: boolean;
+  isCreditPro?: boolean;
+  isFeatured?: boolean;
   title: Record<UiLang, string>;
   shortDesc: Record<UiLang, string>;
   metaLabel: Record<UiLang, string>;
@@ -49,6 +52,8 @@ interface RawToolCatalogItem {
   route: ToolRoute;
   id: string;
   isProOnly?: boolean;
+  isCreditPro?: boolean;
+  isFeatured?: boolean;
   title: CoreLangMap;
   shortDesc: CoreLangMap;
   metaLabel: CoreLangMap;
@@ -819,6 +824,44 @@ const RAW_TOOL_CATALOG: RawToolCatalogItem[] = [
       en: 'Clean dark, shadowed mobile document photos into crisp white scanner-ready PDF or JPG files, and extract PDF pages to high-resolution JPG online free.',
       mr: 'मोबाईलने काढलेले अंधुक व काळपट कागदपत्रे स्वच्छ पांढऱ्या स्कॅन (Clean Scan) मध्ये बदलून PDF किंवा JPG मध्ये रूपांतरित करा.',
       hi: 'मोबाइल से खींची गई अंधेरी या धुंधली डॉक्यूमेंट फोटो को साफ सफेद स्कैन बनाकर PDF या JPG में मुफ्त बदलें।',
+    },
+  },
+  {
+    route: '/ai-video-studio',
+    id: 'ai-video-studio',
+    isCreditPro: true,
+    isFeatured: true,
+    title: {
+      en: 'AI Video & Reels Studio',
+      mr: 'AI Video & Reels Studio',
+      hi: 'AI Video & Reels Studio',
+    },
+    shortDesc: {
+      en: 'Create Text-to-Reel short videos with Marathi, Hindi & English voiceovers or turn 1–5 product photos into animated Photo-to-Promo ads.',
+      mr: 'मराठी, हिंदी व इंग्रजी आवाजात Text-to-Reel व्हिडिओ बनवा किंवा १ ते ५ फोटोंपासून आकर्षक जाहिरात व्हिडिओ (Photo-to-Promo) तयार करा.',
+      hi: 'मराठी, हिंदी और अंग्रेजी वॉयसओवर में Text-to-Reel बनाएं या 1–5 फोटो से आकर्षक Photo-to-Promo विज्ञापन वीडियो तैयार करें।',
+    },
+    metaLabel: {
+      en: 'Text-to-Reel · Photo-to-Promo',
+      mr: 'Text-to-Reel · जाहिरात व्हिडिओ',
+      hi: 'Text-to-Reel · विज्ञापन वीडियो',
+    },
+    accentBg: 'bg-amber-50 border-amber-200',
+    accentText: 'text-amber-700',
+    seoTitle: {
+      en: 'AI Video & Reels Studio — Text-to-Reel & Photo-to-Promo | SadhanBox',
+      mr: 'AI Video & Reels Studio — Text-to-Reel व जाहिरात व्हिडिओ मेकर | SadhanBox',
+      hi: 'AI Video & Reels Studio — Text-to-Reel और विज्ञापन वीडियो मेकर | SadhanBox',
+    },
+    h1Title: {
+      en: 'AI Video & Reels Studio',
+      mr: 'AI Video & Reels Studio',
+      hi: 'AI Video & Reels Studio',
+    },
+    seoDescription: {
+      en: 'Build engaging Text-to-Reel videos in Marathi, Hindi & Indian English or turn 1–5 photos into animated Photo-to-Promo ads with 15 Free Demo Credits.',
+      mr: 'मराठी, हिंदी आणि इंग्रजीत Text-to-Reel व्हिडिओ तसेच १ ते ५ फोटोंमधून आकर्षक जाहिरात व्हिडिओ तयार करा. १५ मोफत डेमो क्रेडिट्ससह सुरुवात करा.',
+      hi: 'मराठी, हिंदी और अंग्रेजी में Text-to-Reel और 1–5 फोटो से आकर्षक Photo-to-Promo विज्ञापन वीडियो बनाएं। 15 मुफ्त डेमो क्रेडिट्स के साथ शुरू करें।',
     },
   },
 ];
