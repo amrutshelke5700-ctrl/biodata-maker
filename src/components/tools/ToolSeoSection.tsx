@@ -177,24 +177,24 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
 
         <section
           aria-label="Digital Visiting Card Guide and FAQ"
-          className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-7 space-y-6"
+          className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 border border-indigo-200/80 dark:border-white/10 rounded-3xl p-4 sm:p-7 space-y-6 shadow-2xs"
         >
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 min-w-0">
-              <BookOpen className="w-5 h-5 text-[#1E40AF] shrink-0" aria-hidden="true" />
-              <h2 className="text-base sm:text-xl font-bold text-slate-900 break-words">
+              <BookOpen className="w-5 h-5 text-indigo-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+              <h2 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white break-words">
                 {vGuide.guideHeading}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed break-words">
               {vGuide.guideParagraph}
             </p>
           </div>
 
-          <div className="pt-5 border-t border-slate-200 space-y-4">
+          <div className="pt-5 border-t border-indigo-100 dark:border-white/10 space-y-4">
             <div className="flex items-center gap-2 min-w-0">
-              <HelpCircle className="w-5 h-5 text-[#1E40AF] shrink-0" aria-hidden="true" />
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 break-words">
+              <HelpCircle className="w-5 h-5 text-indigo-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white break-words">
                 {vGuide.faqHeading}
               </h2>
             </div>
@@ -203,12 +203,14 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
               {seoBlock.faqs.map((item, idx) => (
                 <article
                   key={idx}
-                  className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5"
+                  className="bg-indigo-50/45 dark:bg-[#0B0F19]/75 border border-indigo-200/70 dark:border-white/10 rounded-2xl p-4 space-y-1.5"
                 >
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-words">
                     {item.q}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed break-words">
+                    {item.a}
+                  </p>
                 </article>
               ))}
             </div>
@@ -233,35 +235,35 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
         {/* Multilingual Pan-India SEO Content & FAQ Section */}
         <section
           aria-label="Marriage Biodata Maker Guide and FAQ"
-          className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-7 space-y-7"
+          className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 border border-indigo-200/80 dark:border-white/10 rounded-3xl p-4 sm:p-7 space-y-7 shadow-2xs"
         >
           {/* Intro Guide */}
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 min-w-0">
-              <BookOpen className="w-5 h-5 text-[#1E40AF] shrink-0" aria-hidden="true" />
-              <h2 className="text-base sm:text-xl font-bold text-slate-900 break-words">
+              <BookOpen className="w-5 h-5 text-indigo-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+              <h2 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white break-words">
                 {guide.introHeading}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed break-words">
               {guide.introParagraph}
             </p>
           </div>
 
           {/* Key Features (5 Bullets) */}
-          <div className="pt-5 border-t border-slate-200 space-y-3">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 break-words">
+          <div className="pt-5 border-t border-indigo-100 dark:border-white/10 space-y-3">
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white break-words">
               {guide.featuresHeading}
             </h2>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {guide.features.map((feat, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 break-words">
                   <CheckCircle2
-                    className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5"
+                    className="w-4 h-4 text-[#15803D] dark:text-emerald-400 shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span className="min-w-0 break-words">
-                    <strong className="font-bold text-slate-900">{feat.title}:</strong>{' '}
+                    <strong className="font-bold text-slate-900 dark:text-white">{feat.title}:</strong>{' '}
                     {feat.detail}
                   </span>
                 </li>
@@ -270,10 +272,10 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
           </div>
 
           {/* Frequently Asked Questions (4 Q&As using <h3> for questions) */}
-          <div className="pt-5 border-t border-slate-200 space-y-4">
+          <div className="pt-5 border-t border-indigo-100 dark:border-white/10 space-y-4">
             <div className="flex items-center gap-2 min-w-0">
-              <HelpCircle className="w-5 h-5 text-[#1E40AF] shrink-0" aria-hidden="true" />
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 break-words">
+              <HelpCircle className="w-5 h-5 text-indigo-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white break-words">
                 {guide.faqHeading}
               </h2>
             </div>
@@ -282,12 +284,14 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
               {seoBlock.faqs.map((item, idx) => (
                 <article
                   key={idx}
-                  className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5"
+                  className="bg-indigo-50/45 dark:bg-[#0B0F19]/75 border border-indigo-200/70 dark:border-white/10 rounded-2xl p-4 space-y-1.5"
                 >
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 leading-snug break-words">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug break-words">
                     {item.q}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed break-words">
+                    {item.a}
+                  </p>
                 </article>
               ))}
             </div>
@@ -309,14 +313,14 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
 
       {/* Compact On-Page SEO Tool Guide Overview */}
       {overviewBlock && (
-        <section className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2">
+        <section className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 border border-indigo-200/80 dark:border-white/10 rounded-2xl p-4 sm:p-5 space-y-2 shadow-2xs">
           <div className="flex items-center gap-2 min-w-0">
-            <BookOpen className="w-4 h-4 text-[#1E40AF] shrink-0" aria-hidden="true" />
-            <h2 className="text-sm sm:text-base font-bold text-slate-900 break-words">
+            <BookOpen className="w-4 h-4 text-indigo-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white break-words">
               {overviewBlock.heading}
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed break-words">
             {overviewBlock.body}
           </p>
         </section>
@@ -324,19 +328,23 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
 
       {/* How to Use + FAQs */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 w-full max-w-full">
-        <div className="lg:col-span-5 min-w-0 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 box-border">
-          <h2 className="text-base font-bold text-slate-900 break-words">{seoBlock.howToTitle}</h2>
-          <ol className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed list-decimal list-inside break-words">
+        <div className="lg:col-span-5 min-w-0 bg-white dark:bg-[#151B2E]/90 border border-indigo-200/80 dark:border-white/10 rounded-2xl p-4 sm:p-5 space-y-3 box-border shadow-2xs">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white break-words">
+            {seoBlock.howToTitle}
+          </h2>
+          <ol className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-decimal list-inside break-words">
             {seoBlock.steps.map((step, idx) => (
               <li key={idx} className="break-words">{step}</li>
             ))}
           </ol>
         </div>
 
-        <div className="lg:col-span-7 min-w-0 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3 box-border">
+        <div className="lg:col-span-7 min-w-0 bg-white dark:bg-[#151B2E]/90 border border-indigo-200/80 dark:border-white/10 rounded-2xl p-4 sm:p-5 space-y-3 box-border shadow-2xs">
           <div className="flex items-center gap-2 min-w-0">
-            <HelpCircle className="w-4 h-4 text-slate-600 shrink-0" aria-hidden="true" />
-            <h2 className="text-base font-bold text-slate-900 break-words">{seoBlock.faqTitle}</h2>
+            <HelpCircle className="w-4 h-4 text-indigo-600 dark:text-cyan-300 shrink-0" aria-hidden="true" />
+            <h2 className="text-base font-bold text-slate-900 dark:text-white break-words">
+              {seoBlock.faqTitle}
+            </h2>
           </div>
 
           <div className="space-y-2">
@@ -344,13 +352,15 @@ export const ToolSeoSection: React.FC<ToolSeoSectionProps> = ({
               <details
                 key={idx}
                 open={idx === 0}
-                className="group bg-slate-50 border border-slate-200 rounded-xl px-3.5 sm:px-4 py-2.5"
+                className="group bg-indigo-50/45 dark:bg-[#0B0F19]/75 border border-indigo-200/70 dark:border-white/10 rounded-xl px-3.5 sm:px-4 py-2.5"
               >
-                <summary className="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer list-none break-words">
+                <summary className="flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-slate-800 dark:text-white cursor-pointer list-none break-words">
                   <span className="min-w-0 break-words">{item.q}</span>
-                  <ChevronDown className="w-4 h-4 text-slate-600 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  <ChevronDown className="w-4 h-4 text-indigo-600 dark:text-cyan-300 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed break-words">{item.a}</p>
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed break-words">
+                  {item.a}
+                </p>
               </details>
             ))}
           </div>

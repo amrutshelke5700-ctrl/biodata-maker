@@ -388,23 +388,26 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
       <div
         lang={uiLang}
         dir="ltr"
-        className="w-full max-w-lg bg-white rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden my-auto box-border"
+        className="w-full max-w-lg bg-white rounded-3xl border border-indigo-200/80 shadow-2xl overflow-hidden my-auto box-border"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-100 bg-slate-50/80">
+        <div
+          data-preserve-light="true"
+          className="flex items-start justify-between gap-3 px-5 py-4 bg-gradient-to-r from-[#09123B] via-[#1E236D] to-[#5B21B6] text-white"
+        >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
-              <MessageSquareHeart className="w-5 h-5 text-[#1E40AF]" />
+            <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0">
+              <MessageSquareHeart className="w-5 h-5 text-[#FACC15]" />
             </div>
             <div className="min-w-0">
               <h2
                 id="feedback-review-modal-title"
-                className="text-base sm:text-lg font-extrabold text-[#0F172A] break-words"
+                className="text-base sm:text-lg font-extrabold text-white break-words"
               >
                 {submittedReview ? copy.successTitle : copy.title}
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5 break-words">
+              <p className="text-xs text-indigo-100/90 mt-0.5 break-words">
                 {submittedReview ? copy.successSubtitle : copy.subtitle}
               </p>
             </div>
@@ -413,7 +416,7 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
             type="button"
             onClick={handleClose}
             aria-label="Close"
-            className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
+            className="p-2 text-indigo-100 hover:text-white rounded-full hover:bg-white/15 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -476,7 +479,7 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] hover:brightness-105 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs"
               >
                 {copy.doneBtn}
               </button>
@@ -614,13 +617,13 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
               <button
                 type="button"
                 onClick={handleClose}
-                className="min-h-[42px] px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                className="min-h-[42px] px-4 py-2 rounded-full border border-indigo-200/80 bg-white hover:bg-indigo-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
               >
                 {copy.cancelBtn}
               </button>
               <button
                 type="submit"
-                className="min-h-[42px] px-5 py-2.5 rounded-xl bg-[#1E40AF] hover:bg-[#2563EB] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-xs"
+                className="min-h-[42px] px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] hover:brightness-105 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs"
               >
                 {copy.submitBtn}
               </button>

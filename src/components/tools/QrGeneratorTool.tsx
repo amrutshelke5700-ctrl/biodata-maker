@@ -15,6 +15,7 @@ import { PostDownloadSuccessBar, estimateDataUrlBytes } from './PostDownloadSucc
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface QrGeneratorToolProps {
@@ -58,6 +59,15 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
   const [errorMsg, setErrorMsg] = useState('');
   const [copiedPayload, setCopiedPayload] = useState(false);
   const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
+
+  useToolSampleLoader('/qr-generator', () => {
+    setActiveTab('upi');
+    setUpiId('sadhanbox.studio@okaxis');
+    setUpiName('SadhanBox Studio Demo');
+    setUpiAmount('499');
+    setUpiNote('Order Payment #104');
+    setFgColor('#1E3A8A');
+  });
 
   const qrTabs: { id: QrMode; label: string; icon: React.ReactNode }[] = [
     { id: 'url', label: s.qrTabUrl, icon: <Globe className="w-4 h-4" /> },

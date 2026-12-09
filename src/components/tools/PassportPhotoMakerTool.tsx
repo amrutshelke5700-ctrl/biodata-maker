@@ -17,6 +17,7 @@ import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSamplePortraitFile, toFileList, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface PassportPhotoMakerToolProps {
@@ -387,6 +388,11 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
       setErrorMsg(s.passFileTypeError);
     }
   };
+
+  useToolSampleLoader('/passport-photo-maker', async () => {
+    const file = await createSamplePortraitFile('sample-passport-portrait.png');
+    await handleFileSelected(toFileList([file]));
+  });
 
   const handleBgModeSelect = (nextMode: PassportBgMode) => {
     setBgMode(nextMode);

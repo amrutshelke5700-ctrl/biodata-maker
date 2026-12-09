@@ -18,6 +18,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { ensureDecorativeFontsLoaded } from '../../utils/languageFonts';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface InvitationCardMakerToolProps {
@@ -683,6 +684,13 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
       setThemeId('festive-saffron');
     }
   };
+
+  useToolSampleLoader('/invitation-card-maker', () => {
+    setContent((prev) => ({
+      ...getDefaultContent(category, uiLang),
+      photoDataUrl: prev.photoDataUrl,
+    }));
+  });
 
   const handlePhotoUpload = (file: File | undefined) => {
     if (!file) return;

@@ -22,6 +22,11 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
+import {
+  createSamplePdfFile,
+  createSamplePhotoFile,
+  useToolSampleLoader,
+} from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface WatermarkAdderToolProps {
@@ -571,6 +576,37 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
       setVideoUrl(nextUrl);
     }
   };
+
+  useToolSampleLoader('/watermark-adder', async () => {
+    clearFeedback();
+    if (mediaKind === 'pdf') {
+      const pdfSample = await createSamplePdfFile(2, 'sadhanbox-sample-watermark.pdf');
+      const bytes = await pdfSample.arrayBuffer();
+      const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+      const pages = doc.getPages();
+      const first = pages[0];
+      const size = first ? first.getSize() : { width: 595, height: 842 };
+      setPdfFile(pdfSample);
+      setPdfPageCount(pages.length);
+      setPdfFirstPageSize({ width: size.width, height: size.height });
+      return;
+    }
+    setMediaKind('image');
+    const photoSample = await createSamplePhotoFile('sample-watermarked-photo.jpg');
+    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    const nextUrl = URL.createObjectURL(photoSample);
+    setImageFile(photoSample);
+    setImageUrl(nextUrl);
+    setImageExportFormat('image/jpeg');
+    setConfig((prev) => ({
+      ...prev,
+      kind: 'text',
+      text: prev.text.trim() ? prev.text : 'SADHANBOX.IN · SAMPLE',
+    }));
+    const img = new Image();
+    img.onload = () => setImageElement(img);
+    img.src = nextUrl;
+  });
 
   // Render live Image preview canvas
   useEffect(() => {

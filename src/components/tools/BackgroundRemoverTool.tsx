@@ -17,6 +17,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSamplePortraitFile, toFileList, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface BackgroundRemoverToolProps {
@@ -170,6 +171,11 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
       setItems(nextEntries);
     }
   };
+
+  useToolSampleLoader('/background-remover', async () => {
+    const file = await createSamplePortraitFile('sample-portrait.png');
+    handleFilesSelected(toFileList([file]), false);
+  });
 
   const handleRemoveBackground = async () => {
     if (items.length === 0 || isProcessing) return;

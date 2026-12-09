@@ -122,15 +122,15 @@ export const PostDownloadSuccessBar: React.FC<PostDownloadSuccessBarProps> = ({
       aria-live="polite"
       lang={uiLang}
       dir="ltr"
-      className={`w-full max-w-full box-border rounded-xl border border-[#16A34A]/30 bg-emerald-50 px-3 sm:px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs ${className}`}
+      className={`w-full max-w-full box-border rounded-2xl border border-emerald-200/80 dark:border-emerald-400/30 bg-emerald-50 dark:bg-emerald-500/15 px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${className}`}
     >
-      <div className="flex flex-wrap items-center gap-1.5 min-w-0 font-bold text-[#15803D]">
+      <div className="flex flex-wrap items-center gap-1.5 min-w-0 font-bold text-[#15803D] dark:text-emerald-300">
         <span className="break-words">{copy.downloadedLabel}</span>
         {formattedSize && (
-          <span className="font-semibold text-emerald-800 tabular-nums">({formattedSize})</span>
+          <span className="font-semibold text-emerald-800 dark:text-emerald-200 tabular-nums">({formattedSize})</span>
         )}
         {detailText && (
-          <span className="font-medium text-emerald-800/90 break-words">· {detailText}</span>
+          <span className="font-medium text-emerald-800/90 dark:text-emerald-200/90 break-words">· {detailText}</span>
         )}
       </div>
 
@@ -139,7 +139,7 @@ export const PostDownloadSuccessBar: React.FC<PostDownloadSuccessBarProps> = ({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1 min-h-[32px] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1 min-h-[32px] px-3 py-1 text-[11px] sm:text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-full transition-colors whitespace-nowrap"
         >
           <span>{copy.shareLabel}</span>
         </a>
@@ -147,7 +147,7 @@ export const PostDownloadSuccessBar: React.FC<PostDownloadSuccessBarProps> = ({
         <button
           type="button"
           onClick={handleRateClick}
-          className="inline-flex items-center justify-center gap-1 min-h-[32px] px-2.5 py-1 text-[11px] sm:text-xs font-bold text-[#0F172A] bg-white hover:bg-amber-50 border border-emerald-200 hover:border-amber-300 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+          className="inline-flex items-center justify-center gap-1 min-h-[32px] px-3 py-1 text-[11px] sm:text-xs font-bold text-[#0F172A] dark:text-white bg-white dark:bg-[#151B2E] hover:bg-amber-50 dark:hover:bg-white/15 border border-emerald-200 dark:border-white/15 hover:border-amber-300 rounded-full transition-colors whitespace-nowrap cursor-pointer"
         >
           <span>{copy.rateLabel}</span>
         </button>

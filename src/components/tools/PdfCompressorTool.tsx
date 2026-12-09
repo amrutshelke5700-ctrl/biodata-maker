@@ -15,6 +15,7 @@ import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSamplePdfFile, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -246,6 +247,11 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
       setErrorMsg(c.loadError);
     }
   };
+
+  useToolSampleLoader('/pdf-compressor', async () => {
+    const samplePdf = await createSamplePdfFile(3, 'sadhanbox-sample-report.pdf');
+    await handleSelectFile(samplePdf);
+  });
 
   const handleCompress = async () => {
     if (!sourceFile) return;

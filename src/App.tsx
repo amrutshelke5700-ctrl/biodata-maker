@@ -2,14 +2,19 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowLeftRight,
+  AudioLines,
+  BookOpen,
   Briefcase,
   Cake,
   Calculator,
+  Captions,
   Check,
   CheckCircle2,
   ChevronDown,
   Clapperboard,
+  Clock,
   Contact,
+  Cpu,
   Crown,
   Download,
   Eraser,
@@ -19,32 +24,58 @@ import {
   FileDown,
   FileText,
   Files,
+  Film,
+  Flame,
   Globe,
   Heart,
+  History,
   Home,
   IdCard,
   Languages,
   LayoutGrid,
-  Layers,
   Loader2,
   Mail,
+  Megaphone,
   Menu,
+  Mic,
   Moon,
+  Music,
   PartyPopper,
   PenTool,
+  Podcast,
+  Presentation,
   QrCode,
   ReceiptText,
   ScanLine,
+  Scissors,
+  ShieldCheck,
+  Shirt,
+  Smartphone,
+  Sparkles,
   Stamp,
+  Star,
   Sun,
+  Target,
+  Trash2,
   Type,
   User,
+  UserCheck,
+  UserCircle2,
   UserSquare2,
+  Users,
+  Video,
+  Wand2,
   X,
 } from 'lucide-react';
 import { HomePage } from './components/HomePage';
 import { SeoGuideFooter } from './components/SeoGuideFooter';
 import { WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
+
+const SampleResultPreview = lazy(() =>
+  import('./components/tools/SampleResultPreview').then((m) => ({
+    default: m.SampleResultPreview,
+  }))
+);
 import type { SelectedCheckoutPlan } from './components/ProPricingModal';
 import type { ProStatusModalMode } from './components/ProStatusModal';
 
@@ -142,6 +173,101 @@ const AiVideoStudioTool = lazy(() =>
     default: m.AiVideoStudioTool,
   }))
 );
+const AiVideoEditorTool = lazy(() =>
+  import('./components/tools/AiVideoEditorTool').then((m) => ({
+    default: m.AiVideoEditorTool,
+  }))
+);
+const AiVideoSummarizerTool = lazy(() =>
+  import('./components/tools/AiVideoSummarizerTool').then((m) => ({
+    default: m.AiVideoSummarizerTool,
+  }))
+);
+const AiFacelessVideoMakerTool = lazy(() =>
+  import('./components/tools/AiFacelessVideoMakerTool').then((m) => ({
+    default: m.AiFacelessVideoMakerTool,
+  }))
+);
+const AiStoryToVideoTool = lazy(() =>
+  import('./components/tools/AiStoryToVideoTool').then((m) => ({
+    default: m.AiStoryToVideoTool,
+  }))
+);
+const AiPresentationToVideoTool = lazy(() =>
+  import('./components/tools/AiPresentationToVideoTool').then((m) => ({
+    default: m.AiPresentationToVideoTool,
+  }))
+);
+const AiSocialMediaAdMakerTool = lazy(() =>
+  import('./components/tools/AiSocialMediaAdMakerTool').then((m) => ({
+    default: m.AiSocialMediaAdMakerTool,
+  }))
+);
+const AiAvatarGeneratorTool = lazy(() =>
+  import('./components/tools/AiAvatarGeneratorTool').then((m) => ({
+    default: m.AiAvatarGeneratorTool,
+  }))
+);
+const AiLipSyncTool = lazy(() =>
+  import('./components/tools/AiLipSyncTool').then((m) => ({
+    default: m.AiLipSyncTool,
+  }))
+);
+const AiAnimationMakerTool = lazy(() =>
+  import('./components/tools/AiAnimationMakerTool').then((m) => ({
+    default: m.AiAnimationMakerTool,
+  }))
+);
+const AiCinematicVideoMakerTool = lazy(() =>
+  import('./components/tools/AiCinematicVideoMakerTool').then((m) => ({
+    default: m.AiCinematicVideoMakerTool,
+  }))
+);
+const AiSubtitleGeneratorTool = lazy(() =>
+  import('./components/tools/AiSubtitleGeneratorTool').then((m) => ({
+    default: m.AiSubtitleGeneratorTool,
+  }))
+);
+const AiVideoDubberTool = lazy(() =>
+  import('./components/tools/AiVideoDubberTool').then((m) => ({
+    default: m.AiVideoDubberTool,
+  }))
+);
+const AiShortsClipperTool = lazy(() =>
+  import('./components/tools/AiShortsClipperTool').then((m) => ({
+    default: m.AiShortsClipperTool,
+  }))
+);
+const AiPodcastStudioTool = lazy(() =>
+  import('./components/tools/AiPodcastStudioTool').then((m) => ({
+    default: m.AiPodcastStudioTool,
+  }))
+);
+const AiMusicStudioTool = lazy(() =>
+  import('./components/tools/AiMusicStudioTool').then((m) => ({
+    default: m.AiMusicStudioTool,
+  }))
+);
+const AiAtsResumeTailorTool = lazy(() =>
+  import('./components/tools/AiAtsResumeTailorTool').then((m) => ({
+    default: m.AiAtsResumeTailorTool,
+  }))
+);
+const AiViralClipExtractorTool = lazy(() =>
+  import('./components/tools/AiViralClipExtractorTool').then((m) => ({
+    default: m.AiViralClipExtractorTool,
+  }))
+);
+const AiHeadshotGeneratorTool = lazy(() =>
+  import('./components/tools/AiHeadshotGeneratorTool').then((m) => ({
+    default: m.AiHeadshotGeneratorTool,
+  }))
+);
+const AiVirtualTryOnTool = lazy(() =>
+  import('./components/tools/AiVirtualTryOnTool').then((m) => ({
+    default: m.AiVirtualTryOnTool,
+  }))
+);
 const WatermarkAdderTool = lazy(() =>
   import('./components/tools/WatermarkAdderTool').then((m) => ({ default: m.WatermarkAdderTool }))
 );
@@ -201,7 +327,11 @@ import {
   getRedirectRoute,
   normalizeAppRoute,
 } from './utils/routes';
-import { getRecentToolRoutes, recordRecentToolRoute } from './utils/recentTools';
+import {
+  clearRecentToolRoutes,
+  getRecentToolRoutes,
+  recordRecentToolRoute,
+} from './utils/recentTools';
 import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
 import { SAMPLE_DATA_BY_LANGUAGE, getSampleBundle } from './utils/sampleData';
 import {
@@ -235,9 +365,9 @@ type ThemeMode = 'light' | 'dark';
 
 function getInitialTheme(): ThemeMode {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
   } catch {
-    return 'light';
+    return 'dark';
   }
 }
 
@@ -263,6 +393,25 @@ const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'pdf-to-jpg-scanner': <ScanLine className="w-4 h-4 text-cyan-600 shrink-0" />,
   'visiting-card-maker': <Contact className="w-4 h-4 text-sky-600 shrink-0" />,
   'ai-video-studio': <Clapperboard className="w-4 h-4 text-amber-600 shrink-0" />,
+  'ai-video-editor': <Scissors className="w-4 h-4 text-indigo-600 shrink-0" />,
+  'ai-video-summarizer': <BookOpen className="w-4 h-4 text-purple-600 shrink-0" />,
+  'ai-faceless-video-maker': <Wand2 className="w-4 h-4 text-fuchsia-600 shrink-0" />,
+  'ai-story-to-video': <Film className="w-4 h-4 text-sky-600 shrink-0" />,
+  'ai-presentation-to-video': <Presentation className="w-4 h-4 text-indigo-600 shrink-0" />,
+  'ai-social-media-ad-maker': <Megaphone className="w-4 h-4 text-rose-600 shrink-0" />,
+  'ai-avatar-generator': <UserCircle2 className="w-4 h-4 text-violet-600 shrink-0" />,
+  'ai-lip-sync': <Mic className="w-4 h-4 text-cyan-600 shrink-0" />,
+  'ai-animation-maker': <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />,
+  'ai-cinematic-video-maker': <Video className="w-4 h-4 text-indigo-600 shrink-0" />,
+  'ai-subtitle-generator': <Captions className="w-4 h-4 text-sky-600 shrink-0" />,
+  'ai-video-dubber': <AudioLines className="w-4 h-4 text-orange-600 shrink-0" />,
+  'ai-shorts-clipper': <Smartphone className="w-4 h-4 text-rose-600 shrink-0" />,
+  'ai-podcast-studio': <Podcast className="w-4 h-4 text-purple-600 shrink-0" />,
+  'ai-music-studio': <Music className="w-4 h-4 text-indigo-600 shrink-0" />,
+  'ai-ats-resume-tailor': <Target className="w-4 h-4 text-emerald-600 shrink-0" />,
+  'ai-viral-clip-extractor': <Flame className="w-4 h-4 text-rose-600 shrink-0" />,
+  'ai-headshot-generator': <UserCheck className="w-4 h-4 text-blue-600 shrink-0" />,
+  'ai-virtual-tryon': <Shirt className="w-4 h-4 text-fuchsia-600 shrink-0" />,
 };
 
 const IN_APP_BANNER_COPY: PartialUiMap<{
@@ -514,6 +663,8 @@ export default function App() {
   const toolsMenuRef = useRef<HTMLDivElement | null>(null);
   const [isQuickMenuOpen, setIsQuickMenuOpen] = useState(false);
   const quickMenuRef = useRef<HTMLDivElement | null>(null);
+  const [isHistorySheetOpen, setIsHistorySheetOpen] = useState(false);
+  const [isProfileSheetOpen, setIsProfileSheetOpen] = useState(false);
   const [recentToolRoutes, setRecentToolRoutes] = useState<ToolRoute[]>(() => {
     const initial = getInitialRoute();
     const isInitialTool = TOOL_CATALOG.some((t) => t.route === initial);
@@ -582,6 +733,8 @@ export default function App() {
       if (event.key === 'Escape') {
         setIsToolsMenuOpen(false);
         setIsQuickMenuOpen(false);
+        setIsHistorySheetOpen(false);
+        setIsProfileSheetOpen(false);
       }
     };
     document.addEventListener('pointerdown', handlePointerDown);
@@ -644,6 +797,8 @@ export default function App() {
   const navigateTo = (nextRoute: AppRoute) => {
     setIsToolsMenuOpen(false);
     setIsQuickMenuOpen(false);
+    setIsHistorySheetOpen(false);
+    setIsProfileSheetOpen(false);
     syncModeForRoute(nextRoute);
     setActiveRoute(nextRoute);
     if (TOOL_CATALOG.some((t) => t.route === nextRoute)) {
@@ -658,6 +813,8 @@ export default function App() {
   const navigateToHomeSection = (sectionId: string) => {
     setIsToolsMenuOpen(false);
     setIsQuickMenuOpen(false);
+    setIsHistorySheetOpen(false);
+    setIsProfileSheetOpen(false);
     if (activeRoute !== '/') {
       setActiveRoute('/');
       if (window.location.pathname !== '/') {
@@ -1016,7 +1173,7 @@ export default function App() {
       style={{
         fontFamily: uiLangMeta.fontStack,
       }}
-      className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#EEF2FF] text-[#0F172A] box-border pb-16 md:pb-0"
+      className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] dark:bg-transparent text-[#0F172A] dark:text-slate-100 box-border pb-16 md:pb-0"
     >
       {/* Sleek Dismissible Free Access Announcement Bar on Tool Subpages */}
       {activeRoute !== '/' && IS_FREE_PROMO_ACTIVE && showFreePromoBanner && (
@@ -1025,18 +1182,18 @@ export default function App() {
           aria-label="Free tools announcement"
           lang={uiLang}
           dir="ltr"
-          className="w-full max-w-full box-border bg-gradient-to-r from-[#1E40AF] via-[#2563EB] to-[#1E40AF] text-white border-b border-blue-700/40 px-3 sm:px-6 py-2"
+          className="w-full max-w-full box-border bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#0E7490] text-white border-b border-white/10 px-3 sm:px-6 py-2"
         >
           <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2">
             <div className="w-6 shrink-0 hidden sm:block" aria-hidden="true" />
-            <p className="flex-1 text-center text-xs sm:text-sm font-bold tracking-tight leading-snug break-words min-w-0">
-              🎉 All Tools &amp; Templates are 100% FREE
+            <p className="flex-1 text-center text-[11px] sm:text-xs font-bold tracking-tight leading-snug break-words min-w-0">
+              100% Free Until Jan 1, 2027 · Includes 2 Free Demo Credits for Heavy GPU Video Tools
             </p>
             <button
               type="button"
               onClick={() => setShowFreePromoBanner(false)}
               aria-label="Dismiss announcement"
-              className="p-1 rounded-md text-blue-100 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
+              className="p-1 rounded-md text-cyan-100 hover:text-white hover:bg-white/15 transition-colors shrink-0 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -1083,10 +1240,10 @@ export default function App() {
       <header
         lang={uiLang}
         dir="ltr"
-        className="sadhan-header-surface w-full max-w-full box-border bg-gradient-to-r from-[#DCE8FF] via-[#EEF4FF] to-[#E0E7FF] border-b border-blue-200/70 sticky top-0 z-30 shadow-2xs"
+        className="sadhan-header-surface w-full max-w-full box-border bg-white/90 dark:bg-[#0B0F19]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 sticky top-0 z-30 shadow-2xs"
       >
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 box-border">
-          {/* Left: Clean Hamburger Menu Button + Hexagonal 3D Cube Logo + SadhanBox & Tagline */}
+          {/* Left: Clean Hamburger Menu Button + SadhanBox Logo & Wordmark */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <div ref={toolsMenuRef} className="relative shrink-0">
               <button
@@ -1098,7 +1255,7 @@ export default function App() {
                 aria-expanded={isToolsMenuOpen}
                 aria-haspopup="menu"
                 aria-label="Open navigation and all tools menu"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl hover:bg-white/60 text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-100 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <Menu className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
               </button>
@@ -1213,26 +1370,28 @@ export default function App() {
 
               <div className="leading-tight min-w-0">
                 <div className="text-[17px] sm:text-lg font-extrabold tracking-tight truncate">
-                  <span className="text-slate-900">Sadhan</span>
-                  <span className="text-[#2563EB]">Box</span>
+                  <span className="text-slate-900 dark:text-white">Sadhan</span>
+                  <span className="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                    Box
+                  </span>
                 </div>
-                <div className="text-[9.5px] sm:text-[11px] font-medium text-slate-600 truncate">
-                  Smart Tools. Simple Solutions.
+                <div className="text-[9.5px] sm:text-[11px] font-medium text-slate-600 dark:text-slate-400 truncate">
+                  AI Studio · Smart Utility Tools
                 </div>
               </div>
             </a>
           </div>
 
           {/* Center Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-700" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-700 dark:text-slate-300" aria-label="Primary Navigation">
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 navigateTo('/');
               }}
-              className={`hover:text-[#1E40AF] transition-colors whitespace-nowrap ${
-                activeRoute === '/' ? 'text-[#1E40AF] font-bold' : ''
+              className={`hover:text-violet-600 dark:hover:text-cyan-300 transition-colors whitespace-nowrap ${
+                activeRoute === '/' ? 'text-violet-600 dark:text-cyan-300 font-bold' : ''
               }`}
             >
               {s.navHome}
@@ -1240,14 +1399,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateToHomeSection('all-tools-grid')}
-              className="hover:text-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
+              className="hover:text-violet-600 dark:hover:text-cyan-300 transition-colors whitespace-nowrap cursor-pointer"
             >
               {s.navAllTools}
             </button>
             <button
               type="button"
               onClick={() => navigateToHomeSection('browse-categories')}
-              className="hover:text-[#1E40AF] transition-colors whitespace-nowrap cursor-pointer"
+              className="hover:text-violet-600 dark:hover:text-cyan-300 transition-colors whitespace-nowrap cursor-pointer"
             >
               Categories
             </button>
@@ -1257,23 +1416,38 @@ export default function App() {
                 e.preventDefault();
                 navigateTo('/contact');
               }}
-              className={`hover:text-[#1E40AF] transition-colors whitespace-nowrap ${
-                activeRoute === '/contact' ? 'text-[#1E40AF] font-bold' : ''
+              className={`hover:text-violet-600 dark:hover:text-cyan-300 transition-colors whitespace-nowrap ${
+                activeRoute === '/contact' ? 'text-violet-600 dark:text-cyan-300 font-bold' : ''
               }`}
             >
               {s.footerContact}
             </a>
           </nav>
 
-          {/* Right: Gold/Amber Crown Pill Badge + Dark Circular User Quick-Menu Icon */}
+          {/* Right: Light/Dark Theme Toggle + Free Until Jan 1 2027 CTA + Quick Settings */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => navigateToHomeSection('all-tools-grid')}
-              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FDE047] via-[#FACC15] to-[#F59E0B] text-slate-950 border border-yellow-200/80 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-extrabold shadow-[0_2px_10px_rgba(245,158,11,0.3)] whitespace-nowrap shrink-0 cursor-pointer hover:brightness-105 transition-all"
+              onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              className="w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-[#151B2E]/90 hover:border-violet-500/50 text-slate-700 dark:text-cyan-300 flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
-              <Crown className="w-3.5 h-3.5 text-slate-900 fill-slate-900/20 shrink-0" aria-hidden="true" />
-              <span>100% Free</span>
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigateToHomeSection('all-tools-grid')}
+              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white border border-white/20 px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-bold shadow-[0_4px_16px_rgba(124,58,237,0.35)] whitespace-nowrap shrink-0 cursor-pointer hover:brightness-110 transition-all"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-cyan-200 shrink-0" aria-hidden="true" />
+              <span className="hidden md:inline">100% Free Until Jan 1, 2027</span>
+              <span className="md:hidden">100% Free</span>
             </button>
 
             <div ref={quickMenuRef} className="relative shrink-0">
@@ -1286,9 +1460,9 @@ export default function App() {
                 aria-expanded={isQuickMenuOpen}
                 aria-haspopup="menu"
                 aria-label="Open quick settings, language, and theme menu"
-                className="w-9 h-9 rounded-full border-2 border-white/85 bg-[#1E293B] hover:bg-slate-800 text-white flex items-center justify-center transition-colors cursor-pointer shadow-xs"
+                className="w-9 h-9 rounded-full border border-slate-300 dark:border-white/20 bg-[#151B2E] hover:border-violet-400 text-white flex items-center justify-center transition-colors cursor-pointer shadow-xs"
               >
-                <User className="w-4 h-4 text-white" aria-hidden="true" />
+                <User className="w-4 h-4 text-cyan-300" aria-hidden="true" />
               </button>
 
               {isQuickMenuOpen && (
@@ -1609,6 +1783,196 @@ export default function App() {
           />
         )}
 
+        {activeRoute === '/ai-video-editor' && (
+          <AiVideoEditorTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-video-summarizer' && (
+          <AiVideoSummarizerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-faceless-video-maker' && (
+          <AiFacelessVideoMakerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-story-to-video' && (
+          <AiStoryToVideoTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-presentation-to-video' && (
+          <AiPresentationToVideoTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-social-media-ad-maker' && (
+          <AiSocialMediaAdMakerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-avatar-generator' && (
+          <AiAvatarGeneratorTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-lip-sync' && (
+          <AiLipSyncTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-animation-maker' && (
+          <AiAnimationMakerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-cinematic-video-maker' && (
+          <AiCinematicVideoMakerTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-subtitle-generator' && (
+          <AiSubtitleGeneratorTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-video-dubber' && (
+          <AiVideoDubberTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-shorts-clipper' && (
+          <AiShortsClipperTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-podcast-studio' && (
+          <AiPodcastStudioTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-music-studio' && (
+          <AiMusicStudioTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-ats-resume-tailor' && (
+          <AiAtsResumeTailorTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-viral-clip-extractor' && (
+          <AiViralClipExtractorTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-headshot-generator' && (
+          <AiHeadshotGeneratorTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/ai-virtual-tryon' && (
+          <AiVirtualTryOnTool
+            uiLang={uiLang}
+            isPro={proActive}
+            onBackHome={() => navigateTo('/')}
+            onOpenProModal={() => openProModal('monthly')}
+            onToolDownload={handleToolDownload}
+          />
+        )}
+
         {isLegalRoute(activeRoute) && (
           <LegalPageView
             route={activeRoute}
@@ -1625,7 +1989,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigateTo('/')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1E40AF] dark:text-cyan-300 bg-white dark:bg-[#151B2E]/90 hover:bg-indigo-50 dark:hover:bg-[#1E293B] border border-indigo-200/80 dark:border-white/10 hover:border-indigo-300 dark:hover:border-violet-500/50 rounded-full transition-colors cursor-pointer shadow-2xs"
               >
                 <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{s.backToHome}</span>
@@ -1637,12 +2001,12 @@ export default function App() {
                   route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
                   toolTitle={modeLabel}
                 />
-                <span className="hidden sm:inline text-xs font-semibold text-slate-500">
+                <span className="hidden sm:inline text-xs font-semibold text-slate-600 dark:text-slate-300">
                   {copy.languageLabel}
                 </span>
                 <div className="relative inline-flex items-center shrink-0">
                   <Languages
-                    className="w-4 h-4 text-slate-500 pointer-events-none absolute left-2.5"
+                    className="w-4 h-4 text-indigo-600 dark:text-cyan-300 pointer-events-none absolute left-3"
                     aria-hidden="true"
                   />
                   <select
@@ -1650,7 +2014,7 @@ export default function App() {
                     aria-label={copy.langAriaLabel}
                     value={language}
                     onChange={(e) => handleLanguageSwitch(e.target.value as AppLanguage)}
-                    className="appearance-none bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold rounded-xl py-2 pl-8 pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-900/15 transition-colors whitespace-nowrap"
+                    className="appearance-none bg-white dark:bg-[#151B2E]/90 hover:bg-indigo-50 dark:hover:bg-[#1E293B] border border-indigo-200/80 dark:border-white/10 hover:border-indigo-300 text-slate-900 dark:text-white text-xs sm:text-sm font-bold rounded-full py-2 pl-9 pr-8 cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors whitespace-nowrap shadow-2xs"
                   >
                     {LANGUAGE_LIST.map((langItem) => (
                       <option key={langItem.code} value={langItem.code}>
@@ -1659,56 +2023,64 @@ export default function App() {
                     ))}
                   </select>
                   <ChevronDown
-                    className="w-3.5 h-3.5 text-slate-500 pointer-events-none absolute right-2"
+                    className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-300 pointer-events-none absolute right-3"
                     aria-hidden="true"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Top Mode Switcher Bar */}
+            {/* Top Mode Switcher Bar (Dark AI Studio Brand Card) */}
             <section
               id="mode-switcher"
-              className="w-full max-w-full box-border bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 overflow-hidden"
+              className="relative overflow-hidden w-full max-w-full box-border bg-gradient-to-r from-[#090D16] via-[#171C3A] to-[#261B4D] border border-white/10 text-white rounded-3xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-[0_18px_45px_rgba(9,13,22,0.5)]"
             >
-              <div className="min-w-0">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none -top-14 -right-10 absolute w-56 h-56 rounded-full bg-violet-500/25 blur-2xl"
+              />
+              <div className="relative z-10 min-w-0">
                 <h1
-                  className={`text-xl sm:text-2xl font-bold text-slate-900 text-balance break-words ${
+                  className={`text-xl sm:text-2xl font-extrabold text-white text-balance break-words ${
                     language === 'en' ? 'tracking-tight' : ''
                   }`}
                 >
                   {TOOL_CATALOG.find((item) => item.route === activeRoute)?.h1Title?.[uiLang] ||
                     copy.heroTitle}
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1 break-words">{copy.heroSubtitle}</p>
-                <div className="mt-2.5 inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-800 max-w-full">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
-                  <span className="tabular-nums font-bold">
+                <p className="text-xs sm:text-sm text-indigo-100/90 mt-1 break-words">{copy.heroSubtitle}</p>
+                <div
+                  data-preserve-light="true"
+                  className="mt-3 inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold text-[#FDE68A] max-w-full"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FACC15] shrink-0" aria-hidden="true" />
+                  <span className="tabular-nums font-extrabold text-white">
                     {formatDownloadCount(downloadCount, language)}
                   </span>
                   <span className="break-words">{copy.downloadsCountLabel}</span>
                 </div>
               </div>
 
-              <div className="self-start lg:self-auto w-full lg:w-auto min-w-0">
+              <div className="relative z-10 self-start lg:self-auto w-full lg:w-auto min-w-0">
                 {/* Mode Switcher Tab: Marriage Biodata | Job Resume */}
                 <div
                   role="tablist"
                   aria-label={copy.navMode}
-                  className="inline-flex flex-wrap sm:flex-nowrap p-1 bg-slate-100 rounded-xl w-full sm:w-auto gap-1 sm:gap-0"
+                  data-preserve-light="true"
+                  className="inline-flex flex-wrap sm:flex-nowrap p-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl w-full sm:w-auto gap-1"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={mode === 'marriage'}
                     onClick={() => handleModeSwitch('marriage')}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
                       mode === 'marriage'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-[#1E40AF] shadow-sm'
+                        : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <Heart className="w-4 h-4 text-rose-600 shrink-0" aria-hidden="true" />
+                    <Heart className="w-4 h-4 text-rose-500 shrink-0" aria-hidden="true" />
                     <span className="truncate">{copy.marriageTab}</span>
                   </button>
 
@@ -1717,13 +2089,13 @@ export default function App() {
                     role="tab"
                     aria-selected={mode === 'job'}
                     onClick={() => handleModeSwitch('job')}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
                       mode === 'job'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-[#1E40AF] shadow-sm'
+                        : 'text-indigo-100 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <Briefcase className="w-4 h-4 text-blue-600 shrink-0" aria-hidden="true" />
+                    <Briefcase className="w-4 h-4 text-indigo-500 shrink-0" aria-hidden="true" />
                     <span className="truncate">{copy.jobTab}</span>
                   </button>
                 </div>
@@ -1746,12 +2118,14 @@ export default function App() {
             />
 
             {/* Mobile / Tablet Pane Toggle */}
-            <div className="lg:hidden flex items-center p-1 bg-slate-200/70 rounded-xl">
+            <div className="lg:hidden flex items-center p-1 bg-indigo-100/80 dark:bg-[#151B2E]/90 border border-indigo-200/75 dark:border-white/10 rounded-2xl gap-1">
               <button
                 type="button"
                 onClick={() => setMobilePane('editor')}
-                className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                  mobilePane === 'editor' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
+                  mobilePane === 'editor'
+                    ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-cyan-300'
                 }`}
               >
                 <FileText className="w-4 h-4" aria-hidden="true" />
@@ -1760,8 +2134,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setMobilePane('preview')}
-                className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
-                  mobilePane === 'preview' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
+                  mobilePane === 'preview'
+                    ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-xs'
+                    : 'text-slate-700 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-cyan-300'
                 }`}
               >
                 <Eye className="w-4 h-4" aria-hidden="true" />
@@ -1796,10 +2172,10 @@ export default function App() {
                 }`}
               >
                 {/* Download Action Bar */}
-                <div className="w-full max-w-full box-border bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+                <div className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 rounded-2xl border border-indigo-200/80 dark:border-white/10 shadow-[0_8px_24px_rgba(30,64,175,0.06)] p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-sm font-bold text-slate-900 break-words">
+                      <h2 className="text-sm font-bold text-slate-900 dark:text-white break-words">
                         {copy.previewHeading} ({activeTemplateName})
                       </h2>
                       {!IS_FREE_PROMO_ACTIVE && (
@@ -1944,7 +2320,7 @@ export default function App() {
                 </div>
 
                 {/* Scaled Live A4 Viewport Container */}
-                <div className="bg-slate-200/80 rounded-xl border border-slate-300 p-3 sm:p-5">
+                <div className="bg-indigo-100/70 dark:bg-[#0B0F19]/85 rounded-2xl border border-indigo-200/80 dark:border-white/10 p-3 sm:p-5">
                   <div
                     ref={previewWrapperRef}
                     className="w-full overflow-hidden flex justify-center"
@@ -1992,6 +2368,12 @@ export default function App() {
               </div>
             </div>
 
+            <SampleResultPreview
+              route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
+              uiLang={uiLang}
+              onTrySample={handleLoadSample}
+            />
+
             {/* AdSense Slot + How to Use + 5 FAQs for Biodata / Resume Maker */}
             <ToolSeoSection
               route={activeRoute}
@@ -2004,8 +2386,73 @@ export default function App() {
         </Suspense>
       </main>
 
-      {/* SadhanBox Footer & Legal Navigation + Quick FAQs */}
-      <footer lang={uiLang} dir="ltr" className="w-full max-w-full box-border border-t border-[#E2E8F0] bg-[#FFFFFF] mt-12">
+      {/* SadhanBox Footer Trust Bar, Legal Navigation & Quick FAQs */}
+      <footer
+        lang={uiLang}
+        dir="ltr"
+        className="w-full max-w-full box-border border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B0F19]/90 backdrop-blur-xl mt-12"
+      >
+        {/* 4-Column Trust Strip */}
+        <div className="border-b border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-[#111827]/70">
+          <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 box-border">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center shrink-0">
+                <Users className="w-4 h-4 text-violet-500 dark:text-violet-400" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  Trusted by Creators
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Students, Designers &amp; Pros
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+                <Star className="w-4 h-4 text-amber-500 dark:text-amber-400 fill-amber-400/30" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate tabular-nums">
+                  4.8/5 Rating
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Verified Community Score
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  Your Data is Safe &amp; Secure
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Zero Server Storage
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
+                <Cpu className="w-4 h-4 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  Fast Browser Processing
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Instant Local Exports
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <SeoGuideFooter
           uiLang={uiLang}
           onNavigate={navigateTo}
@@ -2014,25 +2461,219 @@ export default function App() {
             setIsFeedbackModalOpen(true);
           }}
         />
-        <div className="border-t border-[#E2E8F0] w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs font-medium text-slate-600 box-border">
+        <div className="border-t border-slate-200 dark:border-white/10 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs font-medium text-slate-600 dark:text-slate-400 box-border">
           <span>© 2026 SadhanBox. All rights reserved.</span>
           <button
             type="button"
             onClick={() => void downloadBrandLogoPng()}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold text-[#1E40AF] dark:text-cyan-300 bg-indigo-50/70 dark:bg-[#151B2E] hover:bg-indigo-100/80 dark:hover:bg-white/10 border border-indigo-200/80 dark:border-white/10 rounded-full transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Download className="w-3.5 h-3.5 text-[#1E40AF]" aria-hidden="true" />
+            <Download className="w-3.5 h-3.5 text-[#1E40AF] dark:text-cyan-300" aria-hidden="true" />
             <span>Download Logo (PNG)</span>
           </button>
         </div>
       </footer>
 
-      {/* 6. Mobile Bottom Navigation Bar (Visible on mobile screens only) */}
+      {/* Mobile History Sheet (triggered from Mobile Bottom Nav History tab) */}
+      {isHistorySheetOpen && (
+        <div
+          className="fixed inset-0 z-50 md:hidden flex items-end bg-slate-950/65 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Recent Tool History"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsHistorySheetOpen(false);
+          }}
+        >
+          <div className="w-full rounded-t-3xl bg-white dark:bg-[#151B2E] border-t border-slate-200 dark:border-white/10 p-4 pb-20 space-y-3 shadow-2xl max-h-[75vh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <History className="w-4 h-4 text-cyan-500 dark:text-cyan-300" aria-hidden="true" />
+                <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                  Recently Used Tools
+                </h2>
+              </div>
+              <div className="flex items-center gap-2">
+                {recentToolRoutes.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearRecentToolRoutes();
+                      setRecentToolRoutes([]);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Clear</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsHistorySheetOpen(false)}
+                  aria-label="Close history"
+                  className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {recentToolRoutes.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-slate-300 dark:border-white/15 p-5 text-center text-xs text-slate-500 dark:text-slate-400">
+                No recent tools yet. Open any tool to pin it here for quick mobile access.
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {recentToolRoutes.map((route) => {
+                  const tool = TOOL_CATALOG.find((t) => t.route === route);
+                  if (!tool) return null;
+                  return (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => navigateTo(tool.route)}
+                      className="w-full min-h-[48px] flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-[#0B0F19]/80 border border-slate-200 dark:border-white/10 hover:border-violet-500/50 text-left cursor-pointer"
+                    >
+                      <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${tool.accentBg}`}>
+                        {NAV_TOOL_ICONS[tool.id]}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                          {tool.title[uiLang]}
+                        </div>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          {tool.metaLabel[uiLang]}
+                        </div>
+                      </div>
+                      <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Profile & Studio Settings Sheet */}
+      {isProfileSheetOpen && (
+        <div
+          className="fixed inset-0 z-50 md:hidden flex items-end bg-slate-950/65 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Profile and Studio Settings"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsProfileSheetOpen(false);
+          }}
+        >
+          <div className="w-full rounded-t-3xl bg-white dark:bg-[#151B2E] border-t border-slate-200 dark:border-white/10 p-4 pb-20 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white shrink-0">
+                  <User className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    SadhanBox AI Studio
+                  </div>
+                  <div className="text-[11px] font-semibold text-emerald-600 dark:text-cyan-300">
+                    100% Free Until Jan 1, 2027 · 2 Free Demo Credits (GPU Tools)
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsProfileSheetOpen(false)}
+                aria-label="Close profile menu"
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#0B0F19]/80 border border-slate-200 dark:border-white/10 p-3 flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Appearance</span>
+              <button
+                type="button"
+                onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+                aria-pressed={theme === 'dark'}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#151B2E] text-xs font-bold text-slate-800 dark:text-white cursor-pointer"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
+                    <span>Switch to Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+                    <span>Switch to Dark</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
+                <Globe className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-300" aria-hidden="true" />
+                <span>Language ({activeLangOption.nativeName})</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {UI_LANGUAGE_OPTIONS.map((item) => {
+                  const active = uiLang === item.code;
+                  return (
+                    <button
+                      key={item.code}
+                      type="button"
+                      onClick={() => {
+                        handleUiLangChange(item.code);
+                        setIsProfileSheetOpen(false);
+                      }}
+                      className={`min-h-[40px] flex items-center justify-between gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-violet-600/20 border-violet-500/60 text-violet-700 dark:text-cyan-300'
+                          : 'bg-slate-50 dark:bg-[#0B0F19]/60 border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      <span className="truncate">{item.nativeName}</span>
+                      {active && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsProfileSheetOpen(false);
+                  setFeedbackInitialToolId('general');
+                  setIsFeedbackModalOpen(true);
+                }}
+                className="px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold cursor-pointer"
+              >
+                Rate &amp; Give Feedback
+              </button>
+              <div className="flex items-center gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <button type="button" onClick={() => navigateTo('/about')} className="hover:underline cursor-pointer">
+                  {s.footerAbout}
+                </button>
+                <button type="button" onClick={() => navigateTo('/contact')} className="hover:underline cursor-pointer">
+                  {s.footerContact}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 6. Mobile Bottom Navigation Bar (Visible on mobile screens <768px only) */}
       <nav
         lang={uiLang}
         dir="ltr"
         aria-label="Mobile Bottom Navigation"
-        className="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200/90 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(15,23,42,0.08)]"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B0F19]/92 backdrop-blur-xl border-t border-slate-200/90 dark:border-white/10 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(9,13,22,0.35)]"
       >
         <div className="grid grid-cols-4 items-center h-16">
           <a
@@ -2042,11 +2683,13 @@ export default function App() {
               navigateTo('/');
             }}
             className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors ${
-              activeRoute === '/' ? 'text-[#4F46E5]' : 'text-slate-600'
+              activeRoute === '/' && !isHistorySheetOpen && !isProfileSheetOpen
+                ? 'text-violet-600 dark:text-cyan-300'
+                : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             <Home
-              className={`w-5 h-5 shrink-0 ${activeRoute === '/' ? 'fill-[#4F46E5]/15' : ''}`}
+              className={`w-5 h-5 shrink-0 ${activeRoute === '/' ? 'fill-current/15' : ''}`}
               aria-hidden="true"
             />
             <span>Home</span>
@@ -2055,34 +2698,49 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateToHomeSection('all-tools-grid')}
-            className="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold text-slate-600 hover:text-[#4F46E5] transition-colors cursor-pointer"
+            className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors cursor-pointer ${
+              activeRoute !== '/' && !isHistorySheetOpen && !isProfileSheetOpen
+                ? 'text-violet-600 dark:text-cyan-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-violet-500 dark:hover:text-cyan-300'
+            }`}
           >
             <LayoutGrid className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>All Tools</span>
+            <span>Tools</span>
           </button>
 
           <button
             type="button"
-            onClick={() => navigateToHomeSection('browse-categories')}
-            className="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold text-slate-600 hover:text-[#4F46E5] transition-colors cursor-pointer"
-          >
-            <Layers className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>Categories</span>
-          </button>
-
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/contact');
+            onClick={() => {
+              setIsProfileSheetOpen(false);
+              setIsHistorySheetOpen((prev) => !prev);
             }}
-            className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors ${
-              activeRoute === '/contact' ? 'text-[#4F46E5]' : 'text-slate-600'
+            aria-expanded={isHistorySheetOpen}
+            className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors cursor-pointer ${
+              isHistorySheetOpen
+                ? 'text-violet-600 dark:text-cyan-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-violet-500 dark:hover:text-cyan-300'
             }`}
           >
-            <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>Contact</span>
-          </a>
+            <History className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>History</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsHistorySheetOpen(false);
+              setIsProfileSheetOpen((prev) => !prev);
+            }}
+            aria-expanded={isProfileSheetOpen}
+            className={`flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-bold transition-colors cursor-pointer ${
+              isProfileSheetOpen
+                ? 'text-violet-600 dark:text-cyan-300'
+                : 'text-slate-600 dark:text-slate-400 hover:text-violet-500 dark:hover:text-cyan-300'
+            }`}
+          >
+            <User className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>Profile</span>
+          </button>
         </div>
       </nav>
 

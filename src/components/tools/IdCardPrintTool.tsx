@@ -18,6 +18,7 @@ import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSampleIdCardFile, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface IdCardPrintToolProps {
@@ -255,6 +256,15 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
     }
     updateSideFile(side, file);
   };
+
+  useToolSampleLoader('/id-card-print', async () => {
+    const [frontCard, backCard] = await Promise.all([
+      createSampleIdCardFile('front'),
+      createSampleIdCardFile('back'),
+    ]);
+    handleSelectSideFile('front', frontCard);
+    handleSelectSideFile('back', backCard);
+  });
 
   const handleQuickRotate = async (side: 'front' | 'back') => {
     const target = side === 'front' ? front : back;

@@ -16,6 +16,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 interface GstInvoiceMakerToolProps {
@@ -320,6 +321,11 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
   const [previewScale, setPreviewScale] = useState<number>(0.65);
+
+  useToolSampleLoader('/gst-invoice-maker', () => {
+    setState(getDefaultInvoiceState());
+    setErrorMsg('');
+  });
 
   const logoInputRef = useRef<HTMLInputElement | null>(null);
   const previewWrapRef = useRef<HTMLDivElement | null>(null);

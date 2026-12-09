@@ -14,6 +14,7 @@ import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSampleSignatureFile, toFileList, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface SignatureResizeToolProps {
@@ -426,6 +427,11 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
       setErrorMsg(s.sigFileTypeError);
     }
   };
+
+  useToolSampleLoader('/signature-resize', async () => {
+    const file = await createSampleSignatureFile('sample-signature.png');
+    await handleFileSelected(toFileList([file]));
+  });
 
   const handlePresetSelect = (nextPreset: PresetId) => {
     setPreset(nextPreset);

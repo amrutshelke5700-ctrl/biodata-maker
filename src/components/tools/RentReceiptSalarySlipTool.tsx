@@ -13,6 +13,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface RentReceiptSalarySlipToolProps {
@@ -727,6 +728,11 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
   const [activeTab, setActiveTab] = useState<DocTab>('rent');
   const [rentData, setRentData] = useState<RentData>(DEFAULT_RENT_DATA);
   const [salaryData, setSalaryData] = useState<SalaryData>(DEFAULT_SALARY_DATA);
+
+  useToolSampleLoader('/rent-receipt-generator', () => {
+    setRentData(DEFAULT_RENT_DATA);
+    setSalaryData(DEFAULT_SALARY_DATA);
+  });
 
   const previewWrapRef = useRef<HTMLDivElement | null>(null);
   const captureRef = useRef<HTMLDivElement | null>(null);

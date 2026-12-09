@@ -20,6 +20,11 @@ import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import {
+  createSampleDocumentScanFile,
+  createSamplePdfFile,
+  useToolSampleLoader,
+} from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
@@ -448,6 +453,16 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
     }
     setScanFileAndUrl(file);
   };
+
+  useToolSampleLoader('/pdf-to-jpg-scanner', async () => {
+    if (activeTab === 'scan-cleaner') {
+      const scanImg = await createSampleDocumentScanFile('sample-document-photo.png');
+      handleSelectScanFile(scanImg);
+      return;
+    }
+    const samplePdf = await createSamplePdfFile(2, 'sadhanbox-sample-pages.pdf');
+    handleSelectPdfFile(samplePdf);
+  });
 
   const handleRotateScan = async () => {
     if (!scanFile) return;

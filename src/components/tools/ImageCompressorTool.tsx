@@ -18,6 +18,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSamplePhotoFile, toFileList, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface ImageCompressorToolProps {
@@ -274,6 +275,11 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
       }))
     );
   };
+
+  useToolSampleLoader('/image-compressor', async () => {
+    const file = await createSamplePhotoFile('sample-photo.jpg');
+    handleSelectFiles(toFileList([file]));
+  });
 
   const handlePresetClick = (kb: number) => {
     setTargetKB(kb);

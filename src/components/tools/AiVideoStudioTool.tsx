@@ -39,6 +39,7 @@ import {
   generateVideoViaApi,
 } from '../../services/videoApiService';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang } from '../../utils/siteI18n';
 import { ToolShell } from './ToolShell';
 
@@ -350,6 +351,18 @@ export const AiVideoStudioTool: React.FC<AiVideoStudioToolProps> = ({
   const [statusNotice, setStatusNotice] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [showTranslatedPreview, setShowTranslatedPreview] = useState(false);
+
+  useToolSampleLoader('/ai-video-studio', () => {
+    const lang: StudioLanguage = uiLang === 'mr' ? 'mr' : uiLang === 'hi' ? 'hi' : 'en';
+    setActiveMode('text-to-video');
+    setStudioLang(lang);
+    setTextPrompt(QUICK_PROMPTS[lang][0]);
+    setStylePreset('Cinematic');
+    setAspectRatio('9:16');
+    setDuration('5s');
+    setErrorMsg('');
+    setStatusNotice('Sample script & studio presets loaded. Click Generate Video above to render.');
+  });
 
   const selectedModel = useMemo(
     () => AI_VIDEO_MODELS.find((m) => m.id === selectedModelId) || AI_VIDEO_MODELS[0],

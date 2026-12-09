@@ -270,10 +270,10 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => setFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 text-xs font-bold rounded-full border transition-all cursor-pointer ${
                   active
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900'
+                    ? 'bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] text-white border-transparent shadow-xs'
+                    : 'bg-white text-slate-600 border-indigo-200/80 hover:border-indigo-300 hover:text-[#1E40AF]'
                 }`}
               >
                 {tab.label}
@@ -284,7 +284,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
 
         <div className="relative w-full sm:w-64">
           <Search
-            className="w-3.5 h-3.5 text-slate-500 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
+            className="w-3.5 h-3.5 text-indigo-600 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2"
             aria-hidden="true"
           />
           <input
@@ -293,14 +293,14 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={copy.tplSearchPlaceholder}
-            className="w-full pl-8 pr-8 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-slate-400"
+            className="w-full pl-8 pr-8 py-1.5 text-xs bg-white border border-indigo-200/80 rounded-full text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label={copy.closeAriaLabel}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-600 hover:text-slate-900 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
@@ -310,9 +310,9 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
 
       {/* Resume Template Customization Toggles */}
       {mode === 'job' && resumeCustomization && onChangeResumeCustomization && (
-        <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="bg-white border border-indigo-200/80 rounded-2xl px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-2xs">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-800 shrink-0">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" />
             <span>{copy.resumeCustomizeTitle}</span>
           </div>
 
@@ -330,14 +330,14 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer group"
             >
               <span className="inline-flex items-center gap-1.5">
-                <GraduationCap className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
+                <GraduationCap className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" aria-hidden="true" />
                 <span>{copy.toggleEducationalIconsLabel}</span>
               </span>
               <span
                 dir="ltr"
                 aria-hidden="true"
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                  resumeCustomization.showEducationalIcons ? 'bg-[#1E40AF]' : 'bg-slate-300'
+                  resumeCustomization.showEducationalIcons ? 'bg-[#4F46E5]' : 'bg-slate-300'
                 }`}
               >
                 <span
@@ -361,14 +361,14 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer group"
             >
               <span className="inline-flex items-center gap-1.5">
-                <GitCommitVertical className="w-3.5 h-3.5 text-blue-700 shrink-0" aria-hidden="true" />
+                <GitCommitVertical className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" aria-hidden="true" />
                 <span>{copy.toggleExperienceTimelineLabel}</span>
               </span>
               <span
                 dir="ltr"
                 aria-hidden="true"
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                  resumeCustomization.showExperienceTimeline ? 'bg-[#1E40AF]' : 'bg-slate-300'
+                  resumeCustomization.showExperienceTimeline ? 'bg-[#4F46E5]' : 'bg-slate-300'
                 }`}
               >
                 <span
@@ -387,7 +387,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                 htmlFor="resume-font-size-slider"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 whitespace-nowrap"
               >
-                <Type className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+                <Type className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" />
                 <span>{copy.resumeFontSizeLabel}</span>
               </label>
               <input
@@ -404,7 +404,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                   })
                 }
                 aria-label={copy.resumeFontSizeLabel}
-                className="w-24 sm:w-28 accent-[#1E40AF] cursor-pointer"
+                className="w-24 sm:w-28 accent-[#4F46E5] cursor-pointer"
               />
               <span className="text-xs font-bold text-slate-800 tabular-nums w-9 text-right">
                 {Math.min(115, Math.max(85, resumeCustomization.fontSizeScale ?? 100))}%
@@ -432,11 +432,11 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
 
       {/* Template Grid */}
       {visibleTemplates.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200 p-6 text-center text-xs text-slate-500">
+        <div className="bg-white rounded-2xl border border-indigo-200/80 p-6 text-center text-xs text-slate-500">
           {copy.tplNoMatch}
         </div>
       ) : (
-        <div className={showScrollableAll ? 'max-h-[390px] overflow-y-auto pr-1 rounded-xl' : ''}>
+        <div className={showScrollableAll ? 'max-h-[390px] overflow-y-auto pr-1 rounded-2xl' : ''}>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {visibleTemplates.map((tpl) => {
               const isSelected = selectedTemplate === tpl.id;
@@ -450,17 +450,17 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               return (
                 <div
                   key={tpl.id}
-                  className={`min-w-0 box-border rounded-xl border transition-all flex flex-col justify-between bg-white ${
+                  className={`min-w-0 box-border rounded-2xl border transition-all flex flex-col justify-between bg-white ${
                     isSelected
-                      ? 'border-slate-900 ring-2 ring-slate-900/10 shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300'
+                      ? 'border-indigo-600 ring-2 ring-indigo-600/15 shadow-xs'
+                      : 'border-indigo-200/75 hover:border-indigo-300'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectTemplate(tpl.id)}
                     aria-pressed={isSelected}
-                    className="group w-full text-left p-3 pb-2.5 flex items-start gap-2.5 cursor-pointer rounded-t-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                    className="group w-full text-left p-3 pb-2.5 flex items-start gap-2.5 cursor-pointer rounded-t-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
                   >
                     <img
                       src={getTemplatePreviewSvgUri(tpl.id, tpl.paperColor)}
@@ -468,7 +468,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                       width={40}
                       height={52}
                       loading="lazy"
-                      className="w-10 h-13 shrink-0 rounded-xs border border-slate-200 block object-cover"
+                      className="w-10 h-13 shrink-0 rounded-xs border border-indigo-200/80 block object-cover"
                     />
 
                     <div className="flex-1 min-w-0">
@@ -477,7 +477,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                           {primaryTitle}
                         </div>
                         {isSelected ? (
-                          <span className="w-4 h-4 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0">
+                          <span className="w-4 h-4 rounded-full bg-[#4F46E5] text-white flex items-center justify-center shrink-0">
                             <Check className="w-2.5 h-2.5" />
                           </span>
                         ) : tplPro ? (
@@ -504,10 +504,10 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                     }
                     aria-pressed={isQuickPreviewed}
                     aria-label={`${copy.tplQuickPreviewBtn}: ${primaryTitle}`}
-                    className={`w-full border-t border-slate-100 px-3 py-1.5 inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold rounded-b-xl transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`w-full border-t border-indigo-100 px-3 py-1.5 inline-flex items-center justify-center gap-1.5 text-[11px] font-semibold rounded-b-2xl transition-colors cursor-pointer whitespace-nowrap ${
                       isQuickPreviewed
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                        ? 'bg-[#4F46E5] text-white'
+                        : 'text-indigo-700 hover:text-[#1E40AF] hover:bg-indigo-50/70'
                     }`}
                   >
                     <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -551,7 +551,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#1E40AF] bg-white hover:bg-indigo-50 border border-indigo-200/80 rounded-full shadow-2xs transition-colors cursor-pointer"
           >
             {isExpanded ? (
               <>
@@ -586,9 +586,9 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
               if (e.target === e.currentTarget) setQuickPreviewId(null);
             }}
           >
-            <div className="w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+            <div className="w-full max-w-4xl max-h-[92vh] bg-white rounded-3xl border border-indigo-200/80 shadow-2xl flex flex-col overflow-hidden">
               {/* Modal Header */}
-              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-white shrink-0">
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-indigo-100 bg-gradient-to-r from-[#EEF2FF] via-[#F5F7FF] to-[#EDE9FE]/70 shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={getTemplatePreviewSvgUri(
@@ -732,10 +732,10 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                       onSelectTemplate(quickPreviewTemplate.id);
                       setQuickPreviewId(null);
                     }}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-full transition-all whitespace-nowrap cursor-pointer ${
                       previewIsSelected
                         ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                        : 'bg-slate-900 text-white hover:bg-slate-800'
+                        : 'bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] text-white hover:brightness-105 shadow-xs'
                     }`}
                   >
                     <Check className="w-3.5 h-3.5 shrink-0" />

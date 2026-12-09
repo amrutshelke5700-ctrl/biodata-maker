@@ -20,6 +20,7 @@ import {
 } from '../../utils/devanagariTransliteration';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface WordCounterTypingToolProps {
@@ -184,6 +185,12 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
     setText(converted);
     setCursorPos(converted.length);
   };
+
+  useToolSampleLoader('/word-counter-typing', () => {
+    const sample = SAMPLE_TEXTS[typingMode] || SAMPLE_TEXTS.mr;
+    setText(sample);
+    setCursorPos(sample.length);
+  });
 
   const handleCleanSpaces = () => {
     const cleaned = text

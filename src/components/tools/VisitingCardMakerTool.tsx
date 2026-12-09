@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { getCroppedImageDataUrl } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, pickLocalized } from '../../utils/siteI18n';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
@@ -663,6 +664,14 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
   const [isExporting, setIsExporting] = useState<'pdf' | 'png' | 'vcf' | null>(null);
   const [exportError, setExportError] = useState('');
   const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
+
+  useToolSampleLoader('/visiting-card-maker', () => {
+    setCardData(SAMPLE_CARD_DATA);
+    setTemplateId('corporate-navy');
+    setCustomAccent('#F59E0B');
+    setExportError('');
+    setDownloadedBytes(null);
+  });
 
   // Cropper Modal State
   const [rawUploadUrl, setRawUploadUrl] = useState<string>('');

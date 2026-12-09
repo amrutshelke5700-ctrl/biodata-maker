@@ -301,4 +301,270 @@ export const TOOL_SEO_OVERVIEW: Record<ToolRoute, PartialUiMap<ToolOverviewEntry
       body: 'Instagram Reels, YouTube Shorts और व्यवसाय प्रचार के लिए आकर्षक वीडियो आसानी से बनाएं। Text-to-Reel में मराठी, हिंदी या अंग्रेजी वॉयसओवर चुनें या Photo-to-Promo में 1–5 फोटो से मोशन विज्ञापन वीडियो तैयार करें।',
     },
   },
+  '/ai-video-editor': {
+    en: {
+      heading: 'About Free Online Browser Video Editor (Trim, 9:16 Crop, Text & Audio Mix)',
+      body: 'Edit MP4, WebM, and MOV videos directly inside your browser without uploading files to a server or getting any watermark. Trim video timelines frame-accurately, smart-crop horizontal clips into 9:16 Reels/Shorts with blurred backdrops, overlay timed English, Marathi, or Hindi captions, mix MP3 background music, and export MP4 files privately.',
+    },
+    mr: {
+      heading: 'मोफत ऑनलाइन ब्राउझर व्हिडिओ एडिटर (Trim, 9:16 Crop, Text व Audio Mix) माहिती',
+      body: 'कोणत्याही सर्व्हरवर व्हिडिओ अपलोड न करता आणि वॉटरमार्कशिवाय थेट ब्राउझरमध्ये व्हिडिओ एडिट करा. टाइमलाइनवरून अचूक ट्रिम करा, 9:16 Reels साठी स्मार्ट क्रॉप आणि Blur Backdrop लावा, मराठी/हिंदी/इंग्रजी टेक्स्ट ओव्हरलेज व पार्श्वसंगीत जोडून थेट MP4 डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री ऑनलाइन ब्राउज़र वीडियो एडिटर (Trim, 9:16 Crop, Text व Audio Mix) के बारे में',
+      body: 'बिना किसी सर्वर अपलोड और बिना वॉटरमार्क के सीधे अपने ब्राउज़र में वीडियो एडिट करें। टाइमलाइन ट्रिम करें, 9:16 Reels या 16:9 YouTube के लिए स्मार्ट क्रॉप करें, मराठी/हिंदी/अंग्रेजी टेक्स्ट ओवरले और बैकग्राउंड म्यूजिक मिक्स करके तुरंत MP4 डाउनलोड करें।',
+    },
+  },
+  '/ai-video-summarizer': {
+    en: {
+      heading: 'About Free AI Video Summarizer (YouTube Takeaways, Chapters & Notes)',
+      body: 'Save hours watching long lectures, tutorials, podcasts, and webinars. Paste any YouTube video URL, raw transcript, or .SRT / .VTT subtitle file and let Gemini AI extract a concise executive summary, numbered key takeaways, clickable MM:SS timestamped chapters, action plans, and Reels hooks in Marathi, Hindi, and English.',
+    },
+    mr: {
+      heading: 'मोफत AI व्हिडिओ समरायझर (YouTube सारांश, मुद्दे व चॅप्टर्स) माहिती',
+      body: 'लांबलचक YouTube लेक्चर्स, पॉडकास्ट किंवा ट्यूटोरियल पाहण्यात जाणारा वेळ वाचवा. YouTube लिंक, ट्रान्सक्रिप्ट किंवा .SRT/.VTT सबटायटल फाईल टाकून Gemini AI द्वारे मराठी, हिंदी आणि इंग्रजीमध्ये झटपट सारांश, मुख्य मुद्दे, वेळेनुसार चॅप्टर्स व नोट्स डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI वीडियो समराइज़र (YouTube सारांश, मुख्य बिंदु व चैप्टर्स) के बारे में',
+      body: 'लंबे YouTube लेक्चर, पॉडकास्ट या ट्यूटोरियल देखने में लगने वाला समय बचाएं। कोई भी YouTube लिंक, ट्रांसक्रिप्ट या .SRT/.VTT सबटाइटल फाइल डालें और Gemini AI की मदद से हिंदी, मराठी और अंग्रेजी में मुख्य बिंदु, टाइमस्टैम्प चैप्टर्स व स्टडी नोट्स तुरंत पाएं।',
+    },
+  },
+  '/ai-faceless-video-maker': {
+    en: {
+      heading: 'About Free AI Faceless Video Maker (Script + AI Voice + Captions MP4)',
+      body: 'Launch faceless Instagram Reels, YouTube Shorts, and educational videos without stepping in front of a camera. Enter any topic in Marathi, Hindi, or English: Gemini AI crafts a high-retention script and visual storyboard, synthesizes natural studio voiceover audio, renders animated scenes (or your custom photos with Ken Burns motion), and exports a watermark-free MP4 with burned-in captions and background music.',
+    },
+    mr: {
+      heading: 'मोफत AI फेसलेस व्हिडिओ मेकर (स्क्रिप्ट + AI आवाज + कॅप्शन MP4) माहिती',
+      body: 'कॅमेऱ्यासमोर न येता स्वतःचे Instagram Reels, YouTube Shorts आणि माहितीपर व्हिडिओ तयार करा. फक्त मराठी, हिंदी किंवा इंग्रजी विषय द्या — Gemini AI हुक व स्क्रिप्ट लिहिते, नैसर्गिक AI आवाज तयार करते, अ‍ॅनिमेटेड सीन्स किंवा तुमचे फोटो जोडून सिंक्ड कॅप्शनसह थेट MP4 डाउनलोड देते.',
+    },
+    hi: {
+      heading: 'फ्री AI फेसलेस वीडियो मेकर (स्क्रिप्ट + AI वॉइस + कैप्शन MP4) के बारे में',
+      body: 'बिना कैमरे के सामने आए Instagram Reels, YouTube Shorts और मोटिवेशनल वीडियो बनाएं। बस मराठी, हिंदी या अंग्रेजी में विषय लिखें — Gemini AI स्क्रिप्ट व स्टोरीबोर्ड बनाता है, नेचुरल AI वॉइसओवर तैयार करता है और सिंक्ड कैप्शन व बैकग्राउंड म्यूजिक के साथ बिना वॉटरमार्क MP4 एक्सपोर्ट करता है।',
+    },
+  },
+  '/ai-story-to-video': {
+    en: {
+      heading: 'About Free AI Story to Video Maker (Storyboard, Narration & Animated Slideshow)',
+      body: 'Bring stories, fables, historical tales, and bedtime adventures to life in minutes. Enter a short story prompt in Marathi, Hindi, or English—Gemini AI expands it into a structured scene-by-scene storyboard, synthesizes expressive storytelling voiceover, renders multi-layer illustrated scenes (or your custom photos) with smooth camera pans and transitions, and exports a clean MP4 slideshow video with optional subtitles and .SRT file.',
+    },
+    mr: {
+      heading: 'मोफत AI स्टोरी टू व्हिडिओ मेकर (स्टोरीबोर्ड, कथाकथन व अ‍ॅनिमेटेड MP4) माहिती',
+      body: 'लहान मुलांच्या गोष्टी, ऐतिहासिक प्रसंग, बोधकथा किंवा प्रेरणादायी प्रवास आता काही मिनिटांत व्हिडिओत रूपांतरित करा. तुमची कल्पना लिहा — Gemini AI सीननुसार स्टोरीबोर्ड व संवाद लिहिते, भावपूर्ण AI आवाज तयार करते आणि स्मूथ ट्रान्झिशन व सबटायटल्ससह वॉटरमार्कशिवाय MP4 व्हिडिओ देते.',
+    },
+      hi: {
+      heading: 'फ्री AI स्टोरी टू वीडियो मेकर (स्टोरीबोर्ड, वॉइस नरेशन व एनिमेटेड MP4) के बारे में',
+      body: 'अब अपनी कहानियों, लोककथाओं, बच्चों की कहानियों और मोटिवेशनल किस्सों को मिनटों में वीडियो में बदलें। मराठी, हिंदी या अंग्रेजी में कहानी का आइडिया लिखें — Gemini AI हर सीन का विजुअल स्टोरीबोर्ड और नरेशन बनाता है, नेचुरल AI वॉइस जोड़ता है और स्मूथ ट्रांज़िशन के साथ बिना वॉटरमार्क MP4 स्लाइडशो एक्सपोर्ट करता है।',
+    },
+  },
+  '/ai-presentation-to-video': {
+    en: {
+      heading: 'About Free AI Presentation to Video Maker (PDF & Slides to Narrated MP4)',
+      body: 'Convert PowerPoint PDF exports, lecture slide images, or raw bullet notes into polished narrated video presentations in minutes. PDF pages render privately inside your browser, AI crafts clear slide-by-slide presenter scripts and natural voiceover in Marathi, Hindi, or English, and HTML5 Canvas + WebCodecs exports a crisp MP4 with smooth transitions and optional subtitles.',
+    },
+    mr: {
+      heading: 'मोफत AI प्रेझेंटेशन टू व्हिडिओ मेकर (PDF व स्लाइड्स ते MP4) माहिती',
+      body: 'PowerPoint / Canva ची PDF फाईल, स्लाइड फोटो किंवा नोट्स काही मिनिटांत बोलक्या MP4 व्हिडिओ प्रेझेंटेशनमध्ये रूपांतरित करा. तुमची PDF फाईल ब्राउझरमध्येच सुरक्षितपणे उघडली जाते, AI प्रत्येक स्लाइडसाठी मराठी, हिंदी किंवा इंग्रजी सादरीकरणाची स्क्रिप्ट व आवाज तयार करते आणि स्मूथ ट्रान्झिशनसह वॉटरमार्कशिवाय MP4 एक्सपोर्ट मिळतो.',
+    },
+    hi: {
+      heading: 'फ्री AI प्रेजेंटेशन टू वीडियो मेकर (PDF व स्लाइड्स से MP4) के बारे में',
+      body: 'अपनी PowerPoint / Canva PDF फाइल, स्लाइड इमेज या बुलेट नोट्स को मिनटों में नैरेटेड वीडियो प्रेजेंटेशन में बदलें। PDF पेज आपके ब्राउज़र के अंदर ही सुरक्षित रेंडर होते हैं, AI हर स्लाइड के लिए हिंदी, मराठी या अंग्रेजी में प्रेजेंटर स्क्रिप्ट और नेचुरल वॉइसओवर तैयार करता है और स्मूथ ट्रांज़िशन के साथ बिना वॉटरमार्क MP4 एक्सपोर्ट होता है।',
+    },
+  },
+  '/ai-social-media-ad-maker': {
+    en: {
+      heading: 'About Free AI Social Media Ad Maker (Product Posters & Animated Promo Reels)',
+      body: 'Turn any product photograph and promotional offer into scroll-stopping Instagram, Facebook, and WhatsApp ad creatives in seconds. AI analyzes your product photo to write high-converting headlines, discount badges, hashtags, and a 4-scene sales script with natural voiceover—then renders both 1080p PNG ad posters and animated MP4 promo reels locally in your browser without watermarks.',
+    },
+    mr: {
+      heading: 'मोफत AI सोशल मीडिया अ‍ॅड मेकर (जाहिरात पोस्टर व प्रोमो रील MP4) माहिती',
+      body: 'तुमच्या दुकानातील किंवा व्यवसायातील प्रॉडक्ट फोटो आणि ऑफरवरून काही सेकंदांत आकर्षक Instagram, Facebook व WhatsApp जाहिरात पोस्टर (PNG) आणि अ‍ॅनिमेटेड प्रोमो रील (MP4) तयार करा. AI तुमच्या प्रॉडक्टनुसार मराठी, हिंदी किंवा इंग्रजीमध्ये मथळे, हॅशटॅग व ४-सीन जाहिरात स्क्रिप्ट लिहिते व नैसर्गिक आवाजासह वॉटरमार्कशिवाय डाउनलोड देते.',
+    },
+    hi: {
+      heading: 'फ्री AI सोशल मीडिया ऐड मेकर (प्रोडक्ट पोस्टर व प्रोमो रील MP4) के बारे में',
+      body: 'किसी भी प्रोडक्ट फोटो और डिस्काउंट ऑफर को कुछ ही सेकंड में Instagram, Facebook और WhatsApp के लिए हाई-कन्वर्टिंग ऐड क्रिएटिव में बदलें। AI आपके प्रोडक्ट को देखकर मराठी, हिंदी या अंग्रेजी में हेडलाइन, ऑफर बैज, कैप्शन व हैशटैग लिखता है और वॉइसओवर के साथ बिना वॉटरमार्क 1080p PNG पोस्टर व MP4 प्रोमो रील ब्राउज़र में एक्सपोर्ट करता है।',
+    },
+  },
+  '/ai-avatar-generator': {
+    en: {
+      heading: 'About Free AI Avatar Generator (Text Prompt & Selfie to Stylized Avatars)',
+      body: 'Create eye-catching social profile pictures, gaming avatars, and WhatsApp/LinkedIn portraits in seconds. Enter a short prompt in Marathi, Hindi, or English or upload a front selfie—AI crafts 4 unique stylized variations across 8 artistic modes (3D Studio, Anime Cel, Cyber Neon, Royal Festive, Pop Art, Oil Portrait, Ink Noir, and Minimal Flat), lets you fine-tune hair, outfits, eyewear, and frame crops, and exports crisp HD PNG and scalable SVG files with zero watermarks.',
+    },
+    mr: {
+      heading: 'मोफत AI अवतार जनरेटर (सेल्फी व प्रॉम्प्टवरून स्टायलिश अवतार) माहिती',
+      body: 'WhatsApp, Instagram, LinkedIn किंवा YouTube चॅनेलसाठी काही सेकंदांत खास AI अवतार तयार करा. मराठी, हिंदी किंवा इंग्रजीमध्ये वर्णन लिहा किंवा तुमचा सेल्फी फोटो अपलोड करा — AI ३D स्टुडिओ, अ‍ॅनिमे, सायबर निऑन व शाही फेटा स्टाईलसह ४ आकर्षक अवतार बनवते. हेअरस्टाईल, कपडे, चष्मा व फ्रेम बदलून मोफत HD PNG आणि SVG फाईल डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI अवतार जनरेटर (सेल्फी व प्रॉम्प्ट से स्टाइलिश अवतार) के बारे में',
+      body: 'WhatsApp, Instagram, LinkedIn या गेमिंग प्रोफाइल के लिए कुछ ही सेकंड में आकर्षक AI अवतार बनाएं। हिंदी, मराठी या अंग्रेजी में प्रॉम्प्ट लिखें या सेल्फी अपलोड करें — AI 3D स्टूडियो, एनीमे, साइबर नियॉन, रॉयल फेस्टिव और पॉप आर्ट स्टाइल में 4 कस्टम अवतार डिज़ाइन करता है, जिन्हें आप लाइव कस्टमाइज़ करके बिना वॉटरमार्क HD PNG और SVG में डाउनलोड कर सकते हैं।',
+    },
+  },
+  '/ai-lip-sync': {
+    en: {
+      heading: 'About Free AI Lip Sync Studio (Portrait Photo & Video + Audio to Talking MP4)',
+      body: 'Bring portraits, avatars, and presenter clips to life with synchronized speech. Upload a portrait photo or short video clip, attach an MP3/WAV voice track, record directly from your mic, or synthesize a natural Marathi, Hindi, or English voiceover—then generate lip-synced talking MP4 videos through fal.ai models (SadTalker, Sync LipSync v2, LatentSync) or render an instant audio-reactive MP4 preview locally in your browser.',
+    },
+    mr: {
+      heading: 'मोफत AI लिप सिंक स्टुडिओ (फोटो व व्हिडिओला बोलका करा MP4) माहिती',
+      body: 'तुमच्या पोर्ट्रेट फोटो, अवतार किंवा व्हिडिओ क्लिपला अचूक ओठांच्या हालचालींसह बोलके बनवा. फोटो किंवा व्हिडिओ अपलोड करा, MP3/WAV ऑडिओ जोडा, माइकने रेकॉर्ड करा किंवा मराठी, हिंदी व इंग्रजीमध्ये AI आवाज तयार करा — आणि fal.ai Lip Sync मॉडेल्स (SadTalker, Sync v2, LatentSync) किंवा झटपट ब्राउझर प्रिव्ह्यूद्वारे HD MP4 डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI लिप सिंक स्टूडियो (पोर्ट्रेट फोटो व वीडियो + ऑडियो से टॉकिंग MP4) के बारे में',
+      body: 'किसी भी पोर्ट्रेट फोटो, AI अवतार या वीडियो क्लिप को सिंक्रनाइज़्ड आवाज़ के साथ बोलता हुआ वीडियो बनाएं। फोटो या क्लिप अपलोड करें, MP3/WAV ऑडियो जोड़ें, माइक से रिकॉर्ड करें या मराठी, हिंदी व अंग्रेजी में AI वॉइसओवर जनरेट करें — फिर fal.ai Lip Sync मॉडेल्स या इंस्टेंट ब्राउज़र स्टूडियो से बिना वॉटरमार्क MP4 डाउनलोड करें।',
+    },
+  },
+  '/ai-animation-maker': {
+    en: {
+      heading: 'About Free AI Animation Maker (Text or Image to Animated Clip via fal.ai)',
+      body: 'Bring stories, illustrations, and creative ideas into motion effortlessly. Switch between Text-to-Animation and Image-to-Animation modes, optionally enhance your Marathi, Hindi, or English prompt with Gemini motion choreography, customize 3D Pixar, Anime, Watercolor, or Cyber Neon art styles with particles and camera sweeps, and render animated MP4 clips via fal.ai (Wan 2.1, Kling 1.6, MiniMax Hailuo Live2D) or instant browser studio export.',
+    },
+    mr: {
+      heading: 'मोफत AI अ‍ॅनिमेशन मेकर (टेक्स्ट व फोटोवरून अ‍ॅनिमेटेड क्लिप) माहिती',
+      body: 'तुमची कल्पना किंवा चित्र काही सेकंदांत जिवंत अ‍ॅनिमेटेड व्हिडिओमध्ये रूपांतरित करा. Text-to-Animation किंवा Image-to-Animation निवडा, मराठी, हिंदी किंवा इंग्रजी प्रॉम्प्ट Gemini ने अधिक आकर्षक बनवा, 3D कार्टून, अ‍ॅनिमे किंवा वॉटरकलर स्टाईल आणि कॅमेरा मोशन सेट करा — आणि fal.ai किंवा झटपट ब्राउझर स्टुडिओद्वारे वॉटरमार्कशिवाय MP4 क्लिप डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI एनीमेशन मेकर (टेक्स्ट व इमेज से एनीमेटेड वीडियो क्लिप via fal.ai) के बारे में',
+      body: 'किसी भी विचार या चित्र को कुछ ही सेकंड में स्मूद एनीमेटेड वीडियो में बदलें। Text-to-Animation या Image-to-Animation चुनें, मराठी, हिंदी या अंग्रेजी प्रॉम्प्ट को Gemini से एन्हांस करें, 3D, एनीमे, वॉटरकलर या साइबर स्टाइल व पार्टिकल इफेक्ट्स जोड़ें — और fal.ai मॉडल्स या ब्राउज़र स्टूडियो से बिना वॉटरमार्क MP4 डाउनलोड करें।',
+    },
+  },
+  '/ai-cinematic-video-maker': {
+    en: {
+      heading: 'About Free AI Cinematic Video Maker (Prompt to 5-Second Film Clip via fal.ai)',
+      body: 'Direct photorealistic 5-second film opening shots straight from a text prompt. Use Gemini Shot Director to enrich Marathi, Hindi, or English concepts with 35mm anamorphic lens direction and lighting, pick film color grades (Golden Hour, Teal & Amber, Noir Silver, Crimson Dusk) and camera rigs, and render 5s MP4 clips through fal.ai Kling 1.6 Pro, Luma Ray 2, or MiniMax—or export an instant 24fps anamorphic cinema preview right in your browser.',
+    },
+    mr: {
+      heading: 'मोफत AI सिनेमॅटिक व्हिडिओ मेकर (प्रॉम्प्टवरून ५ सेकंद फिल्म शॉट) माहिती',
+      body: 'तुमच्या मराठी, हिंदी किंवा इंग्रजी कल्पनेवरून थेट ५ सेकंदांचा सिनेमॅटिक व्हिडिओ शॉट तयार करा. Gemini Shot Director द्वारे 35mm अ‍ॅनामॉर्फिक लेन्स व लायटिंग जोडा, फिल्म कलर ग्रेडिंग (Golden Hour, Teal & Amber, Noir) व कॅमेरा मोशन निवडा आणि fal.ai Kling/Luma/MiniMax किंवा २४fps ब्राउझर स्टुडिओतून वॉटरमार्कशिवाय MP4 डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI सिनेमैटिक वीडियो मेकर (प्रॉम्प्ट से 5 सेकंड फिल्म क्लिप via fal.ai) के बारे में',
+      body: 'टेक्स्ट प्रॉम्प्ट से 5 सेकंड का रियलिस्टिक सिनेमैटिक फिल्म शॉट तैयार करें। Gemini Shot Director से अपने विचार में 35mm एनामॉर्फिक लेंस और लाइटिंग जोड़ें, कलर ग्रेड (Golden Hour, Teal & Amber, Noir) और कैमरा मूवमेंट चुनें, और fal.ai Kling Pro, Luma Ray 2 या 24fps ब्राउज़र स्टूडियो से बिना वॉटरमार्क MP4 एक्सपोर्ट करें।',
+    },
+  },
+  '/ai-subtitle-generator': {
+    en: {
+      heading: 'About Free AI Auto Subtitle & Caption Generator (SRT, VTT & Burn-In MP4)',
+      body: 'Turn any video, voice recording, or script into synchronized captions in seconds. Our browser audio extractor prepares speech cleanly for Gemini Speech Transcription, generates timed Reels, YouTube, or bilingual subtitles in Marathi, Hindi, Hinglish, and English, lets you fine-tune every timestamp and viral caption preset, and exports .SRT, .VTT, or watermark-free MP4 videos with burned-in captions.',
+    },
+    mr: {
+      heading: 'मोफत AI ऑटो सबटायटल व कॅप्शन जनरेटर (SRT, VTT व कॅप्शन MP4) माहिती',
+      body: 'कोणत्याही व्हिडिओ, ऑडिओ किंवा स्क्रिप्टवरून काही सेकंदांत अचूक वेळेनुसार सबटायटल्स तयार करा. Gemini Speech AI द्वारे मराठी, हिंदी, हिंग्लिश किंवा इंग्रजी कॅप्शन मिळवा, प्रत्येक ओळ आणि वेळ एडिट करा, Reels साठी आकर्षक कॅप्शन स्टाईल निवडा आणि .SRT/.VTT किंवा थेट कॅप्शन लावलेला MP4 व्हिडिओ मोफत डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI ऑटो सबटाइटल व कैप्शन जनरेटर (SRT, VTT और बर्न-इन MP4) के बारे में',
+      body: 'किसी भी वीडियो, ऑडियो या स्क्रिप्ट से कुछ ही सेकंड में टाइम-सिंक्ड सबटाइटल तैयार करें। Gemini Speech AI द्वारा मराठी, हिंदी, हिंग्लिश या अंग्रेजी में सटीक कैप्शन बनाएं, टाइमलाइन एडिटर से हर लाइन एडिट करें, वायरल Reels स्टाइल चुनें और .SRT/.VTT या बर्न-इन कैप्शन MP4 बिना वॉटरमार्क डाउनलोड करें।',
+    },
+  },
+  '/ai-video-dubber': {
+    en: {
+      heading: 'About Free AI Video Dubbing & Voice Translator (9 Languages + MP4 Audio Mixer)',
+      body: 'Localize any Reel, tutorial, podcast clip, or voice recording across Marathi, Hindi, English, Gujarati, Bengali, Tamil, Telugu, Kannada, and Punjabi in minutes. Browser audio extraction pairs with Gemini Speech AI to transcribe and translate timing-matched segments, synthesize studio voice actors (Kore, Puck, Charon, Fenrir, Zephyr), blend original background audio ducking, and export watermark-free dubbed MP4 videos or WAV audio.',
+    },
+    mr: {
+      heading: 'मोफत AI व्हिडिओ डबिंग व व्हॉइस ट्रान्सलेटर (९ भाषा + ऑडिओ मिक्स MP4) माहिती',
+      body: 'कोणताही रील्स व्हिडिओ, ट्युटोरियल किंवा ऑडिओ क्लिप मराठी, हिंदी, इंग्रजी, गुजराती, बंगाली, तमिळ, तेलुगू, कन्नड आणि पंजाबीमध्ये सहज डब करा. Gemini Speech AI द्वारे अचूक भाषांतरित संवाद व स्टुडिओ दर्जाचा आवाज तयार करा, मूळ बॅकग्राउंड व्हॉल्यूम सेट करा आणि वॉटरमार्कशिवाय डब केलेला MP4 किंवा WAV डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI वीडियो डबिंग व वॉइस ट्रांसलेटर (9 भाषाएं + ऑडियो मिक्स MP4) के बारे में',
+      body: 'किसी भी रील, ट्यूटोरियल या ऑडियो क्लिप को मराठी, हिंदी, अंग्रेजी, गुजराती, बंगाली, तमिल, तेलुगु, कन्नड़ और पंजाबी में आसानी से डब करें। Gemini Speech AI से टाइम-सिंक्ड ट्रांसलेटेड स्क्रिप्ट और नेचुरल वॉइसओवर तैयार करें, मूल बैकग्राउंड वॉल्यूम बैलेंस करें और बिना वॉटरमार्क डब MP4 या WAV एक्सपोर्ट करें।',
+    },
+  },
+  '/ai-shorts-clipper': {
+    en: {
+      heading: 'About Free AI Viral Shorts & Highlight Clipper (Long Video to 9:16 Reels MP4)',
+      body: 'Turn interviews, webinars, podcasts, or YouTube videos into scroll-stopping Reels and Shorts automatically. Your browser extracts a lightweight audio track for Gemini Speech & Highlight AI to pinpoint top hooks and timestamps, reframes widescreen video into 9:16 vertical split-blur or center-crop layouts, overlays viral hook headlines and dynamic captions, and exports watermark-free MP4 clips locally.',
+    },
+    mr: {
+      heading: 'मोफत AI व्हायरल शॉर्ट्स व हायलाइट क्लिपर (9:16 Reels MP4) माहिती',
+      body: 'मुलाखती, पॉडकास्ट, व्याख्याने किंवा मोठ्या YouTube व्हिडिओमधून काही सेकंदांत आकर्षक Reels व Shorts क्लिप्स तयार करा. Gemini AI सर्वात प्रभावी क्षण आणि वेळेचे मार्कर शोधते, 16:9 व्हिडिओला 9:16 व्हर्टिकल फ्रेममध्ये बदलते, वरती आकर्षक हूक हेडलाइन व खाली कॅप्शन लावून वॉटरमार्कशिवाय MP4 एक्सपोर्ट करते.',
+    },
+    hi: {
+      heading: 'फ्री AI वायरल शॉर्ट्स व हाइलाइट क्लिपर (9:16 Reels MP4) के बारे में',
+      body: 'लंबे वीडियो, पॉडकास्ट, इंटरव्यू या लेक्चर को ऑटोमैटिक 9:16 Reels और YouTube Shorts में बदलें। Gemini Speech & Highlight AI सबसे दमदार हुक और टाइमस्टैम्प ढूंढता है, लैंडस्केप वीडियो को वर्टिकल ब्लर या सेंटर-क्रॉप में रीफ्रेम करता है, ऊपर हुक बैनर व नीचे कैप्शन जोड़ता है और बिना वॉटरमार्क MP4 एक्सपोर्ट करता है।',
+    },
+  },
+  '/ai-podcast-studio': {
+    en: {
+      heading: 'About Free AI Podcast & Multi-Speaker Voiceover Studio (2-Host WAV & Audiogram MP4)',
+      body: 'Turn any article, topic, or rough bullet notes into a natural two-host podcast episode in minutes. Gemini AI writes engaging back-and-forth turns in Marathi, Hindi, Hinglish, or English, synthesizes distinct studio voices for Host 1 and Host 2 in a cohesive multi-speaker WAV track, and lets you export standalone WAV audio or animated 16:9, 9:16, and 1:1 audiogram MP4 videos with live speaker captions.',
+    },
+    mr: {
+      heading: 'मोफत AI पॉडकास्ट व मल्टी-स्पीकर स्टुडिओ (२ होस्ट WAV व ऑडिओग्राम MP4) माहिती',
+      body: 'कोणत्याही विषयावरून, लेखावरून किंवा नोट्सवरून काही मिनिटांत नैसर्गिक दोन होस्टचा पॉडकास्ट एपिसोड तयार करा. Gemini AI मराठी, हिंदी, हिंग्लिश किंवा इंग्रजीमध्ये संवाद लिहिते, दोन्ही होस्टसाठी वेगवेगळे स्टुडिओ आवाज देऊन WAV ऑडिओ तयार करते आणि तुम्ही थेट WAV किंवा 16:9, 9:16 व 1:1 ऑडिओग्राम MP4 व्हिडिओ मोफत डाउनलोड करू शकता.',
+    },
+    hi: {
+      heading: 'फ्री AI पॉडकास्ट व मल्टी-स्पीकर वॉइसओवर स्टूडियो (2-होस्ट WAV और ऑडियोग्राम MP4) के बारे में',
+      body: 'किसी भी विषय, लेख या बुलेट नोट्स से कुछ ही मिनटों में 2-होस्ट पॉडकास्ट एपिसोड तैयार करें। Gemini AI मराठी, हिंदी, हिंग्लिश या अंग्रेजी में स्वाभाविक संवाद लिखता है, दोनों होस्ट के लिए अलग-अलग स्टूडियो वॉइस में मल्टी-स्पीकर WAV ऑडियो बनाता है, और आप WAV या एनिमेटेड 16:9, 9:16 व 1:1 ऑडियोग्राम MP4 बिना वॉटरमार्क डाउनलोड कर सकते हैं।',
+    },
+  },
+  '/ai-music-studio': {
+    en: {
+      heading: 'About Free AI Music & Background Score Studio (Royalty-Free Stereo WAV & MP4)',
+      body: 'Create custom royalty-free background scores for YouTube vlogs, Instagram Reels, product promos, and podcasts right in your browser. Describe any scene or mood so Gemini AI composes the musical key, chords, melody, and groove, adjust tempo (BPM), lead instrument, and 4 stem sliders, and download lossless 44.1kHz stereo WAV audio or an animated 16:9, 9:16, or 1:1 music visualizer MP4.',
+    },
+    mr: {
+      heading: 'मोफत AI म्युझिक व बॅकग्राउंड स्कोर स्टुडिओ (WAV व ऑडिओ व्हिज्युअलायझर MP4) माहिती',
+      body: 'YouTube व्लॉग्स, Instagram Reels, जाहिराती आणि पॉडकास्टसाठी काही सेकंदांत कॉपीराइट-मुक्त बॅकग्राउंड संगीत तयार करा. Gemini AI तुमच्या दृश्यानुसार संगीत रचना, कॉर्ड्स आणि ताल ठरवते, तुम्ही BPM व ४ स्टेम्स मिक्स करू शकता आणि स्टिरिओ .WAV ऑडिओ किंवा अ‍ॅनिमेटेड .MP4 व्हिज्युअलायझर मोफत डाउनलोड करू शकता.',
+    },
+    hi: {
+      heading: 'फ्री AI म्यूज़िक व बैकग्राउंड स्कोर स्टूडियो (रॉयल्टी-फ्री WAV और MP4) के बारे में',
+      body: 'YouTube व्लॉग, Instagram Reels, प्रमोशनल वीडियो और पॉडकास्ट के लिए कुछ ही सेकंड में रॉयल्टी-फ्री बैकग्राउंड म्यूज़िक बनाएं। Gemini AI आपके मूड के अनुसार स्केल, कॉर्ड्स, मेलोडी और बीट तैयार करता है—आप BPM व 4 स्टेम स्लाइडर एडजस्ट कर सकते हैं और बिना वॉटरमार्क स्टीरियो .WAV या एनिमेटेड .MP4 डाउनलोड कर सकते हैं।',
+    },
+  },
+  '/ai-ats-resume-tailor': {
+    en: {
+      heading: 'About Free AI ATS Resume Tailor & Cover Letter Optimizer ($0 Global Edition)',
+      body: 'Stop paying $29/month subscriptions just to tailor your job applications. Paste your existing resume and any target Job Description (US, UK, EU, Canada, or global remote roles) to get an instant ATS keyword score uplift, action-verb bullet rewrites, a customized multi-paragraph cover letter, and clean selectable-text US Letter or A4 PDF downloads.',
+    },
+    mr: {
+      heading: 'मोफत AI ATS रेझ्युमे टेलर व कव्हर लेटर मेकर (US Letter / A4 PDF) माहिती',
+      body: 'तुमचा सध्याचा रेझ्युमे आणि टार्गेट कंपनीचे जॉब डिस्क्रिप्शन पेस्ट करून काही सेकंदांत उच्च ATS कीवर्ड स्कोर मिळवा. Gemini AI तुमच्या अनुभवातील महत्त्वाचे मुद्दे प्रभावी भाषेत लिहिते, जॉबनुसार खास कव्हर लेटर तयार करते आणि निवडता येण्याजोग्या मजकुरासह स्वच्छ US Letter किंवा A4 PDF मोफत देते.',
+    },
+    hi: {
+      heading: 'फ्री AI ATS रिज्यूमे टेलर और कवर लेटर मेकर (US Letter / A4 PDF) के बारे में',
+      body: 'अपना मौजूदा रिज्यूमे और टारगेट जॉब डिस्क्रिप्शन पेस्ट करें और कुछ ही सेकंड में ATS कीवर्ड स्कोर बढ़ाएं। Gemini AI आपके अनुभव के बुलेट्स को प्रभावशाली एक्शन-वर्ब और मेट्रिक्स में बदलता है, कंपनी के लिए कस्टम कवर लेटर लिखता है और क्लीन US Letter या A4 PDF मुफ्त डाउनलोड करने देता है।',
+    },
+  },
+  '/ai-viral-clip-extractor': {
+    en: {
+      heading: 'About Free AI Long-to-Short Viral Clip Extractor ($0 Creator Studio)',
+      body: 'Repurpose long podcasts, webinars, YouTube tutorials, and interviews into high-retention vertical 9:16 TikTok, Instagram Reels, and YouTube Shorts without paying $29/month clipping subscriptions. Upload video/audio or paste a timestamped transcript: Gemini AI identifies the strongest viral hooks, assigns retention scores, chunks animated word-highlighted captions, and exports watermark-free MP4 clips.',
+    },
+    mr: {
+      heading: 'मोफत AI लाँग-टू-शॉर्ट व्हायरल क्लिप एक्सट्रॅक्टर (9:16 MP4) माहिती',
+      body: 'मोठ्या पॉडकास्ट, मुलाखती किंवा YouTube व्हिडिओमधून काही मिनिटांत व्हायरल होणारे 9:16 रील्स आणि शॉर्ट्स तयार करा. व्हिडिओ अपलोड करा किंवा टाइमस्टॅम्प स्क्रिप्ट पेस्ट करा — Gemini AI सर्वात प्रभावी हुक्स शोधते आणि बोल्ड अ‍ॅनिमेटेड कॅप्शनसह वॉटरमार्कशिवाय MP4 एक्सपोर्ट करते.',
+    },
+    hi: {
+      heading: 'फ्री AI लॉन्ग-टू-शॉर्ट वायरल क्लिप एक्सट्रैक्टर (9:16 MP4) के बारे में',
+      body: 'लॉन्ग पॉडकास्ट, इंटरव्यू या YouTube वीडियो को बिना $29/माह सब्सक्रिप्शन के हाई-रिटेंशन 9:16 TikTok, Reels और YouTube Shorts में बदलें। वीडियो अपलोड करें या टाइमस्टैम्प ट्रांसक्रिप्ट डालें — Gemini AI बेस्ट वायरल हुक चुनता है और बोल्ड एनिमेटेड कैप्शन के साथ क्लीन MP4 एक्सपोर्ट करता है।',
+    },
+  },
+  '/ai-headshot-generator': {
+    en: {
+      heading: 'About Free AI Professional Headshot Generator ($0 Studio Pack)',
+      body: 'Skip $39–$79 paid headshot subscriptions and expensive studio shoots. Upload a clear selfie, select a style preset such as Corporate Suit, Tech Startup, LinkedIn Studio, Executive Charcoal, Venture Keynote, or Minimal White, and generate 4 studio-lit portraits via fal.ai neural rendering or instant browser studio cutout & relighting—ready for 1:1 and 4:5 HD PNG/JPG download.',
+    },
+    mr: {
+      heading: 'मोफत AI प्रोफेशनल हेडशॉट जनरेटर (LinkedIn स्टुडिओ) माहिती',
+      body: 'महागड्या स्टुडिओ फोटोशूटशिवाय तुमच्या साध्या सेल्फीमधून कॉर्पोरेट सूट, टेक स्टार्टअप किंवा LinkedIn स्टुडिओ दर्जाचे ४ प्रोफेशनल हेडशॉट्स तयार करा. fal.ai क्लाउड रेंडरिंग किंवा झटपट ब्राउझर स्टुडिओ बॅकड्रॉप व लाइटिंग वापरून 1:1 व 4:5 HD PNG/JPG मोफत डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI प्रोफेशनल हेडशॉट जनरेटर (LinkedIn स्टूडियो) के बारे में',
+      body: 'महंगे फोटोशूट या पेड ऐप्स के बिना अपनी सामान्य सेल्फी को कॉर्पोरेट सूट, टेक स्टार्टअप और LinkedIn स्टूडियो पोर्ट्रेट में बदलें। fal.ai न्यूरल स्टूडियो और ब्राउज़र कटआउट व रीलाइटिंग के साथ 4 शॉट्स तैयार करें और बिना वॉटरमार्क HD PNG/JPG मुफ्त डाउनलोड करें।',
+    },
+  },
+  '/ai-virtual-tryon': {
+    en: {
+      heading: 'About Free AI Virtual Model & Cloth Try-On Studio ($0 E-Commerce Lookbook)',
+      body: 'Preview clothing on studio fashion model poses or custom portraits without booking expensive $49/month catalog shoots. Upload a shirt, blazer, dress, or kurta photo, pick from 4 studio poses (Studio Front, Editorial Walk, Casual 3/4, or Clean Shopify White), run fal.ai Virtual Try-On cloud neural draping or instant browser cutout fitting, and export HD PNG/JPG lookbook shots at $0.',
+    },
+    mr: {
+      heading: 'मोफत AI व्हर्च्युअल मॉडेल व कपडे ट्राय-ऑन स्टुडिओ माहिती',
+      body: 'महागड्या मॉडेल फोटोशूटशिवाय तुमच्या कपड्यांच्या फोटोवरून ४ स्टुडिओ मॉडेल पोजवर किंवा स्वतःच्या फोटोवर व्हर्च्युअल ट्राय-ऑन मोफत पहा. fal.ai क्लाउड रेंडरिंग किंवा झटपट ब्राउझर लूकबुक फिटिंग वापरून ई-कॉमर्ससाठी स्वच्छ HD PNG आणि JPG डाउनलोड करा.',
+    },
+    hi: {
+      heading: 'फ्री AI वर्चुअल मॉडल व क्लॉथ ट्राई-ऑन स्टूडियो के बारे में',
+      body: 'महंगे ई-कॉमर्स फोटोशूट के बिना शर्ट, ब्लेज़र, ड्रेस या कुर्ते की फोटो अपलोड करके 4 स्टूडियो मॉडल पोज़ या अपनी खुद की फोटो पर वर्चुअल ट्राई-ऑन देखें। fal.ai न्यूरल ट्राई-ऑन और इंस्टेंट ब्राउज़र कटआउट फिटिंग के साथ बिना वॉटरमार्क HD PNG/JPG लुकबुक मुफ्त डाउनलोड करें।',
+    },
+  },
 };

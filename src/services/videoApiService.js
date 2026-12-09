@@ -276,6 +276,38 @@ async function parseApiJson(response) {
   }
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 45000) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const externalSignal = options.signal;
+
+  if (externalSignal?.aborted) {
+    controller.abort();
+  }
+
+  const onExternalAbort = () => controller.abort();
+  externalSignal?.addEventListener('abort', onExternalAbort, { once: true });
+
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (timedOut) {
+      throw new Error(
+        'Cloud video server timed out. Please try again in a few moments.'
+      );
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener('abort', onExternalAbort);
+  }
+}
+
 export async function generateVideoViaApi(payload, onProgress, signal) {
   const creditCheck = verifyCreditsForGeneration(
     payload?.requiredCredits,
@@ -313,14 +345,18 @@ export async function generateVideoViaApi(payload, onProgress, signal) {
     userId: 'guest-user',
   };
 
-  const generateResponse = await fetch(`${CLOUDFLARE_WORKER_BASE_URL}/generate`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
+  const generateResponse = await fetchWithTimeout(
+    `${CLOUDFLARE_WORKER_BASE_URL}/generate`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      signal,
+      body: JSON.stringify(requestBody),
     },
-    signal,
-    body: JSON.stringify(requestBody),
-  });
+    45000
+  );
 
   const generateData = await parseApiJson(generateResponse);
 
@@ -374,12 +410,13 @@ export async function generateVideoViaApi(payload, onProgress, signal) {
 
     await wait(POLL_INTERVAL_MS, signal);
 
-    const statusResponse = await fetch(
+    const statusResponse = await fetchWithTimeout(
       `${CLOUDFLARE_WORKER_BASE_URL}/status?url=${encodeURIComponent(responseUrl)}`,
       {
         method: 'GET',
         signal,
-      }
+      },
+      25000
     );
 
     const statusData = await parseApiJson(statusResponse);

@@ -34,7 +34,7 @@ const SHARE_COPY: PartialUiMap<{
     messagePrefix: 'Check out this free & private online tool on SadhanBox',
     messageSuffix: '100% browser-based, no sign-up needed:',
     homeMessage:
-      'Check out SadhanBox — 20 free & private online tools (Biodata, Resume, Digital Visiting Card, Passport Photo, PDF Tools, Image Compressor, GST Bill, QR Code & more):',
+      'Check out SadhanBox AI Studio — 40+ free & private online tools (AI Video Studio, Biodata, Resume, ATS Tailor, Signature Resize, PDF Tools, Image Compressor & more):',
   },
   mr: {
     prompt: 'हे टूल उपयुक्त वाटले का? मित्र व कुटुंबियांसोबत WhatsApp वर शेअर करा:',
@@ -44,7 +44,7 @@ const SHARE_COPY: PartialUiMap<{
     messagePrefix: 'SadhanBox वरील हे मोफत व सुरक्षित ऑनलाइन टूल नक्की वापरून पहा',
     messageSuffix: '१००% ब्राउझर-आधारित, लॉगिनची गरज नाही:',
     homeMessage:
-      'SadhanBox (साधनबॉक्स) पहा — बायोडाटा, रेझ्युमे, व्हिजिटिंग कार्ड, पासपोर्ट फोटो, PDF टूल्स, इमेज कॉम्प्रेसर, GST बिल, निमंत्रण कार्ड आणि २० मोफत साधने एकाच ठिकाणी:',
+      'SadhanBox (साधनबॉक्स) पहा — AI व्हिडिओ, बायोडाटा, रेझ्युमे, व्हिजिटिंग कार्ड, पासपोर्ट फोटो, PDF टूल्स, इमेज कॉम्प्रेसर आणि ४०+ मोफत साधने एकाच ठिकाणी:',
   },
   hi: {
     prompt: 'यह टूल उपयोगी लगा? दोस्तों और परिवार के साथ WhatsApp पर शेयर करें:',
@@ -54,7 +54,7 @@ const SHARE_COPY: PartialUiMap<{
     messagePrefix: 'SadhanBox पर यह मुफ्त और सुरक्षित ऑनलाइन टूल जरूर आजमाएं',
     messageSuffix: '१००% ब्राउज़र-आधारित, बिना साइन-अप के:',
     homeMessage:
-      'SadhanBox (साधनबॉक्स) देखें — बायोडाटा, रिज्यूमे, विजिटिंग कार्ड, पासपोर्ट फोटो, PDF टूल्स, इमेज कंप्रेसर, GST बिल, निमंत्रण कार्ड और २० मुफ्त ऑनलाइन टूल्स एक ही जगह:',
+      'SadhanBox (साधनबॉक्स) देखें — AI वीडियो, बायोडाटा, रिज्यूमे, विजिटिंग कार्ड, पासपोर्ट फोटो, PDF टूल्स, इमेज कंप्रेसर और ४०+ मुफ्त ऑनलाइन टूल्स एक ही जगह:',
   },
 };
 
@@ -131,12 +131,12 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
     <div
       lang={uiLang}
       dir="ltr"
-      className={`w-full max-w-full box-border rounded-xl border border-emerald-200/80 bg-emerald-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+      className={`w-full max-w-full box-border rounded-2xl border border-emerald-200/80 dark:border-white/10 bg-white dark:bg-[#151B2E]/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-2xs ${
         compact ? 'px-3 py-2.5' : 'px-3.5 sm:px-4 py-3'
       }`}
     >
-      <div className="flex items-start sm:items-center gap-2 text-xs font-medium text-slate-700 min-w-0">
-        <Share2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+      <div className="flex items-start sm:items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 min-w-0">
+        <Share2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
         <span className="leading-snug break-words">{c.prompt}</span>
       </div>
 
@@ -145,7 +145,7 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-full transition-colors whitespace-nowrap shrink-0 shadow-2xs"
         >
           <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{c.whatsappBtn}</span>
@@ -154,7 +154,7 @@ export const WhatsAppShareBar: React.FC<WhatsAppShareBarProps> = ({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-indigo-50/60 dark:bg-white/10 border border-indigo-200/80 dark:border-white/15 hover:bg-indigo-100/70 dark:hover:bg-white/15 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {copied ? (
             <>

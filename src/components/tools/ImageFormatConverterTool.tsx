@@ -15,6 +15,7 @@ import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { IS_FREE_PROMO_ACTIVE } from '../../utils/proState';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { createSamplePhotoFile, toFileList, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface ImageFormatConverterToolProps {
@@ -228,6 +229,11 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
       }))
     );
   };
+
+  useToolSampleLoader('/image-converter', async () => {
+    const file = await createSamplePhotoFile('sample-photo.jpg');
+    handleSelectFiles(toFileList([file]));
+  });
 
   const handleClear = () => {
     for (const old of items) {

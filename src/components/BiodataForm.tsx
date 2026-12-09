@@ -59,7 +59,7 @@ interface BiodataFormProps {
 }
 
 const inputBaseClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 transition-colors focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10';
+  'w-full rounded-xl border border-indigo-200/80 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 transition-colors focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/15';
 
 const labelBaseClass = 'block text-xs font-semibold text-slate-700 mb-1.5';
 
@@ -249,20 +249,20 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200">
+    <div className="bg-white rounded-2xl border border-indigo-200/80 shadow-[0_8px_24px_rgba(30,64,175,0.06)] overflow-hidden">
       {/* Top Form Utility Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-indigo-100 bg-gradient-to-r from-[#EEF2FF] via-[#F5F7FF] to-[#EDE9FE]/70">
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-extrabold text-slate-900">
             {mode === 'marriage' ? copy.formTitleMarriage : copy.formTitleJob}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">{copy.formSubtitle}</p>
+          <p className="text-xs text-slate-600 mt-0.5">{copy.formSubtitle}</p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onLoadSample}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#1E40AF] bg-white hover:bg-indigo-50 border border-indigo-200/80 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-2xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             {copy.loadSampleBtn}
@@ -270,7 +270,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
           <button
             type="button"
             onClick={onClearAll}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             {copy.clearAllBtn}
@@ -281,7 +281,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
       <div className="p-5 space-y-8">
         {/* Photo Upload & Frame Selector */}
         <section aria-label={copy.photoSectionTitle}>
-          <h3 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 mb-4">
+          <h3 className="text-sm font-bold text-slate-900 pb-2 border-b border-indigo-100 mb-4">
             {copy.photoSectionTitle}
           </h3>
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -315,7 +315,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                 />
                 <label
                   htmlFor="biodata-photo-input"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] hover:brightness-105 rounded-xl cursor-pointer transition-all whitespace-nowrap shrink-0 shadow-xs"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   {currentPhoto ? copy.photoChangeBtn : copy.photoUploadBtn}
@@ -428,10 +428,10 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                     key={preset}
                     type="button"
                     onClick={() => updateMarriageField('headerTitle', preset)}
-                    className={`px-2.5 py-1 text-xs rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                       marriageData.headerTitle === preset
-                        ? 'bg-slate-900 text-white border-slate-900'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] text-white border-transparent shadow-xs'
+                        : 'bg-indigo-50/45 text-slate-700 border-indigo-200/75 hover:bg-indigo-50'
                     }`}
                   >
                     {preset}
@@ -955,7 +955,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsQrScannerOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] hover:brightness-105 rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                     >
                       <Camera className="w-3.5 h-3.5" />
                       <span>{copy.scanQrBtn}</span>
@@ -1009,7 +1009,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                 {jobData.educationList.map((edu, index) => (
                   <div
                     key={edu.id}
-                    className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-3"
+                    className="p-3.5 rounded-xl bg-indigo-50/45 border border-indigo-200/70 space-y-3"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-500">
@@ -1084,7 +1084,7 @@ export const BiodataForm: React.FC<BiodataFormProps> = ({
                 {jobData.experienceList.map((exp, index) => (
                   <div
                     key={exp.id}
-                    className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-3"
+                    className="p-3.5 rounded-xl bg-indigo-50/45 border border-indigo-200/70 space-y-3"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-semibold text-slate-500">

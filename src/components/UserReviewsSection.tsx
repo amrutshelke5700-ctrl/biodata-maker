@@ -108,7 +108,7 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
   return (
     <section
       aria-labelledby="sadhanbox-user-reviews-heading"
-      className="w-full max-w-full box-border bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-4 sm:p-6 space-y-5"
+      className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 border border-indigo-200/80 dark:border-white/10 rounded-3xl p-4 sm:p-6 space-y-5 shadow-2xs"
     >
       {/* Header Row + Primary CTA */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -116,7 +116,7 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h2
               id="sadhanbox-user-reviews-heading"
-              className="text-lg sm:text-xl font-bold text-[#0F172A] break-words"
+              className="text-lg sm:text-xl font-extrabold text-[#0F172A] dark:text-white break-words"
             >
               {copy.heading}
             </h2>
@@ -126,18 +126,20 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
                   <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-500" />
                 ))}
               </span>
-              <span className="font-extrabold text-[#0F172A] tabular-nums">
-                4.9 ★ (28 Verified Reviews)
+              <span className="font-extrabold text-[#0F172A] dark:text-white tabular-nums">
+                4.8 ★ (28 Verified Reviews)
               </span>
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 break-words">{copy.subtitle}</p>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 break-words">
+            {copy.subtitle}
+          </p>
         </div>
 
         <button
           type="button"
           onClick={onOpenFeedbackModal}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer shadow-xs shrink-0"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 rounded-xl transition-all cursor-pointer shadow-sm shrink-0"
         >
           <PenLine className="w-4 h-4 shrink-0 hidden sm:inline" aria-hidden="true" />
           <span>{copy.rateButtonLabel}</span>
@@ -151,7 +153,7 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
           return (
             <article
               key={review.id}
-              className="min-w-0 box-border bg-slate-50/70 border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4"
+              className="min-w-0 box-border bg-indigo-50/45 dark:bg-[#0B0F19]/75 border border-indigo-200/75 dark:border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-3 min-w-0">
                 <div className="flex items-center justify-between gap-2">
@@ -166,32 +168,32 @@ export const UserReviewsSection: React.FC<UserReviewsSectionProps> = ({
                         className={`w-4 h-4 ${
                           star <= review.rating
                             ? 'fill-amber-400 text-amber-500'
-                            : 'text-slate-300'
+                            : 'text-slate-300 dark:text-slate-600'
                         }`}
                       />
                     ))}
                   </div>
                   {review.isUserSubmitted && (
-                    <span className="text-[11px] font-bold text-[#15803D]">
+                    <span className="text-[11px] font-bold text-[#15803D] dark:text-emerald-400">
                       {copy.yourReviewLabel}
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed break-words">
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed break-words">
                   “{review.comment}”
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-200/80 min-w-0">
-                <div className="text-sm font-bold text-[#0F172A] break-words">
+              <div className="pt-3 border-t border-slate-200/80 dark:border-white/10 min-w-0">
+                <div className="text-sm font-bold text-[#0F172A] dark:text-white break-words">
                   {review.reviewerName}
                 </div>
-                <div className="text-xs font-medium text-slate-500 mt-0.5 break-words">
+                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5 break-words">
                   <span>{toolLabel}</span>
                   {review.city ? (
                     <>
-                      <span className="mx-1.5 text-slate-300" aria-hidden="true">
+                      <span className="mx-1.5 text-slate-300 dark:text-slate-600" aria-hidden="true">
                         ·
                       </span>
                       <span>{review.city}</span>

@@ -28,7 +28,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     <aside
       aria-label={s.adLabel}
       data-ad-slot={slotId}
-      className={`w-full max-w-full box-border bg-slate-50 border border-dashed border-slate-300 rounded-xl px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left ${className}`}
+      className={`w-full max-w-full box-border bg-indigo-50/45 border border-dashed border-indigo-200/80 rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left ${className}`}
     >
       <div className="space-y-0.5 min-w-0 max-w-full">
         <div className="text-[10px] font-bold tracking-wider uppercase text-slate-600">

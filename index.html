@@ -166,14 +166,17 @@
     <script>
       (function () {
         try {
-          if (localStorage.getItem('sadhanbox_theme') === 'dark') {
+          var savedTheme = localStorage.getItem('sadhanbox_theme');
+          if (savedTheme !== 'light') {
             document.documentElement.classList.add('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
   </head>
-  <body class="bg-[#F8FAFC] text-[#0F172A] antialiased">
+  <body class="bg-[#090D16] text-slate-100 antialiased">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-542W6M8C"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

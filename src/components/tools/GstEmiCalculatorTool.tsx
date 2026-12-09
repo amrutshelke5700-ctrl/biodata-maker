@@ -11,6 +11,7 @@ import {
 import { ToolShell } from './ToolShell';
 import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface GstEmiCalculatorToolProps {
@@ -142,6 +143,18 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
       setTenureVal(3);
     }
   };
+
+  useToolSampleLoader('/gst-emi-calculator', () => {
+    if (activeTab === 'emi') {
+      applyLoanPreset('home');
+      return;
+    }
+    setGstAmountInput('25000');
+    setGstRate(18);
+    setGstCustomRate('18');
+    setGstMode('exclusive');
+    setSupplyType('intra');
+  });
 
   const emiResult = useMemo(() => {
     const principal = Math.max(0, loanAmount || 0);

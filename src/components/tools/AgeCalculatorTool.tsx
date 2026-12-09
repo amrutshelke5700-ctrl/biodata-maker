@@ -3,6 +3,7 @@ import { Cake, Calendar, Clock, Sparkles } from 'lucide-react';
 import { ToolShell } from './ToolShell';
 import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG } from '../../utils/routes';
+import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 
 interface AgeCalculatorToolProps {
@@ -80,6 +81,11 @@ export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
   const todayStr = useMemo(() => toInputDateString(new Date()), []);
   const [dobStr, setDobStr] = useState('1998-05-15');
   const [asOfStr, setAsOfStr] = useState(todayStr);
+
+  useToolSampleLoader('/age-calculator', () => {
+    setDobStr('1999-08-14');
+    setAsOfStr(todayStr);
+  });
 
   const calculation = useMemo(() => {
     const dob = parseLocalDate(dobStr);

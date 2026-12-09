@@ -483,132 +483,140 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
   const contactLabels = pickLocalized(CONTACT_UI_LABELS, uiLang);
 
   return (
-    <div lang={uiLang} dir="ltr" className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border">
+    <div lang={uiLang} dir="ltr" className="w-full max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6 box-border">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1E40AF] bg-white hover:bg-indigo-50 border border-indigo-200/80 hover:border-indigo-300 rounded-full transition-colors cursor-pointer shadow-2xs"
         >
-          <ArrowLeft className="w-4 h-4 shrink-0" />
+          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{s.backToHome}</span>
         </button>
 
-        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 text-xs font-bold text-emerald-800 shadow-2xs">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />
           <span className="break-words">{s.privacyBadge}</span>
         </div>
       </div>
 
-      <article className="w-full max-w-full box-border bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 space-y-6 overflow-hidden">
-        <div className="border-b border-slate-100 pb-4">
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 break-words">{doc.title}</h1>
-          <p className="text-xs text-slate-500 mt-1 break-words">{doc.updatedAt}</p>
+      <article className="w-full max-w-full box-border bg-white border border-indigo-200/80 rounded-3xl overflow-hidden shadow-[0_12px_32px_rgba(30,64,175,0.08)]">
+        <div className="relative overflow-hidden bg-gradient-to-r from-[#09123B] via-[#1E236D] to-[#5B21B6] text-white px-5 py-5 sm:px-8 sm:py-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none -top-12 -right-8 absolute w-48 h-48 rounded-full bg-fuchsia-500/25 blur-2xl"
+          />
+          <div className="relative z-10">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-white break-words">{doc.title}</h1>
+            <p className="text-xs text-indigo-200 mt-1 break-words">{doc.updatedAt}</p>
+          </div>
         </div>
 
-        {route === '/contact' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 box-border">
-            <div className="flex items-start gap-2.5 min-w-0">
-              <Building2 className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  {contactLabels.businessLabel}
-                </div>
-                <div className="text-sm font-bold text-slate-900 break-words">
-                  {contactLabels.businessValue}
+        <div className="p-4 sm:p-8 space-y-6">
+          {route === '/contact' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-50/60 border border-indigo-200/80 rounded-2xl p-4 box-border">
+              <div className="flex items-start gap-2.5 min-w-0">
+                <Building2 className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    {contactLabels.businessLabel}
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 break-words">
+                    {contactLabels.businessValue}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5 min-w-0">
-              <User className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  {contactLabels.operatedByLabel}
-                </div>
-                <div className="text-sm font-bold text-slate-900 break-words">
-                  {contactLabels.operatedByValue}
+              <div className="flex items-start gap-2.5 min-w-0">
+                <User className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    {contactLabels.operatedByLabel}
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 break-words">
+                    {contactLabels.operatedByValue}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5 min-w-0">
-              <MapPin className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  {contactLabels.locationLabel}
-                </div>
-                <div className="text-sm font-bold text-slate-900 break-words">
-                  {contactLabels.locationValue}
+              <div className="flex items-start gap-2.5 min-w-0">
+                <MapPin className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    {contactLabels.locationLabel}
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 break-words">
+                    {contactLabels.locationValue}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5 min-w-0">
-              <Mail className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  {contactLabels.emailLabel}
+              <div className="flex items-start gap-2.5 min-w-0">
+                <Mail className="w-4 h-4 text-[#1E40AF] mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    {contactLabels.emailLabel}
+                  </div>
+                  <a
+                    href="mailto:sadhanboxtool@gmail.com"
+                    className="text-sm font-bold text-[#1E40AF] hover:underline break-all"
+                  >
+                    sadhanboxtool@gmail.com
+                  </a>
                 </div>
-                <a
-                  href="mailto:sadhanboxtool@gmail.com"
-                  className="text-sm font-bold text-[#1E40AF] hover:underline break-all"
-                >
-                  sadhanboxtool@gmail.com
-                </a>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5 min-w-0">
-              <Clock className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  {contactLabels.responseLabel}
-                </div>
-                <div className="text-sm font-bold text-slate-900 break-words">
-                  {contactLabels.responseValue}
+              <div className="flex items-start gap-2.5 min-w-0">
+                <Clock className="w-4 h-4 text-emerald-700 mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    {contactLabels.responseLabel}
+                  </div>
+                  <div className="text-sm font-bold text-slate-900 break-words">
+                    {contactLabels.responseValue}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex items-start gap-2.5 min-w-0">
-              <Globe className="w-4 h-4 text-slate-600 mt-0.5 shrink-0" aria-hidden="true" />
-              <div className="min-w-0">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                  {contactLabels.websiteLabel}
-                </div>
-                <div className="text-sm font-semibold text-slate-800 break-all">
-                  https://sadhanbox.in
+              <div className="flex items-start gap-2.5 min-w-0">
+                <Globe className="w-4 h-4 text-slate-600 mt-0.5 shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    {contactLabels.websiteLabel}
+                  </div>
+                  <div className="text-sm font-semibold text-slate-800 break-all">
+                    https://sadhanbox.in
+                  </div>
                 </div>
               </div>
             </div>
+          )}
+
+          <div className="space-y-5">
+            {doc.sections.map((sec, idx) => (
+              <section key={idx} className="space-y-2">
+                <h2 className="text-base font-bold text-slate-900 break-words">{sec.heading}</h2>
+                {sec.paragraphs.map((p, pIdx) => (
+                  <p key={pIdx} className="text-sm text-slate-600 leading-relaxed break-words">
+                    {p}
+                  </p>
+                ))}
+              </section>
+            ))}
           </div>
-        )}
 
-        <div className="space-y-5">
-          {doc.sections.map((sec, idx) => (
-            <section key={idx} className="space-y-2">
-              <h2 className="text-base font-bold text-slate-900 break-words">{sec.heading}</h2>
-              {sec.paragraphs.map((p, pIdx) => (
-                <p key={pIdx} className="text-sm text-slate-600 leading-relaxed break-words">
-                  {p}
-                </p>
-              ))}
-            </section>
-          ))}
+          {route === '/contact' && (
+            <div className="pt-2">
+              <a
+                href="mailto:sadhanboxtool@gmail.com"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#1D4ED8] via-[#4F46E5] to-[#7C3AED] hover:brightness-105 rounded-full transition-all shadow-sm max-w-full break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0" />
+                <span>sadhanboxtool@gmail.com</span>
+              </a>
+            </div>
+          )}
         </div>
-
-        {route === '/contact' && (
-          <div className="pt-2">
-            <a
-              href="mailto:sadhanboxtool@gmail.com"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors max-w-full break-all"
-            >
-              <Mail className="w-4 h-4 shrink-0" />
-              <span>sadhanboxtool@gmail.com</span>
-            </a>
-          </div>
-        )}
       </article>
     </div>
   );

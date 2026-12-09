@@ -21,6 +21,13 @@ import { useProStatus } from '../../context/ProContext';
 import { rotateImageFile } from '../../utils/cropImage';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
+import {
+  createSampleDocumentScanFile,
+  createSamplePdfFile,
+  createSamplePhotoFile,
+  toFileList,
+  useToolSampleLoader,
+} from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../../utils/siteI18n';
 
 const IMG_ACTION_COPY: PartialUiMap<{
@@ -225,6 +232,27 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
       setMergeFiles((prev) => [...prev, ...added]);
     }
   };
+
+  useToolSampleLoader('/pdf-tools', async () => {
+    if (activeTab === 'split') {
+      const pdf3 = await createSamplePdfFile(3, 'sadhanbox-sample-3page.pdf');
+      await handleSelectSplitFile(pdf3);
+      return;
+    }
+    if (activeTab === 'images') {
+      const [img1, img2] = await Promise.all([
+        createSamplePhotoFile('sample-page-1.jpg'),
+        createSampleDocumentScanFile('sample-page-2.png'),
+      ]);
+      handleAddImages(toFileList([img1, img2]));
+      return;
+    }
+    const [part1, part2] = await Promise.all([
+      createSamplePdfFile(2, 'sadhanbox-part-1.pdf'),
+      createSamplePdfFile(1, 'sadhanbox-part-2.pdf'),
+    ]);
+    await handleAddMergeFiles(toFileList([part1, part2]));
+  });
 
   const moveMergeFile = (idx: number, dir: -1 | 1) => {
     const nextIdx = idx + dir;
