@@ -75,7 +75,9 @@ export const AiAtsResumeTailorTool: React.FC<AiAtsResumeTailorToolProps> = ({
 
   useEffect(() => {
     void fetchAtsResumeStatusApi()
-      .then((res) => setGeminiConfigured(res.geminiConfigured))
+      .then((res) =>
+        setGeminiConfigured(typeof res.geminiConfigured === 'boolean' ? res.geminiConfigured : null)
+      )
       .catch(() => setGeminiConfigured(null));
   }, []);
 
@@ -260,13 +262,9 @@ export const AiAtsResumeTailorTool: React.FC<AiAtsResumeTailorToolProps> = ({
               <Target className="w-4 h-4 text-indigo-600" aria-hidden="true" />
               <span>1. Candidate Details &amp; Job Description Matching</span>
             </h2>
-            {geminiConfigured !== null && (
-              <span
-                className={`text-[11px] font-semibold ${
-                  geminiConfigured ? 'text-emerald-700' : 'text-amber-700'
-                }`}
-              >
-                {geminiConfigured ? 'Gemini ATS Optimizer Ready' : 'Server Configuration Required'}
+            {geminiConfigured === true && (
+              <span className="text-[11px] font-semibold text-emerald-700">
+                Gemini ATS Optimizer Ready
               </span>
             )}
           </div>

@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle2,
   Clapperboard,
-  FileCheck2,
-  Sparkles,
   Wand2,
 } from 'lucide-react';
 import { AppRoute } from '../utils/routes';
@@ -13,7 +10,7 @@ interface HeroCubeVisualProps {
   onNavigate?: (route: AppRoute) => void;
 }
 
-type StudioTabKey = 'video' | 'photo' | 'docs';
+type StudioTabKey = 'video' | 'photo';
 
 interface StudioPreviewMode {
   key: StudioTabKey;
@@ -40,14 +37,6 @@ const STUDIO_MODES: StudioPreviewMode[] = [
     badge: '100% Browser Private',
     route: '/background-remover',
     ctaLabel: 'Open Photo AI',
-  },
-  {
-    key: 'docs',
-    tabLabel: 'ATS & PDF',
-    title: 'ATS Resume & A4 Biodata',
-    badge: 'Zero Watermark PDF',
-    route: '/ai-ats-resume-tailor',
-    ctaLabel: 'Open ATS Studio',
   },
 ];
 
@@ -115,10 +104,8 @@ export const HeroCubeVisual: React.FC<HeroCubeVisualProps> = ({ onNavigate }) =>
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500/25 to-cyan-500/25 border border-cyan-400/30 flex items-center justify-center shrink-0">
                 {activeTab === 'video' ? (
                   <Clapperboard className="w-3.5 h-3.5 text-cyan-300" aria-hidden="true" />
-                ) : activeTab === 'photo' ? (
-                  <Wand2 className="w-3.5 h-3.5 text-violet-300" aria-hidden="true" />
                 ) : (
-                  <FileCheck2 className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />
+                  <Wand2 className="w-3.5 h-3.5 text-violet-300" aria-hidden="true" />
                 )}
               </div>
               <span className="text-xs font-extrabold text-white truncate">{activeMode.title}</span>
@@ -207,31 +194,6 @@ export const HeroCubeVisual: React.FC<HeroCubeVisualProps> = ({ onNavigate }) =>
                     <circle cx="70" cy="24" r="11" fill="#E2A378" />
                     <path d="M44 68 Q52 40 70 40 Q88 40 96 68 Z" fill="#0F172A" />
                   </svg>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'docs' && (
-            <div className="rounded-xl bg-[#090D16] border border-white/10 p-3 space-y-2">
-              <div className="flex items-center justify-between text-[10px]">
-                <span className="font-bold text-white">ATS Resume &amp; A4 Biodata</span>
-                <span className="font-mono font-bold text-emerald-400 tabular-nums">94% ATS Match</span>
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-[10px]">
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2 space-y-1">
-                  <div className="flex items-center gap-1 text-emerald-400 font-bold">
-                    <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    <span>Keywords Verified</span>
-                  </div>
-                  <p className="text-slate-400 leading-snug">Clean Letter &amp; A4 print-ready export.</p>
-                </div>
-                <div className="rounded-lg bg-white/5 border border-white/10 p-2 space-y-1">
-                  <div className="flex items-center gap-1 text-cyan-300 font-bold">
-                    <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
-                    <span>110+ Templates</span>
-                  </div>
-                  <p className="text-slate-400 leading-snug">Zero sign-up, instant local PDF.</p>
                 </div>
               </div>
             </div>

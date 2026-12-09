@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import { postApiWithGatewayFallback } from '../utils/fetchWithTimeout';
 
 export type SocialAdLanguage = 'mr' | 'hi' | 'en';
 export type SocialAdTone = 'urgent' | 'luxury' | 'friendly' | 'festive';
@@ -172,15 +172,7 @@ export async function processProductPhotoFile(file: File): Promise<AdProductPhot
 }
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetchWithTimeout(
-    url,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback(url, body, 'gemini', 60000);
   const text = await res.text();
   let parsed: Record<string, unknown> = {};
   try {

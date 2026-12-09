@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type MusicGenreId =
   | 'lofi-chill'
@@ -178,8 +181,7 @@ export async function fetchMusicStatusApi(): Promise<{
   geminiConfigured: boolean;
   composerModel: string;
 }> {
-  const res = await fetchWithTimeout('/api/music/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/music/status', 'gemini');
 }
 
 export async function composeMusicArrangementApi(payload: {
@@ -189,14 +191,6 @@ export async function composeMusicArrangementApi(payload: {
   durationSec: number;
   bpmHint?: number;
 }): Promise<MusicArrangementSpec> {
-  const res = await fetchWithTimeout(
-    '/api/music/compose',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback('/api/music/compose', payload, 'gemini', 60000);
   return parseJsonOrThrow(res);
 }

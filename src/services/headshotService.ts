@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type HeadshotStyleId =
   | 'corporate-suit'
@@ -105,8 +108,7 @@ export async function fetchHeadshotStatusApi(): Promise<{
   geminiConfigured: boolean;
   model: string;
 }> {
-  const res = await fetchWithTimeout('/api/headshot/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/headshot/status', 'fal');
 }
 
 export async function generateHeadshotsApi(payload: {
@@ -131,15 +133,7 @@ export async function generateHeadshotsApi(payload: {
       studioPrompt: string;
     }
 > {
-  const res = await fetchWithTimeout(
-    '/api/headshot/generate',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    45000
-  );
+  const res = await postApiWithGatewayFallback('/api/headshot/generate', payload, 'fal', 45000);
   return parseJsonOrThrow(res);
 }
 
@@ -151,14 +145,6 @@ export async function pollHeadshotResultApi(payload: {
   queuePosition?: number;
   imageUrls?: string[];
 }> {
-  const res = await fetchWithTimeout(
-    '/api/headshot/result',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    25000
-  );
+  const res = await postApiWithGatewayFallback('/api/headshot/result', payload, 'fal', 25000);
   return parseJsonOrThrow(res);
 }

@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type LipSyncLanguage = 'mr' | 'hi' | 'en';
 export type LipSyncVoiceName = 'Kore' | 'Puck' | 'Charon' | 'Zephyr' | 'Fenrir';
@@ -206,9 +209,11 @@ export async function fetchLipSyncStatusApi(): Promise<{
   falConfigured: boolean;
   geminiConfigured: boolean;
 }> {
-  const resp = await fetchWithTimeout('/api/lip-sync/status', {}, 8000);
-  if (!resp.ok) return { falConfigured: false, geminiConfigured: false };
-  return (await resp.json()) as { falConfigured: boolean; geminiConfigured: boolean };
+  try {
+    return await fetchStatusWithGatewayFallback('/api/lip-sync/status', 'fal');
+  } catch {
+    return { falConfigured: false, geminiConfigured: false };
+  }
 }
 
 export async function synthesizeLipSyncAudioApi(
@@ -220,15 +225,12 @@ export async function synthesizeLipSyncAudioApi(
   },
   signal?: AbortSignal
 ): Promise<LipSyncAudioTrack> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/lip-sync/tts-audio',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'gemini',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {
@@ -279,15 +281,12 @@ export async function submitLipSyncJobApi(
   },
   signal?: AbortSignal
 ): Promise<LipSyncSubmitResult> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/lip-sync/submit',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'fal',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {
@@ -320,15 +319,12 @@ export async function pollLipSyncJobApi(
   videoUrl?: string;
   fileSizeBytes?: number;
 }> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/lip-sync/poll',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modelId, requestId }),
-      signal,
-    },
-    25000
+    { modelId, requestId },
+    'fal',
+    25000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {

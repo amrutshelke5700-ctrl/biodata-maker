@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import { postApiWithGatewayFallback } from '../utils/fetchWithTimeout';
 
 export type AvatarLanguage = 'mr' | 'hi' | 'en';
 export type AvatarStyleId =
@@ -283,15 +283,12 @@ export async function generateAvatarPackApi(
   },
   signal?: AbortSignal
 ): Promise<AvatarGenerateResponse> {
-  const response = await fetchWithTimeout(
+  const response = await postApiWithGatewayFallback(
     '/api/avatar/generate',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'gemini',
+    60000,
+    signal
   );
 
   const data = (await response.json().catch(() => ({}))) as {

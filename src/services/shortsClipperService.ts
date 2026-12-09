@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type ShortTargetLanguage = 'auto' | 'mr' | 'hi' | 'en' | 'hinglish';
 
@@ -170,8 +173,7 @@ export async function fetchShortsStatusApi(): Promise<{
   transcribeModel: string;
   analysisModel: string;
 }> {
-  const res = await fetchWithTimeout('/api/shorts/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/shorts/status', 'gemini');
 }
 
 export async function analyzeShortsHighlightsApi(payload: {
@@ -186,14 +188,6 @@ export async function analyzeShortsHighlightsApi(payload: {
   detectedLanguage: string;
   highlights: ShortHighlightClip[];
 }> {
-  const res = await fetchWithTimeout(
-    '/api/shorts/analyze-highlights',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback('/api/shorts/analyze-highlights', payload, 'gemini', 60000);
   return parseJsonOrThrow(res);
 }

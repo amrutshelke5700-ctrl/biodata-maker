@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import { postApiWithGatewayFallback } from '../utils/fetchWithTimeout';
 
 export type SummaryFocusLang = 'all' | 'mr' | 'hi' | 'en';
 export type SummaryStyle = 'detailed' | 'bullets' | 'reels';
@@ -209,15 +209,10 @@ export async function summarizeVideoWithApi(params: {
   focusLang: SummaryFocusLang;
   summaryStyle: SummaryStyle;
 }): Promise<VideoSummaryResponse> {
-  const response = await fetchWithTimeout(
+  const response = await postApiWithGatewayFallback(
     '/api/summarize-video',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(params),
-    },
+    params,
+    'gemini',
     60000
   );
 

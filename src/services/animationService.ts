@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type AnimationMode = 'text' | 'image';
 export type AnimationLanguage = 'mr' | 'hi' | 'en';
@@ -284,9 +287,11 @@ export async function fetchAnimationStatusApi(): Promise<{
   falConfigured: boolean;
   geminiConfigured: boolean;
 }> {
-  const resp = await fetchWithTimeout('/api/animation/status', {}, 8000);
-  if (!resp.ok) return { falConfigured: false, geminiConfigured: false };
-  return (await resp.json()) as { falConfigured: boolean; geminiConfigured: boolean };
+  try {
+    return await fetchStatusWithGatewayFallback('/api/animation/status', 'fal');
+  } catch {
+    return { falConfigured: false, geminiConfigured: false };
+  }
 }
 
 export interface AnimationEnhanceResult {
@@ -308,15 +313,12 @@ export async function enhanceAnimationPromptApi(
   },
   signal?: AbortSignal
 ): Promise<AnimationEnhanceResult> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/animation/enhance-prompt',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'gemini',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as Partial<AnimationEnhanceResult> & {
@@ -355,15 +357,12 @@ export async function submitAnimationJobApi(
   },
   signal?: AbortSignal
 ): Promise<AnimationSubmitResult> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/animation/submit',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'fal',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {
@@ -396,15 +395,12 @@ export async function pollAnimationJobApi(
   videoUrl?: string;
   fileSizeBytes?: number;
 }> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/animation/poll',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modelId, requestId }),
-      signal,
-    },
-    25000
+    { modelId, requestId },
+    'fal',
+    25000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {

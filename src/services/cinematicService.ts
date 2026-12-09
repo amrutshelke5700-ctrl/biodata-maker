@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type CinematicLanguage = 'mr' | 'hi' | 'en';
 export type CinematicCameraMove =
@@ -172,9 +175,11 @@ export async function fetchCinematicStatusApi(): Promise<{
   falConfigured: boolean;
   geminiConfigured: boolean;
 }> {
-  const resp = await fetchWithTimeout('/api/cinematic/status', {}, 8000);
-  if (!resp.ok) return { falConfigured: false, geminiConfigured: false };
-  return (await resp.json()) as { falConfigured: boolean; geminiConfigured: boolean };
+  try {
+    return await fetchStatusWithGatewayFallback('/api/cinematic/status', 'fal');
+  } catch {
+    return { falConfigured: false, geminiConfigured: false };
+  }
 }
 
 export interface CinematicDirectResult {
@@ -193,15 +198,12 @@ export async function directCinematicShotApi(
   },
   signal?: AbortSignal
 ): Promise<CinematicDirectResult> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/cinematic/direct-shot',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'gemini',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as Partial<CinematicDirectResult> & {
@@ -235,15 +237,12 @@ export async function submitCinematicJobApi(
   },
   signal?: AbortSignal
 ): Promise<CinematicSubmitResult> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/cinematic/submit',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'fal',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {
@@ -276,15 +275,12 @@ export async function pollCinematicJobApi(
   videoUrl?: string;
   fileSizeBytes?: number;
 }> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/cinematic/poll',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ modelId, requestId }),
-      signal,
-    },
-    25000
+    { modelId, requestId },
+    'fal',
+    25000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {

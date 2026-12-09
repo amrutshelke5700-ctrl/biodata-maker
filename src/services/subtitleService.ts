@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type SubtitleTargetLanguage = 'auto' | 'mr' | 'hi' | 'en' | 'hinglish';
 export type SubtitleCaptionMode = 'reels' | 'standard' | 'bilingual';
@@ -180,11 +183,11 @@ export async function fetchSubtitleStatusApi(): Promise<{
   geminiConfigured: boolean;
   transcribeModel: string;
 }> {
-  const resp = await fetchWithTimeout('/api/subtitles/status', {}, 8000);
-  if (!resp.ok) {
+  try {
+    return await fetchStatusWithGatewayFallback('/api/subtitles/status', 'gemini');
+  } catch {
     return { geminiConfigured: false, transcribeModel: 'gemini-3.5-transcribe' };
   }
-  return (await resp.json()) as { geminiConfigured: boolean; transcribeModel: string };
 }
 
 export interface TranscribeSubtitlesResponse {
@@ -206,15 +209,12 @@ export async function transcribeSubtitlesApi(
   },
   signal?: AbortSignal
 ): Promise<TranscribeSubtitlesResponse> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/subtitles/transcribe',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'gemini',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as Partial<TranscribeSubtitlesResponse> & {
@@ -240,15 +240,12 @@ export async function translateSubtitlesApi(
   },
   signal?: AbortSignal
 ): Promise<SubtitleCue[]> {
-  const resp = await fetchWithTimeout(
+  const resp = await postApiWithGatewayFallback(
     '/api/subtitles/translate',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal,
-    },
-    60000
+    payload,
+    'gemini',
+    60000,
+    signal
   );
 
   const data = (await resp.json().catch(() => ({}))) as {

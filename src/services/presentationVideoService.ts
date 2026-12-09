@@ -1,6 +1,6 @@
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import { postApiWithGatewayFallback } from '../utils/fetchWithTimeout';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -190,15 +190,7 @@ export async function extractSlidesFromImages(files: FileList | File[]): Promise
 }
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetchWithTimeout(
-    url,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback(url, body, 'gemini', 60000);
   const text = await res.text();
   let parsed: Record<string, unknown> = {};
   try {

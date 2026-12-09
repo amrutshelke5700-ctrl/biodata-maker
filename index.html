@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
     <!-- Deferred Google Analytics & Google Tag Manager (non-blocking) -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -166,8 +167,10 @@
     <script>
       (function () {
         try {
-          var savedTheme = localStorage.getItem('sadhanbox_theme');
-          if (savedTheme !== 'light') {
+          var savedTheme = localStorage.getItem('sadhanbox_theme_v2');
+          if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {
@@ -176,7 +179,7 @@
       })();
     </script>
   </head>
-  <body class="bg-[#090D16] text-slate-100 antialiased">
+  <body class="bg-[#F8FAFC] dark:bg-[#090D16] text-slate-900 dark:text-slate-100 antialiased">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-542W6M8C"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

@@ -359,7 +359,7 @@ const STORAGE_KEY_MARRIAGE = 'marathi_biodata_marriage_v4';
 const STORAGE_KEY_JOB = 'marathi_biodata_job_v2';
 const STORAGE_KEY_LANG = 'marathi_biodata_lang_v1';
 const STORAGE_KEY_RESUME_CUSTOMIZATION = 'sadhanbox_resume_customization_v1';
-const THEME_STORAGE_KEY = 'sadhanbox_theme';
+const THEME_STORAGE_KEY = 'sadhanbox_theme_v2';
 
 type ThemeMode = 'light' | 'dark';
 

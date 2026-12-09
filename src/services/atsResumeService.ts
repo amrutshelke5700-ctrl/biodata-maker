@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type AtsTone = 'impact' | 'executive' | 'concise' | 'startup';
 export type AtsPageSize = 'letter' | 'a4';
@@ -127,8 +130,7 @@ export async function fetchAtsResumeStatusApi(): Promise<{
   geminiConfigured: boolean;
   model: string;
 }> {
-  const res = await fetchWithTimeout('/api/ats-resume/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/ats-resume/status', 'gemini');
 }
 
 export async function tailorResumeAndCoverLetterApi(payload: {
@@ -139,14 +141,6 @@ export async function tailorResumeAndCoverLetterApi(payload: {
   companyName?: string;
   tone?: AtsTone;
 }): Promise<AtsTailorResult> {
-  const res = await fetchWithTimeout(
-    '/api/ats-resume/tailor',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback('/api/ats-resume/tailor', payload, 'gemini', 60000);
   return parseJsonOrThrow(res);
 }

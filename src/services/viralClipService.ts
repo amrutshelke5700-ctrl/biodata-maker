@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type ViralCaptionStyle = 'hormozi' | 'mrbeast-pop' | 'neon-box' | 'clean-creator';
 export type ViralAspectLayout = '9:16-blur' | '9:16-zoom' | '4:5' | '1:1';
@@ -271,8 +274,7 @@ export async function fetchViralClipStatusApi(): Promise<{
   transcribeModel: string;
   analysisModel: string;
 }> {
-  const res = await fetchWithTimeout('/api/viral-clips/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/viral-clips/status', 'gemini');
 }
 
 export async function extractViralClipsApi(payload: {
@@ -288,14 +290,6 @@ export async function extractViralClipsApi(payload: {
   detectedTopic: string;
   clips: ViralExtractedClip[];
 }> {
-  const res = await fetchWithTimeout(
-    '/api/viral-clips/extract',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback('/api/viral-clips/extract', payload, 'gemini', 60000);
   return parseJsonOrThrow(res);
 }

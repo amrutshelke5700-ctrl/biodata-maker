@@ -6600,6 +6600,136 @@ app.post('/api/virtual-tryon/result', async (req: Request, res: Response) => {
   }
 });
 
+// Unified /api/gemini & /api/fal parity routes (mirrors Cloudflare Pages Functions in functions/api/)
+const unifiedGatewayJsonParser = express.json({ limit: '20mb' });
+
+app.get('/api/gemini', (_req: Request, res: Response) => {
+  res.json({
+    ok: true,
+    geminiConfigured: Boolean(getConfiguredGeminiApiKey()),
+    model: MODEL_ID,
+    transcribeModel: SUBTITLE_TRANSCRIBE_MODEL,
+    analysisModel: MODEL_ID,
+    composerModel: MODEL_ID,
+    scriptModel: MODEL_ID,
+    ttsModel: TTS_MODEL_ID,
+    podcastTtsModel: PODCAST_TTS_MODEL_ID,
+    provider: 'express-server',
+  });
+});
+
+app.post('/api/gemini', unifiedGatewayJsonParser, async (req: Request, res: Response) => {
+  try {
+    const body = (req.body || {}) as {
+      action?: string;
+      endpoint?: string;
+      payload?: Record<string, unknown>;
+      prompt?: string;
+      contents?: unknown;
+      systemInstruction?: string;
+      responseMimeType?: string;
+      responseSchema?: Record<string, unknown>;
+    };
+    const rawAction = String(body.action || body.endpoint || '').trim();
+    if (rawAction) {
+      const cleanAction = rawAction.replace(/^\/+/, '').replace(/^api\//i, '').replace(/\/+$/, '');
+      const forwardPayload = body.payload && typeof body.payload === 'object' ? body.payload : body;
+      const forwardResp = await fetch(`http://127.0.0.1:${PORT}/api/${cleanAction}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(forwardPayload),
+      });
+      const text = await forwardResp.text();
+      res.status(forwardResp.status).setHeader('Content-Type', 'application/json; charset=utf-8').send(text);
+      return;
+    }
+
+    const clients = getAiClients();
+    if (!clients) {
+      res.status(503).json({
+        code: 'API_KEY_MISSING',
+        geminiConfigured: false,
+        error: 'Gemini API key is not configured on the server (GEMINI_API_KEY).',
+      });
+      return;
+    }
+
+    const contents = body.contents || body.prompt;
+    if (!contents) {
+      res.status(400).json({ error: 'Provide either an "action" or a "prompt" / "contents".' });
+      return;
+    }
+
+    const aiResp = await clients.ai.models.generateContent({
+      model: MODEL_ID,
+      contents: contents as Parameters<typeof clients.ai.models.generateContent>[0]['contents'],
+      config: {
+        ...(body.systemInstruction ? { systemInstruction: body.systemInstruction } : {}),
+        ...(body.responseMimeType ? { responseMimeType: body.responseMimeType } : {}),
+        ...(body.responseSchema ? { responseSchema: body.responseSchema } : {}),
+      },
+    });
+    const text = (aiResp.text || '').trim();
+    res.json({ ok: true, model: MODEL_ID, text });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Gemini gateway request failed.';
+    res.status(500).json({ error: message });
+  }
+});
+
+app.get('/api/fal', (_req: Request, res: Response) => {
+  const falKey = getConfiguredFalKey();
+  res.json({
+    ok: true,
+    falConfigured: Boolean(falKey),
+    geminiConfigured: Boolean(getConfiguredGeminiApiKey()),
+    DEMO_MODE: !falKey,
+    demoMode: !falKey,
+    provider: 'express-server',
+  });
+});
+
+app.post('/api/fal', unifiedGatewayJsonParser, async (req: Request, res: Response) => {
+  try {
+    const body = (req.body || {}) as {
+      action?: string;
+      endpoint?: string;
+      payload?: Record<string, unknown>;
+    };
+    const falKey = getConfiguredFalKey();
+    const rawAction = String(body.action || body.endpoint || '').trim();
+    if (rawAction) {
+      const cleanAction = rawAction.replace(/^\/+/, '').replace(/^api\//i, '').replace(/\/+$/, '');
+      const forwardPayload = body.payload && typeof body.payload === 'object' ? body.payload : body;
+      const forwardResp = await fetch(`http://127.0.0.1:${PORT}/api/${cleanAction}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(forwardPayload),
+      });
+      const text = await forwardResp.text();
+      res.status(forwardResp.status).setHeader('Content-Type', 'application/json; charset=utf-8').send(text);
+      return;
+    }
+
+    if (!falKey) {
+      res.json({
+        ok: true,
+        DEMO_MODE: true,
+        demoMode: true,
+        falConfigured: false,
+        mode: 'browser-preview',
+        message: 'FAL_KEY is not configured yet — running in instant browser studio DEMO_MODE.',
+      });
+      return;
+    }
+
+    res.json({ ok: true, DEMO_MODE: false, falConfigured: true });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'fal.ai gateway request failed.';
+    res.status(500).json({ error: message });
+  }
+});
+
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
   const hmrDisabled = process.env.DISABLE_HMR === 'true';

@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type DubTargetLanguage =
   | 'mr'
@@ -192,8 +195,7 @@ async function parseJsonOrThrow<T>(res: Response): Promise<T> {
 }
 
 export async function fetchDubbingStatusApi(): Promise<DubbingStatusResponse> {
-  const res = await fetchWithTimeout('/api/dubbing/status', {}, 8000);
-  return parseJsonOrThrow<DubbingStatusResponse>(res);
+  return fetchStatusWithGatewayFallback<DubbingStatusResponse>('/api/dubbing/status', 'gemini');
 }
 
 export async function transcribeAndTranslateForDubApi(payload: {
@@ -209,13 +211,10 @@ export async function transcribeAndTranslateForDubApi(payload: {
   targetLanguage: DubTargetLanguage;
   segments: DubSegment[];
 }> {
-  const res = await fetchWithTimeout(
+  const res = await postApiWithGatewayFallback(
     '/api/dubbing/transcribe-translate',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
+    payload,
+    'gemini',
     60000
   );
   return parseJsonOrThrow(res);
@@ -236,13 +235,10 @@ export async function synthesizeDubVoiceApi(payload: {
     durationSec: number;
   }>;
 }> {
-  const res = await fetchWithTimeout(
+  const res = await postApiWithGatewayFallback(
     '/api/dubbing/synthesize-voice',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
+    payload,
+    'gemini',
     60000
   );
   return parseJsonOrThrow(res);

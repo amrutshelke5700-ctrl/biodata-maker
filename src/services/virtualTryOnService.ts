@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type TryOnPoseId =
   | 'studio-front'
@@ -155,8 +158,7 @@ export async function fetchVirtualTryOnStatusApi(): Promise<{
   geminiConfigured: boolean;
   model: string;
 }> {
-  const res = await fetchWithTimeout('/api/virtual-tryon/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/virtual-tryon/status', 'fal');
 }
 
 export async function generateVirtualTryOnApi(payload: {
@@ -180,15 +182,7 @@ export async function generateVirtualTryOnApi(payload: {
       category: TryOnCategory;
     }
 > {
-  const res = await fetchWithTimeout(
-    '/api/virtual-tryon/generate',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    45000
-  );
+  const res = await postApiWithGatewayFallback('/api/virtual-tryon/generate', payload, 'fal', 45000);
   return parseJsonOrThrow(res);
 }
 
@@ -200,14 +194,6 @@ export async function pollVirtualTryOnResultApi(payload: {
   queuePosition?: number;
   imageUrls?: string[];
 }> {
-  const res = await fetchWithTimeout(
-    '/api/virtual-tryon/result',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    25000
-  );
+  const res = await postApiWithGatewayFallback('/api/virtual-tryon/result', payload, 'fal', 25000);
   return parseJsonOrThrow(res);
 }

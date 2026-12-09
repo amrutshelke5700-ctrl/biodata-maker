@@ -1,4 +1,7 @@
-import { fetchWithTimeout } from '../utils/fetchWithTimeout';
+import {
+  fetchStatusWithGatewayFallback,
+  postApiWithGatewayFallback,
+} from '../utils/fetchWithTimeout';
 
 export type PodcastLanguage = 'mr' | 'hi' | 'hinglish' | 'en';
 export type PodcastShowStyle = 'conversational' | 'morning-show' | 'educational' | 'roundtable';
@@ -187,8 +190,7 @@ export async function fetchPodcastStatusApi(): Promise<{
   scriptModel: string;
   podcastTtsModel: string;
 }> {
-  const res = await fetchWithTimeout('/api/podcast/status', {}, 8000);
-  return parseJsonOrThrow(res);
+  return fetchStatusWithGatewayFallback('/api/podcast/status', 'gemini');
 }
 
 export async function generatePodcastScriptApi(payload: {
@@ -203,15 +205,7 @@ export async function generatePodcastScriptApi(payload: {
   subtitle: string;
   turns: PodcastTurn[];
 }> {
-  const res = await fetchWithTimeout(
-    '/api/podcast/generate-script',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
-    60000
-  );
+  const res = await postApiWithGatewayFallback('/api/podcast/generate-script', payload, 'gemini', 60000);
   return parseJsonOrThrow(res);
 }
 
@@ -227,13 +221,10 @@ export async function synthesizePodcastEpisodeApi(payload: {
   mimeType: 'audio/wav';
   durationSec: number;
 }> {
-  const res = await fetchWithTimeout(
+  const res = await postApiWithGatewayFallback(
     '/api/podcast/synthesize-episode',
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    },
+    payload,
+    'gemini',
     90000
   );
   return parseJsonOrThrow(res);
