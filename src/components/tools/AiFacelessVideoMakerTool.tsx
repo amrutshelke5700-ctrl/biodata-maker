@@ -25,6 +25,8 @@ import { TOOL_CATALOG } from '../../utils/routes';
 import { UiLang } from '../../utils/siteI18n';
 import {
   CaptionStyleMode,
+  FACELESS_API_TIMEOUT_MS,
+  FACELESS_AUTO_TTS_BUDGET_MS,
   FACELESS_TOPIC_PRESETS,
   FACELESS_VOICE_OPTIONS,
   FacelessAspectRatio,
@@ -33,8 +35,11 @@ import {
   FacelessTone,
   FacelessVideoPlan,
   FacelessVoiceName,
+  estimateNarrationDurationSec,
   generateFacelessPlanApi,
   generateFacelessTtsApi,
+  speakSceneWithBrowserSpeech,
+  stopBrowserSpeech,
 } from '../../services/facelessVideoService';
 import {
   FacelessExportResult,
@@ -44,6 +49,7 @@ import {
   renderFacelessSceneFrame,
 } from '../../utils/facelessVideoRenderer';
 import { fetchGeminiHealthStatus } from '../../utils/fetchWithTimeout';
+import { fetchPollinationsObjectUrl } from '../../utils/pollinations';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
@@ -101,6 +107,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
   const [pipelinePercent, setPipelinePercent] = useState<number>(0);
   const [isBusy, setIsBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [infoNotice, setInfoNotice] = useState<string | null>(null);
   const [geminiConfigured, setGeminiConfigured] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -120,25 +127,55 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
   useEffect(() => {
     return () => {
       if (exportedVideoUrl) URL.revokeObjectURL(exportedVideoUrl);
+    };
+  }, [exportedVideoUrl]);
+
+  useEffect(() => {
+    return () => {
       customImageUrlsRef.current.forEach((u) => URL.revokeObjectURL(u));
       if (previewAudioRef.current) {
         previewAudioRef.current.pause();
       }
+      stopBrowserSpeech();
       abortControllerRef.current?.abort();
     };
-  }, [exportedVideoUrl]);
+  }, []);
 
-  // Preload custom scene images whenever scenes change
+  // Preload custom or Pollinations scene images whenever scenes change
   useEffect(() => {
     if (!plan) return;
     let active = true;
     void preloadSceneImages(plan.scenes).then((map) => {
-      if (active) loadedImagesRef.current = map;
+      if (!active) return;
+      loadedImagesRef.current = map;
+      const canvas = previewCanvasRef.current;
+      const safeIdx = Math.min(activeSceneIdx, Math.max(0, plan.scenes.length - 1));
+      const scene = plan.scenes[safeIdx];
+      if (!canvas || !scene) return;
+      const { width, height } = getFacelessCanvasSize(aspectRatio, '720p');
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return;
+      renderFacelessSceneFrame({
+        ctx,
+        width,
+        height,
+        scene,
+        sceneIndex: safeIdx,
+        totalScenes: plan.scenes.length,
+        sceneLocalTimeSec: Math.min(1.2, (scene.durationSec || 4) * 0.35),
+        sceneDurationSec: Math.max(1.5, scene.durationSec || 4),
+        captionStyle,
+        loadedImages: map,
+      });
     });
     return () => {
       active = false;
     };
-  }, [plan]);
+  }, [plan, activeSceneIdx, aspectRatio, captionStyle]);
 
   const totalDurationSec = useMemo(() => {
     if (!plan) return 0;
@@ -206,10 +243,13 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
           previewAudioRef.current.pause();
           previewAudioRef.current = null;
         }
+        stopBrowserSpeech();
         if (scene.audioBase64) {
           const audio = new Audio(`data:audio/wav;base64,${scene.audioBase64}`);
           previewAudioRef.current = audio;
           void audio.play().catch(() => undefined);
+        } else {
+          speakSceneWithBrowserSpeech(scene.narration, language);
         }
 
         const startMs = performance.now();
@@ -232,6 +272,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
       }
 
       if (!cancelled) {
+        stopBrowserSpeech();
         setIsPlayingPreview(false);
         setActiveSceneIdx(0);
       }
@@ -246,8 +287,9 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
         previewAudioRef.current.pause();
         previewAudioRef.current = null;
       }
+      stopBrowserSpeech();
     };
-  }, [isPlayingPreview, plan, activeSceneIdx, drawPreviewAt]);
+  }, [isPlayingPreview, plan, activeSceneIdx, drawPreviewAt, language]);
 
   const clearExportedVideo = () => {
     if (exportedVideoUrl) {
@@ -269,6 +311,38 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setErrorMessage(null);
   });
 
+  const loadPollinationsForScenes = useCallback(
+    async (
+      scenes: FacelessSceneItem[],
+      targetAspectRatio: FacelessAspectRatio,
+      topicHint: string
+    ): Promise<FacelessSceneItem[]> => {
+      const seedBase = Math.floor((Date.now() % 9000) + 100);
+      return Promise.all(
+        scenes.map(async (scene, idx) => {
+          if (scene.customImageUrl || scene.pollinationsImageUrl) {
+            return scene;
+          }
+          const rawCue = (scene.visualCue || scene.visualHeadline || topicHint).trim();
+          const imagePrompt = `${rawCue}, cinematic vertical reel background, rich atmospheric lighting, ultra sharp, no text, no watermark`;
+          const blobUrl = await fetchPollinationsObjectUrl(
+            imagePrompt,
+            targetAspectRatio,
+            seedBase + idx * 17,
+            8000
+          );
+          if (!blobUrl) return scene;
+          customImageUrlsRef.current.push(blobUrl);
+          return {
+            ...scene,
+            pollinationsImageUrl: blobUrl,
+          };
+        })
+      );
+    },
+    []
+  );
+
   const handleGenerateScriptOnly = async (): Promise<FacelessVideoPlan | null> => {
     if (topic.trim().length < 3) {
       setErrorMessage('Please enter a video topic (at least 3 characters) or pick a starter idea.');
@@ -276,6 +350,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     }
 
     setErrorMessage(null);
+    setInfoNotice(null);
     setIsPlayingPreview(false);
     clearExportedVideo();
     setIsBusy(true);
@@ -283,17 +358,44 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setPipelinePercent(25);
 
     try {
-      const generated = await generateFacelessPlanApi({
-        topic: topic.trim(),
-        language,
-        tone,
-        durationTargetSec,
-      });
-      setPlan(generated);
+      const generated = await generateFacelessPlanApi(
+        {
+          topic: topic.trim(),
+          language,
+          tone,
+          durationTargetSec,
+        },
+        { timeoutMs: FACELESS_API_TIMEOUT_MS }
+      );
+      const pacedPlan: FacelessVideoPlan = {
+        ...generated,
+        scenes: generated.scenes.map((sc) => ({
+          ...sc,
+          durationSec: estimateNarrationDurationSec(sc.narration),
+        })),
+      };
+      setPlan(pacedPlan);
       setActiveSceneIdx(0);
       setPipelineStage(null);
       setPipelinePercent(0);
-      return generated;
+
+      // Load Pollinations scene images directly in the browser in the background
+      void loadPollinationsForScenes(pacedPlan.scenes, aspectRatio, topic.trim()).then(
+        (visualScenes) => {
+          setPlan((prev) => {
+            if (!prev || prev.videoTitle !== pacedPlan.videoTitle) return prev;
+            return {
+              ...prev,
+              scenes: prev.scenes.map((sc, i) => ({
+                ...sc,
+                pollinationsImageUrl: sc.pollinationsImageUrl || visualScenes[i]?.pollinationsImageUrl,
+              })),
+            };
+          });
+        }
+      );
+
+      return pacedPlan;
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : 'Unable to generate script.');
       setPipelineStage(null);
@@ -311,6 +413,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     if (!activePlan || activePlan.scenes.length === 0) return null;
 
     setErrorMessage(null);
+    setInfoNotice(null);
     setIsPlayingPreview(false);
     clearExportedVideo();
     setIsBusy(true);
@@ -318,15 +421,18 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setPipelinePercent(45);
 
     try {
-      const ttsRes = await generateFacelessTtsApi({
-        scenes: activePlan.scenes.map((s) => ({
-          sceneNumber: s.sceneNumber,
-          text: s.narration,
-        })),
-        voiceName,
-        language,
-        tone,
-      });
+      const ttsRes = await generateFacelessTtsApi(
+        {
+          scenes: activePlan.scenes.map((s) => ({
+            sceneNumber: s.sceneNumber,
+            text: s.narration,
+          })),
+          voiceName,
+          language,
+          tone,
+        },
+        { timeoutMs: FACELESS_API_TIMEOUT_MS }
+      );
 
       const clipMap = new Map(ttsRes.clips.map((c) => [c.sceneNumber, c]));
       const updatedScenes: FacelessSceneItem[] = activePlan.scenes.map((scene) => {
@@ -342,6 +448,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
 
       const updatedPlan: FacelessVideoPlan = {
         ...activePlan,
+        voiceSource: 'gemini-tts',
         scenes: updatedScenes,
       };
       setPlan(updatedPlan);
@@ -366,19 +473,30 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setIsPlayingPreview(false);
     clearExportedVideo();
     setIsBusy(true);
-    setPipelineStage('Initializing vertical MP4 video assembly...');
-    setPipelinePercent(5);
+    setPipelineStage('Loading Pollinations visuals & initializing MP4 assembly...');
+    setPipelinePercent(8);
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
     try {
+      const scenesWithVisuals = await loadPollinationsForScenes(
+        activePlan.scenes,
+        aspectRatio,
+        topic.trim() || activePlan.videoTitle
+      );
+      const readyPlan: FacelessVideoPlan = {
+        ...activePlan,
+        scenes: scenesWithVisuals,
+      };
+      setPlan(readyPlan);
+
       const result = await exportFacelessVideo({
-        scenes: activePlan.scenes,
+        scenes: readyPlan.scenes,
         aspectRatio,
         quality: exportQuality,
         captionStyle,
-        musicMood: activePlan.musicMood,
+        musicMood: readyPlan.musicMood,
         includeAmbientMusic,
         ambientMusicVolume,
         signal: controller.signal,
@@ -412,70 +530,112 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     }
 
     setErrorMessage(null);
+    setInfoNotice(null);
     setIsPlayingPreview(false);
     clearExportedVideo();
     setIsBusy(true);
 
     try {
-      // Stage 1: Script
-      setPipelineStage('Step 1/3 · Writing scenes & captions with Gemini AI...');
+      // Step 1: Fast JSON script & scenes call (60s timeout)
+      setPipelineStage('Step 1/3 · Generating fast JSON script & scenes...');
       setPipelinePercent(12);
-      const generatedPlan = await generateFacelessPlanApi({
-        topic: topic.trim(),
-        language,
-        tone,
-        durationTargetSec,
-      });
-      setPlan(generatedPlan);
+      const generatedPlan = await generateFacelessPlanApi(
+        {
+          topic: topic.trim(),
+          language,
+          tone,
+          durationTargetSec,
+        },
+        { timeoutMs: FACELESS_API_TIMEOUT_MS }
+      );
+      const initialPlan: FacelessVideoPlan = {
+        ...generatedPlan,
+        scenes: generatedPlan.scenes.map((sc) => ({
+          ...sc,
+          durationSec: estimateNarrationDurationSec(sc.narration),
+        })),
+      };
+      setPlan(initialPlan);
       setActiveSceneIdx(0);
 
-      // Stage 2: Voiceover
-      setPipelineStage('Step 2/3 · Generating Gemini AI TTS voiceover...');
-      setPipelinePercent(34);
-      const ttsRes = await generateFacelessTtsApi({
-        scenes: generatedPlan.scenes.map((s) => ({
-          sceneNumber: s.sceneNumber,
-          text: s.narration,
-        })),
-        voiceName,
-        language,
-        tone,
-      });
+      // Step 2: Generate voiceover audio (fallback gracefully to Web Speech / client-side audio if >15s)
+      setPipelineStage('Step 2/3 · Generating voiceover audio (15s fast budget)...');
+      setPipelinePercent(32);
+      let voicedPlan: FacelessVideoPlan = initialPlan;
+      try {
+        const ttsRes = await generateFacelessTtsApi(
+          {
+            scenes: initialPlan.scenes.map((s) => ({
+              sceneNumber: s.sceneNumber,
+              text: s.narration,
+            })),
+            voiceName,
+            language,
+            tone,
+          },
+          { timeoutMs: FACELESS_AUTO_TTS_BUDGET_MS }
+        );
 
-      const clipMap = new Map(ttsRes.clips.map((c) => [c.sceneNumber, c]));
-      const voicedPlan: FacelessVideoPlan = {
-        ...generatedPlan,
-        scenes: generatedPlan.scenes.map((sc) => {
-          const clip = clipMap.get(sc.sceneNumber);
-          return clip
-            ? {
-                ...sc,
-                audioBase64: clip.audioBase64,
-                audioMimeType: clip.mimeType,
-                durationSec: clip.durationSec,
-              }
-            : sc;
-        }),
-      };
+        const clipMap = new Map(ttsRes.clips.map((c) => [c.sceneNumber, c]));
+        voicedPlan = {
+          ...initialPlan,
+          voiceSource: 'gemini-tts',
+          scenes: initialPlan.scenes.map((sc) => {
+            const clip = clipMap.get(sc.sceneNumber);
+            return clip
+              ? {
+                  ...sc,
+                  audioBase64: clip.audioBase64,
+                  audioMimeType: clip.mimeType,
+                  durationSec: clip.durationSec,
+                }
+              : sc;
+          }),
+        };
+      } catch {
+        // Graceful fallback: keep estimated speaking pacing, use browser Web Speech for live preview & client-side Web Audio soundtrack for MP4
+        voicedPlan = {
+          ...initialPlan,
+          voiceSource: 'browser-speech',
+        };
+        setInfoNotice(
+          'Server voiceover took longer than 15s, so Auto-Build switched smoothly to browser Web Speech preview & client-side audio score. You can click "Generate AI Voice" anytime to retry.'
+        );
+      }
       setPlan(voicedPlan);
 
-      // Stage 3: MP4 Assembly
-      setPipelineStage('Step 3/3 · Assembling vertical video with burned-in captions...');
-      setPipelinePercent(55);
+      // Step 3: Load Pollinations scene images directly in browser canvas & render MP4 preview immediately
+      setPipelineStage('Step 3/3 · Loading Pollinations AI scene visuals in browser...');
+      setPipelinePercent(50);
+      const scenesWithVisuals = await loadPollinationsForScenes(
+        voicedPlan.scenes,
+        aspectRatio,
+        topic.trim()
+      );
+      const visualPlan: FacelessVideoPlan = {
+        ...voicedPlan,
+        scenes: scenesWithVisuals,
+      };
+      const preloadedMap = await preloadSceneImages(visualPlan.scenes);
+      loadedImagesRef.current = preloadedMap;
+      setPlan(visualPlan);
+
+      setPipelineStage('Step 3/3 · Rendering MP4 preview in browser canvas...');
+      setPipelinePercent(60);
       const controller = new AbortController();
       abortControllerRef.current = controller;
 
       const result = await exportFacelessVideo({
-        scenes: voicedPlan.scenes,
+        scenes: visualPlan.scenes,
         aspectRatio,
         quality: exportQuality,
         captionStyle,
-        musicMood: voicedPlan.musicMood,
+        musicMood: visualPlan.musicMood,
         includeAmbientMusic,
         ambientMusicVolume,
         signal: controller.signal,
         onProgress: (p) => {
-          setPipelinePercent(Math.round(55 + p.percent * 0.45));
+          setPipelinePercent(Math.round(60 + p.percent * 0.4));
           setPipelineStage(`Step 3/3 · ${p.stage}`);
         },
       });
@@ -537,13 +697,18 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
   };
 
   const handlePlaySingleSceneAudio = (scene: FacelessSceneItem) => {
-    if (!scene.audioBase64) return;
     if (previewAudioRef.current) {
       previewAudioRef.current.pause();
+      previewAudioRef.current = null;
     }
-    const audio = new Audio(`data:audio/wav;base64,${scene.audioBase64}`);
-    previewAudioRef.current = audio;
-    void audio.play().catch(() => undefined);
+    stopBrowserSpeech();
+    if (scene.audioBase64) {
+      const audio = new Audio(`data:audio/wav;base64,${scene.audioBase64}`);
+      previewAudioRef.current = audio;
+      void audio.play().catch(() => undefined);
+    } else {
+      speakSceneWithBrowserSpeech(scene.narration, language);
+    }
   };
 
   const handleDownloadExportedVideo = () => {
@@ -874,6 +1039,16 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
               </div>
             )}
 
+            {infoNotice && (
+              <div
+                role="status"
+                className="rounded-xl border border-indigo-200 bg-indigo-50/75 p-3.5 flex items-start gap-2 text-xs font-bold text-indigo-900"
+              >
+                <Sparkles className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="leading-relaxed">{infoNotice}</span>
+              </div>
+            )}
+
             {errorMessage && (
               <div
                 role="alert"
@@ -953,16 +1128,23 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
                       </button>
 
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {scene.audioBase64 && (
-                          <button
-                            type="button"
-                            onClick={() => handlePlaySingleSceneAudio(scene)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold cursor-pointer"
-                          >
-                            <Play className="w-3 h-3 fill-emerald-800" aria-hidden="true" />
-                            <span>Voice</span>
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => handlePlaySingleSceneAudio(scene)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
+                            scene.audioBase64
+                              ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800'
+                              : 'bg-indigo-100 hover:bg-indigo-200 text-indigo-800'
+                          }`}
+                        >
+                          <Play
+                            className={`w-3 h-3 ${
+                              scene.audioBase64 ? 'fill-emerald-800' : 'fill-indigo-800'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{scene.audioBase64 ? 'AI Voice' : 'Speak'}</span>
+                        </button>
 
                         <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-50 text-[#1E40AF] text-[11px] font-bold cursor-pointer">
                           <Upload className="w-3 h-3" aria-hidden="true" />
@@ -1018,10 +1200,14 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
                       </div>
                     </div>
 
-                    {scene.customImageUrl && (
+                    {(scene.customImageUrl || scene.pollinationsImageUrl) && (
                       <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700">
                         <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Custom scene background attached (Ken Burns zoom active)</span>
+                        <span>
+                          {scene.customImageUrl
+                            ? 'Custom scene background attached (Ken Burns zoom active)'
+                            : 'Pollinations AI scene visual loaded (Ken Burns zoom active)'}
+                        </span>
                       </div>
                     )}
                   </div>

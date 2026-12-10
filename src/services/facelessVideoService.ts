@@ -29,6 +29,7 @@ export interface FacelessSceneItem {
   audioBase64?: string;
   audioMimeType?: 'audio/wav';
   customImageUrl?: string;
+  pollinationsImageUrl?: string;
 }
 
 export interface FacelessVideoPlan {
@@ -38,7 +39,11 @@ export interface FacelessVideoPlan {
   hashtags: string[];
   musicMood: MusicMood;
   scenes: FacelessSceneItem[];
+  voiceSource?: 'gemini-tts' | 'browser-speech';
 }
+
+export const FACELESS_API_TIMEOUT_MS = 60000;
+export const FACELESS_AUTO_TTS_BUDGET_MS = 15000;
 
 export interface FacelessVoiceOption {
   id: FacelessVoiceName;
@@ -93,8 +98,13 @@ export const FACELESS_TOPIC_PRESETS: TopicStarterPreset[] = [
   },
 ];
 
-async function postJson<T>(url: string, body: unknown): Promise<T> {
-  const res = await postApiWithGatewayFallback(url, body, 'gemini', 60000);
+async function postJson<T>(
+  url: string,
+  body: unknown,
+  options?: { timeoutMs?: number; signal?: AbortSignal }
+): Promise<T> {
+  const timeoutMs = options?.timeoutMs ?? FACELESS_API_TIMEOUT_MS;
+  const res = await postApiWithGatewayFallback(url, body, 'gemini', timeoutMs, options?.signal);
   const text = await res.text();
   let parsed: Record<string, unknown> = {};
   try {
@@ -118,21 +128,27 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
   return parsed as unknown as T;
 }
 
-export async function generateFacelessPlanApi(params: {
-  topic: string;
-  language: FacelessLanguage;
-  tone: FacelessTone;
-  durationTargetSec: 20 | 30 | 45;
-}): Promise<FacelessVideoPlan> {
-  return postJson<FacelessVideoPlan>('/api/faceless-video/generate-plan', params);
+export async function generateFacelessPlanApi(
+  params: {
+    topic: string;
+    language: FacelessLanguage;
+    tone: FacelessTone;
+    durationTargetSec: 20 | 30 | 45;
+  },
+  options?: { timeoutMs?: number; signal?: AbortSignal }
+): Promise<FacelessVideoPlan> {
+  return postJson<FacelessVideoPlan>('/api/faceless-video/generate-plan', params, options);
 }
 
-export async function generateFacelessTtsApi(params: {
-  scenes: Array<{ sceneNumber: number; text: string }>;
-  voiceName: FacelessVoiceName;
-  language: FacelessLanguage;
-  tone: FacelessTone;
-}): Promise<{
+export async function generateFacelessTtsApi(
+  params: {
+    scenes: Array<{ sceneNumber: number; text: string }>;
+    voiceName: FacelessVoiceName;
+    language: FacelessLanguage;
+    tone: FacelessTone;
+  },
+  options?: { timeoutMs?: number; signal?: AbortSignal }
+): Promise<{
   clips: Array<{
     sceneNumber: number;
     audioBase64: string;
@@ -140,5 +156,53 @@ export async function generateFacelessTtsApi(params: {
     durationSec: number;
   }>;
 }> {
-  return postJson('/api/faceless-video/generate-tts', params);
+  return postJson('/api/faceless-video/generate-tts', params, options);
+}
+
+export function estimateNarrationDurationSec(text: string): number {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  if (words === 0) return 3.5;
+  return Number(Math.max(2.6, Math.min(8.5, words / 2.5 + 0.6)).toFixed(2));
+}
+
+export function stopBrowserSpeech(): void {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignore speech synthesis cancellation errors
+    }
+  }
+}
+
+export function speakSceneWithBrowserSpeech(
+  text: string,
+  language: FacelessLanguage
+): boolean {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) {
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text.trim());
+    const langTag = language === 'mr' ? 'mr-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
+    utterance.lang = langTag;
+    utterance.rate = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const matchedVoice =
+      voices.find((v) => v.lang.toLowerCase() === langTag.toLowerCase()) ||
+      voices.find((v) => v.lang.toLowerCase().startsWith(language)) ||
+      (language === 'mr'
+        ? voices.find((v) => v.lang.toLowerCase().startsWith('hi'))
+        : undefined);
+    if (matchedVoice) {
+      utterance.voice = matchedVoice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+    return true;
+  } catch {
+    return false;
+  }
 }

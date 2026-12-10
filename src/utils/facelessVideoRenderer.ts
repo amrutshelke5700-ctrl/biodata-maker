@@ -246,9 +246,10 @@ export function renderFacelessSceneFrame(params: {
 
   ctx.save();
 
-  const customImg = scene.customImageUrl ? loadedImages.get(scene.customImageUrl) : undefined;
+  const sceneImageUrl = scene.customImageUrl || scene.pollinationsImageUrl;
+  const customImg = sceneImageUrl ? loadedImages.get(sceneImageUrl) : undefined;
   if (customImg && customImg.complete && customImg.naturalWidth > 0) {
-    // Ken Burns smooth zoom & drift over uploaded photo
+    // Ken Burns smooth zoom & drift over uploaded or Pollinations AI photo
     const iw = customImg.naturalWidth;
     const ih = customImg.naturalHeight;
     const coverScale = Math.max(width / iw, height / ih) * (1.04 + progress * 0.08);
@@ -548,7 +549,11 @@ export async function preloadSceneImages(
 ): Promise<Map<string, HTMLImageElement>> {
   const map = new Map<string, HTMLImageElement>();
   const urls = Array.from(
-    new Set(scenes.map((s) => s.customImageUrl).filter((u): u is string => Boolean(u)))
+    new Set(
+      scenes
+        .map((s) => s.customImageUrl || s.pollinationsImageUrl)
+        .filter((u): u is string => Boolean(u))
+    )
   );
   await Promise.all(
     urls.map(
@@ -620,13 +625,33 @@ export async function buildMixedFacelessAudioBuffer(params: {
     src.start(sceneStarts[idx]);
   });
 
-  if (includeAmbientMusic && ambientMusicVolume > 0.01) {
+  const hasVoiceClip = decodedClips.some((clip) => clip !== null);
+  const effectiveAmbientVolume = hasVoiceClip
+    ? includeAmbientMusic
+      ? ambientMusicVolume
+      : 0
+    : Math.max(includeAmbientMusic ? ambientMusicVolume : 0.2, 0.22);
+
+  if (effectiveAmbientVolume > 0.01) {
     const ambientSamples = renderAmbientMusicChannel(
       sampleRate,
       totalSamples,
       musicMood,
-      ambientMusicVolume
+      effectiveAmbientVolume
     );
+    // Add gentle scene-transition shimmer cues when using client-side audio fallback
+    if (!hasVoiceClip) {
+      sceneStarts.forEach((startSec, sIdx) => {
+        const baseSample = Math.floor(startSec * sampleRate);
+        const chimeLen = Math.min(Math.floor(sampleRate * 0.45), totalSamples - baseSample);
+        const freq = 523.25 * Math.pow(1.06, sIdx % 4);
+        for (let j = 0; j < chimeLen; j++) {
+          const lt = j / sampleRate;
+          const env = Math.exp(-lt * 8.5) * Math.min(1, lt / 0.015);
+          ambientSamples[baseSample + j] += Math.sin(2 * Math.PI * freq * lt) * env * 0.09;
+        }
+      });
+    }
     const ambientBuf = offline.createBuffer(2, totalSamples, sampleRate);
     ambientBuf.getChannelData(0).set(ambientSamples);
     ambientBuf.getChannelData(1).set(ambientSamples);

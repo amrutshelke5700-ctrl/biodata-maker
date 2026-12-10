@@ -791,8 +791,7 @@ app.post('/api/faceless-video/generate-plan', async (req: Request, res: Response
             ? 'persuasive small-business product/service promotional reel with clear call-to-action'
             : 'clear, high-value educational facts broken into bite-sized points';
 
-    const response = await clients.ai.models.generateContent({
-      model: MODEL_ID,
+    const planRequestPayload = {
       contents: [
         {
           role: 'user',
@@ -811,6 +810,7 @@ app.post('/api/faceless-video/generate-plan', async (req: Request, res: Response
         },
       ],
       config: {
+        maxOutputTokens: 1500,
         systemInstruction:
           'You are an expert Indian short-form video director for Instagram Reels and YouTube Shorts. ' +
           'Write natural, spoken-friendly scripts in the exact requested language (Marathi Devanagari, Hindi Devanagari, or English). ' +
@@ -864,7 +864,24 @@ app.post('/api/faceless-video/generate-plan', async (req: Request, res: Response
           required: ['videoTitle', 'hookHeadline', 'captionSummary', 'hashtags', 'musicMood', 'scenes'],
         },
       },
-    });
+    };
+
+    let response;
+    try {
+      response = await clients.ai.models.generateContent({
+        model: 'gemini-2.5-flash-lite',
+        ...planRequestPayload,
+      });
+    } catch {
+      response = await clients.ai.models.generateContent({
+        model: MODEL_ID,
+        contents: planRequestPayload.contents,
+        config: {
+          ...planRequestPayload.config,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        },
+      });
+    }
 
     const rawText = response.text;
     if (!rawText) {
@@ -995,8 +1012,8 @@ app.post('/api/faceless-video/generate-tts', async (req: Request, res: Response)
       durationSec: number;
     }> = [];
 
-    for (let i = 0; i < validScenes.length; i += 2) {
-      const batch = validScenes.slice(i, i + 2);
+    for (let i = 0; i < validScenes.length; i += 6) {
+      const batch = validScenes.slice(i, i + 6);
       const batchResults = await Promise.all(
         batch.map(async (scene) => {
           const ttsResponse = await clients.ttsAi.models.generateContent({

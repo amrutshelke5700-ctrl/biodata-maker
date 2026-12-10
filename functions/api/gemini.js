@@ -991,6 +991,8 @@ async function handleAction(action, body, apiKey) {
 
     const data = await callGeminiRest({
       apiKey,
+      model: DEFAULT_GEMINI_MODEL,
+      maxOutputTokens: 1500,
       contents:
         `Create a ${durationTargetSec}-second vertical faceless short video script in ${langLabel} for this topic:\n"${topic}"\n\n` +
         `Generate exactly ${sceneCount} sequential scenes in ${tone} tone.\n` +
@@ -1960,10 +1962,30 @@ async function handleAction(action, body, apiKey) {
   }
 
   // 16. TTS Voiceover Routes
-  if (
-    action === 'faceless-video/generate-tts' ||
-    action === 'story-video/generate-narration'
-  ) {
+  if (action === 'faceless-video/generate-tts') {
+    const rawScenes = Array.isArray(body.scenes) ? body.scenes.slice(0, 8) : [];
+    const voiceName = typeof body.voiceName === 'string' ? body.voiceName : 'Kore';
+    const validScenes = rawScenes
+      .map((s, idx) => ({
+        sceneNumber: Number(s?.sceneNumber) || idx + 1,
+        text: String(s?.text || '').trim(),
+      }))
+      .filter((s) => s.text.length > 0);
+    const clips = await Promise.all(
+      validScenes.map(async (s) => {
+        const wav = await synthesizeTtsClip({ apiKey, text: s.text, voiceName });
+        return {
+          sceneNumber: s.sceneNumber,
+          audioBase64: wav.audioBase64,
+          mimeType: 'audio/wav',
+          durationSec: wav.durationSec,
+        };
+      })
+    );
+    return jsonResponse({ clips });
+  }
+
+  if (action === 'story-video/generate-narration') {
     const rawScenes = Array.isArray(body.scenes) ? body.scenes.slice(0, 8) : [];
     const voiceName = typeof body.voiceName === 'string' ? body.voiceName : 'Kore';
     const clips = [];
