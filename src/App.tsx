@@ -2,16 +2,12 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowLeftRight,
-  AudioLines,
-  BookOpen,
   Briefcase,
   Cake,
   Calculator,
-  Captions,
   Check,
   CheckCircle2,
   ChevronDown,
-  Clapperboard,
   Clock,
   Contact,
   Cpu,
@@ -24,8 +20,6 @@ import {
   FileDown,
   FileText,
   Files,
-  Film,
-  Flame,
   Globe,
   Heart,
   History,
@@ -35,36 +29,23 @@ import {
   LayoutGrid,
   Loader2,
   Mail,
-  Megaphone,
   Menu,
-  Mic,
   Moon,
-  Music,
   PartyPopper,
   PenTool,
-  Podcast,
-  Presentation,
   QrCode,
   ReceiptText,
   ScanLine,
-  Scissors,
   ShieldCheck,
-  Shirt,
-  Smartphone,
   Sparkles,
   Stamp,
   Star,
   Sun,
-  Target,
   Trash2,
   Type,
   User,
-  UserCheck,
-  UserCircle2,
   UserSquare2,
   Users,
-  Video,
-  Wand2,
   X,
 } from 'lucide-react';
 import { HomePage } from './components/HomePage';
@@ -166,106 +147,6 @@ const ToolSeoSection = lazy(() =>
 const VisitingCardMakerTool = lazy(() =>
   import('./components/tools/VisitingCardMakerTool').then((m) => ({
     default: m.VisitingCardMakerTool,
-  }))
-);
-const AiVideoStudioTool = lazy(() =>
-  import('./components/tools/AiVideoStudioTool').then((m) => ({
-    default: m.AiVideoStudioTool,
-  }))
-);
-const AiVideoEditorTool = lazy(() =>
-  import('./components/tools/AiVideoEditorTool').then((m) => ({
-    default: m.AiVideoEditorTool,
-  }))
-);
-const AiVideoSummarizerTool = lazy(() =>
-  import('./components/tools/AiVideoSummarizerTool').then((m) => ({
-    default: m.AiVideoSummarizerTool,
-  }))
-);
-const AiFacelessVideoMakerTool = lazy(() =>
-  import('./components/tools/AiFacelessVideoMakerTool').then((m) => ({
-    default: m.AiFacelessVideoMakerTool,
-  }))
-);
-const AiStoryToVideoTool = lazy(() =>
-  import('./components/tools/AiStoryToVideoTool').then((m) => ({
-    default: m.AiStoryToVideoTool,
-  }))
-);
-const AiPresentationToVideoTool = lazy(() =>
-  import('./components/tools/AiPresentationToVideoTool').then((m) => ({
-    default: m.AiPresentationToVideoTool,
-  }))
-);
-const AiSocialMediaAdMakerTool = lazy(() =>
-  import('./components/tools/AiSocialMediaAdMakerTool').then((m) => ({
-    default: m.AiSocialMediaAdMakerTool,
-  }))
-);
-const AiAvatarGeneratorTool = lazy(() =>
-  import('./components/tools/AiAvatarGeneratorTool').then((m) => ({
-    default: m.AiAvatarGeneratorTool,
-  }))
-);
-const AiLipSyncTool = lazy(() =>
-  import('./components/tools/AiLipSyncTool').then((m) => ({
-    default: m.AiLipSyncTool,
-  }))
-);
-const AiAnimationMakerTool = lazy(() =>
-  import('./components/tools/AiAnimationMakerTool').then((m) => ({
-    default: m.AiAnimationMakerTool,
-  }))
-);
-const AiCinematicVideoMakerTool = lazy(() =>
-  import('./components/tools/AiCinematicVideoMakerTool').then((m) => ({
-    default: m.AiCinematicVideoMakerTool,
-  }))
-);
-const AiSubtitleGeneratorTool = lazy(() =>
-  import('./components/tools/AiSubtitleGeneratorTool').then((m) => ({
-    default: m.AiSubtitleGeneratorTool,
-  }))
-);
-const AiVideoDubberTool = lazy(() =>
-  import('./components/tools/AiVideoDubberTool').then((m) => ({
-    default: m.AiVideoDubberTool,
-  }))
-);
-const AiShortsClipperTool = lazy(() =>
-  import('./components/tools/AiShortsClipperTool').then((m) => ({
-    default: m.AiShortsClipperTool,
-  }))
-);
-const AiPodcastStudioTool = lazy(() =>
-  import('./components/tools/AiPodcastStudioTool').then((m) => ({
-    default: m.AiPodcastStudioTool,
-  }))
-);
-const AiMusicStudioTool = lazy(() =>
-  import('./components/tools/AiMusicStudioTool').then((m) => ({
-    default: m.AiMusicStudioTool,
-  }))
-);
-const AiAtsResumeTailorTool = lazy(() =>
-  import('./components/tools/AiAtsResumeTailorTool').then((m) => ({
-    default: m.AiAtsResumeTailorTool,
-  }))
-);
-const AiViralClipExtractorTool = lazy(() =>
-  import('./components/tools/AiViralClipExtractorTool').then((m) => ({
-    default: m.AiViralClipExtractorTool,
-  }))
-);
-const AiHeadshotGeneratorTool = lazy(() =>
-  import('./components/tools/AiHeadshotGeneratorTool').then((m) => ({
-    default: m.AiHeadshotGeneratorTool,
-  }))
-);
-const AiVirtualTryOnTool = lazy(() =>
-  import('./components/tools/AiVirtualTryOnTool').then((m) => ({
-    default: m.AiVirtualTryOnTool,
   }))
 );
 const WatermarkAdderTool = lazy(() =>
@@ -392,26 +273,6 @@ const NAV_TOOL_ICONS: Record<string, React.ReactNode> = {
   'gst-invoice-maker': <FileCheck2 className="w-4 h-4 text-indigo-600 shrink-0" />,
   'pdf-to-jpg-scanner': <ScanLine className="w-4 h-4 text-cyan-600 shrink-0" />,
   'visiting-card-maker': <Contact className="w-4 h-4 text-sky-600 shrink-0" />,
-  'ai-video-studio': <Clapperboard className="w-4 h-4 text-amber-600 shrink-0" />,
-  'ai-video-editor': <Scissors className="w-4 h-4 text-indigo-600 shrink-0" />,
-  'ai-video-summarizer': <BookOpen className="w-4 h-4 text-purple-600 shrink-0" />,
-  'ai-faceless-video-maker': <Wand2 className="w-4 h-4 text-fuchsia-600 shrink-0" />,
-  'ai-story-to-video': <Film className="w-4 h-4 text-sky-600 shrink-0" />,
-  'ai-presentation-to-video': <Presentation className="w-4 h-4 text-indigo-600 shrink-0" />,
-  'ai-social-media-ad-maker': <Megaphone className="w-4 h-4 text-rose-600 shrink-0" />,
-  'ai-avatar-generator': <UserCircle2 className="w-4 h-4 text-violet-600 shrink-0" />,
-  'ai-lip-sync': <Mic className="w-4 h-4 text-cyan-600 shrink-0" />,
-  'ai-animation-maker': <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />,
-  'ai-cinematic-video-maker': <Video className="w-4 h-4 text-indigo-600 shrink-0" />,
-  'ai-subtitle-generator': <Captions className="w-4 h-4 text-sky-600 shrink-0" />,
-  'ai-video-dubber': <AudioLines className="w-4 h-4 text-orange-600 shrink-0" />,
-  'ai-shorts-clipper': <Smartphone className="w-4 h-4 text-rose-600 shrink-0" />,
-  'ai-podcast-studio': <Podcast className="w-4 h-4 text-purple-600 shrink-0" />,
-  'ai-music-studio': <Music className="w-4 h-4 text-indigo-600 shrink-0" />,
-  'ai-ats-resume-tailor': <Target className="w-4 h-4 text-emerald-600 shrink-0" />,
-  'ai-viral-clip-extractor': <Flame className="w-4 h-4 text-rose-600 shrink-0" />,
-  'ai-headshot-generator': <UserCheck className="w-4 h-4 text-blue-600 shrink-0" />,
-  'ai-virtual-tryon': <Shirt className="w-4 h-4 text-fuchsia-600 shrink-0" />,
 };
 
 const IN_APP_BANNER_COPY: PartialUiMap<{
@@ -1187,7 +1048,7 @@ export default function App() {
           <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-2">
             <div className="w-6 shrink-0 hidden sm:block" aria-hidden="true" />
             <p className="flex-1 text-center text-[11px] sm:text-xs font-bold tracking-tight leading-snug break-words min-w-0">
-              100% Free Until Jan 1, 2027 · Includes 2 Free Demo Credits for Heavy GPU Video Tools
+              100% Free · All {TOOL_CATALOG.length} Browser-Private Utility Tools · Zero Uploads
             </p>
             <button
               type="button"
@@ -1330,7 +1191,7 @@ export default function App() {
                                 <span className="text-xs font-bold text-slate-900 truncate">
                                   {tool.title[uiLang]}
                                 </span>
-                                {(tool.isCreditPro || (!IS_FREE_PROMO_ACTIVE && tool.isProOnly)) && (
+                                {(!IS_FREE_PROMO_ACTIVE && tool.isProOnly) && (
                                   <span className="inline-flex items-center gap-0.5 rounded bg-amber-100 border border-[#F59E0B]/40 px-1 py-0.2 text-[9px] font-extrabold text-[#B45309] shrink-0">
                                     <Crown className="w-2.5 h-2.5 text-[#D97706]" aria-hidden="true" />
                                     {s.tplProBadge}
@@ -1376,7 +1237,7 @@ export default function App() {
                   </span>
                 </div>
                 <div className="text-[9.5px] sm:text-[11px] font-medium text-slate-600 dark:text-slate-400 truncate">
-                  AI Studio · Smart Utility Tools
+                  20 Free Browser Utility Tools
                 </div>
               </div>
             </a>
@@ -1424,7 +1285,7 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Right: Light/Dark Theme Toggle + Free Until Jan 1 2027 CTA + Quick Settings */}
+          {/* Right: Light/Dark Theme Toggle + 100% Free CTA + Quick Settings */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
@@ -1446,8 +1307,7 @@ export default function App() {
               className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white border border-white/20 px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-bold shadow-[0_4px_16px_rgba(124,58,237,0.35)] whitespace-nowrap shrink-0 cursor-pointer hover:brightness-110 transition-all"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-200 shrink-0" aria-hidden="true" />
-              <span className="hidden md:inline">100% Free Until Jan 1, 2027</span>
-              <span className="md:hidden">100% Free</span>
+              <span>100% Free</span>
             </button>
 
             <div ref={quickMenuRef} className="relative shrink-0">
@@ -1765,206 +1625,6 @@ export default function App() {
 
         {activeRoute === '/visiting-card-maker' && (
           <VisitingCardMakerTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-video-studio' && (
-          <AiVideoStudioTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-video-editor' && (
-          <AiVideoEditorTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-video-summarizer' && (
-          <AiVideoSummarizerTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-faceless-video-maker' && (
-          <AiFacelessVideoMakerTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-story-to-video' && (
-          <AiStoryToVideoTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-presentation-to-video' && (
-          <AiPresentationToVideoTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-social-media-ad-maker' && (
-          <AiSocialMediaAdMakerTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-avatar-generator' && (
-          <AiAvatarGeneratorTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-lip-sync' && (
-          <AiLipSyncTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-animation-maker' && (
-          <AiAnimationMakerTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-cinematic-video-maker' && (
-          <AiCinematicVideoMakerTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-subtitle-generator' && (
-          <AiSubtitleGeneratorTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-video-dubber' && (
-          <AiVideoDubberTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-shorts-clipper' && (
-          <AiShortsClipperTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-podcast-studio' && (
-          <AiPodcastStudioTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-music-studio' && (
-          <AiMusicStudioTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-ats-resume-tailor' && (
-          <AiAtsResumeTailorTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-viral-clip-extractor' && (
-          <AiViralClipExtractorTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-headshot-generator' && (
-          <AiHeadshotGeneratorTool
-            uiLang={uiLang}
-            isPro={proActive}
-            onBackHome={() => navigateTo('/')}
-            onOpenProModal={() => openProModal('monthly')}
-            onToolDownload={handleToolDownload}
-          />
-        )}
-
-        {activeRoute === '/ai-virtual-tryon' && (
-          <AiVirtualTryOnTool
             uiLang={uiLang}
             isPro={proActive}
             onBackHome={() => navigateTo('/')}
@@ -2574,10 +2234,10 @@ export default function App() {
                 </div>
                 <div>
                   <div className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    SadhanBox AI Studio
+                    SadhanBox Utility Toolkit
                   </div>
                   <div className="text-[11px] font-semibold text-emerald-600 dark:text-cyan-300">
-                    100% Free Until Jan 1, 2027 · 2 Free Demo Credits (GPU Tools)
+                    100% Free · All {TOOL_CATALOG.length} Client-Side Tools
                   </div>
                 </div>
               </div>

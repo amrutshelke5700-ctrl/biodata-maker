@@ -2,54 +2,36 @@ import React, { Suspense, lazy, useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
-  AudioLines,
-  BookOpen,
   Briefcase,
   Cake,
   Calculator,
-  Captions,
   ChevronDown,
   ChevronRight,
-  Clapperboard,
   Clock,
   Contact,
   Eraser,
   FileCheck2,
   FileDown,
   Files,
-  Film,
   Flame,
   Heart,
   HelpCircle,
   IdCard,
   Image as ImageIcon,
   LayoutGrid,
-  Megaphone,
-  Mic,
-  Music,
   PartyPopper,
   PenTool,
   Plus,
-  Podcast,
-  Presentation,
   QrCode,
   ReceiptText,
   ScanLine,
-  Scissors,
   Search,
   ShieldCheck,
-  Shirt,
-  Smartphone,
   Sparkles,
   Stamp,
-  Target,
   Trash2,
   Type,
-  UserCheck,
-  UserCircle2,
   UserSquare2,
-  Video,
-  Wand2,
   Wrench,
   X,
 } from 'lucide-react';
@@ -81,9 +63,8 @@ interface HomePageProps {
 
 type CategoryKey =
   | 'all'
-  | 'ai-video'
-  | 'reels-social'
-  | 'pdf-document'
+  | 'biodata-career'
+  | 'pdf-billing'
   | 'image-tools'
   | 'utility';
 
@@ -99,70 +80,41 @@ interface CategoryDefinition {
 
 const CATEGORY_CARDS: CategoryDefinition[] = [
   {
-    key: 'ai-video',
-    label: 'AI Video',
-    subtitle: 'Generators, Dubbing & Audio',
-    iconBgClass: 'bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-violet-500/30',
-    accentBorderClass: 'hover:border-violet-500/60 dark:hover:border-violet-400/60',
-    iconNode: <Clapperboard className="w-5 h-5 text-white" aria-hidden="true" />,
+    key: 'biodata-career',
+    label: 'Biodata & Cards',
+    subtitle: 'Biodata, Resume & Invites',
+    iconBgClass: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-rose-500/30',
+    accentBorderClass: 'hover:border-rose-500/60 dark:hover:border-rose-400/60',
+    iconNode: <Heart className="w-5 h-5 text-white" aria-hidden="true" />,
     toolIds: [
-      'ai-video-studio',
-      'ai-video-editor',
-      'ai-faceless-video-maker',
-      'ai-story-to-video',
-      'ai-presentation-to-video',
-      'ai-lip-sync',
-      'ai-animation-maker',
-      'ai-cinematic-video-maker',
-      'ai-video-dubber',
-      'ai-video-summarizer',
-      'ai-music-studio',
-      'ai-podcast-studio',
-    ],
-  },
-  {
-    key: 'reels-social',
-    label: 'Reels & Social',
-    subtitle: 'Shorts, Captions & Try-On',
-    iconBgClass: 'bg-gradient-to-br from-fuchsia-600 to-rose-600 text-white shadow-fuchsia-500/30',
-    accentBorderClass: 'hover:border-fuchsia-500/60 dark:hover:border-fuchsia-400/60',
-    iconNode: <Smartphone className="w-5 h-5 text-white" aria-hidden="true" />,
-    toolIds: [
-      'ai-social-media-ad-maker',
-      'ai-subtitle-generator',
-      'ai-shorts-clipper',
-      'ai-viral-clip-extractor',
-      'ai-avatar-generator',
-      'ai-virtual-tryon',
+      'biodata-maker',
+      'resume-maker',
+      'visiting-card-maker',
       'invitation-card-maker',
     ],
   },
   {
-    key: 'pdf-document',
-    label: 'PDF & Document',
-    subtitle: 'Biodata, ATS Resume & Billing',
+    key: 'pdf-billing',
+    label: 'PDF & Billing',
+    subtitle: 'PDF, Scan & GST Invoice',
     iconBgClass: 'bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-cyan-500/30',
     accentBorderClass: 'hover:border-cyan-500/60 dark:hover:border-cyan-400/60',
     iconNode: <Files className="w-5 h-5 text-white" aria-hidden="true" />,
     toolIds: [
-      'biodata-maker',
-      'resume-maker',
-      'ai-ats-resume-tailor',
       'pdf-tools',
       'pdf-compressor',
       'pdf-to-jpg-scanner',
       'id-card-print',
       'gst-invoice-maker',
       'rent-receipt-generator',
-      'visiting-card-maker',
     ],
   },
   {
     key: 'image-tools',
-    label: 'Image Tools',
-    subtitle: 'Cutout, Headshot & Resize',
-    iconBgClass: 'bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-sky-500/30',
-    accentBorderClass: 'hover:border-sky-500/60 dark:hover:border-sky-400/60',
+    label: 'Image & Photo',
+    subtitle: 'Cutout, Passport & KB Resize',
+    iconBgClass: 'bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-violet-500/30',
+    accentBorderClass: 'hover:border-violet-500/60 dark:hover:border-violet-400/60',
     iconNode: <ImageIcon className="w-5 h-5 text-white" aria-hidden="true" />,
     toolIds: [
       'background-remover',
@@ -171,28 +123,23 @@ const CATEGORY_CARDS: CategoryDefinition[] = [
       'signature-resize',
       'image-converter',
       'watermark-adder',
-      'ai-headshot-generator',
     ],
   },
   {
     key: 'utility',
-    label: 'Utility',
-    subtitle: 'QR, EMI, Age & Typing',
+    label: 'QR & Calculators',
+    subtitle: 'UPI QR, GST/EMI, Age & Typing',
     iconBgClass: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-emerald-500/30',
     accentBorderClass: 'hover:border-emerald-500/60 dark:hover:border-emerald-400/60',
     iconNode: <Wrench className="w-5 h-5 text-white" aria-hidden="true" />,
-    toolIds: ['qr-generator', 'age-calculator', 'gst-emi-calculator', 'word-counter-typing'],
+    toolIds: [
+      'qr-generator',
+      'gst-emi-calculator',
+      'age-calculator',
+      'word-counter-typing',
+    ],
   },
 ];
-
-const HEAVY_GPU_TOOL_IDS = new Set<string>([
-  'ai-video-studio',
-  'ai-lip-sync',
-  'ai-animation-maker',
-  'ai-cinematic-video-maker',
-  'ai-headshot-generator',
-  'ai-virtual-tryon',
-]);
 
 const POPULAR_TOOLS_META: {
   id: string;
@@ -201,40 +148,40 @@ const POPULAR_TOOLS_META: {
   tileIcon: React.ReactNode;
 }[] = [
   {
-    id: 'ai-video-studio',
-    badge: 'AI Studio',
-    tileBgClass: 'bg-gradient-to-br from-violet-600 to-cyan-500',
-    tileIcon: <Clapperboard className="w-5 h-5 text-white" aria-hidden="true" />,
-  },
-  {
     id: 'biodata-maker',
-    badge: 'Popular',
+    badge: 'Most Popular',
     tileBgClass: 'bg-gradient-to-br from-pink-500 to-rose-600',
     tileIcon: <Heart className="w-5 h-5 text-white" aria-hidden="true" />,
   },
   {
-    id: 'pdf-tools',
-    badge: 'Most Used',
-    tileBgClass: 'bg-gradient-to-br from-rose-500 to-red-600',
-    tileIcon: <Files className="w-5 h-5 text-white" aria-hidden="true" />,
+    id: 'resume-maker',
+    badge: 'Career Ready',
+    tileBgClass: 'bg-gradient-to-br from-blue-600 to-indigo-600',
+    tileIcon: <Briefcase className="w-5 h-5 text-white" aria-hidden="true" />,
   },
   {
-    id: 'ai-ats-resume-tailor',
-    badge: 'Career AI',
+    id: 'gst-invoice-maker',
+    badge: 'Business Billing',
     tileBgClass: 'bg-gradient-to-br from-emerald-500 to-teal-600',
-    tileIcon: <Target className="w-5 h-5 text-white" aria-hidden="true" />,
+    tileIcon: <FileCheck2 className="w-5 h-5 text-white" aria-hidden="true" />,
+  },
+  {
+    id: 'pdf-tools',
+    badge: 'Merge & Split',
+    tileBgClass: 'bg-gradient-to-br from-amber-500 to-orange-600',
+    tileIcon: <Files className="w-5 h-5 text-white" aria-hidden="true" />,
   },
   {
     id: 'background-remover',
     badge: 'HD Cutout',
-    tileBgClass: 'bg-gradient-to-br from-sky-500 to-indigo-600',
+    tileBgClass: 'bg-gradient-to-br from-violet-600 to-indigo-600',
     tileIcon: <Eraser className="w-5 h-5 text-white" aria-hidden="true" />,
   },
   {
-    id: 'signature-resize',
-    badge: 'Exam Ready',
+    id: 'image-compressor',
+    badge: 'Exam KB Ready',
     tileBgClass: 'bg-gradient-to-br from-cyan-500 to-blue-600',
-    tileIcon: <PenTool className="w-5 h-5 text-white" aria-hidden="true" />,
+    tileIcon: <FileDown className="w-5 h-5 text-white" aria-hidden="true" />,
   },
 ];
 
@@ -259,26 +206,6 @@ const TOOL_ICONS: Record<string, React.ReactNode> = {
   'gst-invoice-maker': <FileCheck2 className="w-5 h-5 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />,
   'pdf-to-jpg-scanner': <ScanLine className="w-5 h-5 text-cyan-500 dark:text-cyan-400" aria-hidden="true" />,
   'visiting-card-maker': <Contact className="w-5 h-5 text-sky-500 dark:text-sky-400" aria-hidden="true" />,
-  'ai-video-studio': <Clapperboard className="w-5 h-5 text-amber-500 dark:text-amber-400" aria-hidden="true" />,
-  'ai-video-editor': <Scissors className="w-5 h-5 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />,
-  'ai-video-summarizer': <BookOpen className="w-5 h-5 text-purple-500 dark:text-purple-400" aria-hidden="true" />,
-  'ai-faceless-video-maker': <Wand2 className="w-5 h-5 text-fuchsia-500 dark:text-fuchsia-400" aria-hidden="true" />,
-  'ai-story-to-video': <Film className="w-5 h-5 text-sky-500 dark:text-sky-400" aria-hidden="true" />,
-  'ai-presentation-to-video': <Presentation className="w-5 h-5 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />,
-  'ai-social-media-ad-maker': <Megaphone className="w-5 h-5 text-rose-500 dark:text-rose-400" aria-hidden="true" />,
-  'ai-avatar-generator': <UserCircle2 className="w-5 h-5 text-violet-500 dark:text-violet-400" aria-hidden="true" />,
-  'ai-lip-sync': <Mic className="w-5 h-5 text-cyan-500 dark:text-cyan-400" aria-hidden="true" />,
-  'ai-animation-maker': <Sparkles className="w-5 h-5 text-amber-500 dark:text-amber-400" aria-hidden="true" />,
-  'ai-cinematic-video-maker': <Video className="w-5 h-5 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />,
-  'ai-subtitle-generator': <Captions className="w-5 h-5 text-sky-500 dark:text-sky-400" aria-hidden="true" />,
-  'ai-video-dubber': <AudioLines className="w-5 h-5 text-orange-500 dark:text-orange-400" aria-hidden="true" />,
-  'ai-shorts-clipper': <Smartphone className="w-5 h-5 text-rose-500 dark:text-rose-400" aria-hidden="true" />,
-  'ai-podcast-studio': <Podcast className="w-5 h-5 text-purple-500 dark:text-purple-400" aria-hidden="true" />,
-  'ai-music-studio': <Music className="w-5 h-5 text-indigo-500 dark:text-indigo-400" aria-hidden="true" />,
-  'ai-ats-resume-tailor': <Target className="w-5 h-5 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />,
-  'ai-viral-clip-extractor': <Flame className="w-5 h-5 text-rose-500 dark:text-rose-400" aria-hidden="true" />,
-  'ai-headshot-generator': <UserCheck className="w-5 h-5 text-blue-500 dark:text-blue-400" aria-hidden="true" />,
-  'ai-virtual-tryon': <Shirt className="w-5 h-5 text-fuchsia-500 dark:text-fuchsia-400" aria-hidden="true" />,
 };
 
 const HOME_FAQS_BY_LANG: PartialUiMap<{
@@ -288,15 +215,15 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{
 }> = {
   en: {
     title: 'Frequently Asked Questions',
-    overviewTitle: 'Complete Directory of All 40+ SadhanBox Tools',
+    overviewTitle: 'Complete Directory of All 20 SadhanBox Utility Tools',
     items: [
       {
         q: 'Are SadhanBox tools safe and private? Is my data uploaded to any server?',
-        a: 'All core utility tools on SadhanBox run 100% locally inside your browser (Client-Side). Your photos, PDFs, ID cards, invoices, marriage biodata, and resumes are processed directly on your device without server storage.',
+        a: 'All 20 utility tools on SadhanBox run 100% locally inside your browser (Client-Side). Your photos, PDFs, ID cards, GST invoices, marriage biodata, and resumes never leave your device.',
       },
       {
-        q: 'Are all 40 tools on SadhanBox free to use?',
-        a: 'Yes! All 40 tools on SadhanBox—including Biodata Maker, Resume Maker, ATS Resume Tailor, Signature Resize, PDF Tools, Background Remover, and AI Studio tools—are 100% Free Until Jan 1, 2027 (with 2 Free Demo Credits included for heavy cloud GPU video/portrait tools).',
+        q: 'Are all 20 tools on SadhanBox free to use?',
+        a: 'Yes! All 20 tools on SadhanBox—including Marathi & English Biodata Maker, Resume Maker, GST Invoice Maker, PDF Merge/Split/Compress, Background Remover, Image Compressor, QR Generator, and Calculators—are 100% Free with zero sign-up.',
       },
       {
         q: 'How can I compress a photo to 20KB or 50KB for MPSC or UPSC forms?',
@@ -304,21 +231,21 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{
       },
       {
         q: 'How do I merge, compress, or split PDF files without installing software?',
-        a: 'Open PDF Tools or PDF Compressor, upload your PDFs or images, reorder pages or choose a KB target, and download the generated PDF directly in your browser.',
+        a: 'Open PDF Tools, PDF Compressor, or PDF to JPG & Scan Cleaner, upload your PDFs or photos, reorder pages or choose a KB target, and download the generated PDF directly in your browser.',
       },
     ],
   },
   mr: {
     title: 'वारंवार विचारले जाणारे प्रश्न',
-    overviewTitle: 'SadhanBox वरील सर्व ४०+ साधनांची माहिती',
+    overviewTitle: 'SadhanBox वरील सर्व २० साधनांची माहिती',
     items: [
       {
         q: 'SadhanBox वरील टूल्स सुरक्षित आहेत का? माझा डेटा सर्व्हरवर सेव्ह होतो का?',
-        a: 'SadhanBox वरील सर्व मुख्य साधने १००% तुमच्या ब्राउझरमध्ये चालतात. तुमचे फोटो, PDF फाईल्स, आधार/पॅन कार्ड्स, बिले, लग्नाचा बायोडाटा किंवा रेझ्युमे कोणत्याही सर्व्हरवर साठवले जात नाहीत.',
+        a: 'SadhanBox वरील सर्व २० साधने १००% तुमच्या ब्राउझरमध्ये चालतात. तुमचे फोटो, PDF फाईल्स, आधार/पॅन कार्ड्स, GST बिले, लग्नाचा बायोडाटा किंवा रेझ्युमे कोणत्याही सर्व्हरवर अपलोड होत नाहीत.',
       },
       {
-        q: 'सर्व ४०+ AI व युटिलिटी साधने मोफत आहेत का?',
-        a: 'होय! १ जानेवारी २०२७ पर्यंत सर्व ४० साधने १००% मोफत आहेत (तसेच हेवी GPU AI व्हिडिओ व हेडशॉट टूल्ससाठी २ मोफत डेमो क्रेडिट्स उपलब्ध आहेत).',
+        q: 'सर्व २० युटिलिटी साधने मोफत आहेत का?',
+        a: 'होय! सर्व २० साधने १००% मोफत आहेत—लॉगिन किंवा साइन-अपची कोणतीही गरज नाही.',
       },
       {
         q: 'MPSC / UPSC फॉर्मसाठी फोटो 20KB किंवा 50KB मध्ये कसा कॉम्प्रेस करायचा?',
@@ -332,15 +259,15 @@ const HOME_FAQS_BY_LANG: PartialUiMap<{
   },
   hi: {
     title: 'अक्सर पूछे जाने वाले प्रश्न',
-    overviewTitle: 'SadhanBox के सभी ४०+ टूल्स की जानकारी',
+    overviewTitle: 'SadhanBox के सभी २० टूल्स की जानकारी',
     items: [
       {
         q: 'क्या SadhanBox के टूल्स सुरक्षित हैं? क्या मेरा डेटा सर्वर पर सेव होता है?',
-        a: 'SadhanBox के सभी मुख्य टूल्स १००% आपके ब्राउज़र में चलते हैं। आपकी फोटो, PDF फाइलें, आधार/पैन कार्ड, बिल, शादी का बायोडाटा या रिज्यूमे किसी भी सर्वर पर सेव नहीं होता।',
+        a: 'SadhanBox के सभी २० टूल्स १००% आपके ब्राउज़र में चलते हैं। आपकी फोटो, PDF फाइलें, आधार/पैन कार्ड, GST बिल, शादी का बायोडाटा या रिज्यूमे किसी भी सर्वर पर अपलोड नहीं होता।',
       },
       {
-        q: 'क्या सभी ४०+ AI और यूटिलिटी टूल्स मुफ्त हैं?',
-        a: 'हां! १ जनवरी २०२७ तक सभी ४० टूल्स १००% मुफ्त हैं, और हैवी GPU AI वीडियो व पोर्ट्रेट टूल्स के लिए २ फ्री डेमो क्रेडिट्स भी मिलते हैं।',
+        q: 'क्या सभी २० ऑनलाइन यूटिलिटी टूल्स मुफ्त हैं?',
+        a: 'हां! सभी २० टूल्स बिना साइन-अप के १००% मुफ्त हैं।',
       },
       {
         q: 'MPSC / UPSC फॉर्म के लिए फोटो 20KB या 50KB में कैसे कंप्रेस करें?',
@@ -462,22 +389,22 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600/30 to-cyan-500/25 border border-cyan-400/35 px-2.5 py-1 text-cyan-200">
                   <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
-                  <span>100% Free Until Jan 1, 2027</span>
+                  <span>100% Free</span>
                 </span>
                 <span className="text-slate-300 text-[11px] sm:text-xs font-medium">
-                  Includes <strong className="text-amber-300 font-bold">2 Free Demo Credits</strong> for heavy GPU tools
+                  100% Browser-Private · Zero Server Uploads · Instant Output
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white leading-[1.14] tracking-tight text-balance">
-                Create Smarter with{' '}
+                Work Smarter with{' '}
                 <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-                  SadhanBox AI Studio
+                  SadhanBox Free Toolkit
                 </span>
               </h1>
 
               <p className="text-xs sm:text-base font-medium text-slate-300 max-w-2xl leading-relaxed">
-                40+ fast, browser-private AI video, reels, PDF, document, and everyday utility tools — crafted for creators, students, job seekers, and small businesses.
+                {TOOL_CATALOG.length} fast, 100% browser-private utility tools for Marathi &amp; English Biodata, Resume, GST Invoices, PDF Merge/Split/Compress, Background Removal, Image Compression, QR Codes &amp; Calculators.
               </p>
 
               {/* Primary CTA + Quick Action */}
@@ -487,17 +414,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={scrollToToolsGrid}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow-[0_10px_28px_rgba(99,102,241,0.4)] transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  <span>Start Creating Free</span>
+                  <span>Explore All {TOOL_CATALOG.length} Tools</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => onNavigate('/ai-video-studio')}
+                  onClick={() => onNavigate('/biodata-maker')}
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                 >
-                  <Clapperboard className="w-4 h-4 text-cyan-300 shrink-0" aria-hidden="true" />
-                  <span>Try AI Video Studio</span>
+                  <Heart className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                  <span>Create Biodata Free</span>
                 </button>
               </div>
 
@@ -506,14 +433,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19]/85 backdrop-blur-md p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/20 shadow-lg">
                   <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                   <label htmlFor="home-tool-search" className="sr-only">
-                    Search across 40+ AI & utility tools
+                    Search across all {TOOL_CATALOG.length} browser utility tools
                   </label>
                   <input
                     id="home-tool-search"
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search 40+ tools (AI Video, Biodata, Signature, PDF, ATS...)"
+                    placeholder={`Search ${TOOL_CATALOG.length} tools (Biodata, Resume, GST Invoice, PDF, Compressor, QR...)`}
                     className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none py-1.5"
                   />
                   {searchQuery && (
@@ -555,14 +482,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300 border-t border-white/10">
                 <div className="inline-flex items-center gap-1.5 font-bold text-white">
                   <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
-                  <span>40+ Tools</span>
+                  <span>{TOOL_CATALOG.length} Free Tools</span>
                 </div>
                 <span aria-hidden="true" className="text-white/25">
                   ·
                 </span>
                 <div className="inline-flex items-center gap-1.5 font-bold text-white">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span>100% Secure</span>
+                  <span>100% Client-Side</span>
                 </div>
                 <span aria-hidden="true" className="text-white/25">
                   ·
@@ -607,7 +534,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <LayoutGrid className="w-4 h-4 text-white" aria-hidden="true" />
               </div>
               <h2 className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
-                Explore by Studio Category
+                Explore by Tool Category
               </h2>
             </div>
 
@@ -616,12 +543,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => handleCategorySelect('all', true)}
               className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-indigo-700 dark:text-cyan-300 hover:underline transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>View All 40</span>
+              <span>View All {TOOL_CATALOG.length}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
             {CATEGORY_CARDS.map((cat) => {
               const isActive = selectedCategory === cat.key;
               return (
@@ -661,7 +588,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
 
-        {/* 3. Complete 40+ AI Studio & Utility Directory with Filter Tabs */}
+        {/* 3. Complete Utility Directory with Filter Tabs */}
         <section id="all-tools-grid" className="w-full max-w-full space-y-4 scroll-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="min-w-0">
@@ -677,7 +604,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <>
                     All{' '}
                     <span className="bg-gradient-to-r from-violet-600 to-cyan-500 dark:from-cyan-300 dark:to-violet-400 bg-clip-text text-transparent">
-                      SadhanBox AI &amp; Utility
+                      SadhanBox Browser Utility
                     </span>{' '}
                     Tools
                   </>
@@ -763,36 +690,28 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-bold cursor-pointer"
               >
-                <span>Show All 40 Tools</span>
+                <span>Show All {TOOL_CATALOG.length} Tools</span>
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-              {filteredTools.map((tool) => {
-                const isGpuDemo = HEAVY_GPU_TOOL_IDS.has(tool.id);
-                return (
-                  <article
-                    key={tool.id}
-                    className="group relative w-full max-w-full min-w-0 box-border text-left bg-white dark:bg-[#151B2E]/90 backdrop-blur-md border border-slate-200 dark:border-white/10 hover:border-violet-500/60 dark:hover:border-violet-500/50 focus-within:ring-2 focus-within:ring-violet-500 rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-3 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(124,58,237,0.16)] overflow-hidden"
-                  >
-                    <div className="space-y-2.5 min-w-0 w-full">
-                      <div className="flex items-start justify-between gap-2 min-w-0">
-                        <div
-                          className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${tool.accentBg} dark:bg-white/5 dark:border-white/10`}
-                        >
-                          {TOOL_ICONS[tool.id]}
-                        </div>
-
-                        {isGpuDemo ? (
-                          <span className="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-500/15 border border-amber-300/70 dark:border-amber-400/30 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-amber-800 dark:text-amber-300 text-right leading-tight">
-                            2 Demo Credits
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-300/70 dark:border-emerald-400/30 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
-                            Free
-                          </span>
-                        )}
+              {filteredTools.map((tool) => (
+                <article
+                  key={tool.id}
+                  className="group relative w-full max-w-full min-w-0 box-border text-left bg-white dark:bg-[#151B2E]/90 backdrop-blur-md border border-slate-200 dark:border-white/10 hover:border-violet-500/60 dark:hover:border-violet-500/50 focus-within:ring-2 focus-within:ring-violet-500 rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-3 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(124,58,237,0.16)] overflow-hidden"
+                >
+                  <div className="space-y-2.5 min-w-0 w-full">
+                    <div className="flex items-start justify-between gap-2 min-w-0">
+                      <div
+                        className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${tool.accentBg} dark:bg-white/5 dark:border-white/10`}
+                      >
+                        {TOOL_ICONS[tool.id]}
                       </div>
+
+                      <span className="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-300/70 dark:border-emerald-400/30 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
+                        Free
+                      </span>
+                    </div>
 
                       <div className="min-w-0 space-y-1">
                         <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-cyan-300 transition-colors leading-snug line-clamp-2 break-words">
@@ -825,8 +744,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       />
                     </div>
                   </article>
-                );
-              })}
+              ))}
             </div>
           )}
         </section>
@@ -843,7 +761,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   Most Popular Tools
                 </h2>
                 <p className="text-[10px] sm:text-xs text-slate-300 truncate">
-                  Creators&apos; top picks across AI &amp; daily utilities
+                  Most trusted everyday browser utilities — instant &amp; reliable
                 </p>
               </div>
             </div>
@@ -916,10 +834,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
               <div className="min-w-0">
                 <div className="text-sm sm:text-xl font-extrabold text-white leading-tight">
-                  All 40 Tools Free Until Jan 1, 2027
+                  All {TOOL_CATALOG.length} Tools — 100% Free
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-300 leading-snug mt-0.5">
-                  Zero login, zero watermarks on browser exports — plus 2 Free Demo Credits on heavy GPU AI tools.
+                  100% browser-private processing on your device — zero sign-up, zero watermarks, zero server errors.
                 </div>
               </div>
             </div>
@@ -1005,7 +923,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Plus className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <span className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 leading-tight">
-                  Explore All 40
+                  Explore All {TOOL_CATALOG.length}
                 </span>
               </button>
             </div>

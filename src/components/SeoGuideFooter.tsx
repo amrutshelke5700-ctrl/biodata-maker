@@ -24,14 +24,14 @@ const FOOTER_FAQS_BY_LANG: PartialUiMap<{
 }> = {
   en: {
     toggleLabel: 'How SadhanBox works · Guide & FAQs',
-    guideTitle: 'SadhanBox — 40+ AI Studio & Utility Tools in One Browser Suite',
+    guideTitle: 'SadhanBox — 20 Reliable Browser-Private Utility Tools in One Suite',
     guideDesc: IS_FREE_PROMO_ACTIVE
-      ? 'SadhanBox gives you instant access to 40+ tools—AI Video Studio, Video Editor, Faceless Video Maker, ATS Resume Tailor, Marriage Biodata Maker, Resume Maker, Digital Visiting Card Maker, Passport Photo Maker, PDF Compressor, Scan Cleaner, Image Compressor, Signature Resize, QR Generator, and more—100% free until Jan 1, 2027 with zero sign-up.'
-      : 'SadhanBox gives you instant access to 40+ AI Studio and Utility tools inside your browser with zero sign-up.',
+      ? 'SadhanBox gives you instant access to 20 client-side utility tools—Marathi & English Marriage Biodata Maker, Resume Maker, GST Invoice & Quotation Maker, Digital Visiting Card Maker, Passport Photo Maker, PDF Merge/Split/Compress, PDF to JPG & Scan Cleaner, Background Remover, Image Compressor, Signature Resize, QR Generator, and Calculators—100% free with zero sign-up.'
+      : 'SadhanBox gives you instant access to 20 browser-private utility tools inside your browser with zero sign-up.',
     faqs: [
       {
         q: 'Is my data private while using SadhanBox tools?',
-        a: 'Yes! Client-side utility tools run strictly inside your browser. Files and personal details never leave your device.',
+        a: 'Yes! All 20 utility tools run 100% locally inside your browser. Your photos, PDFs, invoices, and personal details never leave your device.',
       },
       {
         q: 'How do I download a Biodata or Resume PDF?',
@@ -40,50 +40,50 @@ const FOOTER_FAQS_BY_LANG: PartialUiMap<{
           : 'Fill in your details, choose a template, and click Download to save your A4 PDF immediately.',
       },
       {
-        q: 'Are all AI Studio and Utility tools really free?',
-        a: 'Yes! All 40 tools are 100% Free Until Jan 1, 2027, including 2 Free Demo Credits for heavy cloud GPU video tools and unlimited browser processing.',
+        q: 'Are all 20 SadhanBox utility tools really free?',
+        a: 'Yes! All 20 tools are 100% Free with unlimited local browser processing and zero watermarks.',
       },
     ],
   },
   mr: {
     toggleLabel: 'SadhanBox कसे वापरावे? · मार्गदर्शक व प्रश्नोत्तरे',
-    guideTitle: 'SadhanBox — एकाच ठिकाणी ४०+ AI व उपयुक्त साधने',
+    guideTitle: 'SadhanBox — एकाच ठिकाणी २० विश्वासार्ह व सुरक्षित ब्राउझर साधने',
     guideDesc: IS_FREE_PROMO_ACTIVE
-      ? 'SadhanBox वर तुम्हाला AI व्हिडिओ स्टुडिओ, लग्न बायोडाटा मेकर, रेझ्युमे मेकर, डिजिटल व्हिजिटिंग कार्ड, पासपोर्ट फोटो, PDF कॉम्प्रेसर, इमेज कॉम्प्रेसर आणि ४०+ साधने १ जानेवारी २०२७ पर्यंत १००% मोफत मिळतात.'
-      : 'SadhanBox वर सर्व ४०+ AI व दैनंदिन साधने तुमच्या ब्राउझरमध्ये उपलब्ध आहेत.',
+      ? 'SadhanBox वर तुम्हाला मराठी व इंग्रजी लग्न बायोडाटा मेकर, रेझ्युमे मेकर, GST बिल व कोटेशन मेकर, डिजिटल व्हिजिटिंग कार्ड, पासपोर्ट फोटो, PDF मर्ज/स्प्लिट/कॉम्प्रेसर, बॅकग्राउंड रिमूव्हर, इमेज कॉम्प्रेसर, QR कोड व कॅल्क्युलेटर ही सर्व २० साधने १००% मोफत मिळतात.'
+      : 'SadhanBox वर सर्व २० दैनंदिन साधने तुमच्या ब्राउझरमध्ये उपलब्ध आहेत.',
     faqs: [
       {
         q: 'SadhanBox वापरताना माझा डेटा सुरक्षित राहतो का?',
-        a: 'होय! सर्व युटिलिटी साधने पूर्णपणे तुमच्या ब्राउझरमध्ये चालतात व कोणतीही माहिती सर्व्हरवर पाठवली जात नाही.',
+        a: 'होय! सर्व २० युटिलिटी साधने पूर्णपणे तुमच्या ब्राउझरमध्ये चालतात व कोणतीही माहिती सर्व्हरवर पाठवली जात नाही.',
       },
       {
         q: 'बायोडाटा व रेझ्युमे PDF मध्ये कसा डाउनलोड करावा?',
         a: 'माहिती भरून कोणतेही आवडते टेम्प्लेट निवडा आणि HD PDF डाउनलोड बटणावर क्लिक करा.',
       },
       {
-        q: 'AI व्हिडिओ स्टुडिओ व इतर सर्व साधने मोफत आहेत का?',
-        a: 'होय, १ जानेवारी २०२७ पर्यंत सर्व ४० साधने मोफत आहेत व हेवी GPU व्हिडिओ टूल्ससाठी २ मोफत डेमो क्रेडिट्स समाविष्ट आहेत.',
+        q: 'सर्व २० साधने पूर्णपणे मोफत आहेत का?',
+        a: 'होय, सर्व २० ब्राउझर साधने वॉटरमार्कशिवाय १००% मोफत आहेत.',
       },
     ],
   },
   hi: {
     toggleLabel: 'SadhanBox का उपयोग कैसे करें? · गाइड और प्रश्न',
-    guideTitle: 'SadhanBox — एक ही स्थान पर ४०+ AI और उपयोगी टूल्स',
+    guideTitle: 'SadhanBox — एक ही स्थान पर २० विश्वसनीय ब्राउज़र टूल्स',
     guideDesc: IS_FREE_PROMO_ACTIVE
-      ? 'SadhanBox पर आपको AI वीडियो स्टूडियो, मैरिज बायोडाटा मेकर, रिज्यूमे मेकर, डिजिटल विजिटिंग कार्ड, पासपोर्ट फोटो, PDF कंप्रेसर, इमेज कंप्रेसर और ४०+ टूल्स १ जनवरी २०२७ तक १००% मुफ्त मिलते हैं।'
-      : 'SadhanBox के सभी ४०+ AI और उपयोगी टूल्स सीधे आपके ब्राउज़र में काम करते हैं।',
+      ? 'SadhanBox पर आपको मैरिज बायोडाटा मेकर, रिज्यूमे मेकर, GST इनवॉइस मेकर, डिजिटल विजिटिंग कार्ड, पासपोर्ट फोटो, PDF मर्ज/स्प्लिट/कंप्रेसर, बैकग्राउंड रिमूवर, इमेज कंप्रेसर, QR जनरेटर और कैलकुलेटर सहित सभी २० टूल्स १००% मुफ्त मिलते हैं।'
+      : 'SadhanBox के सभी २० उपयोगी टूल्स सीधे आपके ब्राउज़र में काम करते हैं।',
     faqs: [
       {
         q: 'क्या SadhanBox टूल्स इस्तेमाल करते समय मेरा डेटा सुरक्षित रहता है?',
-        a: 'हां! सभी ब्राउज़र यूटिलिटी टूल्स पूरी तरह आपके ब्राउज़र में चलते हैं और कोई भी फाइल सर्वर पर सेव नहीं होती।',
+        a: 'हां! सभी २० ब्राउज़र यूटिलिटी टूल्स पूरी तरह आपके ब्राउज़र में चलते हैं और कोई भी फाइल सर्वर पर सेव नहीं होती।',
       },
       {
         q: 'बायोडाटा और रिज्यूमे PDF में कैसे डाउनलोड करें?',
         a: 'जानकारी भरकर कोई भी टेम्प्लेट चुनें और HD PDF डाउनलोड बटन पर क्लिक करें।',
       },
       {
-        q: 'क्या AI स्टूडियो और अन्य सभी टूल्स मुफ्त हैं?',
-        a: 'हां, १ जनवरी २०२७ तक सभी ४० टूल्स १००% मुफ्त हैं और भारी GPU वीडियो टूल्स के लिए २ मुफ्त डेमो क्रेडिट शामिल हैं।',
+        q: 'क्या सभी २० ऑनलाइन यूटिलिटी टूल्स मुफ्त हैं?',
+        a: 'हां, सभी २० टूल्स बिना वॉटरमार्क और बिना साइन-अप के १००% मुफ्त हैं।',
       },
     ],
   },
