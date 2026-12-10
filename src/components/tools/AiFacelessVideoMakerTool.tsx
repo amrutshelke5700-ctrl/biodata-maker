@@ -35,6 +35,7 @@ import {
   FacelessTone,
   FacelessVideoPlan,
   FacelessVoiceName,
+  buildLocalFallbackFacelessPlan,
   estimateNarrationDurationSec,
   generateFacelessPlanApi,
   generateFacelessTtsApi,
@@ -358,22 +359,35 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setPipelinePercent(25);
 
     try {
-      const generated = await generateFacelessPlanApi(
-        {
+      let pacedPlan: FacelessVideoPlan;
+      try {
+        const generated = await generateFacelessPlanApi(
+          {
+            topic: topic.trim(),
+            language,
+            tone,
+            durationTargetSec,
+          },
+          { timeoutMs: FACELESS_API_TIMEOUT_MS }
+        );
+        pacedPlan = {
+          ...generated,
+          scenes: generated.scenes.map((sc) => ({
+            ...sc,
+            durationSec: estimateNarrationDurationSec(sc.narration),
+          })),
+        };
+      } catch {
+        pacedPlan = buildLocalFallbackFacelessPlan({
           topic: topic.trim(),
           language,
           tone,
-          durationTargetSec,
-        },
-        { timeoutMs: FACELESS_API_TIMEOUT_MS }
-      );
-      const pacedPlan: FacelessVideoPlan = {
-        ...generated,
-        scenes: generated.scenes.map((sc) => ({
-          ...sc,
-          durationSec: estimateNarrationDurationSec(sc.narration),
-        })),
-      };
+        });
+        setInfoNotice(
+          'AI server is experiencing temporary high demand — built a clean 4-scene script locally with Pollinations AI visuals and browser Web Speech preview.'
+        );
+      }
+
       setPlan(pacedPlan);
       setActiveSceneIdx(0);
       setPipelineStage(null);
@@ -388,7 +402,8 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
               ...prev,
               scenes: prev.scenes.map((sc, i) => ({
                 ...sc,
-                pollinationsImageUrl: sc.pollinationsImageUrl || visualScenes[i]?.pollinationsImageUrl,
+                pollinationsImageUrl:
+                  sc.pollinationsImageUrl || visualScenes[i]?.pollinationsImageUrl,
               })),
             };
           });
@@ -396,11 +411,6 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
       );
 
       return pacedPlan;
-    } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Unable to generate script.');
-      setPipelineStage(null);
-      setPipelinePercent(0);
-      return null;
     } finally {
       setIsBusy(false);
     }
@@ -455,11 +465,22 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
       setPipelineStage(null);
       setPipelinePercent(0);
       return updatedPlan;
-    } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Unable to generate voiceover.');
+    } catch {
+      const fallbackPlan: FacelessVideoPlan = {
+        ...activePlan,
+        voiceSource: 'browser-speech',
+        scenes: activePlan.scenes.map((sc) => ({
+          ...sc,
+          durationSec: estimateNarrationDurationSec(sc.narration),
+        })),
+      };
+      setPlan(fallbackPlan);
+      setInfoNotice(
+        'Voice server is currently busy — switched smoothly to browser Web Speech preview and client-side background soundtrack for MP4 export.'
+      );
       setPipelineStage(null);
       setPipelinePercent(0);
-      return null;
+      return fallbackPlan;
     } finally {
       setIsBusy(false);
     }
@@ -536,71 +557,93 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setIsBusy(true);
 
     try {
-      // Step 1: Fast JSON script & scenes call (60s timeout)
+      // Step 1: Fast JSON script & scenes call (60s timeout) with guaranteed local 4-scene fallback on API high demand
       setPipelineStage('Step 1/3 · Generating fast JSON script & scenes...');
       setPipelinePercent(12);
-      const generatedPlan = await generateFacelessPlanApi(
-        {
+      let initialPlan: FacelessVideoPlan;
+      let usedLocalScriptFallback = false;
+      try {
+        const generatedPlan = await generateFacelessPlanApi(
+          {
+            topic: topic.trim(),
+            language,
+            tone,
+            durationTargetSec,
+          },
+          { timeoutMs: FACELESS_API_TIMEOUT_MS }
+        );
+        initialPlan = {
+          ...generatedPlan,
+          scenes: generatedPlan.scenes.map((sc) => ({
+            ...sc,
+            durationSec: estimateNarrationDurationSec(sc.narration),
+          })),
+        };
+      } catch {
+        usedLocalScriptFallback = true;
+        initialPlan = buildLocalFallbackFacelessPlan({
           topic: topic.trim(),
           language,
           tone,
-          durationTargetSec,
-        },
-        { timeoutMs: FACELESS_API_TIMEOUT_MS }
-      );
-      const initialPlan: FacelessVideoPlan = {
-        ...generatedPlan,
-        scenes: generatedPlan.scenes.map((sc) => ({
-          ...sc,
-          durationSec: estimateNarrationDurationSec(sc.narration),
-        })),
-      };
+        });
+        setInfoNotice(
+          'AI server is experiencing temporary high demand — created a clean 4-scene script locally with Pollinations AI visuals, browser Web Speech voiceover, and background audio.'
+        );
+      }
       setPlan(initialPlan);
       setActiveSceneIdx(0);
 
-      // Step 2: Generate voiceover audio (fallback gracefully to Web Speech / client-side audio if >15s)
-      setPipelineStage('Step 2/3 · Generating voiceover audio (15s fast budget)...');
-      setPipelinePercent(32);
+      // Step 2: Generate voiceover audio (fallback gracefully to Web Speech / client-side audio if >15s or server busy)
       let voicedPlan: FacelessVideoPlan = initialPlan;
-      try {
-        const ttsRes = await generateFacelessTtsApi(
-          {
-            scenes: initialPlan.scenes.map((s) => ({
-              sceneNumber: s.sceneNumber,
-              text: s.narration,
-            })),
-            voiceName,
-            language,
-            tone,
-          },
-          { timeoutMs: FACELESS_AUTO_TTS_BUDGET_MS }
-        );
-
-        const clipMap = new Map(ttsRes.clips.map((c) => [c.sceneNumber, c]));
-        voicedPlan = {
-          ...initialPlan,
-          voiceSource: 'gemini-tts',
-          scenes: initialPlan.scenes.map((sc) => {
-            const clip = clipMap.get(sc.sceneNumber);
-            return clip
-              ? {
-                  ...sc,
-                  audioBase64: clip.audioBase64,
-                  audioMimeType: clip.mimeType,
-                  durationSec: clip.durationSec,
-                }
-              : sc;
-          }),
-        };
-      } catch {
-        // Graceful fallback: keep estimated speaking pacing, use browser Web Speech for live preview & client-side Web Audio soundtrack for MP4
+      if (usedLocalScriptFallback) {
+        setPipelineStage('Step 2/3 · Activating browser Web Speech & background audio...');
+        setPipelinePercent(36);
         voicedPlan = {
           ...initialPlan,
           voiceSource: 'browser-speech',
         };
-        setInfoNotice(
-          'Server voiceover took longer than 15s, so Auto-Build switched smoothly to browser Web Speech preview & client-side audio score. You can click "Generate AI Voice" anytime to retry.'
-        );
+      } else {
+        setPipelineStage('Step 2/3 · Generating voiceover audio (15s fast budget)...');
+        setPipelinePercent(32);
+        try {
+          const ttsRes = await generateFacelessTtsApi(
+            {
+              scenes: initialPlan.scenes.map((s) => ({
+                sceneNumber: s.sceneNumber,
+                text: s.narration,
+              })),
+              voiceName,
+              language,
+              tone,
+            },
+            { timeoutMs: FACELESS_AUTO_TTS_BUDGET_MS }
+          );
+
+          const clipMap = new Map(ttsRes.clips.map((c) => [c.sceneNumber, c]));
+          voicedPlan = {
+            ...initialPlan,
+            voiceSource: 'gemini-tts',
+            scenes: initialPlan.scenes.map((sc) => {
+              const clip = clipMap.get(sc.sceneNumber);
+              return clip
+                ? {
+                    ...sc,
+                    audioBase64: clip.audioBase64,
+                    audioMimeType: clip.mimeType,
+                    durationSec: clip.durationSec,
+                  }
+                : sc;
+            }),
+          };
+        } catch {
+          voicedPlan = {
+            ...initialPlan,
+            voiceSource: 'browser-speech',
+          };
+          setInfoNotice(
+            'Server voiceover took longer than 15s, so Auto-Build switched smoothly to browser Web Speech preview & client-side audio score. You can click "Generate AI Voice" anytime to retry.'
+          );
+        }
       }
       setPlan(voicedPlan);
 
@@ -648,7 +691,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     } catch (err) {
       if (!(err instanceof DOMException && err.name === 'AbortError')) {
         setErrorMessage(
-          err instanceof Error ? err.message : 'Unable to auto-build faceless video.'
+          err instanceof Error ? err.message : 'Unable to render video in this browser.'
         );
       }
       setPipelineStage(null);

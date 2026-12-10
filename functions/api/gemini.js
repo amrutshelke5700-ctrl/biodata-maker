@@ -2,18 +2,36 @@ const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models
 const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash-lite';
 const FALLBACK_GEMINI_MODELS = [
   'gemini-2.5-flash-lite',
-  'gemini-2.0-flash',
   'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
   'gemini-4-hydrogen',
 ];
 const TTS_GEMINI_MODEL = 'gemini-3.8-flash-lite-tts';
 const PODCAST_TTS_GEMINI_MODEL = 'gemini-3.8-flash-tts';
+const FALLBACK_TTS_MODELS = [TTS_GEMINI_MODEL, PODCAST_TTS_GEMINI_MODEL];
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
+
+function isRetryableGeminiFailure(status, message) {
+  if ([404, 429, 500, 502, 503, 504].includes(Number(status))) {
+    return true;
+  }
+  const lower = String(message || '').toLowerCase();
+  return (
+    lower.includes('high demand') ||
+    lower.includes('overloaded') ||
+    lower.includes('unavailable') ||
+    lower.includes('resource_exhausted') ||
+    lower.includes('rate limit') ||
+    lower.includes('quota') ||
+    lower.includes('try again') ||
+    lower.includes('temporarily')
+  );
+}
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -157,7 +175,7 @@ async function callGeminiRest({
   const isTtsModel = model === TTS_GEMINI_MODEL || model === PODCAST_TTS_GEMINI_MODEL;
   const requestedModel = typeof model === 'string' && model.trim() ? model.trim() : DEFAULT_GEMINI_MODEL;
   const candidateModels = isTtsModel
-    ? [requestedModel]
+    ? Array.from(new Set([requestedModel, ...FALLBACK_TTS_MODELS]))
     : Array.from(
         new Set(
           requestedModel === DEFAULT_GEMINI_MODEL || requestedModel === 'gemini-4-hydrogen'
@@ -170,32 +188,43 @@ async function callGeminiRest({
   for (let i = 0; i < candidateModels.length; i++) {
     const activeModel = candidateModels[i];
     const endpoint = `${GEMINI_API_BASE}/${activeModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const resp = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
 
-    const data = await resp.json().catch(() => ({}));
-    if (resp.ok) {
-      return data;
-    }
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
 
-    const errMessage =
-      data?.error?.message ||
-      data?.error ||
-      `Gemini API request failed (HTTP ${resp.status}).`;
-    const err = new Error(errMessage);
-    err.status = resp.status;
-    lastError = err;
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok) {
+        return data;
+      }
 
-    const shouldRetry = resp.status === 429 || resp.status === 503 || resp.status === 404;
-    if (!shouldRetry || i === candidateModels.length - 1) {
-      throw err;
+      const errMessage =
+        data?.error?.message ||
+        (typeof data?.error === 'string' ? data.error : '') ||
+        `Gemini API request failed (HTTP ${resp.status}).`;
+      const err = new Error(errMessage);
+      err.status = resp.status;
+      lastError = err;
+
+      const shouldRetry = isRetryableGeminiFailure(resp.status, errMessage);
+      if (!shouldRetry || i === candidateModels.length - 1) {
+        throw err;
+      }
+    } catch (fetchErr) {
+      const err = fetchErr instanceof Error ? fetchErr : new Error(String(fetchErr));
+      lastError = err;
+      const status = Number(err.status) || 503;
+      const shouldRetry = !err.status || isRetryableGeminiFailure(status, err.message);
+      if (!shouldRetry || i === candidateModels.length - 1) {
+        throw err;
+      }
     }
   }
 
-  throw lastError || new Error('Gemini API request failed.');
+  throw lastError || new Error('Gemini API request failed across all fallback models.');
 }
 
 function extractTextFromGeminiResponse(data) {

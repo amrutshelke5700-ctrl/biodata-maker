@@ -866,21 +866,50 @@ app.post('/api/faceless-video/generate-plan', async (req: Request, res: Response
       },
     };
 
-    let response;
-    try {
-      response = await clients.ai.models.generateContent({
-        model: 'gemini-2.5-flash-lite',
-        ...planRequestPayload,
-      });
-    } catch {
-      response = await clients.ai.models.generateContent({
-        model: MODEL_ID,
-        contents: planRequestPayload.contents,
-        config: {
-          ...planRequestPayload.config,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        },
-      });
+    const facelessPlanModels = [
+      'gemini-2.5-flash-lite',
+      'gemini-2.5-flash',
+      'gemini-3.5-flash-lite',
+      MODEL_ID,
+    ];
+    let response: Awaited<ReturnType<typeof clients.ai.models.generateContent>> | null = null;
+    let lastPlanErr: unknown = null;
+
+    for (let i = 0; i < facelessPlanModels.length; i += 1) {
+      const candidateModel = facelessPlanModels[i];
+      try {
+        response = await clients.ai.models.generateContent({
+          model: candidateModel,
+          contents: planRequestPayload.contents,
+          config:
+            candidateModel === MODEL_ID
+              ? {
+                  ...planRequestPayload.config,
+                  thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+                }
+              : planRequestPayload.config,
+        });
+        break;
+      } catch (modelErr) {
+        lastPlanErr = modelErr;
+        const msg = (modelErr instanceof Error ? modelErr.message : String(modelErr)).toLowerCase();
+        const retryable =
+          msg.includes('503') ||
+          msg.includes('429') ||
+          msg.includes('404') ||
+          msg.includes('high demand') ||
+          msg.includes('overloaded') ||
+          msg.includes('unavailable') ||
+          msg.includes('resource_exhausted') ||
+          msg.includes('quota');
+        if (!retryable || i === facelessPlanModels.length - 1) {
+          throw modelErr;
+        }
+      }
+    }
+
+    if (!response) {
+      throw lastPlanErr instanceof Error ? lastPlanErr : new Error('Unable to generate video script.');
     }
 
     const rawText = response.text;

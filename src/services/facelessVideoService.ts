@@ -206,3 +206,364 @@ export function speakSceneWithBrowserSpeech(
     return false;
   }
 }
+
+function buildPollinationsVisualCues(
+  topic: string,
+  tone: FacelessTone
+): [string, string, string, string] {
+  const asciiTopic = topic
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
+  const subjectHint = asciiTopic.length >= 4 ? `inspired by ${asciiTopic}, ` : '';
+
+  if (tone === 'promo') {
+    return [
+      `${subjectHint}luxury modern studio product spotlight, golden bokeh lights, vibrant festive elegance, dark navy backdrop`,
+      `${subjectHint}sleek boutique showcase display, glowing warm ambient highlights, premium editorial photography`,
+      `${subjectHint}dynamic sparkling celebration light trails, high contrast golden amber glow, modern luxury aesthetic`,
+      `${subjectHint}grand radiant golden horizon ribbon lights, inviting clean studio atmosphere, cinematic depth`,
+    ];
+  }
+  if (tone === 'story') {
+    return [
+      `${subjectHint}dramatic misty sunrise over quiet silhouette valley, golden hour rays, cinematic storytelling frame`,
+      `${subjectHint}glowing lantern path through twilight woods, atmospheric depth, moody indigo and warm amber light`,
+      `${subjectHint}breathtaking summit view above glowing clouds at dawn, triumphant cinematic wide shot`,
+      `${subjectHint}peaceful starlit night sky reflecting over calm lake, inspiring poetic finale, ultra detailed`,
+    ];
+  }
+  if (tone === 'motivational') {
+    return [
+      `${subjectHint}dramatic golden sunrise breaking over mountain ridge, inspiring morning light rays, cinematic reel frame`,
+      `${subjectHint}focused modern minimalist desk at dawn, warm desk lamp glow, notebook and coffee steam, atmospheric`,
+      `${subjectHint}ascending light beams through modern glass architecture, powerful growth momentum, crisp photography`,
+      `${subjectHint}person silhouette standing at bright horizon sunrise, triumph and clarity, epic cinematic lighting`,
+    ];
+  }
+  return [
+    `${subjectHint}modern cinematic studio scene with glowing golden light particles, dark indigo depth, clean editorial look`,
+    `${subjectHint}sleek futuristic minimalist workspace with floating warm light beams, calm focus, high clarity`,
+    `${subjectHint}abstract ascending geometric light waves and glowing golden sparks, growth and progress concept`,
+    `${subjectHint}bright inspiring sunrise skyline with soft violet and gold atmosphere, clean modern finish`,
+  ];
+}
+
+export function buildLocalFallbackFacelessPlan(params: {
+  topic: string;
+  language: FacelessLanguage;
+  tone: FacelessTone;
+}): FacelessVideoPlan {
+  const cleanTopic = params.topic.trim().replace(/\s+/g, ' ');
+  const shortTopic = cleanTopic.length > 52 ? `${cleanTopic.slice(0, 49).trim()}...` : cleanTopic;
+  const cues = buildPollinationsVisualCues(cleanTopic, params.tone);
+  const musicMood: MusicMood =
+    params.tone === 'promo'
+      ? 'upbeat'
+      : params.tone === 'story'
+        ? 'calm'
+        : params.tone === 'motivational'
+          ? 'dramatic'
+          : 'inspiring';
+
+  let sceneCopy: Array<{ headline: string; narration: string }>;
+  let captionSummary: string;
+  let hashtags: string[];
+
+  if (params.language === 'mr') {
+    if (params.tone === 'promo') {
+      sceneCopy = [
+        {
+          headline: 'खास ऑफर चुकवू नका!',
+          narration: `${shortTopic} — आज तुमच्यासाठी खास आणि विश्वासार्ह संधी घेऊन आलो आहोत.`,
+        },
+        {
+          headline: 'उत्कृष्ट दर्जा आणि बचत',
+          narration: 'उत्तम गुणवत्ता, आकर्षक निवड आणि प्रत्येक ग्राहकासाठी योग्य किंमत येथे मिळते.',
+        },
+        {
+          headline: 'मर्यादित काळासाठी लाभ',
+          narration: 'वेळ मर्यादित आहे, त्यामुळे आजच या खास ऑफरचा फायदा घ्या आणि अनुभव घ्या.',
+        },
+        {
+          headline: 'आजच संपर्क साधा!',
+          narration: 'अधिक माहितीसाठी लगेच मेसेज करा आणि हा व्हिडिओ मित्रांसोबत शेअर करा.',
+        },
+      ];
+    } else if (params.tone === 'motivational') {
+      sceneCopy = [
+        {
+          headline: 'बदल आजपासून सुरू करा',
+          narration: `${shortTopic} — एक छोटा योग्य निर्णय तुमचे संपूर्ण भविष्य बदलू शकतो.`,
+        },
+        {
+          headline: 'सातत्य हीच खरी ताकद',
+          narration: 'मोठे यश एका दिवसात येत नाही, पण दररोजच्या छोट्या पावलांनी नक्की साध्य होते.',
+        },
+        {
+          headline: 'लक्ष्य स्पष्ट ठेवा',
+          narration: 'अडचणींकडे नाही तर उपायांकडे लक्ष द्या आणि स्वतःवर पूर्ण विश्वास ठेवा.',
+        },
+        {
+          headline: 'आजच पहिले पाऊल उचला',
+          narration: 'हा विचार आवडला असेल तर व्हिडिओ सेव्ह करा आणि पुढे नक्की शेअर करा.',
+        },
+      ];
+    } else if (params.tone === 'story') {
+      sceneCopy = [
+        {
+          headline: 'एक प्रेरणादायी सुरुवात',
+          narration: `${shortTopic} — ही कथा आपल्याला आयुष्याकडे पाहण्याचा नवा दृष्टिकोन देते.`,
+        },
+        {
+          headline: 'कठीण वळण आणि परीक्षा',
+          narration: 'प्रत्येक प्रवासात अडथळे येतात, पण संयम आणि जिद्द नेहमी योग्य मार्ग दाखवते.',
+        },
+        {
+          headline: 'खरा टर्निंग पॉइंट',
+          narration: 'जेव्हा विचार बदलतो आणि कृती सुरू होते, तेव्हा अशक्य गोष्टही शक्य होते.',
+        },
+        {
+          headline: 'लक्षात ठेवा हा संदेश',
+          narration: 'ही गोष्ट मनाला भिडली असेल तर व्हिडिओ सेव्ह करा आणि फॉलो नक्की करा.',
+        },
+      ];
+    } else {
+      sceneCopy = [
+        {
+          headline: 'हे तुम्हाला माहीत आहे का?',
+          narration: `${shortTopic} — अवघ्या काही सेकंदांत यामागची सोपी आणि महत्त्वाची माहिती समजून घ्या.`,
+        },
+        {
+          headline: 'पहिला महत्त्वाचा मुद्दा',
+          narration: 'योग्य नियोजन आणि मूलभूत समज असल्यास कोणतेही काम अधिक सोपे आणि प्रभावी होते.',
+        },
+        {
+          headline: 'सोपा व्यावहारिक उपाय',
+          narration: 'आजपासून ही सोपी पद्धत दररोज वापरून पहा आणि काही दिवसांतच स्पष्ट फरक अनुभवा.',
+        },
+        {
+          headline: 'व्हिडिओ सेव्ह करा!',
+          narration: 'अशाच उपयुक्त माहितीसाठी व्हिडिओ सेव्ह करा आणि मित्रांसोबत नक्की शेअर करा.',
+        },
+      ];
+    }
+    captionSummary = `${cleanTopic} — झटपट आणि प्रभावी मराठी रील सारांश.`;
+    hashtags = ['#MarathiReels', '#MarathiShorts', '#InspirationMarathi', '#LearnDaily', '#SadhanBox'];
+  } else if (params.language === 'hi') {
+    if (params.tone === 'promo') {
+      sceneCopy = [
+        {
+          headline: 'खास ऑफर मिस न करें!',
+          narration: `${shortTopic} — आज आपके लिए सबसे शानदार और भरोसेमंद ऑफर लेकर आए हैं।`,
+        },
+        {
+          headline: 'बेहतरीन क्वालिटी और बचत',
+          narration: 'शानदार गुणवत्ता, नई वैरायटी और हर बजट के लिए सही कीमत एक ही जगह।',
+        },
+        {
+          headline: 'सीमित समय का मौका',
+          narration: 'यह खास मौका सीमित समय के लिए है, इसलिए बिना देरी किए आज ही लाभ उठाएं।',
+        },
+        {
+          headline: 'अभी संपर्क करें!',
+          narration: 'पूरी जानकारी के लिए अभी मैसेज करें और इस रील को दोस्तों के साथ शेयर करें।',
+        },
+      ];
+    } else if (params.tone === 'motivational') {
+      sceneCopy = [
+        {
+          headline: 'बदलाव आज से शुरू',
+          narration: `${shortTopic} — एक सही आदत और छोटा कदम आपकी पूरी दिशा बदल सकता है।`,
+        },
+        {
+          headline: 'लगातार प्रयास ही जीत',
+          narration: 'बड़ी सफलता एक दिन में नहीं मिलती, लेकिन रोज की सच्ची मेहनत जरूर रंग लाती है।',
+        },
+        {
+          headline: 'फोकस और आत्मविश्वास',
+          narration: 'बहाने छोड़ें, लक्ष्य स्पष्ट रखें और हर दिन खुद को कल से बेहतर बनाएं।',
+        },
+        {
+          headline: 'आज ही शुरुआत करें',
+          narration: 'अगर यह बात दिल को लगी हो तो वीडियो सेव करें और आगे जरूर शेयर करें।',
+        },
+      ];
+    } else if (params.tone === 'story') {
+      sceneCopy = [
+        {
+          headline: 'एक अनोखी शुरुआत',
+          narration: `${shortTopic} — यह कहानी आपको जिंदगी को नए नजरिये से देखने की प्रेरणा देगी।`,
+        },
+        {
+          headline: 'चुनौती और सीख',
+          narration: 'हर सफर में मुश्किल मोड़ आते हैं, पर धैर्य और साहस हमेशा सही रास्ता दिखाते हैं।',
+        },
+        {
+          headline: 'असली बदलाव का पल',
+          narration: 'जब सोच बदलती है और कदम आगे बढ़ते हैं, तो नामुमकिन भी मुमकिन बन जाता है।',
+        },
+        {
+          headline: 'यह सीख याद रखें',
+          narration: 'कहानी पसंद आई हो तो रील सेव करें और ऐसे ही वीडियो के लिए फॉलो करें।',
+        },
+      ];
+    } else {
+      sceneCopy = [
+        {
+          headline: 'क्या आप यह जानते हैं?',
+          narration: `${shortTopic} — सिर्फ कुछ सेकंड में इस विषय की सबसे जरूरी और आसान बात समझें।`,
+        },
+        {
+          headline: 'सबसे अहम नियम',
+          narration: 'सही जानकारी और नियमित अभ्यास से हर लक्ष्य को आसान और तेज बनाया जा सकता है।',
+        },
+        {
+          headline: 'आसान प्रैक्टिकल तरीका',
+          narration: 'आज ही इस आसान तरीके को अपनाकर देखें और कुछ ही दिनों में साफ फर्क महसूस करें।',
+        },
+        {
+          headline: 'अभी सेव और शेयर करें',
+          narration: 'ऐसे ही काम के वीडियो रोज पाने के लिए रील सेव करें और दोस्तों को भेजें।',
+        },
+      ];
+    }
+    captionSummary = `${cleanTopic} — आसान और असरदार हिंदी शॉर्ट वीडियो।`;
+    hashtags = ['#HindiReels', '#HindiShorts', '#MotivationHindi', '#LearnDaily', '#SadhanBox'];
+  } else {
+    if (params.tone === 'promo') {
+      sceneCopy = [
+        {
+          headline: 'Don’t Miss This Offer',
+          narration: `${shortTopic} — discover our latest highlight crafted for maximum value and style.`,
+        },
+        {
+          headline: 'Built For Real Quality',
+          narration: 'Thoughtful design, reliable quality, and standout savings tailored for everyday needs.',
+        },
+        {
+          headline: 'Limited Time Highlight',
+          narration: 'Spots and stock move fast, so lock in this special offer while it is still live.',
+        },
+        {
+          headline: 'Reach Out Today',
+          narration: 'Tap to message us right now and share this reel with someone who needs it.',
+        },
+      ];
+    } else if (params.tone === 'motivational') {
+      sceneCopy = [
+        {
+          headline: 'Start Your Shift Today',
+          narration: `${shortTopic} — one focused decision today can reshape your next thirty days.`,
+        },
+        {
+          headline: 'Consistency Beats Intensity',
+          narration: 'Small daily actions compound quietly until everyone suddenly notices the breakthrough.',
+        },
+        {
+          headline: 'Protect Your Focus',
+          narration: 'Cut out the noise, stay committed to one clear goal, and trust your momentum.',
+        },
+        {
+          headline: 'Take The First Step',
+          narration: 'Save this reminder for tomorrow morning and share it with a friend chasing big goals.',
+        },
+      ];
+    } else if (params.tone === 'story') {
+      sceneCopy = [
+        {
+          headline: 'Where It All Began',
+          narration: `${shortTopic} — every memorable journey starts with a single unexpected moment.`,
+        },
+        {
+          headline: 'The Turning Challenge',
+          narration: 'Obstacles tested every step, yet patience and clarity kept the spark alive.',
+        },
+        {
+          headline: 'The Breakthrough Moment',
+          narration: 'One bold shift in perspective transformed a quiet struggle into lasting success.',
+        },
+        {
+          headline: 'Carry This Lesson',
+          narration: 'Save this story to revisit later and follow for more inspiring short reels.',
+        },
+      ];
+    } else {
+      sceneCopy = [
+        {
+          headline: 'Quick Breakdown',
+          narration: `${shortTopic} — here is the clear, practical breakdown you can apply right away.`,
+        },
+        {
+          headline: 'The Core Principle',
+          narration: 'Understanding the fundamentals removes guesswork and saves hours of wasted effort.',
+        },
+        {
+          headline: 'Simple Action Step',
+          narration: 'Put this one habit into practice today and track the difference over the next week.',
+        },
+        {
+          headline: 'Save For Later',
+          narration: 'Bookmark this short guide and share it with someone who will find it useful.',
+        },
+      ];
+    }
+    captionSummary = `${cleanTopic} — concise 4-scene vertical reel script ready for publishing.`;
+    hashtags = ['#Reels', '#YouTubeShorts', '#CreatorTips', '#DailyGrowth', '#SadhanBox'];
+  }
+
+  const palettes: Array<{
+    motif: SceneMotif;
+    palettePrimary: string;
+    paletteSecondary: string;
+    accentColor: string;
+  }> = [
+    {
+      motif: 'sunrise',
+      palettePrimary: '#0B1444',
+      paletteSecondary: '#312E81',
+      accentColor: '#FACC15',
+    },
+    {
+      motif: 'focus',
+      palettePrimary: '#0F172A',
+      paletteSecondary: '#0E7490',
+      accentColor: '#38BDF8',
+    },
+    {
+      motif: 'growth',
+      palettePrimary: '#1E1B4B',
+      paletteSecondary: '#6D28D9',
+      accentColor: '#F59E0B',
+    },
+    {
+      motif: 'spark',
+      palettePrimary: '#062C24',
+      paletteSecondary: '#065F46',
+      accentColor: '#34D399',
+    },
+  ];
+
+  const scenes: FacelessSceneItem[] = sceneCopy.map((item, idx) => ({
+    sceneNumber: idx + 1,
+    visualHeadline: item.headline,
+    narration: item.narration,
+    visualCue: cues[idx],
+    motif: palettes[idx].motif,
+    palettePrimary: palettes[idx].palettePrimary,
+    paletteSecondary: palettes[idx].paletteSecondary,
+    accentColor: palettes[idx].accentColor,
+    durationSec: estimateNarrationDurationSec(item.narration),
+  }));
+
+  return {
+    videoTitle: shortTopic,
+    hookHeadline: scenes[0].visualHeadline,
+    captionSummary,
+    hashtags,
+    musicMood,
+    scenes,
+    voiceSource: 'browser-speech',
+  };
+}
