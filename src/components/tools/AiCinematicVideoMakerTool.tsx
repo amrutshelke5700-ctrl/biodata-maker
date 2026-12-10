@@ -30,10 +30,12 @@ import {
   submitCinematicJobApi,
 } from '../../services/cinematicService';
 import {
+  exportCinematicGif,
   exportCinematicPreviewVideo,
   getCinematicCanvasSize,
   renderCinematicFrame,
 } from '../../utils/cinematicRenderer';
+import { fetchPollinationsObjectUrl } from '../../utils/pollinations';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
@@ -97,16 +99,23 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
   const [outputVideoUrl, setOutputVideoUrl] = useState('');
   const [outputSourceLabel, setOutputSourceLabel] = useState('');
   const [outputBytes, setOutputBytes] = useState<number | null>(null);
-  const [outputExt, setOutputExt] = useState<'mp4' | 'webm'>('mp4');
+  const [outputExt, setOutputExt] = useState<'mp4' | 'webm' | 'gif'>('mp4');
+  const [backdropUrl, setBackdropUrl] = useState<string | null>(null);
+  const [backdropImgEl, setBackdropImgEl] = useState<HTMLImageElement | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const animRafRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const trackedOutputUrl = useRef<string | null>(null);
+  const trackedBackdropUrl = useRef<string | null>(null);
 
   useEffect(() => {
     trackedOutputUrl.current = outputVideoUrl || null;
   }, [outputVideoUrl]);
+
+  useEffect(() => {
+    trackedBackdropUrl.current = backdropUrl;
+  }, [backdropUrl]);
 
   useEffect(() => {
     void fetchCinematicStatusApi().then((st) => {
@@ -117,13 +126,16 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
       if (trackedOutputUrl.current?.startsWith('blob:')) {
         URL.revokeObjectURL(trackedOutputUrl.current);
       }
+      if (trackedBackdropUrl.current?.startsWith('blob:')) {
+        URL.revokeObjectURL(trackedBackdropUrl.current);
+      }
       if (animRafRef.current) cancelAnimationFrame(animRafRef.current);
       abortRef.current?.abort();
     };
   }, []);
 
   const drawPreviewAtTime = useCallback(
-    (timeSec: number) => {
+    (timeSec: number, overrideBackdrop?: HTMLImageElement | null) => {
       const canvas = previewCanvasRef.current;
       if (!canvas) return;
       const { width, height } = getCinematicCanvasSize(aspectRatio, '720p');
@@ -146,9 +158,19 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
         showSlate,
         timeSec,
         durationSec: 5,
+        backdropImg: overrideBackdrop !== undefined ? overrideBackdrop : backdropImgEl,
       });
     },
-    [anamorphicBars, aspectRatio, cameraMove, colorGrade, filmTitle, showSlate, slateTag]
+    [
+      anamorphicBars,
+      aspectRatio,
+      backdropImgEl,
+      cameraMove,
+      colorGrade,
+      filmTitle,
+      showSlate,
+      slateTag,
+    ]
   );
 
   useEffect(() => {
@@ -228,7 +250,34 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
     }
   };
 
-  const handleGenerateClip = async () => {
+  const ensurePollinationsBackdrop = async (): Promise<string | undefined> => {
+    setStageMessage('Generating free Pollinations AI cinema frame...');
+    setProgressPercent(14);
+    const objUrl = await fetchPollinationsObjectUrl(
+      `${prompt.trim()}, cinematic 35mm film still, atmospheric lighting`,
+      aspectRatio,
+      Math.floor(Date.now() % 10000),
+      10000
+    );
+    if (objUrl) {
+      if (backdropUrl && backdropUrl.startsWith('blob:')) URL.revokeObjectURL(backdropUrl);
+      setBackdropUrl(objUrl);
+      const img = await new Promise<HTMLImageElement | null>((resolve) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = () => resolve(null);
+        el.src = objUrl;
+      });
+      if (img) {
+        setBackdropImgEl(img);
+        drawPreviewAtTime(2.0, img);
+      }
+      return objUrl;
+    }
+    return backdropUrl || undefined;
+  };
+
+  const handleGenerateClip = async (targetFormat: 'mp4' | 'gif' = 'mp4') => {
     if (prompt.trim().length < 4) {
       setErrorMessage('Please describe your cinematic 5-second shot (at least 4 characters).');
       return;
@@ -238,14 +287,48 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
     setErrorMessage(null);
     setInfoNotice(null);
     setIsGenerating(true);
-    setProgressPercent(8);
-    setStageMessage('Dispatching 5s cinema render...');
+    setProgressPercent(6);
+    setStageMessage(
+      targetFormat === 'gif'
+        ? 'Preparing HD Animated GIF studio...'
+        : 'Dispatching 5s cinema render...'
+    );
 
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
 
     try {
+      const resolvedBackdrop = await ensurePollinationsBackdrop();
+
+      if (targetFormat === 'gif') {
+        const gifResult = await exportCinematicGif({
+          cameraMove,
+          colorGrade,
+          filmTitle,
+          slateTag,
+          anamorphicBars,
+          showSlate,
+          aspectRatio,
+          durationSec: 4,
+          backdropImageUrl: resolvedBackdrop,
+          onProgress: (pct, msg) => {
+            setProgressPercent(pct);
+            setStageMessage(msg);
+          },
+        });
+        const nextUrl = URL.createObjectURL(gifResult.blob);
+        if (outputVideoUrl.startsWith('blob:')) URL.revokeObjectURL(outputVideoUrl);
+        setOutputVideoUrl(nextUrl);
+        setOutputExt('gif');
+        setOutputBytes(gifResult.blob.size);
+        setOutputSourceLabel(
+          `HD Animated GIF (${gifResult.width}x${gifResult.height} · ${gifResult.durationSec}s Loop)`
+        );
+        onToolDownload();
+        return;
+      }
+
       const submitRes = await submitCinematicJobApi(
         {
           prompt: prompt.trim(),
@@ -256,7 +339,7 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
       );
 
       if (submitRes.mode === 'fal' && submitRes.requestId) {
-        setStageMessage('Rendering 5s film shot on fal.ai cloud GPUs...');
+        setStageMessage('Rendering 5s cloud cinema shot...');
         setProgressPercent(22);
 
         const maxAttempts = 55;
@@ -277,31 +360,24 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
             break;
           }
           setProgressPercent(Math.min(92, 24 + attempt * 2));
-          setStageMessage(
-            poll.queuePosition !== undefined
-              ? `fal.ai queue position #${poll.queuePosition}...`
-              : `Rendering 5s cinema master (${poll.status})...`
-          );
+          setStageMessage(`Rendering 5s cinema master (${poll.status})...`);
         }
 
-        if (!finalVideoUrl) {
-          throw new Error('fal.ai cinematic job timed out. Please try again.');
+        if (finalVideoUrl) {
+          if (outputVideoUrl.startsWith('blob:')) URL.revokeObjectURL(outputVideoUrl);
+          setOutputVideoUrl(finalVideoUrl);
+          setOutputExt('mp4');
+          setOutputBytes(finalSize || null);
+          setOutputSourceLabel(`Cloud AI Cinema · 5s`);
+          setProgressPercent(100);
+          setStageMessage('Cinematic clip ready!');
+          onToolDownload();
+          return;
         }
-
-        if (outputVideoUrl.startsWith('blob:')) URL.revokeObjectURL(outputVideoUrl);
-        setOutputVideoUrl(finalVideoUrl);
-        setOutputExt('mp4');
-        setOutputBytes(finalSize || null);
-        setOutputSourceLabel(`Cloud AI (${submitRes.modelId.replace('fal-ai/', '')} · 5s)`);
-        setProgressPercent(100);
-        setStageMessage('Cinematic clip ready!');
-        onToolDownload();
-        return;
       }
 
       setInfoNotice(
-        submitRes.message ||
-          'Cloud GPU cinema rendering requires FAL_KEY on the server. Exporting 5-second anamorphic MP4 cinema preview in your browser.'
+        'Rendered 100% free with Pollinations AI visual + 24fps anamorphic camera studio.'
       );
       const exported = await exportCinematicPreviewVideo({
         cameraMove,
@@ -313,6 +389,7 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
         aspectRatio,
         quality,
         durationSec: 5,
+        backdropImageUrl: resolvedBackdrop,
         onProgress: (pct, msg) => {
           setProgressPercent(pct);
           setStageMessage(msg);
@@ -325,7 +402,7 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
       setOutputExt(exported.extension);
       setOutputBytes(exported.blob.size);
       setOutputSourceLabel(
-        `Cinema Studio Preview (${exported.width}x${exported.height} · 24fps · 5s)`
+        `Cinema Studio Master (${exported.width}x${exported.height} · 24fps · 5s)`
       );
       onToolDownload();
     } catch (err) {
@@ -379,13 +456,13 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
                   5-Second Anamorphic Film Shot Director
                 </div>
                 <div className="text-[11px] text-indigo-200">
-                  Prompt -&gt; 24fps Photorealistic Cinema Master (Kling 1.6 Pro / Luma Ray 2 / MiniMax)
+                  Prompt -&gt; 24fps Cinematic Video (MP4) or Looping HD GIF · 100% Free Studio
                 </div>
               </div>
             </div>
 
             <div className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-amber-300">
-              {falConfigured ? 'fal.ai Cinema GPUs Ready' : '24fps Browser + fal.ai Ready'}
+              {falConfigured ? '100% Free MP4 + HD GIF Studio Ready' : '24fps MP4 + HD GIF Ready'}
             </div>
           </div>
 
@@ -504,7 +581,7 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
             >
               <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-indigo-600" aria-hidden="true" />
-                <span>2. Cinematography, LUT Color Grade &amp; fal.ai Engine</span>
+                <span>2. Cinematography, LUT Color Grade &amp; Motion Style</span>
               </h2>
 
               <div className="space-y-1.5">
@@ -554,7 +631,7 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
 
                 <div className="space-y-1">
                   <label htmlFor="cinema-fal-model" className="text-xs font-bold text-slate-700">
-                    fal.ai Cinema Engine (5s)
+                    Cinema Visual Preset
                   </label>
                   <select
                     id="cinema-fal-model"
@@ -637,24 +714,36 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={handleGenerateClip}
-                disabled={isGenerating}
-                className="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#1E293B] via-[#312E81] to-[#4F46E5] hover:brightness-110 text-white text-sm font-extrabold flex items-center justify-center gap-2 shadow-md disabled:opacity-60 cursor-pointer transition-all"
-              >
-                {isGenerating ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>{stageMessage || 'Rendering 5s Cinema Clip...'}</span>
-                  </>
-                ) : (
-                  <>
-                    <Film className="w-4 h-4 text-amber-300" />
-                    <span>Generate 5s Cinematic Clip (MP4)</span>
-                  </>
-                )}
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleGenerateClip('mp4')}
+                  disabled={isGenerating}
+                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#1E293B] via-[#312E81] to-[#4F46E5] hover:brightness-110 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-md disabled:opacity-60 cursor-pointer transition-all"
+                >
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>{stageMessage || 'Rendering Cinema Clip...'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Film className="w-4 h-4 text-amber-300" />
+                      <span>Generate 5s Video (MP4)</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleGenerateClip('gif')}
+                  disabled={isGenerating}
+                  className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-md disabled:opacity-60 cursor-pointer transition-all"
+                >
+                  <Sparkles className="w-4 h-4 text-white" />
+                  <span>Create HD Animated GIF</span>
+                </button>
+              </div>
 
               {isGenerating && (
                 <div className="space-y-1">
@@ -706,14 +795,22 @@ export const AiCinematicVideoMakerTool: React.FC<AiCinematicVideoMakerToolProps>
 
               <div className="w-full rounded-xl overflow-hidden bg-black border border-slate-800 flex items-center justify-center max-h-[520px]">
                 {outputVideoUrl ? (
-                  <video
-                    src={outputVideoUrl}
-                    controls
-                    autoPlay
-                    loop
-                    playsInline
-                    className="w-full max-h-[500px] object-contain bg-black"
-                  />
+                  outputExt === 'gif' ? (
+                    <img
+                      src={outputVideoUrl}
+                      alt="Generated HD Cinematic GIF"
+                      className="w-full max-h-[500px] object-contain bg-black"
+                    />
+                  ) : (
+                    <video
+                      src={outputVideoUrl}
+                      controls
+                      autoPlay
+                      loop
+                      playsInline
+                      className="w-full max-h-[500px] object-contain bg-black"
+                    />
+                  )
                 ) : (
                   <canvas
                     ref={previewCanvasRef}

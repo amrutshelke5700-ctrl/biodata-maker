@@ -40,6 +40,7 @@ import {
   getAnimationCanvasSize,
   renderAnimationFrame,
 } from '../../utils/animationRenderer';
+import { fetchPollinationsObjectUrl } from '../../utils/pollinations';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
@@ -383,7 +384,7 @@ export const AiAnimationMakerTool: React.FC<AiAnimationMakerToolProps> = ({
       );
 
       if (submitRes.mode === 'fal' && submitRes.requestId) {
-        setStageMessage('Rendering animation on fal.ai cloud GPUs...');
+        setStageMessage('Rendering animation in cloud studio...');
         setProgressPercent(22);
 
         const maxAttempts = 50;
@@ -405,42 +406,49 @@ export const AiAnimationMakerTool: React.FC<AiAnimationMakerToolProps> = ({
           }
           const pct = Math.min(92, 24 + attempt * 2);
           setProgressPercent(pct);
-          setStageMessage(
-            poll.queuePosition !== undefined
-              ? `fal.ai queue position #${poll.queuePosition}...`
-              : `Rendering AI animation frames (${poll.status})...`
-          );
+          setStageMessage(`Rendering AI animation frames (${poll.status})...`);
         }
 
-        if (!finalVideoUrl) {
-          throw new Error('fal.ai animation job timed out. Please try again.');
+        if (finalVideoUrl) {
+          if (outputVideoUrl.startsWith('blob:')) URL.revokeObjectURL(outputVideoUrl);
+          setOutputVideoUrl(finalVideoUrl);
+          setOutputExt('mp4');
+          setOutputBytes(finalSize || null);
+          setOutputSourceLabel('Cloud AI Animation');
+          setProgressPercent(100);
+          setStageMessage('AI animation video ready!');
+          onToolDownload();
+          return;
         }
-
-        if (outputVideoUrl.startsWith('blob:')) URL.revokeObjectURL(outputVideoUrl);
-        setOutputVideoUrl(finalVideoUrl);
-        setOutputExt('mp4');
-        setOutputBytes(finalSize || null);
-        setOutputSourceLabel(`Cloud AI (${submitRes.modelId.replace('fal-ai/', '')})`);
-        setProgressPercent(100);
-        setStageMessage('AI animation video ready!');
-        onToolDownload();
-        return;
       }
 
-      // Instant Browser Kinetic Studio Fallback
+      // Free Pollinations AI + Browser Kinetic Studio Render
+      let pollinationsBlobUrl: string | null = null;
+      if (mode === 'text') {
+        setStageMessage('Generating free Pollinations AI keyframe artwork...');
+        setProgressPercent(18);
+        pollinationsBlobUrl = await fetchPollinationsObjectUrl(
+          `${prompt.trim()}, ${artStyle} art style, vibrant detailed illustration`,
+          aspectRatio,
+          Math.floor(Date.now() % 10000),
+          10000
+        );
+      }
+
       setInfoNotice(
-        submitRes.message ||
-          'Cloud GPU animation requires FAL_KEY on the server. Exporting animated MP4 via Browser Studio.'
+        pollinationsBlobUrl
+          ? 'Generated free Pollinations AI artwork + 30fps kinetic motion studio MP4.'
+          : 'Exporting 100% free 30fps animated MP4 in your browser studio.'
       );
       const localSrcUrl =
         mode === 'image'
           ? imageSourceTab === 'upload'
             ? sourceImage?.objectUrl
             : imageUrlInput.trim()
-          : undefined;
+          : pollinationsBlobUrl || undefined;
 
       const exported = await exportAnimationPreviewVideo({
-        mode,
+        mode: localSrcUrl ? 'image' : mode,
         sourceImageUrl: localSrcUrl,
         artStyle,
         cameraMotion,
@@ -458,6 +466,7 @@ export const AiAnimationMakerTool: React.FC<AiAnimationMakerToolProps> = ({
           setStageMessage(msg);
         },
       });
+      if (pollinationsBlobUrl) URL.revokeObjectURL(pollinationsBlobUrl);
 
       const nextUrl = URL.createObjectURL(exported.blob);
       if (outputVideoUrl.startsWith('blob:')) URL.revokeObjectURL(outputVideoUrl);
@@ -465,7 +474,7 @@ export const AiAnimationMakerTool: React.FC<AiAnimationMakerToolProps> = ({
       setOutputExt(exported.extension);
       setOutputBytes(exported.blob.size);
       setOutputSourceLabel(
-        `Browser Studio Preview (${exported.width}x${exported.height} · ${exported.durationSec}s)`
+        `Browser Studio Master (${exported.width}x${exported.height} · ${exported.durationSec}s)`
       );
       onToolDownload();
     } catch (err) {
@@ -551,8 +560,8 @@ export const AiAnimationMakerTool: React.FC<AiAnimationMakerToolProps> = ({
               <Sparkles className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
               <span>
                 {falConfigured
-                  ? 'fal.ai Cloud GPU Ready'
-                  : 'Browser Studio + fal.ai Ready'}
+                  ? '100% Free Pollinations + Browser Studio'
+                  : 'Browser Studio + Pollinations Ready'}
               </span>
             </div>
           </div>
@@ -844,7 +853,7 @@ export const AiAnimationMakerTool: React.FC<AiAnimationMakerToolProps> = ({
 
               <div className="space-y-1.5">
                 <label htmlFor="anim-fal-model" className="text-xs font-bold text-slate-700">
-                  fal.ai Animation Engine ({mode === 'text' ? 'Text-to-Video' : 'Image-to-Video'})
+                  Animation Motion Engine ({mode === 'text' ? 'Text-to-Video' : 'Image-to-Video'})
                 </label>
                 <select
                   id="anim-fal-model"

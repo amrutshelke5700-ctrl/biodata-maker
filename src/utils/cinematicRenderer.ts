@@ -5,15 +5,16 @@ import {
   CinematicCameraMove,
   CinematicColorGrade,
 } from '../services/cinematicService';
+import { encodeFramesToGifBlob } from './gifEncoder';
 
 export interface CinematicPreviewExportResult {
   blob: Blob;
   mimeType: string;
-  extension: 'mp4' | 'webm';
+  extension: 'mp4' | 'webm' | 'gif';
   durationSec: number;
   width: number;
   height: number;
-  encoderUsed: 'webcodecs-h264' | 'mediarecorder';
+  encoderUsed: 'webcodecs-h264' | 'mediarecorder' | 'gif89a';
 }
 
 export function getCinematicCanvasSize(
@@ -48,6 +49,7 @@ export function renderCinematicFrame(params: {
   showSlate: boolean;
   timeSec: number;
   durationSec: number;
+  backdropImg?: HTMLImageElement | null;
 }): void {
   const {
     ctx,
@@ -61,6 +63,7 @@ export function renderCinematicFrame(params: {
     showSlate,
     timeSec,
     durationSec,
+    backdropImg,
   } = params;
 
   const palette =
@@ -73,7 +76,7 @@ export function renderCinematicFrame(params: {
   let camX = 0;
   let camY = 0;
   if (cameraMove === 'dolly-push') {
-    zoom = 1.0 + ease * 0.16;
+    zoom = 1.02 + ease * 0.16;
   } else if (cameraMove === 'drone-pullback') {
     zoom = 1.18 - ease * 0.15;
     camY = -ease * height * 0.03;
@@ -81,7 +84,7 @@ export function renderCinematicFrame(params: {
     zoom = 1.08;
     camY = (0.5 - ease) * height * 0.1;
   } else if (cameraMove === 'tracking-pan') {
-    zoom = 1.1;
+    zoom = 1.12;
     camX = (ease - 0.5) * width * 0.12;
   } else {
     zoom = 1.07 + Math.sin(t * Math.PI) * 0.04;
@@ -102,6 +105,21 @@ export function renderCinematicFrame(params: {
   ctx.scale(zoom, zoom);
   ctx.translate(-width / 2, -height / 2);
 
+  const hasBackdrop = Boolean(backdropImg && backdropImg.naturalWidth > 0);
+  if (hasBackdrop && backdropImg) {
+    const coverScale = Math.max(width / backdropImg.naturalWidth, height / backdropImg.naturalHeight);
+    const drawW = backdropImg.naturalWidth * coverScale;
+    const drawH = backdropImg.naturalHeight * coverScale;
+    ctx.drawImage(backdropImg, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+
+    // Subtle LUT atmospheric grade overlay
+    ctx.save();
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = palette.skyMid;
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
+  }
+
   // Volumetric sun/light source + anamorphic horizontal lens flare streak
   const lightX = width * (0.5 + 0.14 * Math.sin(t * Math.PI));
   const lightY = height * (0.44 - 0.05 * ease);
@@ -113,12 +131,15 @@ export function renderCinematicFrame(params: {
     lightY,
     Math.max(width, height) * 0.55
   );
-  sunGlow.addColorStop(0, '#FFFFFF');
+  sunGlow.addColorStop(0, hasBackdrop ? 'rgba(255,255,255,0.45)' : '#FFFFFF');
   sunGlow.addColorStop(0.18, palette.accent);
-  sunGlow.addColorStop(0.55, 'rgba(255,255,255,0.08)');
+  sunGlow.addColorStop(0.55, 'rgba(255,255,255,0.06)');
   sunGlow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.save();
+  if (hasBackdrop) ctx.globalAlpha = 0.32;
   ctx.fillStyle = sunGlow;
   ctx.fillRect(0, 0, width, height);
+  ctx.restore();
 
   // Anamorphic horizontal streak flare
   ctx.save();
@@ -126,36 +147,38 @@ export function renderCinematicFrame(params: {
   streakGrad.addColorStop(0, 'rgba(255,255,255,0)');
   streakGrad.addColorStop(0.5, palette.accent);
   streakGrad.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.globalAlpha = 0.28 + 0.15 * Math.sin(timeSec * 2.3);
+  ctx.globalAlpha = (hasBackdrop ? 0.18 : 0.28) + 0.12 * Math.sin(timeSec * 2.3);
   ctx.fillStyle = streakGrad;
   ctx.fillRect(0, lightY - 2, width, 4);
   ctx.restore();
 
-  // Parallax mountain / architectural ridges (3 depth layers moving at different parallax rates)
-  const ridges = [
-    { baseH: 0.58, amp: 0.07, parallax: 0.3, color: palette.skyMid, alpha: 0.72 },
-    { baseH: 0.68, amp: 0.09, parallax: 0.65, color: palette.skyTop, alpha: 0.88 },
-    { baseH: 0.79, amp: 0.05, parallax: 1.0, color: '#05070E', alpha: 0.98 },
-  ];
+  // Parallax mountain / architectural ridges when using procedural scene
+  if (!hasBackdrop) {
+    const ridges = [
+      { baseH: 0.58, amp: 0.07, parallax: 0.3, color: palette.skyMid, alpha: 0.72 },
+      { baseH: 0.68, amp: 0.09, parallax: 0.65, color: palette.skyTop, alpha: 0.88 },
+      { baseH: 0.79, amp: 0.05, parallax: 1.0, color: '#05070E', alpha: 0.98 },
+    ];
 
-  ridges.forEach((ridge, rIdx) => {
-    ctx.save();
-    ctx.globalAlpha = ridge.alpha;
-    ctx.fillStyle = ridge.color;
-    ctx.beginPath();
-    ctx.moveTo(-width * 0.2, height * 1.2);
-    for (let x = -width * 0.2; x <= width * 1.2; x += 24) {
-      const shiftedX = x + camX * ridge.parallax;
-      const n1 = Math.sin(shiftedX * 0.0045 + rIdx * 2.1) * height * ridge.amp;
-      const n2 = Math.cos(shiftedX * 0.011 - rIdx) * height * (ridge.amp * 0.45);
-      const y = height * ridge.baseH + n1 + n2;
-      ctx.lineTo(x, y);
-    }
-    ctx.lineTo(width * 1.2, height * 1.2);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  });
+    ridges.forEach((ridge, rIdx) => {
+      ctx.save();
+      ctx.globalAlpha = ridge.alpha;
+      ctx.fillStyle = ridge.color;
+      ctx.beginPath();
+      ctx.moveTo(-width * 0.2, height * 1.2);
+      for (let x = -width * 0.2; x <= width * 1.2; x += 24) {
+        const shiftedX = x + camX * ridge.parallax;
+        const n1 = Math.sin(shiftedX * 0.0045 + rIdx * 2.1) * height * ridge.amp;
+        const n2 = Math.cos(shiftedX * 0.011 - rIdx) * height * (ridge.amp * 0.45);
+        const y = height * ridge.baseH + n1 + n2;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width * 1.2, height * 1.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    });
+  }
 
   // Ground reflection / mist haze band
   const mist = ctx.createLinearGradient(0, height * 0.56, 0, height * 0.82);
@@ -229,6 +252,17 @@ export function renderCinematicFrame(params: {
   }
 }
 
+async function loadBackdropImage(url?: string): Promise<HTMLImageElement | null> {
+  if (!url) return null;
+  return await new Promise<HTMLImageElement | null>((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
 export async function exportCinematicPreviewVideo(params: {
   cameraMove: CinematicCameraMove;
   colorGrade: CinematicColorGrade;
@@ -239,6 +273,7 @@ export async function exportCinematicPreviewVideo(params: {
   aspectRatio: CinematicAspectRatio;
   quality: '720p' | '1080p';
   durationSec?: number;
+  backdropImageUrl?: string;
   onProgress?: (percent: number, stage: string) => void;
 }): Promise<CinematicPreviewExportResult> {
   const {
@@ -251,12 +286,14 @@ export async function exportCinematicPreviewVideo(params: {
     aspectRatio,
     quality,
     durationSec = 5,
+    backdropImageUrl,
     onProgress,
   } = params;
 
   const fps = 24;
   const { width, height } = getCinematicCanvasSize(aspectRatio, quality);
   onProgress?.(8, 'Setting up 24fps anamorphic render...');
+  const backdropImg = await loadBackdropImage(backdropImageUrl);
 
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -304,6 +341,7 @@ export async function exportCinematicPreviewVideo(params: {
         showSlate,
         timeSec,
         durationSec,
+        backdropImg,
       });
 
       const vf = new VideoFrame(canvas, {
@@ -372,6 +410,7 @@ export async function exportCinematicPreviewVideo(params: {
         showSlate,
         timeSec,
         durationSec,
+        backdropImg,
       });
       onProgress?.(12 + Math.round((elapsedMs / totalMs) * 84), 'Recording 5s cinema clip...');
       if (elapsedMs < totalMs) {
@@ -395,5 +434,84 @@ export async function exportCinematicPreviewVideo(params: {
     width,
     height,
     encoderUsed: 'mediarecorder',
+  };
+}
+
+export async function exportCinematicGif(params: {
+  cameraMove: CinematicCameraMove;
+  colorGrade: CinematicColorGrade;
+  filmTitle: string;
+  slateTag: string;
+  anamorphicBars: boolean;
+  showSlate: boolean;
+  aspectRatio: CinematicAspectRatio;
+  durationSec?: number;
+  backdropImageUrl?: string;
+  onProgress?: (percent: number, stage: string) => void;
+}): Promise<CinematicPreviewExportResult> {
+  const {
+    cameraMove,
+    colorGrade,
+    filmTitle,
+    slateTag,
+    anamorphicBars,
+    showSlate,
+    aspectRatio,
+    durationSec = 4,
+    backdropImageUrl,
+    onProgress,
+  } = params;
+
+  const width = aspectRatio === '16:9' ? 640 : aspectRatio === '9:16' ? 405 : 480;
+  const height = aspectRatio === '16:9' ? 360 : aspectRatio === '9:16' ? 720 : 480;
+  const fps = 12;
+  const totalFrames = Math.max(12, Math.round(durationSec * fps));
+
+  onProgress?.(10, 'Loading HD GIF studio frames...');
+  const backdropImg = await loadBackdropImage(backdropImageUrl);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true, alpha: false });
+  if (!ctx) throw new Error('Canvas 2D context unavailable.');
+
+  const frames: ImageData[] = [];
+  for (let f = 0; f < totalFrames; f++) {
+    const timeSec = (f / totalFrames) * durationSec;
+    renderCinematicFrame({
+      ctx,
+      width,
+      height,
+      cameraMove,
+      colorGrade,
+      filmTitle,
+      slateTag,
+      anamorphicBars,
+      showSlate,
+      timeSec,
+      durationSec,
+      backdropImg,
+    });
+    frames.push(ctx.getImageData(0, 0, width, height));
+    if (f % 4 === 0) {
+      onProgress?.(15 + Math.round((f / totalFrames) * 65), `Rendering HD GIF frame ${f + 1}/${totalFrames}...`);
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  }
+
+  onProgress?.(85, 'Encoding HD GIF89a loop...');
+  await new Promise((r) => setTimeout(r, 0));
+  const blob = encodeFramesToGifBlob(frames, width, height, fps);
+  onProgress?.(100, 'HD GIF ready!');
+
+  return {
+    blob,
+    mimeType: 'image/gif',
+    extension: 'gif',
+    durationSec,
+    width,
+    height,
+    encoderUsed: 'gif89a',
   };
 }

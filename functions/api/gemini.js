@@ -1,5 +1,11 @@
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
+const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash-lite';
+const FALLBACK_GEMINI_MODELS = [
+  'gemini-2.5-flash-lite',
+  'gemini-2.0-flash',
+  'gemini-2.5-flash',
+  'gemini-4-hydrogen',
+];
 const TTS_GEMINI_MODEL = 'gemini-3.8-flash-lite-tts';
 const PODCAST_TTS_GEMINI_MODEL = 'gemini-3.8-flash-tts';
 
@@ -65,14 +71,19 @@ function parseTimestampSeconds(ts) {
 }
 
 function stripJsonCodeFence(raw) {
-  const trimmed = String(raw || '').trim();
-  if (trimmed.startsWith('```')) {
-    return trimmed
-      .replace(/^```(?:json)?\s*/i, '')
-      .replace(/\s*```$/, '')
+  let text = String(raw || '').trim();
+  const fencedMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fencedMatch && fencedMatch[1]) {
+    text = fencedMatch[1].trim();
+  } else {
+    text = text
+      .replace(/^```(?:json)?\s*/gi, '')
+      .replace(/\s*```$/gi, '')
+      .replace(/```json\s*/gi, '')
+      .replace(/```/g, '')
       .trim();
   }
-  return trimmed;
+  return text;
 }
 
 function parseJsonStrict(raw, fallbackMsg) {
@@ -80,6 +91,24 @@ function parseJsonStrict(raw, fallbackMsg) {
   try {
     return JSON.parse(cleaned);
   } catch {
+    const firstObj = cleaned.indexOf('{');
+    const lastObj = cleaned.lastIndexOf('}');
+    const firstArr = cleaned.indexOf('[');
+    const lastArr = cleaned.lastIndexOf(']');
+    const candidates = [];
+    if (firstObj !== -1 && lastObj > firstObj) {
+      candidates.push(cleaned.slice(firstObj, lastObj + 1));
+    }
+    if (firstArr !== -1 && lastArr > firstArr) {
+      candidates.push(cleaned.slice(firstArr, lastArr + 1));
+    }
+    for (const candidate of candidates) {
+      try {
+        return JSON.parse(candidate);
+      } catch {
+        // continue trying next candidate
+      }
+    }
     throw new Error(fallbackMsg || 'Gemini AI returned malformed JSON. Please retry.');
   }
 }
@@ -94,8 +123,6 @@ async function callGeminiRest({
   maxOutputTokens,
   generationConfigExtra,
 }) {
-  const endpoint = `${GEMINI_API_BASE}/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
   const formattedContents = Array.isArray(contents)
     ? contents.map((item) => {
         if (typeof item === 'string') {
@@ -127,24 +154,48 @@ async function callGeminiRest({
     payload.generationConfig = generationConfig;
   }
 
-  const resp = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  const isTtsModel = model === TTS_GEMINI_MODEL || model === PODCAST_TTS_GEMINI_MODEL;
+  const requestedModel = typeof model === 'string' && model.trim() ? model.trim() : DEFAULT_GEMINI_MODEL;
+  const candidateModels = isTtsModel
+    ? [requestedModel]
+    : Array.from(
+        new Set(
+          requestedModel === DEFAULT_GEMINI_MODEL || requestedModel === 'gemini-4-hydrogen'
+            ? FALLBACK_GEMINI_MODELS
+            : [requestedModel, ...FALLBACK_GEMINI_MODELS]
+        )
+      );
 
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
+  let lastError = null;
+  for (let i = 0; i < candidateModels.length; i++) {
+    const activeModel = candidateModels[i];
+    const endpoint = `${GEMINI_API_BASE}/${activeModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok) {
+      return data;
+    }
+
     const errMessage =
       data?.error?.message ||
       data?.error ||
       `Gemini API request failed (HTTP ${resp.status}).`;
     const err = new Error(errMessage);
     err.status = resp.status;
-    throw err;
+    lastError = err;
+
+    const shouldRetry = resp.status === 429 || resp.status === 503 || resp.status === 404;
+    if (!shouldRetry || i === candidateModels.length - 1) {
+      throw err;
+    }
   }
 
-  return data;
+  throw lastError || new Error('Gemini API request failed.');
 }
 
 function extractTextFromGeminiResponse(data) {
