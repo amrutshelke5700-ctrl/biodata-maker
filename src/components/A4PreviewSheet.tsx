@@ -849,7 +849,7 @@ const SectionHeading: React.FC<{
   );
 };
 
-export const A4PreviewSheet: React.FC<A4PreviewSheetProps> = ({
+export const A4PreviewSheet: React.FC<A4PreviewSheetProps> = React.memo(({
   mode,
   language,
   templateId,
@@ -909,7 +909,7 @@ export const A4PreviewSheet: React.FC<A4PreviewSheetProps> = ({
       )}
     </div>
   );
-};
+});
 
 const MarriageContent: React.FC<{
   data: MarriageBiodata;

@@ -379,7 +379,7 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/65 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="feedback-review-modal-title"
@@ -397,7 +397,7 @@ export const FeedbackReviewModal: React.FC<FeedbackReviewModalProps> = ({
           className="flex items-start justify-between gap-3 px-5 py-4 bg-gradient-to-r from-[#09123B] via-[#1E236D] to-[#5B21B6] text-white"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
               <MessageSquareHeart className="w-5 h-5 text-[#FACC15]" />
             </div>
             <div className="min-w-0">

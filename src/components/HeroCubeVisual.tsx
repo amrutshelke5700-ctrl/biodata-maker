@@ -52,17 +52,11 @@ export const HeroCubeVisual: React.FC<HeroCubeVisualProps> = ({ onNavigate }) =>
   };
 
   return (
-    <div className="relative w-full max-w-md mx-auto lg:max-w-none select-none">
-      {/* Subtle Ambient Radial Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none -inset-4 absolute rounded-3xl bg-gradient-to-tr from-violet-600/25 via-indigo-500/15 to-cyan-500/25 blur-2xl"
-      />
-
-      {/* Interactive Dark Glass Toolkit Preview Card */}
-      <div className="relative z-10 rounded-2xl bg-[#0F1629]/90 backdrop-blur-xl border border-white/15 shadow-[0_24px_60px_rgba(9,13,22,0.7)] overflow-hidden">
+    <div className="w-full max-w-md mx-auto lg:max-w-none select-none">
+      {/* Interactive Dark Toolkit Preview Card */}
+      <div className="rounded-2xl bg-[#0F1629] border border-white/15 shadow-md overflow-hidden">
         {/* Top Window Bar + Mode Switcher */}
-        <div className="px-3.5 py-2.5 border-b border-white/10 bg-[#0B0F19]/80 flex items-center justify-between gap-2">
+        <div className="px-3.5 py-2.5 border-b border-white/10 bg-[#0B0F19] flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />

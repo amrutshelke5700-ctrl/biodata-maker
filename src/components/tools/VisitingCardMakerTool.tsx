@@ -2331,7 +2331,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
       {/* Photo / Logo Crop Modal (Circular & Square 1:1) */}
       {isCropOpen && rawUploadUrl && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75"
           role="dialog"
           aria-modal="true"
           onClick={() => !isCropping && setIsCropOpen(false)}

@@ -372,18 +372,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div lang={uiLang} dir="ltr" className="w-full max-w-full box-border">
       {/* 1. Dark AI Studio Hero Banner */}
       <div className="w-full sm:max-w-7xl sm:mx-auto sm:px-6 sm:pt-5">
-        <section className="relative w-full overflow-hidden rounded-b-[28px] sm:rounded-3xl bg-gradient-to-br from-[#090D16] via-[#11182E] to-[#1E1B4B] border-b sm:border border-white/10 text-white px-4 pt-6 pb-7 sm:p-8 lg:p-10 shadow-[0_24px_60px_rgba(9,13,22,0.55)]">
-          {/* Ambient Violet & Cyan Radial Glows */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none -top-24 right-4 absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-violet-600/25 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none -bottom-24 -left-12 w-72 h-72 sm:w-80 sm:h-80 absolute rounded-full bg-cyan-500/20 blur-3xl"
-          />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <section className="w-full overflow-hidden rounded-b-[28px] sm:rounded-3xl bg-gradient-to-br from-[#090D16] via-[#11182E] to-[#1E1B4B] border-b sm:border border-white/10 text-white px-4 pt-6 pb-7 sm:p-8 lg:p-10 shadow-md">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Copy, Primary CTA, Trust Strip & Search */}
             <div className="lg:col-span-7 min-w-0 space-y-4 sm:space-y-5">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
@@ -412,7 +402,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={scrollToToolsGrid}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow-[0_10px_28px_rgba(99,102,241,0.4)] transition-all active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
                 >
                   <span>Explore All {TOOL_CATALOG.length} Tools</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -430,7 +420,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               {/* Search Input inside Hero */}
               <form onSubmit={handleSearchSubmit} className="w-full max-w-xl">
-                <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19]/85 backdrop-blur-md p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/20 shadow-lg">
+                <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19] p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/20">
                   <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                   <label htmlFor="home-tool-search" className="sr-only">
                     Search across all {TOOL_CATALOG.length} browser utility tools
@@ -557,7 +547,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleCategorySelect(cat.key, true)}
-                  className={`group rounded-2xl bg-white dark:bg-[#151B2E]/90 backdrop-blur-md border p-3 sm:p-4 text-left flex items-center gap-3 transition-all cursor-pointer shadow-xs hover:-translate-y-0.5 hover:shadow-lg ${
+                  className={`group rounded-2xl bg-white dark:bg-[#151B2E] border p-3 sm:p-4 text-left flex items-center gap-3 transition-colors cursor-pointer shadow-xs ${
                     isActive
                       ? 'border-violet-500 ring-2 ring-violet-500/40 dark:border-cyan-400 dark:ring-cyan-400/30'
                       : `border-slate-200 dark:border-white/10 ${cat.accentBorderClass}`
@@ -698,7 +688,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {filteredTools.map((tool) => (
                 <article
                   key={tool.id}
-                  className="group relative w-full max-w-full min-w-0 box-border text-left bg-white dark:bg-[#151B2E]/90 backdrop-blur-md border border-slate-200 dark:border-white/10 hover:border-violet-500/60 dark:hover:border-violet-500/50 focus-within:ring-2 focus-within:ring-violet-500 rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-3 transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(124,58,237,0.16)] overflow-hidden"
+                  className="group relative w-full max-w-full min-w-0 box-border text-left bg-white dark:bg-[#151B2E] border border-slate-200 dark:border-white/10 hover:border-violet-500/60 dark:hover:border-violet-500/50 focus-within:ring-2 focus-within:ring-violet-500 rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-3 transition-colors hover:shadow-sm overflow-hidden"
                 >
                   <div className="space-y-2.5 min-w-0 w-full">
                     <div className="flex items-start justify-between gap-2 min-w-0">
@@ -820,15 +810,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* 5. Free Access Promo & Recently Used Strip */}
         <section className="w-full max-w-full space-y-5">
-          <div className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#0E7490] border border-white/15 text-white px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xl">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none -left-8 -top-8 absolute w-40 h-40 rounded-full bg-violet-500/25 blur-2xl"
-            />
-            <div className="relative z-10 flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+          <div className="rounded-2xl overflow-hidden bg-gradient-to-r from-[#0F172A] via-[#1E1B4B] to-[#0E7490] border border-white/15 text-white px-4 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-sm">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
               <div
                 aria-hidden="true"
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center shrink-0 shadow-[0_6px_20px_rgba(6,182,212,0.35)]"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center shrink-0"
               >
                 <Sparkles className="w-6 h-6 text-white" />
               </div>

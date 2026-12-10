@@ -1,13 +1,10 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowLeftRight,
   Briefcase,
   Cake,
   Calculator,
   Check,
-  CheckCircle2,
-  ChevronDown,
   Clock,
   Contact,
   Cpu,
@@ -15,19 +12,15 @@ import {
   Download,
   Eraser,
   ExternalLink,
-  Eye,
   FileCheck2,
   FileDown,
-  FileText,
   Files,
   Globe,
   Heart,
   History,
   Home,
   IdCard,
-  Languages,
   LayoutGrid,
-  Loader2,
   Mail,
   Menu,
   Moon,
@@ -48,23 +41,18 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { HomePage } from './components/HomePage';
 import { SeoGuideFooter } from './components/SeoGuideFooter';
-import { WhatsAppShareButton } from './components/tools/WhatsAppShareBar';
-
-const SampleResultPreview = lazy(() =>
-  import('./components/tools/SampleResultPreview').then((m) => ({
-    default: m.SampleResultPreview,
-  }))
-);
 import type { SelectedCheckoutPlan } from './components/ProPricingModal';
 import type { ProStatusModalMode } from './components/ProStatusModal';
+import type { PendingPhotoTransfer } from './components/tools/BiodataResumeWorkspace';
 
-const A4PreviewSheet = lazy(() =>
-  import('./components/A4PreviewSheet').then((m) => ({ default: m.A4PreviewSheet }))
+const HomePage = lazy(() =>
+  import('./components/HomePage').then((m) => ({ default: m.HomePage }))
 );
-const BiodataForm = lazy(() =>
-  import('./components/BiodataForm').then((m) => ({ default: m.BiodataForm }))
+const BiodataResumeWorkspace = lazy(() =>
+  import('./components/tools/BiodataResumeWorkspace').then((m) => ({
+    default: m.BiodataResumeWorkspace,
+  }))
 );
 const FeedbackReviewModal = lazy(() =>
   import('./components/FeedbackReviewModal').then((m) => ({ default: m.FeedbackReviewModal }))
@@ -77,12 +65,6 @@ const ProPricingModal = lazy(() =>
 );
 const ProStatusModal = lazy(() =>
   import('./components/ProStatusModal').then((m) => ({ default: m.ProStatusModal }))
-);
-const PromoCodeModal = lazy(() =>
-  import('./components/PromoCodeModal').then((m) => ({ default: m.PromoCodeModal }))
-);
-const TemplateSelector = lazy(() =>
-  import('./components/TemplateSelector').then((m) => ({ default: m.TemplateSelector }))
 );
 const AgeCalculatorTool = lazy(() =>
   import('./components/tools/AgeCalculatorTool').then((m) => ({ default: m.AgeCalculatorTool }))
@@ -141,9 +123,6 @@ const RentReceiptSalarySlipTool = lazy(() =>
 const SignatureResizeTool = lazy(() =>
   import('./components/tools/SignatureResizeTool').then((m) => ({ default: m.SignatureResizeTool }))
 );
-const ToolSeoSection = lazy(() =>
-  import('./components/tools/ToolSeoSection').then((m) => ({ default: m.ToolSeoSection }))
-);
 const VisitingCardMakerTool = lazy(() =>
   import('./components/tools/VisitingCardMakerTool').then((m) => ({
     default: m.VisitingCardMakerTool,
@@ -152,53 +131,20 @@ const VisitingCardMakerTool = lazy(() =>
 const WatermarkAdderTool = lazy(() =>
   import('./components/tools/WatermarkAdderTool').then((m) => ({ default: m.WatermarkAdderTool }))
 );
-const PostDownloadSuccessBar = lazy(() =>
-  import('./components/tools/PostDownloadSuccessBar').then((m) => ({
-    default: m.PostDownloadSuccessBar,
-  }))
-);
 const WordCounterTypingTool = lazy(() =>
   import('./components/tools/WordCounterTypingTool').then((m) => ({
     default: m.WordCounterTypingTool,
   }))
 );
-import {
-  AppLanguage,
-  BiodataMode,
-  DEFAULT_RESUME_CUSTOMIZATION,
-  EMPTY_JOB_DATA,
-  EMPTY_MARRIAGE_DATA,
-  JobBiodata,
-  MarriageBiodata,
-  ResumeCustomization,
-  TEMPLATES,
-  TemplateId,
-} from './types/biodata';
-import {
-  LANGUAGE_LIST,
-  VALID_LANGUAGES,
-  ensureLanguageFontLoaded,
-  getLanguageMeta,
-} from './utils/languageFonts';
-import {
-  pushDataLayerEvent,
-  trackFileDownloadEvent,
-  trackGa4PageView,
-  trackToolDownload,
-} from './utils/gtm';
+import { ensureLanguageFontLoaded, getLanguageMeta } from './utils/languageFonts';
+import { trackGa4PageView } from './utils/gtm';
 import {
   fetchDownloadCount,
-  formatDownloadCount,
   getInitialDownloadCount,
   incrementDownloadCount,
 } from './utils/downloadCounter';
 import { useProStatus } from './context/ProContext';
-import { IS_FREE_PROMO_ACTIVE, isTemplatePro } from './utils/proState';
-import {
-  getReligionConfig,
-  isKnownReligionDefaultTitle,
-  translateReligionSect,
-} from './utils/religionConfig';
+import { IS_FREE_PROMO_ACTIVE } from './utils/proState';
 import {
   AppRoute,
   LEGAL_ROUTES,
@@ -213,8 +159,6 @@ import {
   getRecentToolRoutes,
   recordRecentToolRoute,
 } from './utils/recentTools';
-import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
-import { SAMPLE_DATA_BY_LANGUAGE, getSampleBundle } from './utils/sampleData';
 import {
   PartialUiMap,
   UI_LANGUAGE_OPTIONS,
@@ -224,22 +168,8 @@ import {
   pickLocalized,
   saveUiLang,
 } from './utils/siteI18n';
-import {
-  HEIGHT_OPTIONS,
-  MAHARASHTRA_BIRTHPLACES,
-  RASHI_OPTIONS,
-  formatBirthTimeValue,
-  parseBirthTime,
-  translateSmartFieldValue,
-} from './utils/smartFieldOptions';
-import { getLocalizedTemplateCopy } from './utils/templateTranslations';
-import { getCopy } from './utils/translations';
 import { FEEDBACK_MODAL_EVENT, UserReview, loadSavedUserReviews } from './utils/userReviews';
 
-const STORAGE_KEY_MARRIAGE = 'marathi_biodata_marriage_v4';
-const STORAGE_KEY_JOB = 'marathi_biodata_job_v2';
-const STORAGE_KEY_LANG = 'marathi_biodata_lang_v1';
-const STORAGE_KEY_RESUME_CUSTOMIZATION = 'sadhanbox_resume_customization_v1';
 const THEME_STORAGE_KEY = 'sadhanbox_theme_v2';
 
 type ThemeMode = 'light' | 'dark';
@@ -309,16 +239,6 @@ const IN_APP_BANNER_COPY: PartialUiMap<{
   },
 };
 
-function getInitialDocumentLanguage(): AppLanguage {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY_LANG) as AppLanguage | null;
-    if (saved && VALID_LANGUAGES.includes(saved)) return saved;
-  } catch {
-    // Ignore storage errors
-  }
-  return getInitialUiLang();
-}
-
 function getInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return '/';
   return normalizeAppRoute(window.location.pathname);
@@ -328,38 +248,6 @@ function isSocialInAppBrowser(): boolean {
   if (typeof navigator === 'undefined') return false;
   const ua = navigator.userAgent || '';
   return /FBAN|FBAV|Instagram/i.test(ua);
-}
-
-function loadSavedState<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return { ...fallback, ...JSON.parse(raw) };
-  } catch {
-    return fallback;
-  }
-}
-
-function isSameMarriageContent(a: MarriageBiodata, b: MarriageBiodata): boolean {
-  const { photoDataUrl: _p1, photoShape: _s1, showAge: _a1, ...restA } = a;
-  const { photoDataUrl: _p2, photoShape: _s2, showAge: _a2, ...restB } = b;
-  return JSON.stringify(restA) === JSON.stringify(restB);
-}
-
-function isSameJobContent(a: JobBiodata, b: JobBiodata): boolean {
-  const normalize = (data: JobBiodata) => ({
-    fullName: data.fullName,
-    designation: data.designation,
-    mobile: data.mobile,
-    email: data.email,
-    address: data.address,
-    careerObjective: data.careerObjective,
-    educationList: data.educationList.map(({ id: _id, ...rest }) => rest),
-    experienceList: data.experienceList.map(({ id: _id, ...rest }) => rest),
-    skills: data.skills,
-    languages: data.languages,
-  });
-  return JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
 }
 
 function isLegalRoute(route: AppRoute): route is LegalRoute {
@@ -476,7 +364,6 @@ export default function App() {
   const [activeRoute, setActiveRoute] = useState<AppRoute>(getInitialRoute);
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [uiLang, setUiLang] = useState<UiLang>(getInitialUiLang);
-  const [language, setLanguage] = useState<AppLanguage>(getInitialDocumentLanguage);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -488,6 +375,7 @@ export default function App() {
       // Ignore storage errors
     }
   }, [theme]);
+
   const {
     isPro: proActive,
     singleCredits,
@@ -501,23 +389,8 @@ export default function App() {
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
   const [feedbackInitialToolId, setFeedbackInitialToolId] = useState<string>('general');
   const [userReviews, setUserReviews] = useState<UserReview[]>(() => loadSavedUserReviews());
-
-  const [mode, setMode] = useState<BiodataMode>(() =>
-    getInitialRoute() === '/resume-maker' ? 'job' : 'marriage'
-  );
-  const [templateId, setTemplateId] = useState<TemplateId>(() =>
-    getInitialRoute() === '/resume-maker' ? 'modern-blue' : 'lotus-rose'
-  );
-  const [marriageData, setMarriageData] = useState<MarriageBiodata>(() => {
-    const lang = getInitialDocumentLanguage();
-    return loadSavedState(STORAGE_KEY_MARRIAGE, getSampleBundle(lang).marriage);
-  });
-  const [jobData, setJobData] = useState<JobBiodata>(() => {
-    const lang = getInitialDocumentLanguage();
-    return loadSavedState(STORAGE_KEY_JOB, getSampleBundle(lang).job);
-  });
-  const [resumeCustomization, setResumeCustomization] = useState<ResumeCustomization>(() =>
-    loadSavedState(STORAGE_KEY_RESUME_CUSTOMIZATION, DEFAULT_RESUME_CUSTOMIZATION)
+  const [pendingPhotoTransfer, setPendingPhotoTransfer] = useState<PendingPhotoTransfer | null>(
+    null
   );
 
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
@@ -536,23 +409,8 @@ export default function App() {
     activeRoute === '/biodata-maker' || activeRoute === '/resume-maker';
 
   const s = getSiteStrings(uiLang);
-  const copy = getCopy(language);
-  const langMeta = getLanguageMeta(language);
   const uiLangMeta = getLanguageMeta(uiLang);
 
-  const [mobilePane, setMobilePane] = useState<'editor' | 'preview'>('editor');
-  const previewWrapperRef = useRef<HTMLDivElement | null>(null);
-  const [previewScale, setPreviewScale] = useState<number>(0.68);
-
-  const sampleCaptureRef = useRef<HTMLDivElement | null>(null);
-  const hdCaptureRef = useRef<HTMLDivElement | null>(null);
-
-  const [isExportingSample, setIsExportingSample] = useState(false);
-  const [isExportingHd, setIsExportingHd] = useState(false);
-  const [lastBiodataDownloadBytes, setLastBiodataDownloadBytes] = useState<number | null>(null);
-  const [resumeWatermarkEnabled, setResumeWatermarkEnabled] = useState(false);
-  const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
-  const [exportError, setExportError] = useState('');
   const [showFreePromoBanner, setShowFreePromoBanner] = useState<boolean>(IS_FREE_PROMO_ACTIVE);
   const [showInAppBanner, setShowInAppBanner] = useState<boolean>(isSocialInAppBrowser);
   const [downloadCount, setDownloadCount] = useState<number>(getInitialDownloadCount);
@@ -622,45 +480,16 @@ export default function App() {
       if (TOOL_CATALOG.some((t) => t.route === nextRoute)) {
         setRecentToolRoutes(recordRecentToolRoute(nextRoute as ToolRoute));
       }
-      if (nextRoute === '/resume-maker') {
-        setMode('job');
-        setTemplateId((prev) => {
-          const tpl = TEMPLATES.find((t) => t.id === prev);
-          return tpl?.category === 'traditional' ? 'modern-blue' : prev;
-        });
-      } else if (nextRoute === '/biodata-maker') {
-        setMode('marriage');
-      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const syncModeForRoute = (nextRoute: AppRoute) => {
-    if (nextRoute === '/resume-maker') {
-      setMode('job');
-      const activeTpl = TEMPLATES.find((t) => t.id === templateId);
-      if (activeTpl?.category === 'traditional') {
-        setTemplateId('modern-blue');
-      }
-    } else if (nextRoute === '/biodata-maker') {
-      setMode('marriage');
-      if (
-        templateId === 'modern-blue' ||
-        templateId === 'charcoal-exec' ||
-        templateId === 'teal-modern'
-      ) {
-        setTemplateId('lotus-rose');
-      }
-    }
-  };
-
-  const navigateTo = (nextRoute: AppRoute) => {
+  const navigateTo = useCallback((nextRoute: AppRoute) => {
     setIsToolsMenuOpen(false);
     setIsQuickMenuOpen(false);
     setIsHistorySheetOpen(false);
     setIsProfileSheetOpen(false);
-    syncModeForRoute(nextRoute);
     setActiveRoute(nextRoute);
     if (TOOL_CATALOG.some((t) => t.route === nextRoute)) {
       setRecentToolRoutes(recordRecentToolRoute(nextRoute as ToolRoute));
@@ -669,7 +498,7 @@ export default function App() {
       window.history.pushState({}, '', nextRoute);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  }, []);
 
   const navigateToHomeSection = (sectionId: string) => {
     setIsToolsMenuOpen(false);
@@ -683,354 +512,80 @@ export default function App() {
       }
       window.setTimeout(() => {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      }, 150);
     } else {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  const openProModal = (initialPlan: SelectedCheckoutPlan = 'monthly') => {
+  const openProModal = useCallback((initialPlan: SelectedCheckoutPlan = 'monthly') => {
     setProModalInitialPlan(initialPlan);
     setIsProModalOpen(true);
-  };
+  }, []);
 
-  // Update HTML lang, direction, font stack, and dynamic SEO metadata per route & selected uiLang
+  // Update HTML lang, font stack, and dynamically load route SEO metadata without bloating initial JS
   useEffect(() => {
-    if (isBiodataOrResumeRoute) {
-      const meta = getLanguageMeta(language);
-      document.documentElement.lang = language;
-      document.documentElement.dir = meta.dir;
-      document.body.style.fontFamily = uiLangMeta.fontStack;
-      void ensureLanguageFontLoaded(language);
-      void ensureLanguageFontLoaded(uiLang);
-    } else {
+    if (!isBiodataOrResumeRoute) {
       document.documentElement.lang = uiLang;
       document.documentElement.dir = 'ltr';
-      document.body.style.fontFamily = uiLangMeta.fontStack;
-      void ensureLanguageFontLoaded(uiLang);
     }
+    document.body.style.fontFamily = uiLangMeta.fontStack;
+    void ensureLanguageFontLoaded(uiLang);
 
-    const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
-    document.title = seoMeta.title;
-    upsertMetaTag('name', 'description', seoMeta.description);
-    upsertCanonicalLink(seoMeta.canonicalUrl);
-    upsertMetaTag('property', 'og:type', seoMeta.ogType);
-    upsertMetaTag('property', 'og:title', seoMeta.title);
-    upsertMetaTag('property', 'og:description', seoMeta.description);
-    upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
-    upsertMetaTag('name', 'twitter:title', seoMeta.title);
-    upsertMetaTag('name', 'twitter:description', seoMeta.description);
-    upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
-  }, [activeRoute, isBiodataOrResumeRoute, language, uiLang, uiLangMeta.fontStack]);
+    let cancelled = false;
+    void import('./utils/toolSeoContent').then(({ getRouteJsonLd, getRouteSeoMeta }) => {
+      if (cancelled) return;
+      const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
+      document.title = seoMeta.title;
+      upsertMetaTag('name', 'description', seoMeta.description);
+      upsertCanonicalLink(seoMeta.canonicalUrl);
+      upsertMetaTag('property', 'og:type', seoMeta.ogType);
+      upsertMetaTag('property', 'og:title', seoMeta.title);
+      upsertMetaTag('property', 'og:description', seoMeta.description);
+      upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
+      upsertMetaTag('name', 'twitter:title', seoMeta.title);
+      upsertMetaTag('name', 'twitter:description', seoMeta.description);
+      upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeRoute, isBiodataOrResumeRoute, uiLang, uiLangMeta.fontStack]);
 
   // Send GA4 page_view event whenever the user visits or navigates to any route
   useEffect(() => {
     trackGa4PageView(activeRoute, document.title);
   }, [activeRoute]);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_LANG, language);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [language]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_MARRIAGE, JSON.stringify(marriageData));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [marriageData]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_JOB, JSON.stringify(jobData));
-    } catch {
-      // Ignore quota errors
-    }
-  }, [jobData]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(
-        STORAGE_KEY_RESUME_CUSTOMIZATION,
-        JSON.stringify(resumeCustomization)
-      );
-    } catch {
-      // Ignore quota errors
-    }
-  }, [resumeCustomization]);
-
-  useEffect(() => {
-    if (!isBiodataOrResumeRoute) return;
-    const el = previewWrapperRef.current;
-    if (!el) return;
-
-    const updateScale = () => {
-      const availableWidth = el.clientWidth;
-      if (availableWidth > 0) {
-        const nextScale = Math.min(1, availableWidth / 794);
-        setPreviewScale(nextScale);
-      }
-    };
-
-    updateScale();
-    const observer = new ResizeObserver(updateScale);
-    observer.observe(el);
-    window.addEventListener('resize', updateScale);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', updateScale);
-    };
-  }, [mobilePane, isBiodataOrResumeRoute, activeRoute]);
-
-  const handleToolDownload = () => {
+  const handleToolDownload = useCallback(() => {
     void incrementDownloadCount().then(setDownloadCount);
-  };
-
-  const handleLanguageSwitch = (nextLang: AppLanguage) => {
-    if (nextLang === language) return;
-    setLanguage(nextLang);
-
-    const targetBundle = getSampleBundle(nextLang);
-    const allBundles = Object.values(SAMPLE_DATA_BY_LANGUAGE);
-
-    const isMarriageSample = allBundles.some((bundle) =>
-      isSameMarriageContent(marriageData, bundle.marriage)
-    );
-    const isMarriageEmpty =
-      isSameMarriageContent(marriageData, EMPTY_MARRIAGE_DATA) ||
-      isSameMarriageContent(marriageData, {
-        ...EMPTY_MARRIAGE_DATA,
-        religion: marriageData.religion,
-        headerTitle: marriageData.headerTitle,
-      });
-
-    if (isMarriageSample) {
-      setMarriageData((prev) => ({
-        ...targetBundle.marriage,
-        showAge: prev.showAge ?? true,
-        photoDataUrl: prev.photoDataUrl,
-        photoShape: prev.photoShape,
-      }));
-    } else if (isMarriageEmpty && isKnownReligionDefaultTitle(marriageData.headerTitle)) {
-      const cfg = getReligionConfig(marriageData.religion);
-      setMarriageData((prev) => ({
-        ...EMPTY_MARRIAGE_DATA,
-        religion: prev.religion,
-        headerTitle: cfg.defaultTitle[nextLang],
-        showAge: prev.showAge ?? true,
-        photoDataUrl: prev.photoDataUrl,
-        photoShape: prev.photoShape,
-      }));
-    } else {
-      setMarriageData((prev) => {
-        const parsed = parseBirthTime(prev.birthTime, nextLang);
-        const convertedTime =
-          parsed.hour && parsed.minute
-            ? formatBirthTimeValue(parsed.hour, parsed.minute, parsed.period, nextLang)
-            : prev.birthTime;
-        const cfg = getReligionConfig(prev.religion);
-        const nextHeaderTitle = isKnownReligionDefaultTitle(prev.headerTitle)
-          ? cfg.defaultTitle[nextLang]
-          : prev.headerTitle;
-        return {
-          ...prev,
-          headerTitle: nextHeaderTitle,
-          height: translateSmartFieldValue(HEIGHT_OPTIONS, prev.height, nextLang),
-          rashi: translateSmartFieldValue(RASHI_OPTIONS, prev.rashi, nextLang),
-          sect: translateReligionSect(prev.religion, prev.sect, nextLang),
-          birthPlace: translateSmartFieldValue(MAHARASHTRA_BIRTHPLACES, prev.birthPlace, nextLang),
-          birthTime: convertedTime,
-        };
-      });
-    }
-
-    const isJobSample = allBundles.some((bundle) => isSameJobContent(jobData, bundle.job));
-
-    if (isJobSample) {
-      setJobData((prev) => ({
-        ...targetBundle.job,
-        photoDataUrl: prev.photoDataUrl,
-        photoShape: prev.photoShape,
-        portfolioUrl: prev.portfolioUrl || '',
-      }));
-    }
-  };
+  }, []);
 
   const handleUiLangChange = (nextUiLang: UiLang) => {
     setUiLang(nextUiLang);
     saveUiLang(nextUiLang);
-    handleLanguageSwitch(nextUiLang);
   };
 
-  const handleUsePhotoInMaker = (dataUrl: string, target: 'biodata' | 'resume') => {
-    if (target === 'biodata') {
-      setMarriageData((prev) => ({ ...prev, photoDataUrl: dataUrl }));
-      navigateTo('/biodata-maker');
-    } else {
-      setJobData((prev) => ({ ...prev, photoDataUrl: dataUrl }));
-      navigateTo('/resume-maker');
-    }
-  };
+  const handleUsePhotoInMaker = useCallback(
+    (dataUrl: string, target: 'biodata' | 'resume') => {
+      setPendingPhotoTransfer({ dataUrl, target, nonce: Date.now() });
+      navigateTo(target === 'biodata' ? '/biodata-maker' : '/resume-maker');
+    },
+    [navigateTo]
+  );
 
-  const handleModeSwitch = (nextMode: BiodataMode) => {
-    setMode(nextMode);
-    const nextRoute: AppRoute = nextMode === 'job' ? '/resume-maker' : '/biodata-maker';
-    setActiveRoute(nextRoute);
-    if (window.location.pathname !== nextRoute) {
-      window.history.pushState({}, '', nextRoute);
-    }
+  const handleConsumePhotoTransfer = useCallback(() => {
+    setPendingPhotoTransfer(null);
+  }, []);
 
-    const activeTpl = TEMPLATES.find((t) => t.id === templateId);
-    if (nextMode === 'job' && activeTpl?.category === 'traditional') {
-      setTemplateId('modern-blue');
-    } else if (
-      nextMode === 'marriage' &&
-      (templateId === 'modern-blue' ||
-        templateId === 'charcoal-exec' ||
-        templateId === 'teal-modern')
-    ) {
-      setTemplateId('lotus-rose');
-    }
-  };
-
-  const handleLoadSample = () => {
-    const bundle = getSampleBundle(language);
-    if (mode === 'marriage') {
-      setMarriageData((prev) => ({
-        ...bundle.marriage,
-        photoDataUrl: prev.photoDataUrl,
-        photoShape: prev.photoShape,
-      }));
-    } else {
-      setJobData((prev) => ({
-        ...bundle.job,
-        photoDataUrl: prev.photoDataUrl,
-        photoShape: prev.photoShape,
-      }));
-    }
-  };
-
-  const handleClearAll = () => {
-    if (mode === 'marriage') {
-      const cfg = getReligionConfig(marriageData.religion);
-      setMarriageData({
-        ...EMPTY_MARRIAGE_DATA,
-        religion: cfg.id,
-        headerTitle: cfg.defaultTitle[language],
-      });
-    } else {
-      setJobData(EMPTY_JOB_DATA);
-    }
-  };
-
-  const getPdfFilename = (isSample: boolean) => {
-    const rawName =
-      mode === 'marriage' ? marriageData.fullName.trim() : jobData.fullName.trim();
-    const fallbackPrefix = mode === 'marriage' ? copy.pdfMarriagePrefix : copy.pdfJobPrefix;
-    const safePrefix = rawName
-      ? rawName.replace(/\s+/g, '-').slice(0, 32)
-      : fallbackPrefix;
-    const suffix = isSample ? copy.pdfSampleSuffix : copy.pdfHdSuffix;
-    return `${safePrefix}-${suffix}.pdf`;
-  };
-
-  const handleDownloadSample = async () => {
-    if (!sampleCaptureRef.current) return;
-    const filename = getPdfFilename(true);
-    const documentType = mode === 'marriage' ? 'biodata' : 'resume';
-    setExportError('');
-    setIsExportingSample(true);
-    try {
-      const { exportA4Pdf } = await import('./utils/pdfExport');
-      const pdfBytes = await exportA4Pdf({
-        element: sampleCaptureRef.current,
-        filename,
-        language,
-      });
-      trackFileDownloadEvent({
-        documentType,
-        fileName: filename,
-        downloadVariant: 'free_sample',
-        templateId,
-        language,
-      });
-      trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'pdf', false);
-      handleToolDownload();
-      setLastBiodataDownloadBytes(pdfBytes);
-    } catch {
-      setExportError(copy.exportErrorMsg);
-    } finally {
-      setIsExportingSample(false);
-    }
-  };
-
-  const handleDownloadHd = async (method: 'promo_code' | 'upi_payment' = 'upi_payment') => {
-    if (!hdCaptureRef.current) return;
-    const filename = getPdfFilename(false);
-    const documentType = mode === 'marriage' ? 'biodata' : 'resume';
-    setExportError('');
-    setIsExportingHd(true);
-    try {
-      pushDataLayerEvent('biodata_pdf_download', {
-        download_method: method,
-        biodata_mode: mode,
-        document_type: documentType,
-        template_id: templateId,
-        language,
-      });
-      const { exportA4Pdf } = await import('./utils/pdfExport');
-      const pdfBytes = await exportA4Pdf({
-        element: hdCaptureRef.current,
-        filename,
-        language,
-      });
-      trackFileDownloadEvent({
-        documentType,
-        fileName: filename,
-        downloadVariant: 'hd_pdf',
-        downloadMethod: method,
-        templateId,
-        language,
-      });
-      trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'pdf', true);
-      handleToolDownload();
-      setLastBiodataDownloadBytes(pdfBytes);
-    } catch {
-      setExportError(copy.exportErrorMsg);
-      throw new Error('HD PDF export failed');
-    } finally {
-      setIsExportingHd(false);
-    }
-  };
-
-  const handleOpenHdModal = () => {
-    setExportError('');
-    if (proActive) {
-      void handleDownloadHd('upi_payment');
-      return;
-    }
-    if (singleCredits > 0) {
-      consumeSingleCredit();
-      void handleDownloadHd('upi_payment');
-      return;
-    }
-    setIsPromoModalOpen(true);
-  };
-
-  const activeTemplate = TEMPLATES.find((t) => t.id === templateId) || TEMPLATES[0];
-  const activeTemplateName = getLocalizedTemplateCopy(activeTemplate.id, language).name;
-  const modeLabel = mode === 'marriage' ? copy.marriageTab : copy.jobTab;
   const bannerStrings = pickLocalized(IN_APP_BANNER_COPY, uiLang);
   const activeLangOption =
     UI_LANGUAGE_OPTIONS.find((item) => item.code === uiLang) || UI_LANGUAGE_OPTIONS[0];
 
   return (
     <div
-      dir={isBiodataOrResumeRoute ? langMeta.dir : 'ltr'}
+      dir="ltr"
       style={{
         fontFamily: uiLangMeta.fontStack,
       }}
@@ -1101,7 +656,7 @@ export default function App() {
       <header
         lang={uiLang}
         dir="ltr"
-        className="sadhan-header-surface w-full max-w-full box-border bg-white/90 dark:bg-[#0B0F19]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 sticky top-0 z-30 shadow-2xs"
+        className="sadhan-header-surface w-full max-w-full box-border bg-white dark:bg-[#0B0F19] border-b border-slate-200 dark:border-white/10 sticky top-0 z-30"
       >
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 box-border">
           {/* Left: Clean Hamburger Menu Button + SadhanBox Logo & Wordmark */}
@@ -1304,7 +859,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateToHomeSection('all-tools-grid')}
-              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white border border-white/20 px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-bold shadow-[0_4px_16px_rgba(124,58,237,0.35)] whitespace-nowrap shrink-0 cursor-pointer hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 text-white border border-white/20 px-2.5 sm:px-3.5 py-1.5 text-[10px] sm:text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hover:brightness-110 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5 text-cyan-200 shrink-0" aria-hidden="true" />
               <span>100% Free</span>
@@ -1429,11 +984,8 @@ export default function App() {
       <main id="top" className="flex-1 w-full max-w-full overflow-x-hidden box-border">
         <Suspense
           fallback={
-            <div className="w-full max-w-7xl mx-auto px-4 py-16 flex items-center justify-center">
-              <div className="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-600">
-                <Loader2 className="w-5 h-5 animate-spin text-[#1E40AF]" aria-hidden="true" />
-                <span>Loading tool...</span>
-              </div>
+            <div className="p-8 text-center text-sm font-semibold text-slate-600 dark:text-slate-300">
+              Loading...
             </div>
           }
         >
@@ -1641,407 +1193,25 @@ export default function App() {
           />
         )}
 
-        {/* Marriage Biodata Maker & Resume Maker Workspace */}
-        {isBiodataOrResumeRoute && (
-          <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-6 space-y-6 box-border">
-            {/* Back to Home + Document Language Selector */}
-            <div lang={uiLang} dir="ltr" className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => navigateTo('/')}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#1E40AF] dark:text-cyan-300 bg-white dark:bg-[#151B2E]/90 hover:bg-indigo-50 dark:hover:bg-[#1E293B] border border-indigo-200/80 dark:border-white/10 hover:border-indigo-300 dark:hover:border-violet-500/50 rounded-full transition-colors cursor-pointer shadow-2xs"
-              >
-                <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{s.backToHome}</span>
-              </button>
-
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <WhatsAppShareButton
-                  uiLang={uiLang}
-                  route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
-                  toolTitle={modeLabel}
-                />
-                <span className="hidden sm:inline text-xs font-semibold text-slate-600 dark:text-slate-300">
-                  {copy.languageLabel}
-                </span>
-                <div className="relative inline-flex items-center shrink-0">
-                  <Languages
-                    className="w-4 h-4 text-indigo-600 dark:text-cyan-300 pointer-events-none absolute left-3"
-                    aria-hidden="true"
-                  />
-                  <select
-                    id="app-language-select"
-                    aria-label={copy.langAriaLabel}
-                    value={language}
-                    onChange={(e) => handleLanguageSwitch(e.target.value as AppLanguage)}
-                    className="appearance-none bg-white dark:bg-[#151B2E]/90 hover:bg-indigo-50 dark:hover:bg-[#1E293B] border border-indigo-200/80 dark:border-white/10 hover:border-indigo-300 text-slate-900 dark:text-white text-xs sm:text-sm font-bold rounded-full py-2 pl-9 pr-8 cursor-pointer focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors whitespace-nowrap shadow-2xs"
-                  >
-                    {LANGUAGE_LIST.map((langItem) => (
-                      <option key={langItem.code} value={langItem.code}>
-                        {langItem.nativeName}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    className="w-3.5 h-3.5 text-indigo-600 dark:text-cyan-300 pointer-events-none absolute right-3"
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Top Mode Switcher Bar (Dark AI Studio Brand Card) */}
-            <section
-              id="mode-switcher"
-              className="relative overflow-hidden w-full max-w-full box-border bg-gradient-to-r from-[#090D16] via-[#171C3A] to-[#261B4D] border border-white/10 text-white rounded-3xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-[0_18px_45px_rgba(9,13,22,0.5)]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none -top-14 -right-10 absolute w-56 h-56 rounded-full bg-violet-500/25 blur-2xl"
-              />
-              <div className="relative z-10 min-w-0">
-                <h1
-                  className={`text-xl sm:text-2xl font-extrabold text-white text-balance break-words ${
-                    language === 'en' ? 'tracking-tight' : ''
-                  }`}
-                >
-                  {TOOL_CATALOG.find((item) => item.route === activeRoute)?.h1Title?.[uiLang] ||
-                    copy.heroTitle}
-                </h1>
-                <p className="text-xs sm:text-sm text-indigo-100/90 mt-1 break-words">{copy.heroSubtitle}</p>
-                <div
-                  data-preserve-light="true"
-                  className="mt-3 inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold text-[#FDE68A] max-w-full"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FACC15] shrink-0" aria-hidden="true" />
-                  <span className="tabular-nums font-extrabold text-white">
-                    {formatDownloadCount(downloadCount, language)}
-                  </span>
-                  <span className="break-words">{copy.downloadsCountLabel}</span>
-                </div>
-              </div>
-
-              <div className="relative z-10 self-start lg:self-auto w-full lg:w-auto min-w-0">
-                {/* Mode Switcher Tab: Marriage Biodata | Job Resume */}
-                <div
-                  role="tablist"
-                  aria-label={copy.navMode}
-                  data-preserve-light="true"
-                  className="inline-flex flex-wrap sm:flex-nowrap p-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl w-full sm:w-auto gap-1"
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'marriage'}
-                    onClick={() => handleModeSwitch('marriage')}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
-                      mode === 'marriage'
-                        ? 'bg-white text-[#1E40AF] shadow-sm'
-                        : 'text-indigo-100 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <Heart className="w-4 h-4 text-rose-500 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{copy.marriageTab}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'job'}
-                    onClick={() => handleModeSwitch('job')}
-                    className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer ${
-                      mode === 'job'
-                        ? 'bg-white text-[#1E40AF] shadow-sm'
-                        : 'text-indigo-100 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <Briefcase className="w-4 h-4 text-indigo-500 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{copy.jobTab}</span>
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            {/* 110 Templates Selector */}
-            <TemplateSelector
-              selectedTemplate={templateId}
-              mode={mode}
-              language={language}
-              uiLang={uiLang}
-              isPro={proActive}
-              onSelectTemplate={setTemplateId}
-              onOpenProModal={() => openProModal('monthly')}
-              resumeCustomization={resumeCustomization}
-              onChangeResumeCustomization={setResumeCustomization}
-              marriageData={marriageData}
-              jobData={jobData}
-            />
-
-            {/* Mobile / Tablet Pane Toggle */}
-            <div className="lg:hidden flex items-center p-1 bg-indigo-100/80 dark:bg-[#151B2E]/90 border border-indigo-200/75 dark:border-white/10 rounded-2xl gap-1">
-              <button
-                type="button"
-                onClick={() => setMobilePane('editor')}
-                className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
-                  mobilePane === 'editor'
-                    ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-xs'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-cyan-300'
-                }`}
-              >
-                <FileText className="w-4 h-4" aria-hidden="true" />
-                {copy.mobileFormTab}
-              </button>
-              <button
-                type="button"
-                onClick={() => setMobilePane('preview')}
-                className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-all cursor-pointer ${
-                  mobilePane === 'preview'
-                    ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-xs'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-cyan-300'
-                }`}
-              >
-                <Eye className="w-4 h-4" aria-hidden="true" />
-                {copy.mobilePreviewTab}
-              </button>
-            </div>
-
-            {/* Main 2-Column Workspace */}
-            <div
-              id="biodata-workspace"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full max-w-full"
-            >
-              {/* Left Column: Form Editor */}
-              <div className={`min-w-0 lg:col-span-5 ${mobilePane === 'editor' ? 'block' : 'hidden lg:block'}`}>
-                <BiodataForm
-                  mode={mode}
-                  language={language}
-                  marriageData={marriageData}
-                  jobData={jobData}
-                  onChangeMarriage={setMarriageData}
-                  onChangeJob={setJobData}
-                  onLoadSample={handleLoadSample}
-                  onClearAll={handleClearAll}
-                />
-              </div>
-
-              {/* Right Column: Live A4 Preview & Download Actions */}
-              <div
-                id="preview-panel"
-                className={`min-w-0 lg:col-span-7 lg:sticky lg:top-20 space-y-4 ${
-                  mobilePane === 'preview' ? 'block' : 'hidden lg:block'
-                }`}
-              >
-                {/* Download Action Bar */}
-                <div className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 rounded-2xl border border-indigo-200/80 dark:border-white/10 shadow-[0_8px_24px_rgba(30,64,175,0.06)] p-4 sm:p-5 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-sm font-bold text-slate-900 dark:text-white break-words">
-                        {copy.previewHeading} ({activeTemplateName})
-                      </h2>
-                      {!IS_FREE_PROMO_ACTIVE && (
-                        <p className="text-xs text-slate-500 mt-0.5 break-words">
-                          {copy.previewWatermarkHint}
-                        </p>
-                      )}
-                    </div>
-                    <span className="text-xs font-medium text-slate-500 tabular-nums shrink-0">
-                      {copy.a4SizeLabel}
-                    </span>
-                  </div>
-
-                  {IS_FREE_PROMO_ACTIVE ? (
-                    <button
-                      type="button"
-                      onClick={() => void handleDownloadHd('promo_code')}
-                      disabled={isExportingHd}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
-                    >
-                      {isExportingHd ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                          <span>{copy.exportingBtn}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Download className="w-4 h-4 shrink-0" />
-                          <span>{copy.headerDownloadCta}</span>
-                        </>
-                      )}
-                    </button>
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={handleDownloadSample}
-                        disabled={isExportingSample}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
-                      >
-                        {isExportingSample ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                            <span>{copy.exportingBtn}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Download className="w-4 h-4 shrink-0" />
-                            <span>{copy.freeSampleBtn}</span>
-                          </>
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleOpenHdModal}
-                        disabled={isExportingHd}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
-                      >
-                        {isExportingHd ? (
-                          <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                        ) : proActive || singleCredits > 0 ? (
-                          <Crown className="w-4 h-4 shrink-0" />
-                        ) : (
-                          <QrCode className="w-4 h-4 shrink-0" />
-                        )}
-                        <span>
-                          {proActive || singleCredits > 0
-                            ? copy.headerDownloadCta
-                            : copy.hdPdfBtn}
-                        </span>
-                      </button>
-                    </div>
-                  )}
-
-                  {!IS_FREE_PROMO_ACTIVE && mode === 'job' && (
-                    <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-slate-800">
-                            {copy.resumeWatermarkToggleLabel}
-                          </span>
-                          {!proActive && (
-                            <span className="inline-flex items-center gap-0.5 rounded bg-amber-100 border border-[#F59E0B]/40 px-1.5 py-0.5 text-[10px] font-extrabold text-[#B45309]">
-                              <Crown className="w-2.5 h-2.5 text-[#D97706]" />
-                              {s.tplProBadge}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-0.5">
-                          {proActive ? copy.resumeWatermarkProHint : copy.resumeWatermarkFreeHint}
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        role="switch"
-                        dir="ltr"
-                        aria-label={copy.resumeWatermarkToggleLabel}
-                        aria-checked={proActive ? resumeWatermarkEnabled : true}
-                        aria-disabled={!proActive}
-                        disabled={!proActive}
-                        onClick={() => {
-                          if (!proActive) return;
-                          setResumeWatermarkEnabled((prev) => !prev);
-                        }}
-                        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-slate-900/20 ${
-                          !proActive
-                            ? 'bg-slate-300 opacity-60 cursor-not-allowed'
-                            : resumeWatermarkEnabled
-                            ? 'bg-[#15803D] cursor-pointer'
-                            : 'bg-slate-300 cursor-pointer'
-                        }`}
-                      >
-                        <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition-transform ${
-                            !proActive || resumeWatermarkEnabled
-                              ? 'translate-x-6'
-                              : 'translate-x-1'
-                          }`}
-                        />
-                      </button>
-                    </div>
-                  )}
-
-                  {exportError && <p className="text-xs font-medium text-rose-600">{exportError}</p>}
-
-                  {lastBiodataDownloadBytes !== null && (
-                    <PostDownloadSuccessBar
-                      uiLang={uiLang}
-                      route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
-                      toolTitle={modeLabel}
-                      fileSizeBytes={lastBiodataDownloadBytes}
-                      onRate={() => {
-                        setFeedbackInitialToolId(
-                          activeRoute === '/resume-maker' ? 'resume-maker' : 'biodata-maker'
-                        );
-                        setIsFeedbackModalOpen(true);
-                      }}
-                    />
-                  )}
-                </div>
-
-                {/* Scaled Live A4 Viewport Container */}
-                <div className="bg-indigo-100/70 dark:bg-[#0B0F19]/85 rounded-2xl border border-indigo-200/80 dark:border-white/10 p-3 sm:p-5">
-                  <div
-                    ref={previewWrapperRef}
-                    className="w-full overflow-hidden flex justify-center"
-                    style={{ direction: 'ltr' }}
-                  >
-                    <div
-                      style={{
-                        width: `${794 * previewScale}px`,
-                        height: `${1122 * previewScale}px`,
-                        position: 'relative',
-                      }}
-                    >
-                      <div
-                        className="shadow-xl origin-top-left"
-                        style={{
-                          width: '794px',
-                          height: '1122px',
-                          transform: `scale(${previewScale})`,
-                        }}
-                      >
-                        <A4PreviewSheet
-                          mode={mode}
-                          language={language}
-                          templateId={templateId}
-                          marriageData={marriageData}
-                          jobData={jobData}
-                          showWatermark={
-                            IS_FREE_PROMO_ACTIVE
-                              ? false
-                              : mode === 'job' && proActive
-                              ? resumeWatermarkEnabled
-                              : !proActive
-                          }
-                          watermarkText={
-                            !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive
-                              ? 'SadhanBox'
-                              : undefined
-                          }
-                          resumeCustomization={resumeCustomization}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <SampleResultPreview
-              route={activeRoute === '/resume-maker' ? '/resume-maker' : '/biodata-maker'}
-              uiLang={uiLang}
-              onTrySample={handleLoadSample}
-            />
-
-            {/* AdSense Slot + How to Use + 5 FAQs for Biodata / Resume Maker */}
-            <ToolSeoSection
-              route={activeRoute}
-              uiLang={uiLang}
-              isPro={proActive}
-              onOpenProModal={() => openProModal('monthly')}
-            />
-          </div>
+        {/* Marriage Biodata Maker & Resume Maker Workspace (Route-Level Lazy Loaded) */}
+        {(activeRoute === '/biodata-maker' || activeRoute === '/resume-maker') && (
+          <BiodataResumeWorkspace
+            activeRoute={activeRoute}
+            uiLang={uiLang}
+            proActive={proActive}
+            singleCredits={singleCredits}
+            downloadCount={downloadCount}
+            pendingPhotoTransfer={pendingPhotoTransfer}
+            onConsumePhotoTransfer={handleConsumePhotoTransfer}
+            onConsumeSingleCredit={consumeSingleCredit}
+            onNavigate={navigateTo}
+            onOpenProModal={() => openProModal('monthly')}
+            onOpenFeedbackModal={(toolId) => {
+              setFeedbackInitialToolId(toolId);
+              setIsFeedbackModalOpen(true);
+            }}
+            onToolDownload={handleToolDownload}
+          />
         )}
         </Suspense>
       </main>
@@ -2050,7 +1220,7 @@ export default function App() {
       <footer
         lang={uiLang}
         dir="ltr"
-        className="w-full max-w-full box-border border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B0F19]/90 backdrop-blur-xl mt-12"
+        className="w-full max-w-full box-border border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0B0F19] mt-12"
       >
         {/* 4-Column Trust Strip */}
         <div className="border-b border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-[#111827]/70">
@@ -2137,7 +1307,7 @@ export default function App() {
       {/* Mobile History Sheet (triggered from Mobile Bottom Nav History tab) */}
       {isHistorySheetOpen && (
         <div
-          className="fixed inset-0 z-50 md:hidden flex items-end bg-slate-950/65 backdrop-blur-xs"
+          className="fixed inset-0 z-50 md:hidden flex items-end bg-slate-950/75"
           role="dialog"
           aria-modal="true"
           aria-label="Recent Tool History"
@@ -2218,7 +1388,7 @@ export default function App() {
       {/* Mobile Profile & Studio Settings Sheet */}
       {isProfileSheetOpen && (
         <div
-          className="fixed inset-0 z-50 md:hidden flex items-end bg-slate-950/65 backdrop-blur-xs"
+          className="fixed inset-0 z-50 md:hidden flex items-end bg-slate-950/75"
           role="dialog"
           aria-modal="true"
           aria-label="Profile and Studio Settings"
@@ -2333,7 +1503,7 @@ export default function App() {
         lang={uiLang}
         dir="ltr"
         aria-label="Mobile Bottom Navigation"
-        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B0F19]/92 backdrop-blur-xl border-t border-slate-200/90 dark:border-white/10 md:hidden pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(9,13,22,0.35)]"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#0B0F19] border-t border-slate-200 dark:border-white/10 md:hidden pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4 items-center h-16">
           <a
@@ -2404,94 +1574,10 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Offscreen Unscaled Capture Nodes for Crisp 1:1 A4 PDF Export */}
-      <Suspense fallback={null}>
-        {isBiodataOrResumeRoute && (
-          <>
-            <div
-              ref={sampleCaptureRef}
-              aria-hidden="true"
-              style={{
-                position: 'fixed',
-                left: '-10000px',
-                top: 0,
-                width: '794px',
-                height: '1122px',
-                overflow: 'hidden',
-                pointerEvents: 'none',
-                opacity: 1,
-              }}
-            >
-              <A4PreviewSheet
-                mode={mode}
-                language={language}
-                templateId={templateId}
-                marriageData={marriageData}
-                jobData={jobData}
-                showWatermark={mode === 'job' && proActive ? resumeWatermarkEnabled : true}
-                watermarkText={mode === 'job' && proActive ? 'SadhanBox' : undefined}
-                resumeCustomization={resumeCustomization}
-              />
-            </div>
-            <div
-              ref={hdCaptureRef}
-              aria-hidden="true"
-              style={{
-                position: 'fixed',
-                left: '-10000px',
-                top: 0,
-                width: '794px',
-                height: '1122px',
-                overflow: 'hidden',
-                pointerEvents: 'none',
-                opacity: 1,
-              }}
-            >
-              <A4PreviewSheet
-                mode={mode}
-                language={language}
-                templateId={templateId}
-                marriageData={marriageData}
-                jobData={jobData}
-                showWatermark={
-                  IS_FREE_PROMO_ACTIVE
-                    ? false
-                    : mode === 'job' && proActive
-                    ? resumeWatermarkEnabled
-                    : false
-                }
-                watermarkText={
-                  !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive ? 'SadhanBox' : undefined
-                }
-                resumeCustomization={resumeCustomization}
-              />
-            </div>
-          </>
-        )}
-      </Suspense>
-
       <Suspense fallback={null}>
         {!IS_FREE_PROMO_ACTIVE && (
           <>
-            {/* Promo Code Popup for HD PDF Download */}
-            {isPromoModalOpen && (
-              <PromoCodeModal
-                isOpen={isPromoModalOpen}
-                isExporting={isExportingHd}
-                language={language}
-                uiLang={uiLang}
-                templateName={activeTemplateName}
-                modeLabel={modeLabel}
-                onClose={() => setIsPromoModalOpen(false)}
-                onVerifyAndDownload={(method) => handleDownloadHd(method ?? 'promo_code')}
-                onSwitchToProUpgrade={() => {
-                  setIsPromoModalOpen(false);
-                  openProModal('monthly');
-                }}
-              />
-            )}
-
-            {/* Pro Pricing & Checkout Modal (₹0 Free, ₹49 30-Day Pro Pass, ₹299 1-Year Pro Pass via Razorpay) */}
+            {/* Pro Pricing & Checkout Modal */}
             {isProModalOpen && (
               <ProPricingModal
                 isOpen={isProModalOpen}

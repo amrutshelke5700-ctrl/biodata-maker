@@ -60,10 +60,10 @@ export const ToolShell: React.FC<ToolShellProps> = ({
       </div>
 
       <section
-        className={`w-full max-w-full box-border rounded-3xl border overflow-hidden ${
+        className={`w-full max-w-full box-border rounded-3xl border overflow-hidden shadow-sm ${
           darkSurface
-            ? 'bg-[#151B2E]/95 border-white/10 text-slate-100 shadow-[0_24px_60px_rgba(9,13,22,0.65)]'
-            : 'bg-white dark:bg-[#151B2E]/90 border-indigo-200/80 dark:border-white/10 dark:text-slate-100 shadow-[0_12px_32px_rgba(30,64,175,0.08)] dark:shadow-[0_24px_60px_rgba(9,13,22,0.6)]'
+            ? 'bg-[#151B2E] border-white/10 text-slate-100'
+            : 'bg-white dark:bg-[#151B2E] border-indigo-200/80 dark:border-white/10 dark:text-slate-100'
         }`}
       >
         {darkSurface ? (
@@ -77,15 +77,11 @@ export const ToolShell: React.FC<ToolShellProps> = ({
             <WhatsAppShareButton uiLang={uiLang} route={route} toolTitle={title} />
           </div>
         ) : (
-          <div className="relative overflow-hidden bg-gradient-to-r from-[#090D16] via-[#171C3A] to-[#261B4D] border-b border-white/10 text-white px-4 py-4 sm:px-6 sm:py-5">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none -top-12 -right-8 absolute w-48 h-48 rounded-full bg-violet-500/25 blur-2xl"
-            />
-            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="overflow-hidden bg-gradient-to-r from-[#090D16] via-[#171C3A] to-[#261B4D] border-b border-white/10 text-white px-4 py-4 sm:px-6 sm:py-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="min-w-0 flex-1 space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-lg bg-white/10 backdrop-blur-md border border-cyan-400/30 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-cyan-200">
+                  <span className="inline-flex items-center gap-1 rounded-lg bg-white/10 border border-cyan-400/30 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-cyan-200">
                     <Sparkles className="w-3 h-3 shrink-0 text-cyan-300" aria-hidden="true" />
                     <span>100% Free &amp; Private</span>
                   </span>

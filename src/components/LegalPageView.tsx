@@ -500,13 +500,9 @@ export const LegalPageView: React.FC<LegalPageViewProps> = ({
         </div>
       </div>
 
-      <article className="w-full max-w-full box-border bg-white border border-indigo-200/80 rounded-3xl overflow-hidden shadow-[0_12px_32px_rgba(30,64,175,0.08)]">
-        <div className="relative overflow-hidden bg-gradient-to-r from-[#09123B] via-[#1E236D] to-[#5B21B6] text-white px-5 py-5 sm:px-8 sm:py-6">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none -top-12 -right-8 absolute w-48 h-48 rounded-full bg-fuchsia-500/25 blur-2xl"
-          />
-          <div className="relative z-10">
+      <article className="w-full max-w-full box-border bg-white border border-indigo-200/80 rounded-3xl overflow-hidden shadow-sm">
+        <div className="bg-gradient-to-r from-[#09123B] via-[#1E236D] to-[#5B21B6] text-white px-5 py-5 sm:px-8 sm:py-6">
+          <div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-white break-words">{doc.title}</h1>
             <p className="text-xs text-indigo-200 mt-1 break-words">{doc.updatedAt}</p>
           </div>

@@ -49,7 +49,13 @@ interface TemplateSelectorProps {
 
 type GalleryFilter = 'all' | 'modern' | 'traditional';
 
+const INITIAL_VISIBLE_TEMPLATES = 12;
+const templatePreviewSvgCache = new Map<string, string>();
+
 function getTemplatePreviewSvgUri(id: TemplateId, paperColor: string): string {
+  const cacheKey = `${id}:${paperColor}`;
+  const cached = templatePreviewSvgCache.get(cacheKey);
+  if (cached) return cached;
   const modernSpec = getModernTemplateSpec(id);
   let inner = '';
 
@@ -112,10 +118,12 @@ function getTemplatePreviewSvgUri(id: TemplateId, paperColor: string): string {
   const lineOffset = modernSpec?.style === 'left-sidebar' ? 13 : 9;
   const lineWidth = modernSpec?.style === 'left-sidebar' ? 18 : 22;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52" width="40" height="52"><rect width="40" height="52" fill="${paperColor}"/>${inner}<rect x="${lineOffset}" y="18" width="14" height="2" rx="1" fill="#CBD5E1"/><rect x="${lineOffset}" y="23" width="${lineWidth}" height="1.8" rx="0.9" fill="#E2E8F0"/><rect x="${lineOffset}" y="28" width="${lineWidth - 2}" height="1.8" rx="0.9" fill="#E2E8F0"/><rect x="${lineOffset}" y="33" width="${lineWidth - 5}" height="1.8" rx="0.9" fill="#E2E8F0"/></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  const uri = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  templatePreviewSvgCache.set(cacheKey, uri);
+  return uri;
 }
 
-export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
+export const TemplateSelector: React.FC<TemplateSelectorProps> = React.memo(({
   selectedTemplate,
   mode,
   language,
@@ -177,19 +185,19 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
     });
   }, [orderedTemplates, filter, searchQuery, language]);
 
-  const showScrollableAll = isExpanded || filter === 'modern' || searchQuery.trim().length > 0;
+  const showScrollableAll = isExpanded || searchQuery.trim().length > 0;
 
   const visibleTemplates = useMemo(() => {
-    if (showScrollableAll || filteredTemplates.length <= 10) {
+    if (showScrollableAll || filteredTemplates.length <= INITIAL_VISIBLE_TEMPLATES) {
       return filteredTemplates;
     }
-    const baseSlice = filteredTemplates.slice(0, 10);
+    const baseSlice = filteredTemplates.slice(0, INITIAL_VISIBLE_TEMPLATES);
     if (baseSlice.some((t) => t.id === selectedTemplate)) {
       return baseSlice;
     }
     const selectedObj = filteredTemplates.find((t) => t.id === selectedTemplate);
     if (!selectedObj) return baseSlice;
-    return [selectedObj, ...baseSlice.slice(0, 9)];
+    return [selectedObj, ...baseSlice.slice(0, INITIAL_VISIBLE_TEMPLATES - 1)];
   }, [filteredTemplates, showScrollableAll, selectedTemplate]);
 
   const selectedIsPro = isTemplatePro(selectedTemplate);
@@ -546,12 +554,12 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
       )}
 
       {/* Expand / Collapse All 110 Templates Toggle */}
-      {filter === 'all' && !searchQuery.trim() && filteredTemplates.length > 10 && (
+      {!searchQuery.trim() && filteredTemplates.length > INITIAL_VISIBLE_TEMPLATES && (
         <div className="flex justify-center pt-1">
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#1E40AF] bg-white hover:bg-indigo-50 border border-indigo-200/80 rounded-full shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#1E40AF] bg-white hover:bg-indigo-50 border border-indigo-200/80 rounded-full transition-colors cursor-pointer"
           >
             {isExpanded ? (
               <>
@@ -578,7 +586,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
 
         return (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/75 p-3 sm:p-5 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 sm:p-5"
             role="dialog"
             aria-modal="true"
             aria-labelledby="quick-preview-modal-title"
@@ -751,4 +759,4 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
       })()}
     </section>
   );
-};
+});

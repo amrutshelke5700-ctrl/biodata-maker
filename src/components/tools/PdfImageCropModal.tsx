@@ -505,7 +505,7 @@ export const PdfImageCropModal: React.FC<PdfImageCropModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdf-crop-modal-title"
