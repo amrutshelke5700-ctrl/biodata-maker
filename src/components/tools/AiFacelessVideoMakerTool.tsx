@@ -13,6 +13,7 @@ import {
   Music,
   Pause,
   Play,
+  RefreshCw,
   Sliders,
   Sparkles,
   Trash2,
@@ -27,6 +28,7 @@ import {
   CaptionStyleMode,
   FACELESS_API_TIMEOUT_MS,
   FACELESS_AUTO_TTS_BUDGET_MS,
+  FACELESS_IMAGE_TIMEOUT_MS,
   FACELESS_TOPIC_PRESETS,
   FACELESS_VOICE_OPTIONS,
   FacelessAspectRatio,
@@ -35,8 +37,10 @@ import {
   FacelessTone,
   FacelessVideoPlan,
   FacelessVoiceName,
+  buildFacelessPollinationsUrl,
   buildLocalFallbackFacelessPlan,
   estimateNarrationDurationSec,
+  fetchFacelessSceneImageUrl,
   generateFacelessPlanApi,
   generateFacelessTtsApi,
   speakSceneWithBrowserSpeech,
@@ -50,7 +54,6 @@ import {
   renderFacelessSceneFrame,
 } from '../../utils/facelessVideoRenderer';
 import { fetchGeminiHealthStatus } from '../../utils/fetchWithTimeout';
-import { fetchPollinationsObjectUrl } from '../../utils/pollinations';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { ToolShell } from './ToolShell';
@@ -118,6 +121,7 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
   const [exportResult, setExportResult] = useState<FacelessExportResult | null>(null);
   const [exportedVideoUrl, setExportedVideoUrl] = useState<string>('');
   const [copiedMeta, setCopiedMeta] = useState(false);
+  const [regeneratingScenes, setRegeneratingScenes] = useState<Record<number, boolean>>({});
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const loadedImagesRef = useRef<Map<string, HTMLImageElement>>(new Map());
@@ -312,37 +316,141 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
     setErrorMessage(null);
   });
 
+  const resolveSceneImagePrompt = useCallback(
+    (scene: FacelessSceneItem, topicHint: string): string => {
+      const raw = (scene.imagePrompt || scene.visualCue || scene.visualHeadline || topicHint).trim();
+      const asciiOnly = raw
+        .replace(/[^\x20-\x7E]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (asciiOnly.length >= 6) return asciiOnly;
+      return `cinematic atmospheric reel scene ${scene.sceneNumber}, moody studio lighting, vibrant depth, ${topicHint.slice(0, 60)}`;
+    },
+    []
+  );
+
   const loadPollinationsForScenes = useCallback(
     async (
       scenes: FacelessSceneItem[],
       targetAspectRatio: FacelessAspectRatio,
-      topicHint: string
+      topicHint: string,
+      onSceneLoaded?: (sceneIdx: number, updatedScene: FacelessSceneItem) => void
     ): Promise<FacelessSceneItem[]> => {
-      const seedBase = Math.floor((Date.now() % 9000) + 100);
       return Promise.all(
         scenes.map(async (scene, idx) => {
+          const promptText = resolveSceneImagePrompt(scene, topicHint);
+          const remoteUrl =
+            scene.pollinationsRemoteUrl || buildFacelessPollinationsUrl(promptText, targetAspectRatio);
+
           if (scene.customImageUrl || scene.pollinationsImageUrl) {
-            return scene;
+            return {
+              ...scene,
+              imagePrompt: promptText,
+              pollinationsRemoteUrl: remoteUrl,
+              imageStatus: 'ready' as const,
+            };
           }
-          const rawCue = (scene.visualCue || scene.visualHeadline || topicHint).trim();
-          const imagePrompt = `${rawCue}, cinematic vertical reel background, rich atmospheric lighting, ultra sharp, no text, no watermark`;
-          const blobUrl = await fetchPollinationsObjectUrl(
-            imagePrompt,
+
+          const { objectUrl } = await fetchFacelessSceneImageUrl(
+            promptText,
             targetAspectRatio,
-            seedBase + idx * 17,
-            8000
+            undefined,
+            FACELESS_IMAGE_TIMEOUT_MS
           );
-          if (!blobUrl) return scene;
-          customImageUrlsRef.current.push(blobUrl);
-          return {
+
+          if (objectUrl) {
+            customImageUrlsRef.current.push(objectUrl);
+            const updated: FacelessSceneItem = {
+              ...scene,
+              imagePrompt: promptText,
+              pollinationsImageUrl: objectUrl,
+              pollinationsRemoteUrl: remoteUrl,
+              imageStatus: 'ready',
+            };
+            onSceneLoaded?.(idx, updated);
+            return updated;
+          }
+
+          const fallbackScene: FacelessSceneItem = {
             ...scene,
-            pollinationsImageUrl: blobUrl,
+            imagePrompt: promptText,
+            pollinationsRemoteUrl: undefined,
+            imageStatus: 'fallback',
           };
+          onSceneLoaded?.(idx, fallbackScene);
+          return fallbackScene;
         })
       );
     },
-    []
+    [resolveSceneImagePrompt]
   );
+
+  const handleRegenerateSceneImage = async (idx: number) => {
+    if (!plan || !plan.scenes[idx]) return;
+    const targetScene = plan.scenes[idx];
+    const promptText = resolveSceneImagePrompt(targetScene, topic.trim() || plan.videoTitle);
+
+    setRegeneratingScenes((prev) => ({ ...prev, [idx]: true }));
+    setPlan((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        scenes: prev.scenes.map((sc, sIdx) =>
+          sIdx === idx ? { ...sc, imageStatus: 'loading' } : sc
+        ),
+      };
+    });
+
+    try {
+      const freshSeed = Math.floor((Date.now() % 100000) + idx * 37 + Math.random() * 999);
+      const { objectUrl, remoteUrl } = await fetchFacelessSceneImageUrl(
+        promptText,
+        aspectRatio,
+        freshSeed,
+        FACELESS_IMAGE_TIMEOUT_MS
+      );
+
+      if (objectUrl) {
+        customImageUrlsRef.current.push(objectUrl);
+        setPlan((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            scenes: prev.scenes.map((sc, sIdx) =>
+              sIdx === idx
+                ? {
+                    ...sc,
+                    imagePrompt: promptText,
+                    customImageUrl: undefined,
+                    pollinationsImageUrl: objectUrl,
+                    pollinationsRemoteUrl: remoteUrl,
+                    imageStatus: 'ready',
+                  }
+                : sc
+            ),
+          };
+        });
+        setActiveSceneIdx(idx);
+      } else {
+        setPlan((prev) => {
+          if (!prev) return prev;
+          return {
+            ...prev,
+            scenes: prev.scenes.map((sc, sIdx) =>
+              sIdx === idx
+                ? {
+                    ...sc,
+                    imageStatus: sc.customImageUrl || sc.pollinationsImageUrl ? 'ready' : 'fallback',
+                  }
+                : sc
+            ),
+          };
+        });
+      }
+    } finally {
+      setRegeneratingScenes((prev) => ({ ...prev, [idx]: false }));
+    }
+  };
 
   const handleGenerateScriptOnly = async (): Promise<FacelessVideoPlan | null> => {
     if (topic.trim().length < 3) {
@@ -388,29 +496,46 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
         );
       }
 
-      setPlan(pacedPlan);
+      const loadingPlan: FacelessVideoPlan = {
+        ...pacedPlan,
+        scenes: pacedPlan.scenes.map((sc) => ({
+          ...sc,
+          imagePrompt: resolveSceneImagePrompt(sc, topic.trim()),
+          imageStatus: sc.customImageUrl || sc.pollinationsImageUrl ? 'ready' : 'loading',
+        })),
+      };
+      setPlan(loadingPlan);
       setActiveSceneIdx(0);
       setPipelineStage(null);
       setPipelinePercent(0);
 
-      // Load Pollinations scene images directly in the browser in the background
-      void loadPollinationsForScenes(pacedPlan.scenes, aspectRatio, topic.trim()).then(
-        (visualScenes) => {
+      // Load Pollinations 9:16 AI images directly in the browser (8s timeout per scene)
+      void loadPollinationsForScenes(
+        loadingPlan.scenes,
+        aspectRatio,
+        topic.trim(),
+        (sceneIdx, updatedScene) => {
           setPlan((prev) => {
-            if (!prev || prev.videoTitle !== pacedPlan.videoTitle) return prev;
+            if (!prev || prev.videoTitle !== loadingPlan.videoTitle) return prev;
             return {
               ...prev,
-              scenes: prev.scenes.map((sc, i) => ({
-                ...sc,
-                pollinationsImageUrl:
-                  sc.pollinationsImageUrl || visualScenes[i]?.pollinationsImageUrl,
-              })),
+              scenes: prev.scenes.map((sc, i) =>
+                i === sceneIdx && !sc.customImageUrl
+                  ? {
+                      ...sc,
+                      imagePrompt: updatedScene.imagePrompt,
+                      pollinationsImageUrl: updatedScene.pollinationsImageUrl,
+                      pollinationsRemoteUrl: updatedScene.pollinationsRemoteUrl,
+                      imageStatus: updatedScene.imageStatus,
+                    }
+                  : sc
+              ),
             };
           });
         }
       );
 
-      return pacedPlan;
+      return loadingPlan;
     } finally {
       setIsBusy(false);
     }
@@ -590,6 +715,14 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
           'AI server is experiencing temporary high demand — created a clean 4-scene script locally with Pollinations AI visuals, browser Web Speech voiceover, and background audio.'
         );
       }
+      initialPlan = {
+        ...initialPlan,
+        scenes: initialPlan.scenes.map((sc) => ({
+          ...sc,
+          imagePrompt: resolveSceneImagePrompt(sc, topic.trim()),
+          imageStatus: sc.customImageUrl || sc.pollinationsImageUrl ? 'ready' : 'loading',
+        })),
+      };
       setPlan(initialPlan);
       setActiveSceneIdx(0);
 
@@ -647,19 +780,28 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
       }
       setPlan(voicedPlan);
 
-      // Step 3: Load Pollinations scene images directly in browser canvas & render MP4 preview immediately
-      setPipelineStage('Step 3/3 · Loading Pollinations AI scene visuals in browser...');
+      // Step 3: Load Pollinations scene images directly in browser canvas (8s timeout) & render MP4 preview immediately
+      setPipelineStage('Step 3/3 · Loading Pollinations 9:16 AI scene visuals...');
       setPipelinePercent(50);
       const scenesWithVisuals = await loadPollinationsForScenes(
         voicedPlan.scenes,
         aspectRatio,
-        topic.trim()
+        topic.trim(),
+        (sceneIdx, updatedScene) => {
+          setPlan((prev) => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              scenes: prev.scenes.map((sc, i) => (i === sceneIdx ? updatedScene : sc)),
+            };
+          });
+        }
       );
       const visualPlan: FacelessVideoPlan = {
         ...voicedPlan,
         scenes: scenesWithVisuals,
       };
-      const preloadedMap = await preloadSceneImages(visualPlan.scenes);
+      const preloadedMap = await preloadSceneImages(visualPlan.scenes, FACELESS_IMAGE_TIMEOUT_MS);
       loadedImagesRef.current = preloadedMap;
       setPlan(visualPlan);
 
@@ -1189,6 +1331,25 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
                           <span>{scene.audioBase64 ? 'AI Voice' : 'Speak'}</span>
                         </button>
 
+                        <button
+                          type="button"
+                          disabled={Boolean(regeneratingScenes[idx]) || isBusy}
+                          onClick={() => void handleRegenerateSceneImage(idx)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 disabled:opacity-60 text-violet-800 text-[11px] font-bold cursor-pointer transition-colors"
+                        >
+                          <RefreshCw
+                            className={`w-3 h-3 ${
+                              regeneratingScenes[idx] || scene.imageStatus === 'loading'
+                                ? 'animate-spin'
+                                : ''
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {regeneratingScenes[idx] ? 'Generating...' : 'Regenerate Image'}
+                          </span>
+                        </button>
+
                         <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-white hover:bg-indigo-50 text-[#1E40AF] text-[11px] font-bold cursor-pointer">
                           <Upload className="w-3 h-3" aria-hidden="true" />
                           <span>{scene.customImageUrl ? 'Change Photo' : 'Add Photo'}</span>
@@ -1243,16 +1404,47 @@ export const AiFacelessVideoMakerTool: React.FC<AiFacelessVideoMakerToolProps> =
                       </div>
                     </div>
 
-                    {(scene.customImageUrl || scene.pollinationsImageUrl) && (
-                      <div className="flex items-center gap-2 text-[11px] font-semibold text-emerald-700">
-                        <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>
-                          {scene.customImageUrl
-                            ? 'Custom scene background attached (Ken Burns zoom active)'
-                            : 'Pollinations AI scene visual loaded (Ken Burns zoom active)'}
-                        </span>
+                    <div className="flex items-center gap-2.5 pt-0.5">
+                      {scene.customImageUrl || scene.pollinationsImageUrl ? (
+                        <img
+                          src={scene.customImageUrl || scene.pollinationsImageUrl}
+                          alt={scene.visualHeadline}
+                          className="w-9 h-14 rounded-md object-cover border border-slate-200 shrink-0 bg-slate-900"
+                        />
+                      ) : (
+                        <div
+                          className="w-9 h-14 rounded-md border border-slate-200 shrink-0 flex items-center justify-center"
+                          style={{
+                            background: `linear-gradient(135deg, ${scene.palettePrimary}, ${scene.paletteSecondary})`,
+                          }}
+                        >
+                          {scene.imageStatus === 'loading' || regeneratingScenes[idx] ? (
+                            <Loader2 className="w-3.5 h-3.5 text-white animate-spin" aria-hidden="true" />
+                          ) : (
+                            <ImageIcon className="w-3.5 h-3.5 text-white/75" aria-hidden="true" />
+                          )}
+                        </div>
+                      )}
+                      <div className="min-w-0 text-[11px] font-semibold">
+                        {scene.customImageUrl ? (
+                          <span className="text-emerald-700">
+                            Custom photo background active (Ken Burns zoom + caption vignette)
+                          </span>
+                        ) : scene.pollinationsImageUrl ? (
+                          <span className="text-emerald-700">
+                            Pollinations AI cinematic background ready (Ken Burns zoom + dark vignette)
+                          </span>
+                        ) : scene.imageStatus === 'loading' || regeneratingScenes[idx] ? (
+                          <span className="text-indigo-700">
+                            Loading Pollinations 9:16 cinematic image (8s fast timeout)...
+                          </span>
+                        ) : (
+                          <span className="text-slate-600">
+                            Animated gradient + subtle particle fallback active — click Regenerate Image to fetch AI art
+                          </span>
+                        )}
                       </div>
-                    )}
+                    </div>
                   </div>
                 ))}
               </div>

@@ -804,6 +804,7 @@ app.post('/api/faceless-video/generate-plan', async (req: Request, res: Response
                 `Tone: ${toneLabel}.\n` +
                 `Each scene's narration should be natural spoken audio (12 to 22 words per scene so it fits cleanly when spoken aloud).\n` +
                 `Each scene's visualHeadline should be a short 2 to 5 word on-screen banner in the same language.\n` +
+                `Each scene's visualCue must be a vivid English photographic image prompt (10 to 18 words, concrete subject, atmosphere, no text) for AI background art.\n` +
                 `Choose rich dark atmospheric hex color pairs (palettePrimary, paletteSecondary) with high-contrast bright accentColor so white captions remain super legible.`,
             },
           ],
@@ -942,19 +943,23 @@ app.post('/api/faceless-video/generate-plan', async (req: Request, res: Response
     const musicMood =
       rawMood === 'upbeat' || rawMood === 'calm' || rawMood === 'dramatic' ? rawMood : 'inspiring';
 
-    const scenes = (parsed.scenes || []).slice(0, 8).map((sc, idx) => ({
-      sceneNumber: idx + 1,
-      visualHeadline: (sc.visualHeadline || `Scene ${idx + 1}`).trim(),
-      narration: (sc.narration || '').trim(),
-      visualCue: (sc.visualCue || '').trim(),
-      motif: VALID_MOTIFS.has((sc.motif || '').toLowerCase())
-        ? (sc.motif || 'spark').toLowerCase()
-        : 'spark',
-      palettePrimary: normalizeHexColor(sc.palettePrimary, '#0B1444'),
-      paletteSecondary: normalizeHexColor(sc.paletteSecondary, '#4C1D95'),
-      accentColor: normalizeHexColor(sc.accentColor, '#FACC15'),
-      durationSec: 4.5,
-    }));
+    const scenes = (parsed.scenes || []).slice(0, 8).map((sc, idx) => {
+      const cue = (sc.visualCue || '').trim();
+      return {
+        sceneNumber: idx + 1,
+        visualHeadline: (sc.visualHeadline || `Scene ${idx + 1}`).trim(),
+        narration: (sc.narration || '').trim(),
+        visualCue: cue,
+        imagePrompt: cue,
+        motif: VALID_MOTIFS.has((sc.motif || '').toLowerCase())
+          ? (sc.motif || 'spark').toLowerCase()
+          : 'spark',
+        palettePrimary: normalizeHexColor(sc.palettePrimary, '#0B1444'),
+        paletteSecondary: normalizeHexColor(sc.paletteSecondary, '#4C1D95'),
+        accentColor: normalizeHexColor(sc.accentColor, '#FACC15'),
+        durationSec: 4.5,
+      };
+    });
 
     if (scenes.length === 0) {
       res.status(502).json({

@@ -21,6 +21,7 @@ export interface FacelessSceneItem {
   visualHeadline: string;
   narration: string;
   visualCue: string;
+  imagePrompt?: string;
   motif: SceneMotif;
   palettePrimary: string;
   paletteSecondary: string;
@@ -30,6 +31,8 @@ export interface FacelessSceneItem {
   audioMimeType?: 'audio/wav';
   customImageUrl?: string;
   pollinationsImageUrl?: string;
+  pollinationsRemoteUrl?: string;
+  imageStatus?: 'loading' | 'ready' | 'fallback';
 }
 
 export interface FacelessVideoPlan {
@@ -204,6 +207,64 @@ export function speakSceneWithBrowserSpeech(
     return true;
   } catch {
     return false;
+  }
+}
+
+export const FACELESS_IMAGE_TIMEOUT_MS = 8000;
+
+export function buildFacelessPollinationsUrl(
+  imagePrompt: string,
+  aspectRatio: FacelessAspectRatio = '9:16',
+  seed?: number
+): string {
+  const dims =
+    aspectRatio === '16:9'
+      ? { width: 1280, height: 720 }
+      : aspectRatio === '1:1'
+        ? { width: 720, height: 720 }
+        : { width: 720, height: 1280 };
+  const ratioTag =
+    aspectRatio === '16:9'
+      ? 'widescreen 16:9'
+      : aspectRatio === '1:1'
+        ? 'square 1:1'
+        : 'vertical 9:16';
+  const cleanBase = String(imagePrompt || 'cinematic atmospheric photography')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 420);
+  const fullPrompt = `${cleanBase}, ${ratioTag}, cinematic lighting, ultra detailed, no text`;
+  const seedQuery = typeof seed === 'number' ? `&seed=${Math.floor(seed)}` : '';
+  return `https://image.pollinations.ai/prompt/${encodeURIComponent(
+    fullPrompt
+  )}?width=${dims.width}&height=${dims.height}&nologo=true${seedQuery}`;
+}
+
+export async function fetchFacelessSceneImageUrl(
+  imagePrompt: string,
+  aspectRatio: FacelessAspectRatio = '9:16',
+  seed?: number,
+  timeoutMs = FACELESS_IMAGE_TIMEOUT_MS
+): Promise<{ objectUrl: string | null; remoteUrl: string }> {
+  const remoteUrl = buildFacelessPollinationsUrl(imagePrompt, aspectRatio, seed);
+  if (typeof window === 'undefined' || !imagePrompt.trim()) {
+    return { objectUrl: null, remoteUrl };
+  }
+
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(remoteUrl, { mode: 'cors', signal: controller.signal });
+    if (!resp.ok) return { objectUrl: null, remoteUrl };
+    const blob = await resp.blob();
+    if (!blob.size || (blob.type && !blob.type.startsWith('image/'))) {
+      return { objectUrl: null, remoteUrl };
+    }
+    return { objectUrl: URL.createObjectURL(blob), remoteUrl };
+  } catch {
+    return { objectUrl: null, remoteUrl };
+  } finally {
+    window.clearTimeout(timer);
   }
 }
 
@@ -550,6 +611,7 @@ export function buildLocalFallbackFacelessPlan(params: {
     visualHeadline: item.headline,
     narration: item.narration,
     visualCue: cues[idx],
+    imagePrompt: cues[idx],
     motif: palettes[idx].motif,
     palettePrimary: palettes[idx].palettePrimary,
     paletteSecondary: palettes[idx].paletteSecondary,

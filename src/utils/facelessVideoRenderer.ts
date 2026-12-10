@@ -90,129 +90,73 @@ function splitNarrationIntoChunks(narration: string): string[][] {
   return chunks;
 }
 
-function drawProceduralMotif(
+function drawSubtleParticleFallback(
   ctx: CanvasRenderingContext2D,
   scene: FacelessSceneItem,
   width: number,
   height: number,
+  progress: number,
   t: number
 ): void {
-  const cx = width / 2;
-  const cy = height * 0.44;
-  const unit = Math.min(width, height) * 0.24;
+  const shortEdge = Math.min(width, height);
+  const scale = shortEdge / 720;
   const accent = scene.accentColor || '#FACC15';
 
-  ctx.save();
-  ctx.translate(cx, cy);
+  // Animated diagonal cinematic gradient backdrop
+  const shiftX = Math.sin(t * 0.45) * width * 0.14;
+  const shiftY = Math.cos(t * 0.35) * height * 0.08;
+  const grad = ctx.createLinearGradient(
+    shiftX,
+    shiftY,
+    width * 0.85 - shiftX * 0.5,
+    height - shiftY * 0.5
+  );
+  grad.addColorStop(0, scene.palettePrimary || '#09123B');
+  grad.addColorStop(0.52, scene.paletteSecondary || '#312E81');
+  grad.addColorStop(1, '#050814');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
 
-  // Outer aura ring
-  const pulse = 1 + Math.sin(t * 2.2) * 0.05;
-  const aura = ctx.createRadialGradient(0, 0, unit * 0.15, 0, 0, unit * 1.45 * pulse);
-  aura.addColorStop(0, hexToRgba(accent, 0.34));
-  aura.addColorStop(0.55, hexToRgba(accent, 0.1));
-  aura.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = aura;
-  ctx.beginPath();
-  ctx.arc(0, 0, unit * 1.45 * pulse, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.strokeStyle = hexToRgba(accent, 0.55);
-  ctx.lineWidth = Math.max(2, unit * 0.028);
-
-  switch (scene.motif) {
-    case 'sunrise': {
-      for (let i = 0; i < 12; i++) {
-        const ang = (i / 12) * Math.PI * 2 + t * 0.25;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(ang) * unit * 0.62, Math.sin(ang) * unit * 0.62);
-        ctx.lineTo(Math.cos(ang) * unit * 0.96, Math.sin(ang) * unit * 0.96);
-        ctx.stroke();
-      }
-      ctx.fillStyle = hexToRgba(accent, 0.88);
-      ctx.beginPath();
-      ctx.arc(0, 0, unit * 0.46, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
-    case 'growth': {
-      const bars = [-0.6, -0.2, 0.2, 0.6];
-      bars.forEach((bx, idx) => {
-        const hRatio = 0.28 + idx * 0.18 + Math.sin(t * 2 + idx) * 0.04;
-        const bw = unit * 0.24;
-        const bh = unit * hRatio * 1.35;
-        ctx.fillStyle = hexToRgba(accent, 0.35 + idx * 0.17);
-        drawRoundedRect(ctx, bx * unit - bw / 2, unit * 0.55 - bh, bw, bh, bw * 0.3);
-        ctx.fill();
-      });
-      break;
-    }
-    case 'tech': {
-      ctx.rotate(t * 0.2);
-      for (let ring = 0; ring < 3; ring++) {
-        const r = unit * (0.42 + ring * 0.26);
-        ctx.beginPath();
-        ctx.setLineDash([unit * 0.16, unit * 0.12]);
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.setLineDash([]);
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.arc(0, 0, unit * 0.18, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
-    case 'wave': {
-      for (let w = -2; w <= 2; w++) {
-        ctx.beginPath();
-        for (let px = -unit * 1.1; px <= unit * 1.1; px += 8) {
-          const py =
-            w * unit * 0.16 +
-            Math.sin((px / unit) * 3.5 + t * 3 + w * 0.7) * (unit * 0.14);
-          if (px === -unit * 1.1) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-      }
-      break;
-    }
-    case 'focus':
-    case 'spotlight': {
-      for (let i = 1; i <= 3; i++) {
-        const r = unit * (0.28 * i) * (1 + Math.sin(t * 2 - i) * 0.04);
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.arc(0, 0, unit * 0.13, 0, Math.PI * 2);
-      ctx.fill();
-      break;
-    }
-    case 'heritage':
-    case 'spark':
-    default: {
-      // Glowing diamond star + orbiting particles
-      const rOuter = unit * 0.72;
-      const rInner = unit * 0.24;
-      ctx.fillStyle = hexToRgba(accent, 0.86);
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const ang = (i * Math.PI) / 4 + t * 0.15;
-        const rad = i % 2 === 0 ? rOuter : rInner;
-        const x = Math.cos(ang) * rad;
-        const y = Math.sin(ang) * rad;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.fill();
-      break;
-    }
+  // Soft atmospheric glow washes
+  for (let i = 0; i < 4; i++) {
+    const gx = width * (0.2 + ((i * 0.27) % 0.65)) + Math.sin(t * 0.6 + i * 1.7) * 42 * scale;
+    const gy = height * (0.22 + ((i * 0.21) % 0.58)) + Math.cos(t * 0.5 + i * 1.3) * 34 * scale;
+    const gr = (150 + (i % 2) * 80) * scale;
+    const aura = ctx.createRadialGradient(gx, gy, 4, gx, gy, gr);
+    aura.addColorStop(0, hexToRgba(accent, 0.14));
+    aura.addColorStop(0.55, hexToRgba(scene.paletteSecondary || '#4C1D95', 0.08));
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  ctx.restore();
+  // Subtle floating light particles drifting upward
+  const particleCount = 26;
+  for (let p = 0; p < particleCount; p++) {
+    const seed = (p + 1) * 97.31 + scene.sceneNumber * 19.7;
+    const baseX = ((Math.sin(seed) * 0.5 + 0.5) * 0.92 + 0.04) * width;
+    const baseY = (Math.cos(seed * 1.3) * 0.5 + 0.5) * height;
+    const speed = 18 + (p % 5) * 9;
+    const px = baseX + Math.sin(t * 0.9 + p) * 14 * scale;
+    const py = ((baseY - t * speed * scale - progress * 40 * scale) % height + height) % height;
+    const radius = (1.6 + (p % 4) * 1.1) * scale;
+    const alpha = 0.18 + (Math.sin(t * 2.2 + p * 1.1) * 0.5 + 0.5) * 0.34;
+
+    ctx.fillStyle = p % 3 === 0 ? hexToRgba(accent, alpha) : `rgba(255, 255, 255, ${alpha * 0.85})`;
+    ctx.beginPath();
+    ctx.arc(px, py, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Dark bottom vignette for crisp caption legibility
+  const vignette = ctx.createLinearGradient(0, height * 0.45, 0, height);
+  vignette.addColorStop(0, 'rgba(4, 7, 18, 0)');
+  vignette.addColorStop(0.65, 'rgba(4, 7, 18, 0.52)');
+  vignette.addColorStop(1, 'rgba(4, 7, 18, 0.88)');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, height * 0.45, width, height * 0.55);
 }
 
 export function renderFacelessSceneFrame(params: {
@@ -246,50 +190,46 @@ export function renderFacelessSceneFrame(params: {
 
   ctx.save();
 
-  const sceneImageUrl = scene.customImageUrl || scene.pollinationsImageUrl;
+  const sceneImageUrl =
+    scene.customImageUrl || scene.pollinationsImageUrl || scene.pollinationsRemoteUrl;
   const customImg = sceneImageUrl ? loadedImages.get(sceneImageUrl) : undefined;
   if (customImg && customImg.complete && customImg.naturalWidth > 0) {
-    // Ken Burns smooth zoom & drift over uploaded or Pollinations AI photo
+    // Full-bleed cover fit + smooth slow Ken Burns zoom-in animation
     const iw = customImg.naturalWidth;
     const ih = customImg.naturalHeight;
-    const coverScale = Math.max(width / iw, height / ih) * (1.04 + progress * 0.08);
+    const smoothEase = progress * progress * (3 - 2 * progress);
+    const kenBurnsScale = 1.02 + smoothEase * 0.11;
+    const coverScale = Math.max(width / iw, height / ih) * kenBurnsScale;
     const drawW = iw * coverScale;
     const drawH = ih * coverScale;
-    const driftX = ((sceneIndex % 2 === 0 ? 1 : -1) * (progress - 0.5) * width) * 0.04;
-    ctx.drawImage(customImg, (width - drawW) / 2 + driftX, (height - drawH) / 2, drawW, drawH);
+    const driftX = (sceneIndex % 2 === 0 ? 1 : -1) * (smoothEase - 0.5) * width * 0.032;
+    const driftY = (0.5 - smoothEase) * height * 0.02;
+    ctx.drawImage(
+      customImg,
+      (width - drawW) / 2 + driftX,
+      (height - drawH) / 2 + driftY,
+      drawW,
+      drawH
+    );
 
-    // Dark gradient scrim for crisp legibility
-    const scrim = ctx.createLinearGradient(0, 0, 0, height);
-    scrim.addColorStop(0, 'rgba(6, 9, 24, 0.72)');
-    scrim.addColorStop(0.45, 'rgba(6, 9, 24, 0.35)');
-    scrim.addColorStop(1, 'rgba(6, 9, 24, 0.88)');
-    ctx.fillStyle = scrim;
-    ctx.fillRect(0, 0, width, height);
+    // Subtle top gradient for progress bars & headline + rich dark bottom vignette for 100% readable white/yellow captions
+    const topVignette = ctx.createLinearGradient(0, 0, 0, height * 0.34);
+    topVignette.addColorStop(0, 'rgba(4, 7, 18, 0.72)');
+    topVignette.addColorStop(0.6, 'rgba(4, 7, 18, 0.28)');
+    topVignette.addColorStop(1, 'rgba(4, 7, 18, 0)');
+    ctx.fillStyle = topVignette;
+    ctx.fillRect(0, 0, width, height * 0.34);
+
+    const bottomVignette = ctx.createLinearGradient(0, height * 0.42, 0, height);
+    bottomVignette.addColorStop(0, 'rgba(4, 7, 18, 0)');
+    bottomVignette.addColorStop(0.42, 'rgba(4, 7, 18, 0.48)');
+    bottomVignette.addColorStop(0.76, 'rgba(4, 7, 18, 0.84)');
+    bottomVignette.addColorStop(1, 'rgba(4, 7, 18, 0.94)');
+    ctx.fillStyle = bottomVignette;
+    ctx.fillRect(0, height * 0.42, width, height * 0.58);
   } else {
-    // Rich animated cosmic gradient + motif
-    const grad = ctx.createLinearGradient(0, 0, width * 0.6, height);
-    grad.addColorStop(0, scene.palettePrimary || '#09123B');
-    grad.addColorStop(0.55, scene.paletteSecondary || '#4C1D95');
-    grad.addColorStop(1, '#070B16');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, width, height);
-
-    // Floating atmospheric bokeh circles
-    for (let i = 0; i < 6; i++) {
-      const bx = width * (0.15 + ((i * 0.31) % 0.75)) + Math.sin(sceneLocalTimeSec * 0.8 + i) * 28;
-      const by =
-        height * (0.2 + ((i * 0.23) % 0.65)) + Math.cos(sceneLocalTimeSec * 0.6 + i * 1.4) * 24;
-      const br = (60 + (i % 3) * 45) * scale;
-      const g = ctx.createRadialGradient(bx, by, 2, bx, by, br);
-      g.addColorStop(0, hexToRgba(scene.accentColor || '#FACC15', 0.14));
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    drawProceduralMotif(ctx, scene, width, height, sceneLocalTimeSec);
+    // Smart fallback: animated gradient + subtle particle background (only if image fails/times out)
+    drawSubtleParticleFallback(ctx, scene, width, height, progress, sceneLocalTimeSec);
   }
 
   // Top Reel Segment Story Progress Bars
@@ -545,13 +485,14 @@ async function checkAacSupported(sampleRate: number): Promise<boolean> {
 }
 
 export async function preloadSceneImages(
-  scenes: FacelessSceneItem[]
+  scenes: FacelessSceneItem[],
+  timeoutMs = 8000
 ): Promise<Map<string, HTMLImageElement>> {
   const map = new Map<string, HTMLImageElement>();
   const urls = Array.from(
     new Set(
       scenes
-        .map((s) => s.customImageUrl || s.pollinationsImageUrl)
+        .map((s) => s.customImageUrl || s.pollinationsImageUrl || s.pollinationsRemoteUrl)
         .filter((u): u is string => Boolean(u))
     )
   );
@@ -559,13 +500,23 @@ export async function preloadSceneImages(
     urls.map(
       (url) =>
         new Promise<void>((resolve) => {
+          let settled = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            resolve();
+          };
+          const timer = window.setTimeout(finish, timeoutMs);
           const img = new Image();
           img.crossOrigin = 'anonymous';
           img.onload = () => {
-            map.set(url, img);
-            resolve();
+            if (!settled && img.naturalWidth > 0) {
+              map.set(url, img);
+            }
+            finish();
           };
-          img.onerror = () => resolve();
+          img.onerror = finish;
           img.src = url;
         })
     )

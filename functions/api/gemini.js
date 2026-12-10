@@ -1026,6 +1026,7 @@ async function handleAction(action, body, apiKey) {
         `Create a ${durationTargetSec}-second vertical faceless short video script in ${langLabel} for this topic:\n"${topic}"\n\n` +
         `Generate exactly ${sceneCount} sequential scenes in ${tone} tone.\n` +
         `Each scene narration: 12 to 22 words natural spoken audio. Each visualHeadline: 2 to 5 words.\n` +
+        `Each visualCue must be a vivid English photographic image prompt (10-18 words, concrete subject, environment, mood, no text) for AI background generation.\n` +
         `Pick rich dark hex colors (palettePrimary, paletteSecondary) and bright accentColor.`,
       systemInstruction:
         'You are an expert Indian short-form video director for Instagram Reels and YouTube Shorts. Start Scene 1 with a strong hook and end with a clear call-to-action.',
@@ -1073,17 +1074,21 @@ async function handleAction(action, body, apiKey) {
     const validMotifs = new Set(['sunrise', 'growth', 'tech', 'spark', 'spotlight', 'heritage', 'focus', 'wave']);
     const rawMood = String(parsed.musicMood || 'inspiring').toLowerCase();
     const musicMood = ['upbeat', 'calm', 'dramatic'].includes(rawMood) ? rawMood : 'inspiring';
-    const scenes = (parsed.scenes || []).slice(0, 8).map((sc, idx) => ({
-      sceneNumber: idx + 1,
-      visualHeadline: String(sc?.visualHeadline || `Scene ${idx + 1}`).trim(),
-      narration: String(sc?.narration || '').trim(),
-      visualCue: String(sc?.visualCue || '').trim(),
-      motif: validMotifs.has(String(sc?.motif || '').toLowerCase()) ? sc.motif.toLowerCase() : 'spark',
-      palettePrimary: normalizeHexColor(sc?.palettePrimary, '#0B1444'),
-      paletteSecondary: normalizeHexColor(sc?.paletteSecondary, '#4C1D95'),
-      accentColor: normalizeHexColor(sc?.accentColor, '#FACC15'),
-      durationSec: 4.5,
-    }));
+    const scenes = (parsed.scenes || []).slice(0, 8).map((sc, idx) => {
+      const cue = String(sc?.visualCue || sc?.imagePrompt || '').trim();
+      return {
+        sceneNumber: idx + 1,
+        visualHeadline: String(sc?.visualHeadline || `Scene ${idx + 1}`).trim(),
+        narration: String(sc?.narration || '').trim(),
+        visualCue: cue,
+        imagePrompt: cue,
+        motif: validMotifs.has(String(sc?.motif || '').toLowerCase()) ? sc.motif.toLowerCase() : 'spark',
+        palettePrimary: normalizeHexColor(sc?.palettePrimary, '#0B1444'),
+        paletteSecondary: normalizeHexColor(sc?.paletteSecondary, '#4C1D95'),
+        accentColor: normalizeHexColor(sc?.accentColor, '#FACC15'),
+        durationSec: 4.5,
+      };
+    });
 
     return jsonResponse({
       videoTitle: parsed.videoTitle || topic.slice(0, 60),
