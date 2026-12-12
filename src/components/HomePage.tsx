@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -37,17 +37,15 @@ import {
 } from 'lucide-react';
 import { useProStatus } from '../context/ProContext';
 import { AdSlot } from './AdSlot';
+import { HeroCubeVisual } from './HeroCubeVisual';
 import { UserReviewsSection } from './UserReviewsSection';
 import { WhatsAppShareBar } from './tools/WhatsAppShareBar';
 import { AppRoute, TOOL_CATALOG, ToolCatalogItem, ToolRoute } from '../utils/routes';
 import { formatDownloadCount } from '../utils/downloadCounter';
+import { prefetchRoute } from '../utils/prefetchRoute';
 import { clearRecentToolRoutes } from '../utils/recentTools';
 import { PartialUiMap, UiLang, getSiteStrings, pickLocalized } from '../utils/siteI18n';
 import { UserReview } from '../utils/userReviews';
-
-const HeroCubeVisual = lazy(() =>
-  import('./HeroCubeVisual').then((m) => ({ default: m.HeroCubeVisual }))
-);
 
 interface HomePageProps {
   uiLang: UiLang;
@@ -410,6 +408,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <button
                   type="button"
+                  onMouseEnter={() => prefetchRoute('/biodata-maker')}
+                  onTouchStart={() => prefetchRoute('/biodata-maker')}
                   onClick={() => onNavigate('/biodata-maker')}
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                 >
@@ -499,16 +499,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Right Interactive Vector/CSS Studio Preview Card */}
             <div className="lg:col-span-5 min-w-0">
-              <Suspense
-                fallback={
-                  <div
-                    className="w-full h-[250px] rounded-2xl bg-white/5 border border-white/10"
-                    aria-hidden="true"
-                  />
-                }
-              >
-                <HeroCubeVisual onNavigate={onNavigate} />
-              </Suspense>
+              <HeroCubeVisual onNavigate={onNavigate} />
             </div>
           </div>
         </section>
@@ -707,6 +698,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-cyan-300 transition-colors leading-snug line-clamp-2 break-words">
                           <a
                             href={tool.route}
+                            onMouseEnter={() => prefetchRoute(tool.route)}
+                            onTouchStart={() => prefetchRoute(tool.route)}
+                            onFocus={() => prefetchRoute(tool.route)}
                             onClick={(e) => {
                               e.preventDefault();
                               onNavigate(tool.route);
@@ -784,6 +778,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-cyan-300 transition-colors truncate">
                     <a
                       href={tool.route}
+                      onMouseEnter={() => prefetchRoute(tool.route)}
+                      onTouchStart={() => prefetchRoute(tool.route)}
+                      onFocus={() => prefetchRoute(tool.route)}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate(tool.route);
@@ -877,6 +874,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <a
                     key={tool.id}
                     href={tool.route}
+                    onMouseEnter={() => prefetchRoute(tool.route)}
+                    onTouchStart={() => prefetchRoute(tool.route)}
+                    onFocus={() => prefetchRoute(tool.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(tool.route);

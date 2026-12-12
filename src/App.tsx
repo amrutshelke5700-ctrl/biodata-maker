@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeftRight,
   Briefcase,
@@ -41,101 +41,34 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { FeedbackReviewModal } from './components/FeedbackReviewModal';
+import { HomePage } from './components/HomePage';
+import { LegalPageView } from './components/LegalPageView';
+import { ProPricingModal, type SelectedCheckoutPlan } from './components/ProPricingModal';
+import { ProStatusModal, type ProStatusModalMode } from './components/ProStatusModal';
 import { SeoGuideFooter } from './components/SeoGuideFooter';
-import type { SelectedCheckoutPlan } from './components/ProPricingModal';
-import type { ProStatusModalMode } from './components/ProStatusModal';
-import type { PendingPhotoTransfer } from './components/tools/BiodataResumeWorkspace';
-
-const HomePage = lazy(() =>
-  import('./components/HomePage').then((m) => ({ default: m.HomePage }))
-);
-const BiodataResumeWorkspace = lazy(() =>
-  import('./components/tools/BiodataResumeWorkspace').then((m) => ({
-    default: m.BiodataResumeWorkspace,
-  }))
-);
-const FeedbackReviewModal = lazy(() =>
-  import('./components/FeedbackReviewModal').then((m) => ({ default: m.FeedbackReviewModal }))
-);
-const LegalPageView = lazy(() =>
-  import('./components/LegalPageView').then((m) => ({ default: m.LegalPageView }))
-);
-const ProPricingModal = lazy(() =>
-  import('./components/ProPricingModal').then((m) => ({ default: m.ProPricingModal }))
-);
-const ProStatusModal = lazy(() =>
-  import('./components/ProStatusModal').then((m) => ({ default: m.ProStatusModal }))
-);
-const AgeCalculatorTool = lazy(() =>
-  import('./components/tools/AgeCalculatorTool').then((m) => ({ default: m.AgeCalculatorTool }))
-);
-const BackgroundRemoverTool = lazy(() =>
-  import('./components/tools/BackgroundRemoverTool').then((m) => ({
-    default: m.BackgroundRemoverTool,
-  }))
-);
-const GstEmiCalculatorTool = lazy(() =>
-  import('./components/tools/GstEmiCalculatorTool').then((m) => ({
-    default: m.GstEmiCalculatorTool,
-  }))
-);
-const GstInvoiceMakerTool = lazy(() =>
-  import('./components/tools/GstInvoiceMakerTool').then((m) => ({ default: m.GstInvoiceMakerTool }))
-);
-const IdCardPrintTool = lazy(() =>
-  import('./components/tools/IdCardPrintTool').then((m) => ({ default: m.IdCardPrintTool }))
-);
-const ImageCompressorTool = lazy(() =>
-  import('./components/tools/ImageCompressorTool').then((m) => ({ default: m.ImageCompressorTool }))
-);
-const ImageFormatConverterTool = lazy(() =>
-  import('./components/tools/ImageFormatConverterTool').then((m) => ({
-    default: m.ImageFormatConverterTool,
-  }))
-);
-const InvitationCardMakerTool = lazy(() =>
-  import('./components/tools/InvitationCardMakerTool').then((m) => ({
-    default: m.InvitationCardMakerTool,
-  }))
-);
-const PassportPhotoMakerTool = lazy(() =>
-  import('./components/tools/PassportPhotoMakerTool').then((m) => ({
-    default: m.PassportPhotoMakerTool,
-  }))
-);
-const PdfCompressorTool = lazy(() =>
-  import('./components/tools/PdfCompressorTool').then((m) => ({ default: m.PdfCompressorTool }))
-);
-const PdfToJpgScannerTool = lazy(() =>
-  import('./components/tools/PdfToJpgScannerTool').then((m) => ({ default: m.PdfToJpgScannerTool }))
-);
-const PdfToolsTool = lazy(() =>
-  import('./components/tools/PdfToolsTool').then((m) => ({ default: m.PdfToolsTool }))
-);
-const QrGeneratorTool = lazy(() =>
-  import('./components/tools/QrGeneratorTool').then((m) => ({ default: m.QrGeneratorTool }))
-);
-const RentReceiptSalarySlipTool = lazy(() =>
-  import('./components/tools/RentReceiptSalarySlipTool').then((m) => ({
-    default: m.RentReceiptSalarySlipTool,
-  }))
-);
-const SignatureResizeTool = lazy(() =>
-  import('./components/tools/SignatureResizeTool').then((m) => ({ default: m.SignatureResizeTool }))
-);
-const VisitingCardMakerTool = lazy(() =>
-  import('./components/tools/VisitingCardMakerTool').then((m) => ({
-    default: m.VisitingCardMakerTool,
-  }))
-);
-const WatermarkAdderTool = lazy(() =>
-  import('./components/tools/WatermarkAdderTool').then((m) => ({ default: m.WatermarkAdderTool }))
-);
-const WordCounterTypingTool = lazy(() =>
-  import('./components/tools/WordCounterTypingTool').then((m) => ({
-    default: m.WordCounterTypingTool,
-  }))
-);
+import { AgeCalculatorTool } from './components/tools/AgeCalculatorTool';
+import { BackgroundRemoverTool } from './components/tools/BackgroundRemoverTool';
+import {
+  BiodataResumeWorkspace,
+  type PendingPhotoTransfer,
+} from './components/tools/BiodataResumeWorkspace';
+import { GstEmiCalculatorTool } from './components/tools/GstEmiCalculatorTool';
+import { GstInvoiceMakerTool } from './components/tools/GstInvoiceMakerTool';
+import { IdCardPrintTool } from './components/tools/IdCardPrintTool';
+import { ImageCompressorTool } from './components/tools/ImageCompressorTool';
+import { ImageFormatConverterTool } from './components/tools/ImageFormatConverterTool';
+import { InvitationCardMakerTool } from './components/tools/InvitationCardMakerTool';
+import { PassportPhotoMakerTool } from './components/tools/PassportPhotoMakerTool';
+import { PdfCompressorTool } from './components/tools/PdfCompressorTool';
+import { PdfToJpgScannerTool } from './components/tools/PdfToJpgScannerTool';
+import { PdfToolsTool } from './components/tools/PdfToolsTool';
+import { QrGeneratorTool } from './components/tools/QrGeneratorTool';
+import { RentReceiptSalarySlipTool } from './components/tools/RentReceiptSalarySlipTool';
+import { SignatureResizeTool } from './components/tools/SignatureResizeTool';
+import { VisitingCardMakerTool } from './components/tools/VisitingCardMakerTool';
+import { WatermarkAdderTool } from './components/tools/WatermarkAdderTool';
+import { WordCounterTypingTool } from './components/tools/WordCounterTypingTool';
 import { ensureLanguageFontLoaded, getLanguageMeta } from './utils/languageFonts';
 import { trackGa4PageView } from './utils/gtm';
 import {
@@ -144,6 +77,7 @@ import {
   incrementDownloadCount,
 } from './utils/downloadCounter';
 import { useProStatus } from './context/ProContext';
+import { prefetchRoute } from './utils/prefetchRoute';
 import { IS_FREE_PROMO_ACTIVE } from './utils/proState';
 import {
   AppRoute,
@@ -168,6 +102,7 @@ import {
   pickLocalized,
   saveUiLang,
 } from './utils/siteI18n';
+import { getRouteJsonLd, getRouteSeoMeta } from './utils/toolSeoContent';
 import { FEEDBACK_MODAL_EVENT, UserReview, loadSavedUserReviews } from './utils/userReviews';
 
 const THEME_STORAGE_KEY = 'sadhanbox_theme_v2';
@@ -497,7 +432,7 @@ export default function App() {
     if (window.location.pathname !== nextRoute) {
       window.history.pushState({}, '', nextRoute);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const navigateToHomeSection = (sectionId: string) => {
@@ -510,9 +445,9 @@ export default function App() {
       if (window.location.pathname !== '/') {
         window.history.pushState({}, '', '/');
       }
-      window.setTimeout(() => {
+      requestAnimationFrame(() => {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 150);
+      });
     } else {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -523,7 +458,7 @@ export default function App() {
     setIsProModalOpen(true);
   }, []);
 
-  // Update HTML lang, font stack, and dynamically load route SEO metadata without bloating initial JS
+  // Update HTML lang, font stack, and synchronous route SEO metadata
   useEffect(() => {
     if (!isBiodataOrResumeRoute) {
       document.documentElement.lang = uiLang;
@@ -532,25 +467,17 @@ export default function App() {
     document.body.style.fontFamily = uiLangMeta.fontStack;
     void ensureLanguageFontLoaded(uiLang);
 
-    let cancelled = false;
-    void import('./utils/toolSeoContent').then(({ getRouteJsonLd, getRouteSeoMeta }) => {
-      if (cancelled) return;
-      const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
-      document.title = seoMeta.title;
-      upsertMetaTag('name', 'description', seoMeta.description);
-      upsertCanonicalLink(seoMeta.canonicalUrl);
-      upsertMetaTag('property', 'og:type', seoMeta.ogType);
-      upsertMetaTag('property', 'og:title', seoMeta.title);
-      upsertMetaTag('property', 'og:description', seoMeta.description);
-      upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
-      upsertMetaTag('name', 'twitter:title', seoMeta.title);
-      upsertMetaTag('name', 'twitter:description', seoMeta.description);
-      upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
-    });
-
-    return () => {
-      cancelled = true;
-    };
+    const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
+    document.title = seoMeta.title;
+    upsertMetaTag('name', 'description', seoMeta.description);
+    upsertCanonicalLink(seoMeta.canonicalUrl);
+    upsertMetaTag('property', 'og:type', seoMeta.ogType);
+    upsertMetaTag('property', 'og:title', seoMeta.title);
+    upsertMetaTag('property', 'og:description', seoMeta.description);
+    upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
+    upsertMetaTag('name', 'twitter:title', seoMeta.title);
+    upsertMetaTag('name', 'twitter:description', seoMeta.description);
+    upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
   }, [activeRoute, isBiodataOrResumeRoute, uiLang, uiLangMeta.fontStack]);
 
   // Send GA4 page_view event whenever the user visits or navigates to any route
@@ -726,6 +653,8 @@ export default function App() {
                             key={tool.id}
                             href={tool.route}
                             role="menuitem"
+                            onMouseEnter={() => prefetchRoute(tool.route)}
+                            onTouchStart={() => prefetchRoute(tool.route)}
                             onClick={(e) => {
                               e.preventDefault();
                               navigateTo(tool.route);
@@ -980,15 +909,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content Area by Route */}
+      {/* Main Content Area by Route (Eager-Loaded for Instant Zero-Delay Navigation) */}
       <main id="top" className="flex-1 w-full max-w-full overflow-x-hidden box-border">
-        <Suspense
-          fallback={
-            <div className="p-8 text-center text-sm font-semibold text-slate-600 dark:text-slate-300">
-              Loading...
-            </div>
-          }
-        >
         {activeRoute === '/' && (
           <HomePage
             uiLang={uiLang}
@@ -1193,7 +1115,7 @@ export default function App() {
           />
         )}
 
-        {/* Marriage Biodata Maker & Resume Maker Workspace (Route-Level Lazy Loaded) */}
+        {/* Marriage Biodata Maker & Resume Maker Workspace */}
         {(activeRoute === '/biodata-maker' || activeRoute === '/resume-maker') && (
           <BiodataResumeWorkspace
             activeRoute={activeRoute}
@@ -1213,7 +1135,6 @@ export default function App() {
             onToolDownload={handleToolDownload}
           />
         )}
-        </Suspense>
       </main>
 
       {/* SadhanBox Footer Trust Bar, Legal Navigation & Quick FAQs */}
@@ -1361,6 +1282,8 @@ export default function App() {
                     <button
                       key={tool.id}
                       type="button"
+                      onMouseEnter={() => prefetchRoute(tool.route)}
+                      onTouchStart={() => prefetchRoute(tool.route)}
                       onClick={() => navigateTo(tool.route)}
                       className="w-full min-h-[48px] flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-[#0B0F19]/80 border border-slate-200 dark:border-white/10 hover:border-violet-500/50 text-left cursor-pointer"
                     >
@@ -1574,46 +1497,44 @@ export default function App() {
         </div>
       </nav>
 
-      <Suspense fallback={null}>
-        {!IS_FREE_PROMO_ACTIVE && (
-          <>
-            {/* Pro Pricing & Checkout Modal */}
-            {isProModalOpen && (
-              <ProPricingModal
-                isOpen={isProModalOpen}
-                uiLang={uiLang}
-                initialPlan={proModalInitialPlan}
-                onClose={() => setIsProModalOpen(false)}
-                onPaymentActivated={() => {
-                  setIsProModalOpen(false);
-                  setProStatusModalMode('activated');
-                }}
-              />
-            )}
+      {!IS_FREE_PROMO_ACTIVE && (
+        <>
+          {/* Pro Pricing & Checkout Modal */}
+          {isProModalOpen && (
+            <ProPricingModal
+              isOpen={isProModalOpen}
+              uiLang={uiLang}
+              initialPlan={proModalInitialPlan}
+              onClose={() => setIsProModalOpen(false)}
+              onPaymentActivated={() => {
+                setIsProModalOpen(false);
+                setProStatusModalMode('activated');
+              }}
+            />
+          )}
 
-            {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
-            {proStatusModalMode !== null && (
-              <ProStatusModal
-                isOpen={proStatusModalMode !== null}
-                mode={proStatusModalMode ?? 'status'}
-                uiLang={uiLang}
-                onClose={() => setProStatusModalMode(null)}
-              />
-            )}
-          </>
-        )}
+          {/* Pro Pass Activated / Active Status Modal (Plan Expiry Date & Copyable Recovery Key) */}
+          {proStatusModalMode !== null && (
+            <ProStatusModal
+              isOpen={proStatusModalMode !== null}
+              mode={proStatusModalMode ?? 'status'}
+              uiLang={uiLang}
+              onClose={() => setProStatusModalMode(null)}
+            />
+          )}
+        </>
+      )}
 
-        {/* User Reviews & Feedback Modal */}
-        {isFeedbackModalOpen && (
-          <FeedbackReviewModal
-            isOpen={isFeedbackModalOpen}
-            uiLang={uiLang}
-            initialToolId={feedbackInitialToolId}
-            onClose={() => setIsFeedbackModalOpen(false)}
-            onReviewSubmitted={(updatedReviews) => setUserReviews(updatedReviews)}
-          />
-        )}
-      </Suspense>
+      {/* User Reviews & Feedback Modal */}
+      {isFeedbackModalOpen && (
+        <FeedbackReviewModal
+          isOpen={isFeedbackModalOpen}
+          uiLang={uiLang}
+          initialToolId={feedbackInitialToolId}
+          onClose={() => setIsFeedbackModalOpen(false)}
+          onReviewSubmitted={(updatedReviews) => setUserReviews(updatedReviews)}
+        />
+      )}
     </div>
   );
 }
