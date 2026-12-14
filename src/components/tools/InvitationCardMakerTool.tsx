@@ -1296,18 +1296,20 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
+              data-tool-download="true"
               onClick={() => void handleExport('png')}
               disabled={isExporting}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
             >
               {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               <span>{isExporting ? c.workingBtn : c.downloadPngBtn}</span>
             </button>
             <button
               type="button"
+              data-tool-download="true"
               onClick={() => void handleExport('jpg')}
               disabled={isExporting}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-red-700 hover:bg-red-800 active:bg-red-900 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
             >
               <Download className="w-4 h-4" />
               <span>{c.downloadJpgBtn}</span>

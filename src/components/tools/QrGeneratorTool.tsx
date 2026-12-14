@@ -442,8 +442,9 @@ export const QrGeneratorTool: React.FC<QrGeneratorToolProps> = ({
               </div>
               <button
                 type="button"
+                data-tool-download="true"
                 onClick={handleDownloadPng}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>{s.qrDownloadBtn}</span>

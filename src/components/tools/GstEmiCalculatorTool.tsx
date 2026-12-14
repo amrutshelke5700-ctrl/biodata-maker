@@ -4,11 +4,13 @@ import {
   Car,
   Check,
   Copy,
+  Download,
   Home,
   Percent,
   Wallet,
 } from 'lucide-react';
 import { ToolShell } from './ToolShell';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
@@ -58,6 +60,7 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
   const [gstMode, setGstMode] = useState<GstMode>('exclusive');
   const [supplyType, setSupplyType] = useState<SupplyType>('intra');
   const [copiedGst, setCopiedGst] = useState(false);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   // EMI Calculator State
   const [loanPreset, setLoanPreset] = useState<LoanPreset>('home');
@@ -124,6 +127,61 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
     } catch {
       // Ignore clipboard permission errors
     }
+  };
+
+  const handleDownloadGstReport = () => {
+    const lines = [
+      'SadhanBox — GST Calculation Summary',
+      '====================================',
+      `Mode: ${gstMode === 'exclusive' ? 'GST Exclusive' : 'GST Inclusive'}`,
+      `Rate: ${gstResult.rate}%`,
+      `${s.gstBaseAmountLabel}: ${formatMoneyInr(gstResult.base)}`,
+      supplyType === 'intra'
+        ? `${s.gstCgstLabel} (${(gstResult.rate / 2).toFixed(2)}%): ${formatMoneyInr(gstResult.cgst)}\n${s.gstSgstLabel} (${(gstResult.rate / 2).toFixed(2)}%): ${formatMoneyInr(gstResult.sgst)}`
+        : `${s.gstIgstLabel} (${gstResult.rate}%): ${formatMoneyInr(gstResult.igst)}`,
+      `${s.gstTaxAmountLabel}: ${formatMoneyInr(gstResult.tax)}`,
+      `${s.gstTotalAmountLabel}: ${formatMoneyInr(gstResult.total)}`,
+    ].join('\n');
+
+    const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sadhanbox-gst-summary-${gstResult.rate}pct.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDownloadedBytes(blob.size);
+  };
+
+  const handleDownloadEmiSchedule = () => {
+    const header = [
+      'SadhanBox — Loan EMI Schedule',
+      `Principal,${Math.round(emiResult.principal)}`,
+      `Interest Rate (%),${interestRate}`,
+      `Tenure (Months),${emiResult.totalMonths}`,
+      `Monthly EMI,${Math.round(emiResult.monthlyEmi)}`,
+      `Total Interest,${Math.round(emiResult.totalInterest)}`,
+      `Total Payable,${Math.round(emiResult.totalPayable)}`,
+      '',
+      'Year,Principal Paid (INR),Interest Paid (INR),Closing Balance (INR)',
+    ];
+    const rows = emiResult.yearlyRows.map(
+      (r) =>
+        `${r.year},${Math.round(r.principalPaid)},${Math.round(r.interestPaid)},${Math.round(r.closingBalance)}`
+    );
+    const csv = [...header, ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sadhanbox-emi-schedule.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDownloadedBytes(blob.size);
   };
 
   const applyLoanPreset = (preset: LoanPreset) => {
@@ -496,6 +554,22 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                     </div>
                   )}
                 </div>
+
+                <button
+                  type="button"
+                  data-tool-download="true"
+                  onClick={handleDownloadGstReport}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span>
+                    {uiLang === 'mr'
+                      ? 'GST सारांश डाउनलोड करा (.TXT)'
+                      : uiLang === 'hi'
+                        ? 'GST सारांश डाउनलोड करें (.TXT)'
+                        : 'Download GST Summary (.TXT)'}
+                  </span>
+                </button>
               </div>
             </div>
           </div>
@@ -774,7 +848,41 @@ export const GstEmiCalculatorTool: React.FC<GstEmiCalculatorToolProps> = ({
                 </div>
               </div>
             )}
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border-2 border-red-200 dark:border-red-500/40 bg-red-50/50 dark:bg-red-950/20 p-4">
+              <div className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                {uiLang === 'mr'
+                  ? 'पूर्ण वार्षिक EMI वेळापत्रक (.CSV) डाउनलोड करा'
+                  : uiLang === 'hi'
+                    ? 'पूरा वार्षिक EMI शेड्यूल (.CSV) डाउनलोड करें'
+                    : 'Download complete yearly EMI repayment schedule (.CSV)'}
+              </div>
+              <button
+                type="button"
+                data-tool-download="true"
+                onClick={handleDownloadEmiSchedule}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer shrink-0"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>
+                  {uiLang === 'mr'
+                    ? 'EMI वेळापत्रक डाउनलोड करा'
+                    : uiLang === 'hi'
+                      ? 'EMI शेड्यूल डाउनलोड करें'
+                      : 'Download EMI Schedule'}
+                </span>
+              </button>
+            </div>
           </div>
+        )}
+
+        {downloadedBytes !== null && (
+          <PostDownloadSuccessBar
+            uiLang={uiLang}
+            route="/gst-emi-calculator"
+            toolTitle={toolMeta.title[uiLang]}
+            fileSizeBytes={downloadedBytes}
+          />
         )}
       </div>
     </ToolShell>

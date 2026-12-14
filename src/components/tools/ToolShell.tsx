@@ -1,11 +1,32 @@
-import React from 'react';
-import { ArrowLeft, ShieldCheck, Sparkles } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { ArrowLeft, Download, ShieldCheck, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG, ToolRoute } from '../../utils/routes';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
 import { SampleResultPreview } from './SampleResultPreview';
 import { ToolSeoSection } from './ToolSeoSection';
 import { WhatsAppShareButton } from './WhatsAppShareBar';
+
+const DOWNLOAD_TAB_COPY: Record<
+  string,
+  { workspaceTab: string; downloadTab: string; prepareHint: string }
+> = {
+  en: {
+    workspaceTab: 'Tool Workspace',
+    downloadTab: 'Download',
+    prepareHint: 'Upload or prepare your file below, then click the red Download button.',
+  },
+  mr: {
+    workspaceTab: 'साधन विभाग',
+    downloadTab: 'डाउनलोड',
+    prepareHint: 'खाली तुमची फाईल अपलोड किंवा तयार करा आणि लाल डाउनलोड बटणावर क्लिक करा.',
+  },
+  hi: {
+    workspaceTab: 'टूल वर्कस्पेस',
+    downloadTab: 'डाउनलोड',
+    prepareHint: 'नीचे अपनी फ़ाइल अपलोड या तैयार करें, फिर लाल डाउनलोड बटन पर क्लिक करें।',
+  },
+};
 
 interface ToolShellProps {
   route: ToolRoute;
@@ -36,6 +57,41 @@ export const ToolShell: React.FC<ToolShellProps> = ({
   const toolMeta = TOOL_CATALOG.find((item) => item.route === route);
   const seoH1 = toolMeta?.h1Title?.[uiLang] || title;
   const metaBadge = toolMeta?.metaLabel?.[uiLang];
+  const tabCopy = DOWNLOAD_TAB_COPY[uiLang] || DOWNLOAD_TAB_COPY.en;
+
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const [downloadHintVisible, setDownloadHintVisible] = useState(false);
+
+  const handleDownloadTabClick = () => {
+    const container = contentRef.current;
+    if (!container) return;
+
+    const candidates = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('[data-tool-download="true"]')
+    );
+    const enabledBtn = candidates.find((btn) => !btn.disabled && btn.offsetParent !== null);
+    const anyVisibleBtn = candidates.find((btn) => btn.offsetParent !== null);
+    const targetBtn = enabledBtn || anyVisibleBtn;
+
+    if (targetBtn) {
+      setDownloadHintVisible(!enabledBtn);
+      targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      targetBtn.focus({ preventScroll: true });
+      targetBtn.classList.add('ring-4', 'ring-red-400/75', 'ring-offset-2');
+      window.setTimeout(() => {
+        targetBtn.classList.remove('ring-4', 'ring-red-400/75', 'ring-offset-2');
+      }, 1400);
+      return;
+    }
+
+    setDownloadHintVisible(true);
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleWorkspaceTabClick = () => {
+    setDownloadHintVisible(false);
+    contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div
@@ -105,7 +161,62 @@ export const ToolShell: React.FC<ToolShellProps> = ({
           </div>
         )}
 
-        <div className={`min-w-0 w-full max-w-full ${darkSurface ? 'p-4 sm:p-6' : 'p-4 sm:p-6'}`}>
+        {/* Clear Tool Tab Strip with Red Download Tab */}
+        <div
+          role="tablist"
+          aria-label="Tool sections"
+          className={`px-4 sm:px-6 py-2.5 border-b flex items-center justify-between gap-2.5 flex-wrap ${
+            darkSurface
+              ? 'bg-[#0F1526] border-white/10'
+              : 'bg-slate-50 dark:bg-[#0F1526] border-slate-200 dark:border-white/10'
+          }`}
+        >
+          <div className="flex items-center gap-2 flex-1 sm:flex-initial">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!downloadHintVisible}
+              onClick={handleWorkspaceTabClick}
+              className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl border transition-colors cursor-pointer ${
+                darkSurface
+                  ? 'bg-white/10 border-white/15 text-white hover:bg-white/15'
+                  : 'bg-white dark:bg-[#1E293B] border-slate-200 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#263248]'
+              }`}
+            >
+              <SlidersHorizontal className="w-4 h-4 shrink-0 text-indigo-600 dark:text-cyan-300" aria-hidden="true" />
+              <span>{tabCopy.workspaceTab}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={downloadHintVisible}
+              onClick={handleDownloadTabClick}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 border border-red-700/40 rounded-xl shadow-sm transition-colors cursor-pointer"
+            >
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{tabCopy.downloadTab}</span>
+            </button>
+          </div>
+        </div>
+
+        {downloadHintVisible && (
+          <div className="mx-4 sm:mx-6 mt-4 flex items-center justify-between gap-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-500/40 px-4 py-2.5 text-xs sm:text-sm font-semibold text-red-700 dark:text-red-200">
+            <div className="flex items-center gap-2 min-w-0">
+              <Download className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
+              <span>{tabCopy.prepareHint}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setDownloadHintVisible(false)}
+              className="text-xs font-bold text-red-700 dark:text-red-300 hover:underline shrink-0 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        <div ref={contentRef} className={`min-w-0 w-full max-w-full ${darkSurface ? 'p-4 sm:p-6' : 'p-4 sm:p-6'}`}>
           {children}
         </div>
       </section>

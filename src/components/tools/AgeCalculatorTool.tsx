@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Cake, Calendar, Clock, Sparkles } from 'lucide-react';
+import { Cake, Calendar, Clock, Download, Sparkles } from 'lucide-react';
 import { ToolShell } from './ToolShell';
+import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
@@ -81,6 +82,7 @@ export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
   const todayStr = useMemo(() => toInputDateString(new Date()), []);
   const [dobStr, setDobStr] = useState('1998-05-15');
   const [asOfStr, setAsOfStr] = useState(todayStr);
+  const [downloadedBytes, setDownloadedBytes] = useState<number | null>(null);
 
   useToolSampleLoader('/age-calculator', () => {
     setDobStr('1999-08-14');
@@ -127,6 +129,33 @@ export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
       upcomingAge: nextBday.getFullYear() - dob.getFullYear(),
     };
   }, [dobStr, asOfStr, s]);
+
+  const handleDownloadReport = () => {
+    if (calculation.error || !calculation.exact) return;
+    const lines = [
+      'SadhanBox — Exact Age Report',
+      '================================',
+      `${s.ageDobLabel}: ${dobStr} (${s.ageBornWeekdayPrefix} ${calculation.birthWeekday})`,
+      `${s.ageAsOfLabel}: ${asOfStr}`,
+      `${s.ageExactTitle}: ${calculation.exact.years} ${s.ageYearsLabel}, ${calculation.exact.months} ${s.ageMonthsLabel}, ${calculation.exact.days} ${s.ageDaysLabel}`,
+      `${s.ageTotalMonthsLabel}: ${calculation.totalMonths!.toLocaleString('en-IN')} ${s.ageMonthsUnit}, ${calculation.exact.days} ${s.ageDaysUnit}`,
+      `${s.ageTotalWeeksLabel}: ${calculation.totalWeeks!.toLocaleString('en-IN')} ${s.ageWeeksUnit}, ${calculation.remainingDaysAfterWeeks} ${s.ageDaysUnit}`,
+      `${s.ageTotalDaysLabel}: ${calculation.totalDays!.toLocaleString('en-IN')} ${s.ageDaysUnit}`,
+      `${s.ageTotalHoursLabel}: ${calculation.totalHours!.toLocaleString('en-IN')} ${s.ageHoursUnit}`,
+      `${s.ageNextBdayTitle}: ${calculation.daysUntilNextBday} ${s.ageDaysLeftSuffix} (${calculation.nextBdayWeekday})`,
+    ].join('\n');
+
+    const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sadhanbox-age-report-${dobStr}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setDownloadedBytes(blob.size);
+  };
 
   return (
     <ToolShell
@@ -282,6 +311,40 @@ export const AgeCalculatorTool: React.FC<AgeCalculatorToolProps> = ({
               </div>
             </div>
           </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border-2 border-red-200 dark:border-red-500/40 bg-red-50/50 dark:bg-red-950/20 p-4">
+            <div className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+              {uiLang === 'mr'
+                ? 'तुमचा अचूक वय अहवाल (.TXT) डाउनलोड करा'
+                : uiLang === 'hi'
+                  ? 'अपनी सटीक आयु रिपोर्ट (.TXT) डाउनलोड करें'
+                  : 'Download your exact age calculation report (.TXT)'}
+            </div>
+            <button
+              type="button"
+              data-tool-download="true"
+              onClick={handleDownloadReport}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer shrink-0"
+            >
+              <Download className="w-4 h-4 shrink-0" />
+              <span>
+                {uiLang === 'mr'
+                  ? 'अहवाल डाउनलोड करा'
+                  : uiLang === 'hi'
+                    ? 'रिपोर्ट डाउनलोड करें'
+                    : 'Download Age Report'}
+              </span>
+            </button>
+          </div>
+
+          {downloadedBytes !== null && (
+            <PostDownloadSuccessBar
+              uiLang={uiLang}
+              route="/age-calculator"
+              toolTitle={toolMeta.title[uiLang]}
+              fileSizeBytes={downloadedBytes}
+            />
+          )}
         </div>
       )}
     </ToolShell>

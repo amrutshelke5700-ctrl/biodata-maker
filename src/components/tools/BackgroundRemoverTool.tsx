@@ -391,12 +391,13 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
             {hasAnyResult && primaryItem && (
               <button
                 type="button"
+                data-tool-download="true"
                 onClick={() =>
                   items.length > 1
                     ? void handleDownloadAllBatch()
                     : void handleDownloadSingle(primaryItem)
                 }
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 <span>
@@ -531,8 +532,9 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
                     <div className="p-3 bg-white border-t border-slate-200">
                       <button
                         type="button"
+                        data-tool-download="true"
                         onClick={() => void handleDownloadSingle(item)}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-lg cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>{s.bgDownloadPngBtn}</span>

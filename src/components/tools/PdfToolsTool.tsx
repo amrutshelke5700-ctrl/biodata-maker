@@ -654,9 +654,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
               <div className="pt-2 space-y-3">
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={handleMergeAndDownload}
                   disabled={isWorking || mergeFiles.length < 2}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isWorking ? (
                     <>
@@ -741,9 +742,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
 
               <button
                 type="button"
+                data-tool-download="true"
                 onClick={handleSplitAndDownload}
                 disabled={isWorking}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isWorking ? (
                   <>
@@ -914,9 +916,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
 
               <button
                 type="button"
+                data-tool-download="true"
                 onClick={handleImagesToPdfDownload}
                 disabled={isWorking}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isWorking ? (
                   <>

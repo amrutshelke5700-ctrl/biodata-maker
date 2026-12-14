@@ -579,8 +579,9 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                         </div>
                         <button
                           type="button"
+                          data-tool-download="true"
                           onClick={() => handleDownloadItem(primaryItem)}
-                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
                           <span>
@@ -603,8 +604,9 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                 <div className="flex justify-end">
                   <button
                     type="button"
+                    data-tool-download="true"
                     onClick={handleDownloadAll}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>
@@ -645,8 +647,9 @@ export const ImageFormatConverterTool: React.FC<ImageFormatConverterToolProps> =
                       <div className="p-3 bg-white border-t border-slate-200">
                         <button
                           type="button"
+                          data-tool-download="true"
                           onClick={() => handleDownloadItem(item)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-lg cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>

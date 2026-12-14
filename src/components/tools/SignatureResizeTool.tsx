@@ -818,8 +818,9 @@ export const SignatureResizeTool: React.FC<SignatureResizeToolProps> = ({
 
                       <button
                         type="button"
+                        data-tool-download="true"
                         onClick={handleDownloadJpg}
-                        className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
                       >
                         <Download className="w-4 h-4" />
                         <span>{s.sigDownloadJpgBtn}</span>

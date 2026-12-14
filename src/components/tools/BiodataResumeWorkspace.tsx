@@ -658,6 +658,27 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
               <Briefcase className="w-4 h-4 text-indigo-500 shrink-0" aria-hidden="true" />
               <span className="truncate">{copy.jobTab}</span>
             </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={false}
+              disabled={isExportingHd}
+              onClick={() => {
+                setMobilePane('preview');
+                void handleDownloadHd('promo_code');
+              }}
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+            >
+              {isExportingHd ? (
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+              ) : (
+                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              )}
+              <span className="truncate">
+                {uiLang === 'mr' || uiLang === 'hi' ? 'डाउनलोड' : 'Download'}
+              </span>
+            </button>
           </div>
         </div>
       </section>
@@ -682,26 +703,41 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
         <button
           type="button"
           onClick={() => setMobilePane('editor')}
-          className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
+          className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
             mobilePane === 'editor'
               ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white'
               : 'text-slate-700 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-cyan-300'
           }`}
         >
-          <FileText className="w-4 h-4" aria-hidden="true" />
-          {copy.mobileFormTab}
+          <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{copy.mobileFormTab}</span>
         </button>
         <button
           type="button"
           onClick={() => setMobilePane('preview')}
-          className={`flex-1 inline-flex items-center justify-center gap-2 py-2.5 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
+          className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-bold rounded-xl transition-colors cursor-pointer ${
             mobilePane === 'preview'
               ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white'
               : 'text-slate-700 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-cyan-300'
           }`}
         >
-          <Eye className="w-4 h-4" aria-hidden="true" />
-          {copy.mobilePreviewTab}
+          <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">{copy.mobilePreviewTab}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setMobilePane('preview');
+            window.requestAnimationFrame(() => {
+              document.getElementById('preview-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }}
+          className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-xs transition-colors cursor-pointer"
+        >
+          <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {uiLang === 'mr' || uiLang === 'hi' ? 'डाउनलोड' : 'Download'}
+          </span>
         </button>
       </div>
 
@@ -732,7 +768,7 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
           }`}
         >
           {/* Download Action Bar */}
-          <div className="w-full max-w-full box-border bg-white dark:bg-[#151B2E] rounded-2xl border border-indigo-200/80 dark:border-white/10 shadow-sm p-4 sm:p-5 space-y-3">
+          <div className="w-full max-w-full box-border bg-white dark:bg-[#151B2E] rounded-2xl border-2 border-red-200 dark:border-red-500/40 shadow-sm p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
               <div className="min-w-0 flex-1">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white break-words">
@@ -752,9 +788,10 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
             {IS_FREE_PROMO_ACTIVE ? (
               <button
                 type="button"
+                data-tool-download="true"
                 onClick={() => void handleDownloadHd('promo_code')}
                 disabled={isExportingHd}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
               >
                 {isExportingHd ? (
                   <>
@@ -772,9 +809,10 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={handleDownloadSample}
                   disabled={isExportingSample}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isExportingSample ? (
                     <>
@@ -791,9 +829,10 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
 
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={handleOpenHdModal}
                   disabled={isExportingHd}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isExportingHd ? (
                     <Loader2 className="w-4 h-4 animate-spin shrink-0" />

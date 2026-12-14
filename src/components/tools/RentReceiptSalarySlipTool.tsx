@@ -1352,9 +1352,10 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
               </div>
               <button
                 type="button"
+                data-tool-download="true"
                 onClick={() => void handleDownloadPdf()}
                 disabled={isExporting}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer shadow-sm disabled:opacity-60"
               >
                 {isExporting ? (
                   <>

@@ -83,16 +83,50 @@ async function loadImageFromFile(file: Blob): Promise<HTMLImageElement> {
   }
 }
 
+const MAX_DIMENSION = 1600;
+
+function createBoundedCanvas(img: HTMLImageElement): {
+  canvas: HTMLCanvasElement;
+  width: number;
+  height: number;
+} {
+  // मोठ्या इमेजसाठी (3MB+) कॉम्प्रेशन फेल होऊ नये म्हणून आधी रिझोल्यूशन मर्यादित करा
+  let width = img.naturalWidth || img.width;
+  let height = img.naturalHeight || img.height;
+  if (width > MAX_DIMENSION || height > MAX_DIMENSION) {
+    const ratio = Math.min(MAX_DIMENSION / width, MAX_DIMENSION / height);
+    width = Math.round(width * ratio);
+    height = Math.round(height * ratio);
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, width);
+  canvas.height = Math.max(1, height);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas context unavailable');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return { canvas, width: canvas.width, height: canvas.height };
+}
+
 async function encodeCanvas(
-  img: HTMLImageElement,
+  source: CanvasImageSource,
   width: number,
   height: number,
   mimeType: OutputMimeType,
   quality: number
 ): Promise<Blob> {
+  let outW = Math.max(1, Math.round(width));
+  let outH = Math.max(1, Math.round(height));
+  if (outW > MAX_DIMENSION || outH > MAX_DIMENSION) {
+    const ratio = Math.min(MAX_DIMENSION / outW, MAX_DIMENSION / outH);
+    outW = Math.max(1, Math.round(outW * ratio));
+    outH = Math.max(1, Math.round(outH * ratio));
+  }
+
   const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(width));
-  canvas.height = Math.max(1, Math.round(height));
+  canvas.width = outW;
+  canvas.height = outH;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas context unavailable');
 
@@ -102,18 +136,23 @@ async function encodeCanvas(
   }
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
 
-  return await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (b) => {
-        if (b) resolve(b);
-        else reject(new Error('Compression failed'));
-      },
-      mimeType,
-      quality
-    );
-  });
+  try {
+    return await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (b) => {
+          if (b) resolve(b);
+          else reject(new Error('Compression failed'));
+        },
+        mimeType,
+        quality
+      );
+    });
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }
 
 async function compressToTargetBytes(
@@ -129,86 +168,88 @@ async function compressToTargetBytes(
   let effectiveMime: OutputMimeType = mimeType;
   let note = '';
 
-  try {
-    seedBlob = await imageCompression(file, {
-      maxSizeMB: maxMB,
-      maxWidthOrHeight: targetKB <= 30 ? 800 : targetKB <= 80 ? 1200 : 1920,
-      useWebWorker: true,
-      fileType: effectiveMime,
-      initialQuality: 0.85,
-    });
-  } catch {
-    seedBlob = file;
-  }
+  // For smaller files (< 3MB), try fast browser-image-compression first (capped at MAX_DIMENSION)
+  if (file.size < 3 * 1024 * 1024) {
+    try {
+      seedBlob = await imageCompression(file, {
+        maxSizeMB: maxMB,
+        maxWidthOrHeight: targetKB <= 30 ? 800 : targetKB <= 80 ? 1200 : MAX_DIMENSION,
+        useWebWorker: true,
+        fileType: effectiveMime,
+        initialQuality: 0.85,
+      });
+    } catch {
+      seedBlob = file;
+    }
 
-  if (seedBlob.size <= targetBytes && seedBlob.type === effectiveMime) {
-    return { blob: seedBlob, effectiveMime, note };
+    if (seedBlob.size <= targetBytes && seedBlob.type === effectiveMime) {
+      return { blob: seedBlob, effectiveMime, note };
+    }
   }
 
   const img = await loadImageFromFile(file);
-  const origW = img.naturalWidth || img.width;
-  const origH = img.naturalHeight || img.height;
+  const { canvas: baseCanvas, width: baseW, height: baseH } = createBoundedCanvas(img);
 
-  if (effectiveMime === 'image/png') {
-    const testPng = await encodeCanvas(
-      img,
-      Math.min(origW, 600),
-      Math.min(origH, 600),
-      'image/png',
-      1
-    );
-    if (testPng.size > targetBytes) {
-      effectiveMime = 'image/jpeg';
-      note = pngNoteText;
-    }
-  }
-
-  let scale = 1;
-  const maxDim = Math.max(origW, origH);
-  if (maxDim > 1800 && targetKB <= 150) {
-    scale = 1800 / maxDim;
-  }
-
-  let bestBlob: Blob = seedBlob;
-
-  for (let pass = 0; pass < 7; pass++) {
-    const w = Math.max(64, Math.round(origW * scale));
-    const h = Math.max(64, Math.round(origH * scale));
-
+  try {
     if (effectiveMime === 'image/png') {
-      const candidate = await encodeCanvas(img, w, h, 'image/png', 1);
-      bestBlob = candidate;
-      if (candidate.size <= targetBytes) {
-        return { blob: candidate, effectiveMime, note };
+      const testPng = await encodeCanvas(
+        baseCanvas,
+        Math.min(baseW, 600),
+        Math.min(baseH, 600),
+        'image/png',
+        1
+      );
+      if (testPng.size > targetBytes) {
+        effectiveMime = 'image/jpeg';
+        note = pngNoteText;
       }
+    }
+
+    let scale = 1;
+    let bestBlob: Blob = seedBlob;
+
+    for (let pass = 0; pass < 7; pass++) {
+      const w = Math.max(64, Math.round(baseW * scale));
+      const h = Math.max(64, Math.round(baseH * scale));
+
+      if (effectiveMime === 'image/png') {
+        const candidate = await encodeCanvas(baseCanvas, w, h, 'image/png', 1);
+        bestBlob = candidate;
+        if (candidate.size <= targetBytes) {
+          return { blob: candidate, effectiveMime, note };
+        }
+        scale *= 0.72;
+        continue;
+      }
+
+      let low = 0.12;
+      let high = 0.94;
+      let passBest: Blob | null = null;
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const candidate = await encodeCanvas(baseCanvas, w, h, effectiveMime, mid);
+        if (candidate.size <= targetBytes) {
+          passBest = candidate;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+
+      if (passBest) {
+        return { blob: passBest, effectiveMime, note };
+      }
+
+      bestBlob = await encodeCanvas(baseCanvas, w, h, effectiveMime, 0.12);
       scale *= 0.72;
-      continue;
     }
 
-    let low = 0.12;
-    let high = 0.94;
-    let passBest: Blob | null = null;
-
-    for (let i = 0; i < 8; i++) {
-      const mid = (low + high) / 2;
-      const candidate = await encodeCanvas(img, w, h, effectiveMime, mid);
-      if (candidate.size <= targetBytes) {
-        passBest = candidate;
-        low = mid;
-      } else {
-        high = mid;
-      }
-    }
-
-    if (passBest) {
-      return { blob: passBest, effectiveMime, note };
-    }
-
-    bestBlob = await encodeCanvas(img, w, h, effectiveMime, 0.12);
-    scale *= 0.72;
+    return { blob: bestBlob, effectiveMime, note };
+  } finally {
+    baseCanvas.width = 0;
+    baseCanvas.height = 0;
   }
-
-  return { blob: bestBlob, effectiveMime, note };
 }
 
 export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
@@ -613,8 +654,9 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                         </div>
                         <button
                           type="button"
+                          data-tool-download="true"
                           onClick={() => handleDownloadItem(primaryItem)}
-                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
                           <span>{s.compDownloadBtn}</span>
@@ -657,8 +699,9 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     <div className="p-3 bg-white border-t border-slate-200">
                       <button
                         type="button"
+                        data-tool-download="true"
                         onClick={() => handleDownloadItem(item)}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-lg cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-lg cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>{s.compDownloadBtn}</span>

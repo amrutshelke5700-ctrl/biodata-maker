@@ -2229,9 +2229,10 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={() => void handleDownloadInteractivePdf()}
                   disabled={isExporting !== null}
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-3 text-xs font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-3 text-xs font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60 shadow-sm"
                 >
                   {isExporting === 'pdf' ? (
                     <Loader2 className="w-4 h-4 animate-spin shrink-0" />
@@ -2243,9 +2244,10 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
 
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={() => void handleDownloadPng()}
                   disabled={isExporting !== null}
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-3 text-xs font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-3 text-xs font-bold text-white bg-red-700 hover:bg-red-800 active:bg-red-900 rounded-xl transition-colors cursor-pointer disabled:opacity-60 shadow-sm"
                 >
                   {isExporting === 'png' ? (
                     <Loader2 className="w-4 h-4 animate-spin shrink-0" />

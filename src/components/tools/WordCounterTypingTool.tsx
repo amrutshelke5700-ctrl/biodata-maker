@@ -447,9 +447,10 @@ export const WordCounterTypingTool: React.FC<WordCounterTypingToolProps> = ({
 
             <button
               type="button"
+              data-tool-download="true"
               onClick={handleDownloadTxt}
               disabled={!text.trim()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>{s.wordDownloadTxtBtn}</span>

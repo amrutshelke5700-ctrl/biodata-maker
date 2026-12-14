@@ -1555,11 +1555,12 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
               <div className="flex items-center gap-2 pt-1">
                 <button
                   type="button"
+                  data-tool-download="true"
                   disabled={!hasCurrentMedia || isProcessing}
                   onClick={() => void handleApplyAndDownload()}
-                  className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                  className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold rounded-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                     canExport
-                      ? 'text-white bg-[#15803D] hover:bg-[#166534] shadow-xs'
+                      ? 'text-white bg-red-600 hover:bg-red-700 active:bg-red-800 shadow-sm'
                       : 'text-white bg-gradient-to-r from-[#D97706] to-[#F59E0B] hover:brightness-105 shadow-xs'
                   }`}
                 >

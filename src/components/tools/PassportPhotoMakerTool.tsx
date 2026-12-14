@@ -843,9 +843,10 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
               <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={() => void handleDownloadA4Pdf()}
                   disabled={isGeneratingPdf}
-                  className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#15803D] hover:bg-[#166534] rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isGeneratingPdf ? (
                     <>
@@ -862,8 +863,9 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
 
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={() => void handleDownloadA4Jpg()}
-                  className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-red-700 hover:bg-red-800 active:bg-red-900 rounded-xl shadow-sm transition-colors cursor-pointer"
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span>{s.passDownloadJpgBtn}</span>
@@ -871,10 +873,11 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
 
                 <button
                   type="button"
+                  data-tool-download="true"
                   onClick={() => void handleDownloadSingleJpg()}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-[#0F172A] bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-300 rounded-xl transition-colors cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#1E40AF] shrink-0" />
+                  <Download className="w-3.5 h-3.5 text-red-600 shrink-0" />
                   <span>{s.passDownloadSingleBtn}</span>
                 </button>
               </div>
