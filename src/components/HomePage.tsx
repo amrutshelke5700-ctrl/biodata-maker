@@ -37,7 +37,6 @@ import {
 } from 'lucide-react';
 import { useProStatus } from '../context/ProContext';
 import { AdSlot } from './AdSlot';
-import { HeroCubeVisual } from './HeroCubeVisual';
 import { UserReviewsSection } from './UserReviewsSection';
 import { WhatsAppShareBar } from './tools/WhatsAppShareBar';
 import { AppRoute, TOOL_CATALOG, ToolCatalogItem, ToolRoute } from '../utils/routes';
@@ -371,137 +370,148 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 1. Dark AI Studio Hero Banner */}
       <div className="w-full sm:max-w-7xl sm:mx-auto sm:px-6 sm:pt-5">
         <section className="w-full overflow-hidden rounded-b-[28px] sm:rounded-3xl bg-gradient-to-br from-[#090D16] via-[#11182E] to-[#1E1B4B] border-b sm:border border-white/10 text-white px-4 pt-6 pb-7 sm:p-8 lg:p-10 shadow-md">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Left Copy, Primary CTA, Trust Strip & Search */}
-            <div className="lg:col-span-7 min-w-0 space-y-4 sm:space-y-5">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600/30 to-cyan-500/25 border border-cyan-400/35 px-2.5 py-1 text-cyan-200">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
-                  <span>100% Free</span>
-                </span>
-                <span className="text-slate-300 text-[11px] sm:text-xs font-medium">
-                  100% Browser-Private · Zero Server Uploads · Instant Output
-                </span>
-              </div>
+          <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600/30 to-cyan-500/25 border border-cyan-400/35 px-2.5 py-1 text-cyan-200">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                <span>100% Free</span>
+              </span>
+              <span className="text-slate-300 text-[11px] sm:text-xs font-medium">
+                100% Browser-Private · Zero Server Uploads · Instant Output
+              </span>
+            </div>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white leading-[1.14] tracking-tight text-balance">
-                Work Smarter with{' '}
-                <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
-                  SadhanBox Free Toolkit
-                </span>
-              </h1>
+            <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white leading-[1.14] tracking-tight text-balance">
+              Work Smarter with{' '}
+              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+                SadhanBox Free Toolkit
+              </span>
+            </h1>
 
-              <p className="text-xs sm:text-base font-medium text-slate-300 max-w-2xl leading-relaxed">
-                {TOOL_CATALOG.length} fast, 100% browser-private utility tools for Marathi &amp; English Biodata, Resume, GST Invoices, PDF Merge/Split/Compress, Background Removal, Image Compression, QR Codes &amp; Calculators.
-              </p>
+            <p className="text-xs sm:text-base font-medium text-slate-300 max-w-2xl mx-auto leading-relaxed">
+              {TOOL_CATALOG.length} fast, 100% browser-private utility tools for Marathi &amp; English Biodata, Resume, GST Invoices, PDF Merge/Split/Compress, Background Removal, Image Compression, QR Codes &amp; Calculators.
+            </p>
 
-              {/* Primary CTA + Quick Action */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={scrollToToolsGrid}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
-                >
-                  <span>Explore All {TOOL_CATALOG.length} Tools</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </button>
+            {/* Primary CTA + Quick Action */}
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={scrollToToolsGrid}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+              >
+                <span>Explore All {TOOL_CATALOG.length} Tools</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
 
-                <button
-                  type="button"
-                  onMouseEnter={() => prefetchRoute('/biodata-maker')}
-                  onTouchStart={() => prefetchRoute('/biodata-maker')}
-                  onClick={() => onNavigate('/biodata-maker')}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                >
-                  <Heart className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
-                  <span>Create Biodata Free</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onMouseEnter={() => prefetchRoute('/biodata-maker')}
+                onTouchStart={() => prefetchRoute('/biodata-maker')}
+                onClick={() => onNavigate('/biodata-maker')}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              >
+                <Heart className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
+                <span>Create Biodata Free</span>
+              </button>
+            </div>
 
-              {/* Search Input inside Hero */}
-              <form onSubmit={handleSearchSubmit} className="w-full max-w-xl">
-                <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19] p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/20">
-                  <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
-                  <label htmlFor="home-tool-search" className="sr-only">
-                    Search across all {TOOL_CATALOG.length} browser utility tools
-                  </label>
-                  <input
-                    id="home-tool-search"
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={`Search ${TOOL_CATALOG.length} tools (Biodata, Resume, GST Invoice, PDF, Compressor, QR...)`}
-                    className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none py-1.5"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      aria-label="Clear search"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
-                    >
-                      <X className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  )}
+            {/* Search Input inside Hero */}
+            <form onSubmit={handleSearchSubmit} className="w-full max-w-xl mx-auto">
+              <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19] p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/20">
+                <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+                <label htmlFor="home-tool-search" className="sr-only">
+                  Search across all {TOOL_CATALOG.length} browser utility tools
+                </label>
+                <input
+                  id="home-tool-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={`Search ${TOOL_CATALOG.length} tools (Biodata, Resume, GST Invoice, PDF, Compressor, QR...)`}
+                  className="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-medium text-white placeholder:text-slate-400 focus:outline-none py-1.5"
+                />
+                {searchQuery && (
                   <button
-                    type="submit"
-                    aria-label="Search tools"
-                    className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 text-white text-xs font-bold flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
                   >
-                    <span>Search</span>
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  aria-label="Search tools"
+                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 text-white text-xs font-bold flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+                >
+                  <span>Search</span>
+                </button>
+              </div>
+
+              {searchQuery.trim().length > 0 && (
+                <div className="mt-2 px-1 text-xs font-semibold text-cyan-300 flex items-center justify-center gap-2">
+                  <span>
+                    Found {filteredTools.length} matching tool{filteredTools.length === 1 ? '' : 's'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={scrollToToolsGrid}
+                    className="underline hover:text-white cursor-pointer"
+                  >
+                    Jump to results ↓
                   </button>
                 </div>
+              )}
+            </form>
 
-                {searchQuery.trim().length > 0 && (
-                  <div className="mt-2 px-1 text-xs font-semibold text-cyan-300 flex items-center gap-2">
-                    <span>
-                      Found {filteredTools.length} matching tool{filteredTools.length === 1 ? '' : 's'}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={scrollToToolsGrid}
-                      className="underline hover:text-white cursor-pointer"
-                    >
-                      Jump to results ↓
-                    </button>
-                  </div>
-                )}
-              </form>
-
-              {/* Clean Single-Row Trust Bar (No pill spam) */}
-              <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300 border-t border-white/10">
-                <div className="inline-flex items-center gap-1.5 font-bold text-white">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
-                  <span>{TOOL_CATALOG.length} Free Tools</span>
-                </div>
-                <span aria-hidden="true" className="text-white/25">
-                  ·
-                </span>
-                <div className="inline-flex items-center gap-1.5 font-bold text-white">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
-                  <span>100% Client-Side</span>
-                </div>
-                <span aria-hidden="true" className="text-white/25">
-                  ·
-                </span>
-                <div className="inline-flex items-center gap-1.5 font-bold text-white">
-                  <Heart className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
-                  <span>Made in India</span>
-                </div>
-                <span aria-hidden="true" className="hidden sm:inline text-white/25">
-                  ·
-                </span>
-                <span className="text-[11px] font-medium text-slate-400 tabular-nums">
-                  {formatDownloadCount(downloadCount, uiLang)} {s.heroTrustDownloadsSuffix}
-                </span>
+            {/* Clean Single-Row Trust Bar (No pill spam) */}
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300 border-t border-white/10">
+              <div className="inline-flex items-center gap-1.5 font-bold text-white">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                <span>{TOOL_CATALOG.length} Free Tools</span>
               </div>
-            </div>
-
-            {/* Right Interactive Vector/CSS Studio Preview Card */}
-            <div className="lg:col-span-5 min-w-0">
-              <HeroCubeVisual onNavigate={onNavigate} />
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
+              <div className="inline-flex items-center gap-1.5 font-bold text-white">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>100% Client-Side</span>
+              </div>
+              <span aria-hidden="true" className="text-white/25">
+                ·
+              </span>
+              <div className="inline-flex items-center gap-1.5 font-bold text-white">
+                <Heart className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+                <span>Made in India</span>
+              </div>
+              <span aria-hidden="true" className="hidden sm:inline text-white/25">
+                ·
+              </span>
+              <span className="text-[11px] font-medium text-slate-400 tabular-nums">
+                {formatDownloadCount(downloadCount, uiLang)} {s.heroTrustDownloadsSuffix}
+              </span>
             </div>
           </div>
+
+          {/* Clickable WhatsApp AI Pack Banner */}
+          <a
+            href="https://topmate.io/sadhanbox.in/2458798"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open SadhanBox 24/7 WhatsApp AI Sales & Appointment Assistant Complete Digital Pack on Topmate"
+            className="block w-full max-w-[680px] mx-auto mt-[28px] rounded-[16px] overflow-hidden border border-emerald-400/40 shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:scale-[1.015] hover:border-emerald-400/75 hover:shadow-[0_18px_46px_rgba(16,185,129,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
+          >
+            <img
+              src="/whatsapp-ai-pack.jpg"
+              alt="SadhanBox 24/7 WhatsApp AI Sales & Appointment Assistant — Complete Digital Product Pack"
+              width={1360}
+              height={829}
+              loading="eager"
+              decoding="async"
+              className="block w-full h-auto"
+            />
+          </a>
         </section>
       </div>
 
