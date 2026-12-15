@@ -113,7 +113,7 @@ const RESIZE_COPY: Record<
     clearResize: 'Clear',
     resizeActionBtn: 'Resize Image',
     resizeCompressActionBtn: 'Resize & Compress',
-    dimensionError: 'Please enter valid width and height between 10 and 4000 px.',
+    dimensionError: 'Please enter a valid positive width and height in px (minimum 1 px).',
   },
   mr: {
     compressTab: 'कॉम्प्रेस (KB)',
@@ -121,8 +121,8 @@ const RESIZE_COPY: Record<
     enableResize: 'कस्टम रुंदी आणि उंचीनुसार फोटो रिसाईज करा',
     widthLabel: 'रुंदी / Width (px)',
     heightLabel: 'उंची / Height (px)',
-    lockRatio: 'प्रमाण लॉक आहे',
-    unlockRatio: 'मुक्त रुंदी व उंची',
+    lockRatio: 'प्रमाण लॉक',
+    unlockRatio: 'मुक्त px साईज',
     fitModeLabel: 'फिट मोड',
     fitCover: 'क्रॉप करून फिट करा',
     fitStretch: 'अचूक स्ट्रेच करा',
@@ -135,7 +135,7 @@ const RESIZE_COPY: Record<
     clearResize: 'बंद करा',
     resizeActionBtn: 'फोटो रिसाईज करा',
     resizeCompressActionBtn: 'रिसाईज आणि कॉम्प्रेस करा',
-    dimensionError: 'कृपया 10 ते 4000 px मधील योग्य रुंदी आणि उंची टाका.',
+    dimensionError: 'कृपया 1 px किंवा त्यापेक्षा जास्त योग्य रुंदी आणि उंची टाका.',
   },
   hi: {
     compressTab: 'कम्प्रेस (KB)',
@@ -143,8 +143,8 @@ const RESIZE_COPY: Record<
     enableResize: 'कस्टम चौड़ाई और ऊंचाई में इमेज रिसाइज करें',
     widthLabel: 'चौड़ाई / Width (px)',
     heightLabel: 'ऊंचाई / Height (px)',
-    lockRatio: 'अनुपात लॉक है',
-    unlockRatio: 'फ्री चौड़ाई और ऊंचाई',
+    lockRatio: 'अनुपात लॉक',
+    unlockRatio: 'फ्री px साइज़',
     fitModeLabel: 'फिट मोड',
     fitCover: 'क्रॉप करके फिट करें',
     fitStretch: 'सटीक स्ट्रेच',
@@ -157,7 +157,7 @@ const RESIZE_COPY: Record<
     clearResize: 'हटाएँ',
     resizeActionBtn: 'इमेज रिसाइज करें',
     resizeCompressActionBtn: 'रिसाइज और कम्प्रेस करें',
-    dimensionError: 'कृपया 10 से 4000 px के बीच सही चौड़ाई और ऊंचाई दर्ज करें।',
+    dimensionError: 'कृपया 1 px या उससे अधिक सही चौड़ाई और ऊंचाई दर्ज करें।',
   },
 };
 
@@ -201,7 +201,7 @@ async function loadImageFromFile(file: Blob): Promise<HTMLImageElement> {
 }
 
 const MAX_DIMENSION = 1600;
-const MAX_CUSTOM_DIMENSION = 4000;
+const MAX_CUSTOM_DIMENSION = 16000;
 
 function createBoundedCanvas(
   img: HTMLImageElement,
@@ -237,8 +237,8 @@ function createResizedCanvas(
   fitMode: ResizeFitMode,
   fillWhite: boolean
 ): HTMLCanvasElement {
-  const outW = Math.min(MAX_CUSTOM_DIMENSION, Math.max(10, Math.round(targetW)));
-  const outH = Math.min(MAX_CUSTOM_DIMENSION, Math.max(10, Math.round(targetH)));
+  const outW = Math.min(MAX_CUSTOM_DIMENSION, Math.max(1, Math.round(targetW)));
+  const outH = Math.min(MAX_CUSTOM_DIMENSION, Math.max(1, Math.round(targetH)));
   const canvas = document.createElement('canvas');
   canvas.width = outW;
   canvas.height = outH;
@@ -342,7 +342,7 @@ async function compressToTargetBytes(
   const targetBytes = Math.max(5, targetKB) * 1024;
   const maxMB = Math.max(0.005, targetBytes / (1024 * 1024));
   const useCustomResize = Boolean(
-    resizeOpts && resizeOpts.enabled && resizeOpts.width >= 10 && resizeOpts.height >= 10
+    resizeOpts && resizeOpts.enabled && resizeOpts.width >= 1 && resizeOpts.height >= 1
   );
 
   let seedBlob: Blob = file;
@@ -409,24 +409,73 @@ async function compressToTargetBytes(
         );
         return { blob: resizedBlob, effectiveMime, note };
       }
-    }
 
-    const encodeMaxLimit = useCustomResize ? MAX_CUSTOM_DIMENSION : MAX_DIMENSION;
+      // Custom px size + KB compression: ALWAYS preserve the exact user-requested workW × workH px!
+      if (effectiveMime === 'image/png') {
+        const exactPng = await encodeCanvas(
+          workCanvas,
+          workW,
+          workH,
+          'image/png',
+          1,
+          MAX_CUSTOM_DIMENSION
+        );
+        if (exactPng.size <= targetBytes) {
+          return { blob: exactPng, effectiveMime, note };
+        }
+        effectiveMime = 'image/jpeg';
+        note = pngNoteText;
+      }
+
+      let low = 0.01;
+      let high = 0.95;
+      let exactBest: Blob | null = null;
+
+      for (let i = 0; i < 10; i++) {
+        const mid = (low + high) / 2;
+        const candidate = await encodeCanvas(
+          workCanvas,
+          workW,
+          workH,
+          effectiveMime,
+          mid,
+          MAX_CUSTOM_DIMENSION
+        );
+        if (candidate.size <= targetBytes) {
+          exactBest = candidate;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+
+      if (exactBest) {
+        return { blob: exactBest, effectiveMime, note };
+      }
+
+      const minQualityExact = await encodeCanvas(
+        workCanvas,
+        workW,
+        workH,
+        effectiveMime,
+        0.01,
+        MAX_CUSTOM_DIMENSION
+      );
+      return { blob: minQualityExact, effectiveMime, note };
+    }
 
     if (effectiveMime === 'image/png') {
       const testPng = await encodeCanvas(
         workCanvas,
-        useCustomResize ? workW : Math.min(workW, 600),
-        useCustomResize ? workH : Math.min(workH, 600),
+        Math.min(workW, 600),
+        Math.min(workH, 600),
         'image/png',
         1,
-        encodeMaxLimit
+        MAX_DIMENSION
       );
       if (testPng.size > targetBytes) {
         effectiveMime = 'image/jpeg';
         note = pngNoteText;
-      } else if (useCustomResize) {
-        return { blob: testPng, effectiveMime, note };
       }
     }
 
@@ -434,11 +483,11 @@ async function compressToTargetBytes(
     let bestBlob: Blob = seedBlob;
 
     for (let pass = 0; pass < 7; pass++) {
-      const w = Math.max(10, Math.round(workW * scale));
-      const h = Math.max(10, Math.round(workH * scale));
+      const w = Math.max(64, Math.round(workW * scale));
+      const h = Math.max(64, Math.round(workH * scale));
 
       if (effectiveMime === 'image/png') {
-        const candidate = await encodeCanvas(workCanvas, w, h, 'image/png', 1, encodeMaxLimit);
+        const candidate = await encodeCanvas(workCanvas, w, h, 'image/png', 1, MAX_DIMENSION);
         bestBlob = candidate;
         if (candidate.size <= targetBytes) {
           return { blob: candidate, effectiveMime, note };
@@ -447,13 +496,13 @@ async function compressToTargetBytes(
         continue;
       }
 
-      let low = useCustomResize && pass === 0 ? 0.05 : 0.12;
-      let high = 0.95;
+      let low = 0.12;
+      let high = 0.94;
       let passBest: Blob | null = null;
 
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < 8; i++) {
         const mid = (low + high) / 2;
-        const candidate = await encodeCanvas(workCanvas, w, h, effectiveMime, mid, encodeMaxLimit);
+        const candidate = await encodeCanvas(workCanvas, w, h, effectiveMime, mid, MAX_DIMENSION);
         if (candidate.size <= targetBytes) {
           passBest = candidate;
           low = mid;
@@ -466,7 +515,7 @@ async function compressToTargetBytes(
         return { blob: passBest, effectiveMime, note };
       }
 
-      bestBlob = await encodeCanvas(workCanvas, w, h, effectiveMime, low, encodeMaxLimit);
+      bestBlob = await encodeCanvas(workCanvas, w, h, effectiveMime, 0.12, MAX_DIMENSION);
       scale *= 0.72;
     }
 
@@ -508,7 +557,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
   const [resizeEnabled, setResizeEnabled] = useState<boolean>(false);
   const [resizeWidthInput, setResizeWidthInput] = useState<string>('800');
   const [resizeHeightInput, setResizeHeightInput] = useState<string>('600');
-  const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
+  const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(false);
   const [resizeFitMode, setResizeFitMode] = useState<ResizeFitMode>('cover');
   const [applyKbWithResize, setApplyKbWithResize] = useState<boolean>(true);
 
@@ -620,7 +669,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
     setErrorMsg('');
     const numW = Number(val);
     if (lockAspectRatio && primaryOrigDims && primaryOrigDims.w > 0 && Number.isFinite(numW) && numW > 0) {
-      const nextH = Math.max(10, Math.round((numW * primaryOrigDims.h) / primaryOrigDims.w));
+      const nextH = Math.max(1, Math.round((numW * primaryOrigDims.h) / primaryOrigDims.w));
       setResizeHeightInput(String(Math.min(MAX_CUSTOM_DIMENSION, nextH)));
     }
   };
@@ -631,7 +680,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
     setErrorMsg('');
     const numH = Number(val);
     if (lockAspectRatio && primaryOrigDims && primaryOrigDims.h > 0 && Number.isFinite(numH) && numH > 0) {
-      const nextW = Math.max(10, Math.round((numH * primaryOrigDims.w) / primaryOrigDims.h));
+      const nextW = Math.max(1, Math.round((numH * primaryOrigDims.w) / primaryOrigDims.h));
       setResizeWidthInput(String(Math.min(MAX_CUSTOM_DIMENSION, nextW)));
     }
   };
@@ -648,8 +697,8 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
     if (!primaryOrigDims) return;
     setResizeEnabled(true);
     setLockAspectRatio(true);
-    setResizeWidthInput(String(Math.max(10, Math.round(primaryOrigDims.w / 2))));
-    setResizeHeightInput(String(Math.max(10, Math.round(primaryOrigDims.h / 2))));
+    setResizeWidthInput(String(Math.max(1, Math.round(primaryOrigDims.w / 2))));
+    setResizeHeightInput(String(Math.max(1, Math.round(primaryOrigDims.h / 2))));
     setErrorMsg('');
   };
 
@@ -679,9 +728,9 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
       effectiveResizeEnabled &&
       (!Number.isFinite(parsedW) ||
         !Number.isFinite(parsedH) ||
-        parsedW < 10 ||
+        parsedW < 1 ||
         parsedW > MAX_CUSTOM_DIMENSION ||
-        parsedH < 10 ||
+        parsedH < 1 ||
         parsedH > MAX_CUSTOM_DIMENSION)
     ) {
       setErrorMsg(rc.dimensionError);
@@ -993,6 +1042,68 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     <RefreshCw className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
+
+                {/* Quick Custom Width × Height (px) bar right inside Compress tab */}
+                <div className="md:col-span-12 pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2.5">
+                  <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer shrink-0">
+                    <input
+                      type="checkbox"
+                      checked={resizeEnabled}
+                      onChange={(e) => setResizeEnabled(e.target.checked)}
+                      className="w-3.5 h-3.5 rounded accent-[#1E40AF] cursor-pointer"
+                    />
+                    <span>{rc.resizeTab}:</span>
+                  </label>
+
+                  <div className="inline-flex items-center bg-white border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-600/20">
+                    <span className="px-2 py-1.5 text-[11px] font-bold text-slate-500 bg-slate-50 border-r border-slate-200">
+                      W
+                    </span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={resizeWidthInput}
+                      onChange={(e) => handleResizeWidthChange(e.target.value)}
+                      aria-label={rc.widthLabel}
+                      className="w-20 px-2 py-1.5 text-xs font-bold text-slate-900 focus:outline-none tabular-nums"
+                    />
+                    <span className="px-1.5 py-1.5 text-[11px] font-semibold text-slate-400">px</span>
+                  </div>
+
+                  <span className="text-xs font-bold text-slate-400">×</span>
+
+                  <div className="inline-flex items-center bg-white border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-600/20">
+                    <span className="px-2 py-1.5 text-[11px] font-bold text-slate-500 bg-slate-50 border-r border-slate-200">
+                      H
+                    </span>
+                    <input
+                      type="number"
+                      min={1}
+                      value={resizeHeightInput}
+                      onChange={(e) => handleResizeHeightChange(e.target.value)}
+                      aria-label={rc.heightLabel}
+                      className="w-20 px-2 py-1.5 text-xs font-bold text-slate-900 focus:outline-none tabular-nums"
+                    />
+                    <span className="px-1.5 py-1.5 text-[11px] font-semibold text-slate-400">px</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setLockAspectRatio((prev) => !prev)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg border transition-colors cursor-pointer ${
+                      lockAspectRatio
+                        ? 'bg-indigo-50 text-indigo-800 border-indigo-300'
+                        : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    {lockAspectRatio ? (
+                      <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    ) : (
+                      <Unlink2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{lockAspectRatio ? rc.lockRatio : rc.unlockRatio}</span>
+                  </button>
+                </div>
               </div>
             ) : (
               /* Resize (Width × Height) Tab Panel */
@@ -1031,8 +1142,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     <input
                       id="resize-width-input"
                       type="number"
-                      min={10}
-                      max={MAX_CUSTOM_DIMENSION}
+                      min={1}
                       value={resizeWidthInput}
                       onChange={(e) => handleResizeWidthChange(e.target.value)}
                       className="w-full px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 tabular-nums"
@@ -1045,18 +1155,18 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                       type="button"
                       onClick={() => setLockAspectRatio((prev) => !prev)}
                       title={lockAspectRatio ? rc.lockRatio : rc.unlockRatio}
-                      className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border transition-colors cursor-pointer ${
+                      className={`w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-bold rounded-lg border transition-colors cursor-pointer ${
                         lockAspectRatio
                           ? 'bg-indigo-50 text-indigo-800 border-indigo-300'
                           : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
                       }`}
                     >
                       {lockAspectRatio ? (
-                        <Link2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       ) : (
-                        <Unlink2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <Unlink2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       )}
-                      <span className="sm:hidden">
+                      <span className="truncate">
                         {lockAspectRatio ? rc.lockRatio : rc.unlockRatio}
                       </span>
                     </button>
@@ -1070,8 +1180,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     <input
                       id="resize-height-input"
                       type="number"
-                      min={10}
-                      max={MAX_CUSTOM_DIMENSION}
+                      min={1}
                       value={resizeHeightInput}
                       onChange={(e) => handleResizeHeightChange(e.target.value)}
                       className="w-full px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 tabular-nums"
