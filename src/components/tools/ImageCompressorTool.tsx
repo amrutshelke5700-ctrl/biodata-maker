@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import imageCompression from 'browser-image-compression';
 import {
   AlertCircle,
   Briefcase,
@@ -200,64 +199,101 @@ async function loadImageFromFile(file: Blob): Promise<HTMLImageElement> {
   }
 }
 
-const MAX_DIMENSION = 1600;
 const MAX_CUSTOM_DIMENSION = 16000;
+const MAX_SAFE_AUTO_PIXELS = 16_000_000;
 
-function createBoundedCanvas(
-  img: HTMLImageElement,
-  maxDimLimit = MAX_DIMENSION
-): {
-  canvas: HTMLCanvasElement;
-  width: number;
-  height: number;
-} {
-  // मोठ्या इमेजसाठी (3MB+) कॉम्प्रेशन फेल होऊ नये म्हणून आधी रिझोल्यूशन मर्यादित करा
-  let width = img.naturalWidth || img.width;
-  let height = img.naturalHeight || img.height;
-  if (width > maxDimLimit || height > maxDimLimit) {
-    const ratio = Math.min(maxDimLimit / width, maxDimLimit / height);
-    width = Math.round(width * ratio);
-    height = Math.round(height * ratio);
+function dataUrlToBlob(dataUrl: string, fallbackMime: OutputMimeType): Blob {
+  const parts = dataUrl.split(',');
+  if (parts.length < 2 || !parts[1]) {
+    throw new Error('Canvas export returned empty data');
   }
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, width);
-  canvas.height = Math.max(1, height);
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas context unavailable');
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  return { canvas, width: canvas.width, height: canvas.height };
+  const mimeMatch = parts[0].match(/data:([^;]+);/);
+  const mime = mimeMatch ? mimeMatch[1] : fallbackMime;
+  const binary = atob(parts[1]);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mime });
 }
 
-function createResizedCanvas(
-  source: HTMLCanvasElement,
+async function canvasToBlobSafe(
+  canvas: HTMLCanvasElement,
+  mimeType: OutputMimeType,
+  quality: number
+): Promise<Blob> {
+  const clampedQuality = Math.min(1, Math.max(0.01, quality));
+
+  const blobFromToBlob = await new Promise<Blob | null>((resolve) => {
+    try {
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob((b) => resolve(b), mimeType, clampedQuality);
+      } else {
+        resolve(null);
+      }
+    } catch {
+      resolve(null);
+    }
+  });
+
+  if (blobFromToBlob && blobFromToBlob.size > 0) {
+    return blobFromToBlob;
+  }
+
+  // Fallback for mobile browsers where canvas.toBlob returns null
+  const dataUrl = canvas.toDataURL(mimeType, clampedQuality);
+  if (dataUrl && dataUrl !== 'data:,') {
+    return dataUrlToBlob(dataUrl, mimeType);
+  }
+
+  if (mimeType !== 'image/jpeg') {
+    const jpegUrl = canvas.toDataURL('image/jpeg', clampedQuality);
+    if (jpegUrl && jpegUrl !== 'data:,') {
+      return dataUrlToBlob(jpegUrl, 'image/jpeg');
+    }
+  }
+
+  throw new Error(
+    `Failed to encode image (${mimeType}, ${canvas.width}x${canvas.height}px)`
+  );
+}
+
+function drawImageOntoCanvas(
+  canvas: HTMLCanvasElement,
+  img: HTMLImageElement,
   targetW: number,
   targetH: number,
   fitMode: ResizeFitMode,
+  useCustomResize: boolean,
   fillWhite: boolean
-): HTMLCanvasElement {
+): void {
   const outW = Math.min(MAX_CUSTOM_DIMENSION, Math.max(1, Math.round(targetW)));
   const outH = Math.min(MAX_CUSTOM_DIMENSION, Math.max(1, Math.round(targetH)));
-  const canvas = document.createElement('canvas');
   canvas.width = outW;
   canvas.height = outH;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas context unavailable');
 
-  if (fillWhite || fitMode === 'contain') {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context unavailable');
+
+  if (fillWhite || (useCustomResize && fitMode === 'contain')) {
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, outW, outH);
+  } else {
+    ctx.clearRect(0, 0, outW, outH);
   }
+
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  const srcW = source.width;
-  const srcH = source.height;
+  const srcW = img.naturalWidth || img.width;
+  const srcH = img.naturalHeight || img.height;
 
-  if (fitMode === 'stretch' || srcW <= 0 || srcH <= 0) {
-    ctx.drawImage(source, 0, 0, outW, outH);
-  } else if (fitMode === 'cover') {
+  if (!useCustomResize || fitMode === 'stretch' || srcW <= 0 || srcH <= 0) {
+    ctx.drawImage(img, 0, 0, outW, outH);
+    return;
+  }
+
+  if (fitMode === 'cover') {
     const srcRatio = srcW / srcH;
     const dstRatio = outW / outH;
     let sx = 0;
@@ -271,7 +307,7 @@ function createResizedCanvas(
       sh = srcW / dstRatio;
       sy = (srcH - sh) / 2;
     }
-    ctx.drawImage(source, sx, sy, sw, sh, 0, 0, outW, outH);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
   } else {
     // contain
     const scale = Math.min(outW / srcW, outH / srcH);
@@ -279,56 +315,7 @@ function createResizedCanvas(
     const drawH = srcH * scale;
     const dx = (outW - drawW) / 2;
     const dy = (outH - drawH) / 2;
-    ctx.drawImage(source, dx, dy, drawW, drawH);
-  }
-
-  return canvas;
-}
-
-async function encodeCanvas(
-  source: CanvasImageSource,
-  width: number,
-  height: number,
-  mimeType: OutputMimeType,
-  quality: number,
-  maxDimLimit = MAX_DIMENSION
-): Promise<Blob> {
-  let outW = Math.max(1, Math.round(width));
-  let outH = Math.max(1, Math.round(height));
-  if (outW > maxDimLimit || outH > maxDimLimit) {
-    const ratio = Math.min(maxDimLimit / outW, maxDimLimit / outH);
-    outW = Math.max(1, Math.round(outW * ratio));
-    outH = Math.max(1, Math.round(outH * ratio));
-  }
-
-  const canvas = document.createElement('canvas');
-  canvas.width = outW;
-  canvas.height = outH;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas context unavailable');
-
-  if (mimeType === 'image/jpeg') {
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-  }
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
-
-  try {
-    return await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (b) => {
-          if (b) resolve(b);
-          else reject(new Error('Compression failed'));
-        },
-        mimeType,
-        quality
-      );
-    });
-  } finally {
-    canvas.width = 0;
-    canvas.height = 0;
+    ctx.drawImage(img, dx, dy, drawW, drawH);
   }
 }
 
@@ -338,171 +325,136 @@ async function compressToTargetBytes(
   mimeType: OutputMimeType,
   pngNoteText: string,
   resizeOpts?: ResizeOptions
-): Promise<{ blob: Blob; effectiveMime: OutputMimeType; note: string }> {
+): Promise<{
+  blob: Blob;
+  effectiveMime: OutputMimeType;
+  note: string;
+  width: number;
+  height: number;
+}> {
   const targetBytes = Math.max(5, targetKB) * 1024;
-  const maxMB = Math.max(0.005, targetBytes / (1024 * 1024));
   const useCustomResize = Boolean(
     resizeOpts && resizeOpts.enabled && resizeOpts.width >= 1 && resizeOpts.height >= 1
   );
-
-  let seedBlob: Blob = file;
-  let effectiveMime: OutputMimeType = mimeType;
-  let note = '';
-
-  // For smaller files (< 3MB) without custom resize, try fast browser-image-compression first
-  if (!useCustomResize && file.size < 3 * 1024 * 1024) {
-    try {
-      seedBlob = await imageCompression(file, {
-        maxSizeMB: maxMB,
-        maxWidthOrHeight: targetKB <= 30 ? 800 : targetKB <= 80 ? 1200 : MAX_DIMENSION,
-        useWebWorker: true,
-        fileType: effectiveMime,
-        initialQuality: 0.85,
-      });
-    } catch {
-      seedBlob = file;
-    }
-
-    if (seedBlob.size <= targetBytes && seedBlob.type === effectiveMime) {
-      return { blob: seedBlob, effectiveMime, note };
-    }
-  }
+  const fitMode: ResizeFitMode = resizeOpts?.fitMode || 'cover';
 
   const img = await loadImageFromFile(file);
-  const boundLimit = useCustomResize
-    ? Math.min(
-        MAX_CUSTOM_DIMENSION,
-        Math.max(MAX_DIMENSION, resizeOpts!.width, resizeOpts!.height)
-      )
-    : MAX_DIMENSION;
-  const { canvas: boundedCanvas, width: boundedW, height: boundedH } = createBoundedCanvas(
-    img,
-    boundLimit
-  );
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  if (natW <= 0 || natH <= 0) {
+    throw new Error('Image has invalid dimensions');
+  }
 
-  let workCanvas: HTMLCanvasElement = boundedCanvas;
-  let workW = boundedW;
-  let workH = boundedH;
+  let curW = useCustomResize ? Math.round(resizeOpts!.width) : natW;
+  let curH = useCustomResize ? Math.round(resizeOpts!.height) : natH;
+
+  // Guard against mobile Safari hardware canvas pixel ceiling when not resizing manually
+  if (!useCustomResize && curW * curH > MAX_SAFE_AUTO_PIXELS) {
+    const scale = Math.sqrt(MAX_SAFE_AUTO_PIXELS / (curW * curH));
+    curW = Math.max(1, Math.round(curW * scale));
+    curH = Math.max(1, Math.round(curH * scale));
+  }
+
+  let effectiveMime: OutputMimeType = mimeType;
+  let note = '';
+  const canvas = document.createElement('canvas');
 
   try {
-    if (useCustomResize && resizeOpts) {
-      workCanvas = createResizedCanvas(
-        boundedCanvas,
-        resizeOpts.width,
-        resizeOpts.height,
-        resizeOpts.fitMode,
-        effectiveMime === 'image/jpeg'
-      );
-      workW = workCanvas.width;
-      workH = workCanvas.height;
+    drawImageOntoCanvas(
+      canvas,
+      img,
+      curW,
+      curH,
+      fitMode,
+      useCustomResize,
+      effectiveMime === 'image/jpeg'
+    );
 
-      // Pure resize mode (user disabled Target KB limit)
-      if (!resizeOpts.applyKbLimit) {
-        const quality = effectiveMime === 'image/png' ? 1 : 0.92;
-        const resizedBlob = await encodeCanvas(
-          workCanvas,
-          workW,
-          workH,
-          effectiveMime,
-          quality,
-          MAX_CUSTOM_DIMENSION
-        );
-        return { blob: resizedBlob, effectiveMime, note };
-      }
-
-      // Custom px size + KB compression: ALWAYS preserve the exact user-requested workW × workH px!
-      if (effectiveMime === 'image/png') {
-        const exactPng = await encodeCanvas(
-          workCanvas,
-          workW,
-          workH,
-          'image/png',
-          1,
-          MAX_CUSTOM_DIMENSION
-        );
-        if (exactPng.size <= targetBytes) {
-          return { blob: exactPng, effectiveMime, note };
-        }
-        effectiveMime = 'image/jpeg';
-        note = pngNoteText;
-      }
-
-      let low = 0.01;
-      let high = 0.95;
-      let exactBest: Blob | null = null;
-
-      for (let i = 0; i < 10; i++) {
-        const mid = (low + high) / 2;
-        const candidate = await encodeCanvas(
-          workCanvas,
-          workW,
-          workH,
-          effectiveMime,
-          mid,
-          MAX_CUSTOM_DIMENSION
-        );
-        if (candidate.size <= targetBytes) {
-          exactBest = candidate;
-          low = mid;
-        } else {
-          high = mid;
-        }
-      }
-
-      if (exactBest) {
-        return { blob: exactBest, effectiveMime, note };
-      }
-
-      const minQualityExact = await encodeCanvas(
-        workCanvas,
-        workW,
-        workH,
+    // Pure resize mode (user disabled Target KB limit)
+    if (useCustomResize && resizeOpts && !resizeOpts.applyKbLimit) {
+      const quality = effectiveMime === 'image/png' ? 1 : 0.92;
+      const resizedBlob = await canvasToBlobSafe(canvas, effectiveMime, quality);
+      return {
+        blob: resizedBlob,
         effectiveMime,
-        0.01,
-        MAX_CUSTOM_DIMENSION
-      );
-      return { blob: minQualityExact, effectiveMime, note };
+        note,
+        width: canvas.width,
+        height: canvas.height,
+      };
     }
 
+    // If PNG is selected, check whether lossless PNG already fits under targetKB
     if (effectiveMime === 'image/png') {
-      const testPng = await encodeCanvas(
-        workCanvas,
-        Math.min(workW, 600),
-        Math.min(workH, 600),
-        'image/png',
-        1,
-        MAX_DIMENSION
-      );
-      if (testPng.size > targetBytes) {
-        effectiveMime = 'image/jpeg';
-        note = pngNoteText;
+      const pngBlob = await canvasToBlobSafe(canvas, 'image/png', 1);
+      if (pngBlob.size <= targetBytes) {
+        return {
+          blob: pngBlob,
+          effectiveMime: 'image/png',
+          note,
+          width: canvas.width,
+          height: canvas.height,
+        };
       }
+      // Lossless PNG is larger than targetKB: switch to JPEG with white background
+      effectiveMime = 'image/jpeg';
+      note = pngNoteText;
+      drawImageOntoCanvas(canvas, img, curW, curH, fitMode, useCustomResize, true);
     }
 
-    let scale = 1;
-    let bestBlob: Blob = seedBlob;
+    // Fast path: if canvas at high quality (0.92) is already under targetKB, return immediately
+    const highQualityBlob = await canvasToBlobSafe(canvas, effectiveMime, 0.92);
+    if (highQualityBlob.size <= targetBytes) {
+      return {
+        blob: highQualityBlob,
+        effectiveMime,
+        note,
+        width: canvas.width,
+        height: canvas.height,
+      };
+    }
 
-    for (let pass = 0; pass < 7; pass++) {
-      const w = Math.max(64, Math.round(workW * scale));
-      const h = Math.max(64, Math.round(workH * scale));
+    let bestBlob: Blob = highQualityBlob;
+    let bestW = canvas.width;
+    let bestH = canvas.height;
 
-      if (effectiveMime === 'image/png') {
-        const candidate = await encodeCanvas(workCanvas, w, h, 'image/png', 1, MAX_DIMENSION);
-        bestBlob = candidate;
-        if (candidate.size <= targetBytes) {
-          return { blob: candidate, effectiveMime, note };
+    // 8-step quality binary search (0.05..0.95); if quality=0.05 is still over targetKB, scale down 0.8x
+    for (let pass = 0; pass < 12; pass++) {
+      if (pass > 0) {
+        const nextW = Math.max(16, Math.round(curW * 0.8));
+        const nextH = Math.max(16, Math.round(curH * 0.8));
+        if (nextW === curW && nextH === curH) break;
+        curW = nextW;
+        curH = nextH;
+
+        drawImageOntoCanvas(
+          canvas,
+          img,
+          curW,
+          curH,
+          fitMode,
+          useCustomResize,
+          effectiveMime === 'image/jpeg'
+        );
+
+        const passHighBlob = await canvasToBlobSafe(canvas, effectiveMime, 0.92);
+        if (passHighBlob.size <= targetBytes) {
+          return {
+            blob: passHighBlob,
+            effectiveMime,
+            note,
+            width: canvas.width,
+            height: canvas.height,
+          };
         }
-        scale *= 0.72;
-        continue;
       }
 
-      let low = 0.12;
-      let high = 0.94;
+      let low = 0.05;
+      let high = 0.95;
       let passBest: Blob | null = null;
 
       for (let i = 0; i < 8; i++) {
         const mid = (low + high) / 2;
-        const candidate = await encodeCanvas(workCanvas, w, h, effectiveMime, mid, MAX_DIMENSION);
+        const candidate = await canvasToBlobSafe(canvas, effectiveMime, mid);
         if (candidate.size <= targetBytes) {
           passBest = candidate;
           low = mid;
@@ -512,21 +464,41 @@ async function compressToTargetBytes(
       }
 
       if (passBest) {
-        return { blob: passBest, effectiveMime, note };
+        return {
+          blob: passBest,
+          effectiveMime,
+          note,
+          width: canvas.width,
+          height: canvas.height,
+        };
       }
 
-      bestBlob = await encodeCanvas(workCanvas, w, h, effectiveMime, 0.12, MAX_DIMENSION);
-      scale *= 0.72;
+      const floorBlob = await canvasToBlobSafe(canvas, effectiveMime, 0.05);
+      bestBlob = floorBlob;
+      bestW = canvas.width;
+      bestH = canvas.height;
+
+      if (floorBlob.size <= targetBytes) {
+        return {
+          blob: floorBlob,
+          effectiveMime,
+          note,
+          width: bestW,
+          height: bestH,
+        };
+      }
     }
 
-    return { blob: bestBlob, effectiveMime, note };
+    return {
+      blob: bestBlob,
+      effectiveMime,
+      note,
+      width: bestW,
+      height: bestH,
+    };
   } finally {
-    if (workCanvas !== boundedCanvas) {
-      workCanvas.width = 0;
-      workCanvas.height = 0;
-    }
-    boundedCanvas.width = 0;
-    boundedCanvas.height = 0;
+    canvas.width = 0;
+    canvas.height = 0;
   }
 }
 
@@ -585,6 +557,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
 
     setErrorMsg('');
     setInfoNote('');
+    setDownloadedBytes(null);
 
     const chosen = isPro ? valid : [valid[0]];
     for (const old of items) {
@@ -655,6 +628,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
 
   const handleCustomKbChange = (val: string) => {
     setCustomInput(val);
+    setErrorMsg('');
     const parsed = Number(val);
     if (Number.isFinite(parsed) && parsed >= 5 && parsed <= 10240) {
       setTargetKB(Math.round(parsed));
@@ -756,7 +730,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
 
       for (let i = 0; i < updated.length; i++) {
         const entry = updated[i];
-        const { blob, effectiveMime, note } = await compressToTargetBytes(
+        const { blob, effectiveMime, note, width, height } = await compressToTargetBytes(
           entry.file,
           Math.round(parsedKb || targetKB),
           outputMime,
@@ -764,20 +738,21 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
           resizeOpts
         );
         if (note) latestNote = note;
-        const img = await loadImageFromFile(blob);
         if (entry.resultUrl) URL.revokeObjectURL(entry.resultUrl);
         updated[i] = {
           ...entry,
           resultBlob: blob,
           resultUrl: URL.createObjectURL(blob),
           resultMime: effectiveMime,
-          dimensions: { w: img.naturalWidth || img.width, h: img.naturalHeight || img.height },
+          dimensions: { w: width, h: height },
         };
       }
       setItems(updated);
       setInfoNote(latestNote);
-    } catch {
-      setErrorMsg(s.compErrorGeneric);
+    } catch (err) {
+      console.error('[ImageCompressor] Compression failed:', err);
+      const detail = err instanceof Error && err.message ? ` (${err.message})` : '';
+      setErrorMsg(`${s.compErrorGeneric}${detail}`);
     } finally {
       setIsCompressing(false);
     }
@@ -1003,7 +978,10 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                   <select
                     id="compressor-format"
                     value={outputMime}
-                    onChange={(e) => setOutputMime(e.target.value as OutputMimeType)}
+                    onChange={(e) => {
+                      setOutputMime(e.target.value as OutputMimeType);
+                      setErrorMsg('');
+                    }}
                     className="w-full px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                   >
                     <option value="image/jpeg">{s.compFormatJpg}</option>
@@ -1049,7 +1027,10 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     <input
                       type="checkbox"
                       checked={resizeEnabled}
-                      onChange={(e) => setResizeEnabled(e.target.checked)}
+                      onChange={(e) => {
+                        setResizeEnabled(e.target.checked);
+                        setErrorMsg('');
+                      }}
                       className="w-3.5 h-3.5 rounded accent-[#1E40AF] cursor-pointer"
                     />
                     <span>{rc.resizeTab}:</span>
@@ -1113,7 +1094,10 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                     <input
                       type="checkbox"
                       checked={resizeEnabled}
-                      onChange={(e) => setResizeEnabled(e.target.checked)}
+                      onChange={(e) => {
+                        setResizeEnabled(e.target.checked);
+                        setErrorMsg('');
+                      }}
                       className="w-4 h-4 rounded accent-[#1E40AF] cursor-pointer"
                     />
                     <span>{rc.enableResize}</span>
@@ -1198,6 +1182,7 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                       onChange={(e) => {
                         setResizeFitMode(e.target.value as ResizeFitMode);
                         setResizeEnabled(true);
+                        setErrorMsg('');
                       }}
                       className="w-full px-3 py-2 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                     >
@@ -1251,7 +1236,10 @@ export const ImageCompressorTool: React.FC<ImageCompressorToolProps> = ({
                       <input
                         type="checkbox"
                         checked={applyKbWithResize}
-                        onChange={(e) => setApplyKbWithResize(e.target.checked)}
+                        onChange={(e) => {
+                          setApplyKbWithResize(e.target.checked);
+                          setErrorMsg('');
+                        }}
                         className="w-4 h-4 rounded accent-[#1E40AF] cursor-pointer"
                       />
                       <span>{rc.alsoCompressLabel}</span>
