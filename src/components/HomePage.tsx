@@ -495,23 +495,38 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Clickable WhatsApp AI Pack Banner */}
-          <a
-            href="https://topmate.io/sadhanbox.in/2458798"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open SadhanBox 24/7 WhatsApp AI Sales & Appointment Assistant Complete Digital Pack on Topmate"
-            className="block w-full max-w-[680px] mx-auto mt-[28px] rounded-[16px] overflow-hidden border border-emerald-400/40 shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:scale-[1.015] hover:border-emerald-400/75 hover:shadow-[0_18px_46px_rgba(16,185,129,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
-          >
-            <img
-              src="/whatsapp-ai-pack.jpg"
-              alt="SadhanBox 24/7 WhatsApp AI Sales & Appointment Assistant — Complete Digital Product Pack"
-              width={1360}
-              height={829}
-              loading="eager"
-              decoding="async"
-              className="block w-full h-auto"
-            />
-          </a>
+          <div className="w-full max-w-[680px] mx-auto mt-[28px] space-y-2.5 text-center">
+            <a
+              href="https://topmate.io/sadhanbox.in/2458798"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open SadhanBox 24/7 WhatsApp AI Sales & Appointment Assistant Complete Digital Pack on Topmate"
+              className="block w-full rounded-[16px] overflow-hidden border border-emerald-400/40 shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:scale-[1.015] hover:border-emerald-400/75 hover:shadow-[0_18px_46px_rgba(16,185,129,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
+            >
+              <img
+                src="/whatsapp-ai-pack.jpg"
+                alt="24/7 WhatsApp AI Sales and Appointment Assistant automating customer replies and Google Sheets lead capture"
+                width={1360}
+                height={829}
+                loading="eager"
+                decoding="async"
+                className="block w-full h-auto"
+              />
+            </a>
+            <div>
+              <a
+                href="/whatsapp-ai-sales-assistant"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/whatsapp-ai-sales-assistant');
+                }}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-4 transition-colors"
+              >
+                <span>24/7 WhatsApp AI Sales &amp; Appointment Assistant — Full Details</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </section>
       </div>
 

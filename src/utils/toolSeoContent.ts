@@ -2049,7 +2049,9 @@ export interface RouteSeoMeta {
   title: string;
   description: string;
   canonicalUrl: string;
-  ogType: 'website';
+  ogType: 'website' | 'product';
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
 const LEGAL_SEO_META: Record<
@@ -2153,6 +2155,19 @@ export function getRouteSeoMeta(route: AppRoute, lang: UiLang = 'en'): RouteSeoM
     };
   }
 
+  if (route === '/whatsapp-ai-sales-assistant') {
+    return {
+      title: '24/7 WhatsApp AI Sales & Appointment Assistant | No Monthly Fee – SadhanBox',
+      description:
+        'Reply to WhatsApp leads in 3 seconds in Marathi, Hindi & English. Auto-save leads to Google Sheets & book appointments without official API fees.',
+      canonicalUrl: getCanonicalUrl('/whatsapp-ai-sales-assistant'),
+      ogType: 'product',
+      ogImage: 'https://sadhanbox.in/whatsapp-ai-pack.jpg',
+      ogImageAlt:
+        '24/7 WhatsApp AI Sales and Appointment Assistant automating customer replies and Google Sheets lead capture',
+    };
+  }
+
   const matchedTool = TOOL_CATALOG.find((item) => item.route === route);
   if (matchedTool) {
     const seoBlock = pickLocalized(TOOL_SEO_CONTENT[matchedTool.route], lang);
@@ -2209,6 +2224,63 @@ export function getRouteJsonLd(
           url: getCanonicalUrl('/'),
           logo: 'https://sadhanbox.in/favicon-192.png',
           email: 'sadhanboxtool@gmail.com',
+        },
+      ],
+    };
+  }
+
+  if (route === '/whatsapp-ai-sales-assistant') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication',
+          name: '24/7 WhatsApp AI Sales & Appointment Assistant',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'All',
+          url: getCanonicalUrl('/whatsapp-ai-sales-assistant'),
+          image: 'https://sadhanbox.in/whatsapp-ai-pack.jpg',
+          description:
+            'Reply to WhatsApp leads in 3 seconds in Marathi, Hindi & English. Auto-save leads to Google Sheets & book appointments without official API fees.',
+          brand: {
+            '@type': 'Brand',
+            name: 'SadhanBox',
+          },
+          offers: {
+            '@type': 'Offer',
+            url: 'https://topmate.io/sadhanbox.in/2458798',
+            priceCurrency: 'INR',
+            availability: 'https://schema.org/InStock',
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Do I need the paid WhatsApp Business API or a monthly subscription?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. This digital pack works without official paid WhatsApp API fees or monthly SaaS charges, using free Gemini / AI Studio setup and a ready Google Sheet template.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Which languages does the WhatsApp AI Assistant reply in?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'It replies naturally in Marathi, Hindi, and English within seconds based on the customer message.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'How are customer leads and appointments saved automatically?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Every inquiry automatically captures the customer name, phone number, requirement, and preferred appointment time directly into your Google Sheets Leads Tracker.',
+              },
+            },
+          ],
         },
       ],
     };

@@ -47,6 +47,7 @@ import { LegalPageView } from './components/LegalPageView';
 import { ProPricingModal, type SelectedCheckoutPlan } from './components/ProPricingModal';
 import { ProStatusModal, type ProStatusModalMode } from './components/ProStatusModal';
 import { SeoGuideFooter } from './components/SeoGuideFooter';
+import { WhatsAppAssistantPage } from './components/WhatsAppAssistantPage';
 import { AgeCalculatorTool } from './components/tools/AgeCalculatorTool';
 import { BackgroundRemoverTool } from './components/tools/BackgroundRemoverTool';
 import {
@@ -468,6 +469,10 @@ export default function App() {
     void ensureLanguageFontLoaded(uiLang);
 
     const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
+    const ogImageUrl = seoMeta.ogImage || 'https://sadhanbox.in/favicon-192.png';
+    const ogImageAlt =
+      seoMeta.ogImageAlt ||
+      'SadhanBox Free Online Utility Tools — Biodata, Resume, PDF & Image Tools';
     document.title = seoMeta.title;
     upsertMetaTag('name', 'description', seoMeta.description);
     upsertCanonicalLink(seoMeta.canonicalUrl);
@@ -475,8 +480,12 @@ export default function App() {
     upsertMetaTag('property', 'og:title', seoMeta.title);
     upsertMetaTag('property', 'og:description', seoMeta.description);
     upsertMetaTag('property', 'og:url', seoMeta.canonicalUrl);
+    upsertMetaTag('property', 'og:image', ogImageUrl);
+    upsertMetaTag('property', 'og:image:alt', ogImageAlt);
     upsertMetaTag('name', 'twitter:title', seoMeta.title);
     upsertMetaTag('name', 'twitter:description', seoMeta.description);
+    upsertMetaTag('name', 'twitter:image', ogImageUrl);
+    upsertMetaTag('name', 'twitter:image:alt', ogImageAlt);
     upsertJsonLdScript('tool-jsonld', getRouteJsonLd(activeRoute, uiLang));
   }, [activeRoute, isBiodataOrResumeRoute, uiLang, uiLangMeta.fontStack]);
 
@@ -1104,6 +1113,13 @@ export default function App() {
             onBackHome={() => navigateTo('/')}
             onOpenProModal={() => openProModal('monthly')}
             onToolDownload={handleToolDownload}
+          />
+        )}
+
+        {activeRoute === '/whatsapp-ai-sales-assistant' && (
+          <WhatsAppAssistantPage
+            uiLang={uiLang}
+            onBackHome={() => navigateTo('/')}
           />
         )}
 

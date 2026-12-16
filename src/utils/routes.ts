@@ -27,7 +27,9 @@ export type ToolRoute =
 
 export type LegalRoute = '/about' | '/privacy-policy' | '/terms' | '/refund-policy' | '/contact';
 
-export type AppRoute = '/' | ToolRoute | LegalRoute;
+export type ProductRoute = '/whatsapp-ai-sales-assistant';
+
+export type AppRoute = '/' | ToolRoute | ProductRoute | LegalRoute;
 
 type CoreLangMap = Record<'en' | 'mr' | 'hi', string>;
 
@@ -830,9 +832,12 @@ export const TOOL_CATALOG: ToolCatalogItem[] = RAW_TOOL_CATALOG.map(enrichToolCa
 
 export const LEGAL_ROUTES: LegalRoute[] = ['/about', '/privacy-policy', '/terms', '/refund-policy', '/contact'];
 
+export const PRODUCT_ROUTES: ProductRoute[] = ['/whatsapp-ai-sales-assistant'];
+
 const VALID_ROUTES = new Set<string>([
   '/',
   ...TOOL_CATALOG.map((t) => t.route),
+  ...PRODUCT_ROUTES,
   ...LEGAL_ROUTES,
 ]);
 

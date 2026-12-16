@@ -26,6 +26,9 @@ All tools run securely in the user's browser and are completely free to use with
 - [Word Counter & Marathi/Hindi Typing Pad](https://sadhanbox.in/word-counter-typing): Count words, characters, and sentences in real time and type Marathi or Hindi phonetically using English keys.
 - [Age Calculator](https://sadhanbox.in/age-calculator): Calculate exact chronological age in years, months, and days by date of birth, cutoff dates, and next birthday countdown.
 
+## Digital Products & Automation
+- [24/7 WhatsApp AI Sales & Appointment Assistant](https://sadhanbox.in/whatsapp-ai-sales-assistant): Reply to WhatsApp leads in 3 seconds in Marathi, Hindi & English, auto-save leads to Google Sheets, and book appointments with zero monthly API fees.
+
 ## Optional
 - [About SadhanBox](https://sadhanbox.in/about): Learn about SadhanBox, its privacy-first browser architecture, and utility tool suite.
 - [Contact](https://sadhanbox.in/contact): Reach the SadhanBox Team at sadhanboxtool@gmail.com for support, feedback, or inquiries.
