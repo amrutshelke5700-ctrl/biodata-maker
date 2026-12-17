@@ -8,12 +8,17 @@ import {
   ResumeCustomization,
   TemplateId,
 } from '../types/biodata';
+import {
+  getEditorialTemplateSpec,
+  isEditorialTemplateId,
+} from '../utils/editorialTemplates';
 import { getLanguageMeta } from '../utils/languageFonts';
 import { getModernTemplateSpec } from '../utils/modernTemplates';
 import { getCopy } from '../utils/translations';
 import { getReligionFieldValues } from '../utils/religionConfig';
 import { createCrispQrDataUrl, normalizeAndValidateResumeUrl } from '../utils/resumeQr';
 import { formatBirthDateForDisplay } from '../utils/smartFieldOptions';
+import { EditorialMarriageLayout } from './EditorialMarriageLayouts';
 import { ReligionEmblem } from './ReligionIcons';
 import {
   LotusCorner,
@@ -33,6 +38,7 @@ interface A4PreviewSheetProps {
   showWatermark: boolean;
   watermarkText?: string;
   resumeCustomization?: ResumeCustomization;
+  midnightPrintFriendly?: boolean;
 }
 
 interface ThemePalette {
@@ -47,7 +53,47 @@ interface ThemePalette {
   photoBorder: string;
 }
 
-function getPalette(templateId: TemplateId): ThemePalette {
+function getPalette(templateId: TemplateId, midnightPrintFriendly = false): ThemePalette {
+  const editorialSpec = getEditorialTemplateSpec(templateId);
+  if (editorialSpec) {
+    if (templateId === 'editorial-midnight-luxury') {
+      return midnightPrintFriendly
+        ? {
+            paperBg: '#FFFDF7',
+            headingColor: '#0F172A',
+            subHeadingColor: '#9A6F09',
+            accentColor: '#B8860B',
+            labelColor: '#475569',
+            valueColor: '#0F172A',
+            dividerColor: '#E7D8B1',
+            sectionBg: '#F8F4EA',
+            photoBorder: '#B8860B',
+          }
+        : {
+            paperBg: '#0F172A',
+            headingColor: '#E5C158',
+            subHeadingColor: '#CBD5E1',
+            accentColor: '#D4AF37',
+            labelColor: '#CBD5E1',
+            valueColor: '#F8F5EE',
+            dividerColor: '#334155',
+            sectionBg: '#162036',
+            photoBorder: '#D4AF37',
+          };
+    }
+    return {
+      paperBg: editorialSpec.paperColor,
+      headingColor: editorialSpec.primaryColor,
+      subHeadingColor: editorialSpec.secondaryColor,
+      accentColor: editorialSpec.secondaryColor,
+      labelColor: '#475569',
+      valueColor: '#111827',
+      dividerColor: '#E2E8F0',
+      sectionBg: '#F8FAFC',
+      photoBorder: editorialSpec.primaryColor,
+    };
+  }
+
   const modernSpec = getModernTemplateSpec(templateId);
   if (modernSpec) {
     return {
@@ -858,22 +904,25 @@ export const A4PreviewSheet: React.FC<A4PreviewSheetProps> = React.memo(({
   showWatermark,
   watermarkText,
   resumeCustomization = DEFAULT_RESUME_CUSTOMIZATION,
+  midnightPrintFriendly = false,
 }) => {
   const copy = getCopy(language);
   const langMeta = getLanguageMeta(language);
   const isRtl = langMeta.dir === 'rtl';
-  const palette = getPalette(templateId);
+  const palette = getPalette(templateId, midnightPrintFriendly);
   const modernSpec = getModernTemplateSpec(templateId);
-  const contentPadding =
-    templateId === 'paithani'
-      ? '56px 50px 54px 50px'
-      : templateId === 'saffron-maratha'
-      ? '54px 48px 52px 48px'
-      : modernSpec?.style === 'left-sidebar'
-      ? isRtl
-        ? '40px 54px 40px 44px'
-        : '40px 44px 40px 54px'
-      : '42px 46px 40px 46px';
+  const isEditorialMarriage = mode === 'marriage' && isEditorialTemplateId(templateId);
+  const contentPadding = isEditorialMarriage
+    ? '0px'
+    : templateId === 'paithani'
+    ? '56px 50px 54px 50px'
+    : templateId === 'saffron-maratha'
+    ? '54px 48px 52px 48px'
+    : modernSpec?.style === 'left-sidebar'
+    ? isRtl
+      ? '40px 54px 40px 44px'
+      : '40px 44px 40px 54px'
+    : '42px 46px 40px 46px';
 
   return (
     <div
@@ -886,18 +935,27 @@ export const A4PreviewSheet: React.FC<A4PreviewSheetProps> = React.memo(({
         direction: langMeta.dir,
       }}
     >
-      <FrameChrome templateId={templateId} isRtl={isRtl} />
+      {!isEditorialMarriage && <FrameChrome templateId={templateId} isRtl={isRtl} />}
       {showWatermark && (
         <WatermarkLayer watermarkText={watermarkText || copy.watermarkWord} language={language} />
       )}
 
       {mode === 'marriage' ? (
-        <MarriageContent
-          data={marriageData}
-          language={language}
-          templateId={templateId}
-          palette={palette}
-        />
+        isEditorialTemplateId(templateId) ? (
+          <EditorialMarriageLayout
+            templateId={templateId}
+            data={marriageData}
+            language={language}
+            midnightPrintFriendly={midnightPrintFriendly}
+          />
+        ) : (
+          <MarriageContent
+            data={marriageData}
+            language={language}
+            templateId={templateId}
+            palette={palette}
+          />
+        )
       ) : (
         <JobContent
           data={jobData}

@@ -45,9 +45,11 @@ interface TemplateSelectorProps {
   onChangeResumeCustomization?: (next: ResumeCustomization) => void;
   marriageData?: MarriageBiodata;
   jobData?: JobBiodata;
+  midnightPrintFriendly?: boolean;
+  onToggleMidnightPrintFriendly?: () => void;
 }
 
-type GalleryFilter = 'all' | 'modern' | 'traditional';
+type GalleryFilter = 'modern-minimal' | 'all' | 'modern' | 'traditional';
 
 const INITIAL_VISIBLE_TEMPLATES = 12;
 const templatePreviewSvgCache = new Map<string, string>();
@@ -110,14 +112,40 @@ function getTemplatePreviewSvgUri(id: TemplateId, paperColor: string): string {
         break;
       case 'minimalist':
       default:
-        inner = `<rect x="4" y="4" width="32" height="44" fill="none" stroke="#374151" stroke-width="1.2"/>`;
+        if (id === 'editorial-two-column-split') {
+          inner = `<rect x="0" y="0" width="14" height="52" fill="#0F172A"/><circle cx="7" cy="11" r="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.9"/><rect x="3" y="18" width="8" height="1.2" rx="0.6" fill="#38BDF8"/><rect x="3" y="22" width="7" height="1.2" rx="0.6" fill="#94A3B8"/><rect x="17" y="6" width="18" height="2.4" rx="0.8" fill="#0F172A"/><rect x="17" y="10" width="12" height="1.2" rx="0.6" fill="#38BDF8"/>`;
+        } else if (id === 'editorial-minimalist') {
+          inner = `<rect x="5" y="6" width="18" height="2.5" fill="#111827"/><line x1="5" y1="11.5" x2="35" y2="11.5" stroke="#111827" stroke-width="0.9"/><rect x="27" y="5.5" width="8" height="9" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="0.6"/><line x1="5" y1="45" x2="35" y2="45" stroke="#D1D5DB" stroke-width="0.6"/>`;
+        } else if (id === 'editorial-soft-pastel-arch') {
+          inner = `<rect x="2" y="2" width="36" height="48" rx="4" fill="none" stroke="#DCE5DD" stroke-width="1"/><path d="M13 15 V10 A7 7 0 0 1 27 10 V15 Z" fill="#E8DFD5" stroke="#4B6B58" stroke-width="0.9"/><rect x="10" y="17.5" width="20" height="2" rx="1" fill="#4B6B58"/>`;
+        } else if (id === 'editorial-clean-card-grid') {
+          inner = `<rect x="4" y="4" width="32" height="11" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/><rect x="7" y="7" width="14" height="2.2" rx="1" fill="#1E293B"/><rect x="4" y="17" width="15" height="14" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/><rect x="21" y="17" width="15" height="14" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/><rect x="4" y="33" width="32" height="14" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"/>`;
+        } else if (id === 'editorial-subtle-ivory-gold') {
+          inner = `<path d="M4 11 V4 H11 M29 4 H36 V11 M4 41 V48 H11 M29 48 H36 V41" fill="none" stroke="#B68D40" stroke-width="1.3"/><rect x="10" y="7" width="20" height="2.4" fill="#292524"/><line x1="12" y1="12" x2="28" y2="12" stroke="#B68D40" stroke-width="0.8"/>`;
+        } else if (id === 'editorial-monochrome-sharp') {
+          inner = `<rect x="0" y="0" width="40" height="13" fill="#09090B"/><rect x="4" y="4" width="18" height="2.6" fill="#FFFFFF"/><rect x="4" y="8" width="10" height="1.2" fill="#A1A1AA"/><line x1="4" y1="17" x2="36" y2="17" stroke="#09090B" stroke-width="1.2"/>`;
+        } else if (id === 'editorial-terracotta-cream') {
+          inner = `<rect x="3" y="3" width="34" height="46" rx="2" fill="none" stroke="#E6CFC2" stroke-width="1"/><path d="M3 10 Q10 10 10 3 M30 3 Q30 10 37 10" fill="none" stroke="#A84B31" stroke-width="1"/><rect x="8" y="8" width="24" height="2.4" rx="1" fill="#A84B31"/><line x1="10" y1="13" x2="30" y2="13" stroke="#C2654A" stroke-width="0.8"/>`;
+        } else if (id === 'editorial-midnight-luxury') {
+          inner = `<rect x="3" y="3" width="34" height="46" fill="none" stroke="#D4AF37" stroke-width="0.9"/><path d="M3 9 H9 V3 M31 3 V9 H37 M3 43 H9 V49 M31 49 V43 H37" fill="none" stroke="#E5C158" stroke-width="1.1"/><rect x="9" y="8" width="22" height="2.5" rx="1" fill="#E5C158"/><line x1="11" y1="13" x2="29" y2="13" stroke="#D4AF37" stroke-width="0.7"/>`;
+        } else {
+          inner = `<rect x="4" y="4" width="32" height="44" fill="none" stroke="#374151" stroke-width="1.2"/>`;
+        }
         break;
     }
   }
 
-  const lineOffset = modernSpec?.style === 'left-sidebar' ? 13 : 9;
-  const lineWidth = modernSpec?.style === 'left-sidebar' ? 18 : 22;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52" width="40" height="52"><rect width="40" height="52" fill="${paperColor}"/>${inner}<rect x="${lineOffset}" y="18" width="14" height="2" rx="1" fill="#CBD5E1"/><rect x="${lineOffset}" y="23" width="${lineWidth}" height="1.8" rx="0.9" fill="#E2E8F0"/><rect x="${lineOffset}" y="28" width="${lineWidth - 2}" height="1.8" rx="0.9" fill="#E2E8F0"/><rect x="${lineOffset}" y="33" width="${lineWidth - 5}" height="1.8" rx="0.9" fill="#E2E8F0"/></svg>`;
+  const isDarkCard = id === 'editorial-midnight-luxury';
+  const isRightSplit = modernSpec?.style === 'left-sidebar' || id === 'editorial-two-column-split';
+  const lineOffset = isRightSplit ? 17 : 9;
+  const lineWidth = isRightSplit ? 18 : 22;
+  const headingLineFill = isDarkCard ? '#E5C158' : '#CBD5E1';
+  const bodyLineFill = isDarkCard ? '#475569' : '#E2E8F0';
+  const skipDefaultLines = id === 'editorial-clean-card-grid';
+  const defaultLines = skipDefaultLines
+    ? ''
+    : `<rect x="${lineOffset}" y="19" width="14" height="2" rx="1" fill="${headingLineFill}"/><rect x="${lineOffset}" y="24" width="${lineWidth}" height="1.8" rx="0.9" fill="${bodyLineFill}"/><rect x="${lineOffset}" y="29" width="${lineWidth - 2}" height="1.8" rx="0.9" fill="${bodyLineFill}"/><rect x="${lineOffset}" y="34" width="${lineWidth - 5}" height="1.8" rx="0.9" fill="${bodyLineFill}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 52" width="40" height="52"><rect width="40" height="52" fill="${paperColor}"/>${inner}${defaultLines}</svg>`;
   const uri = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   templatePreviewSvgCache.set(cacheKey, uri);
   return uri;
@@ -134,6 +162,8 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = React.memo(({
   onChangeResumeCustomization,
   marriageData,
   jobData,
+  midnightPrintFriendly = false,
+  onToggleMidnightPrintFriendly,
 }) => {
   const { isPro } = useProStatus();
   const copy = getCopy(language);
@@ -163,13 +193,20 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = React.memo(({
       const rest = TEMPLATES.filter((t) => !jobHighlightIds.has(t.id));
       return [...highlighted, ...rest];
     }
-    return TEMPLATES;
+    // In marriage mode, surface the 8 new Modern & Minimal templates alongside top 4 traditional designs first
+    const modernMinimal = TEMPLATES.filter((t) => Boolean(t.isModernMinimal));
+    const traditional = TEMPLATES.filter((t) => t.category === 'traditional');
+    const otherModern = TEMPLATES.filter((t) => t.category === 'modern' && !t.isModernMinimal);
+    return [...modernMinimal, ...traditional, ...otherModern];
   }, [mode]);
 
   const filteredTemplates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return orderedTemplates.filter((tpl) => {
-      if (filter !== 'all' && tpl.category !== filter) {
+      if (filter === 'modern-minimal' && !tpl.isModernMinimal) {
+        return false;
+      }
+      if ((filter === 'modern' || filter === 'traditional') && tpl.category !== filter) {
         return false;
       }
       if (!q) return true;
@@ -267,9 +304,19 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = React.memo(({
         >
           {(
             [
-              { id: 'all', label: copy.tplFilterAll },
-              { id: 'modern', label: copy.tplFilterModern },
-              { id: 'traditional', label: copy.tplFilterTraditional },
+              {
+                id: 'modern-minimal',
+                label:
+                  language === 'mr'
+                    ? '✨ आधुनिक व मिनिमल (८)'
+                    : language === 'hi'
+                    ? '✨ आधुनिक व मिनिमल (८)'
+                    : '✨ Modern & Minimal (8)',
+                highlight: true,
+              },
+              { id: 'all', label: copy.tplFilterAll, highlight: false },
+              { id: 'modern', label: copy.tplFilterModern, highlight: false },
+              { id: 'traditional', label: copy.tplFilterTraditional, highlight: false },
             ] as const
           ).map((tab) => {
             const active = filter === tab.id;
@@ -281,6 +328,8 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = React.memo(({
                 className={`px-3.5 py-1.5 text-xs font-bold rounded-full border transition-all cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-[#1D4ED8] to-[#4F46E5] text-white border-transparent shadow-xs'
+                    : tab.highlight
+                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
                     : 'bg-white text-slate-600 border-indigo-200/80 hover:border-indigo-300 hover:text-[#1E40AF]'
                 }`}
               >
@@ -673,11 +722,39 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = React.memo(({
                         jobData={resolvedJobData}
                         showWatermark={false}
                         resumeCustomization={resumeCustomization}
+                        midnightPrintFriendly={midnightPrintFriendly}
                       />
                     </div>
                   </div>
                 </div>
               </div>
+
+              {/* Inkjet Warning Strip when quick-previewing Midnight Luxury */}
+              {quickPreviewTemplate.id === 'editorial-midnight-luxury' &&
+                onToggleMidnightPrintFriendly && (
+                  <div className="px-4 sm:px-5 py-2.5 bg-amber-50 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="text-amber-900 font-medium">
+                      {language === 'mr'
+                        ? 'इंकजेट प्रिंटिंगसाठी: गडद नेव्ही रंग जास्त शाई वापरतो. कागदावर प्रिंट काढण्यासाठी लाइट प्रिंट मोड वापरा.'
+                        : language === 'hi'
+                        ? 'इंकजेट प्रिंटिंग सूचना: गहरा नेवी बैकग्राउंड अधिक स्याही उपयोग करता है। प्रिंट के लिए लाइट मोड चुनें।'
+                        : 'Inkjet Print Tip: Dark midnight backgrounds use heavy ink. Toggle light print mode for home paper printing.'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={onToggleMidnightPrintFriendly}
+                      className="px-3 py-1 rounded-full font-bold text-xs bg-amber-900 text-amber-50 hover:bg-amber-800 transition-colors cursor-pointer shrink-0"
+                    >
+                      {midnightPrintFriendly
+                        ? language === 'mr'
+                          ? 'डार्क मिडनाइट पहा'
+                          : 'Switch to Dark Midnight'
+                        : language === 'mr'
+                        ? 'लाइट प्रिंट मोड चालू करा'
+                        : 'Enable Print-Friendly Ivory'}
+                    </button>
+                  </div>
+                )}
 
               {/* Modal Footer Controls */}
               <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-t border-slate-200 bg-white shrink-0">

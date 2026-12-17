@@ -61,7 +61,7 @@ export type DocumentType = 'biodata' | 'resume';
 export interface FileDownloadEventParams {
   documentType: DocumentType;
   fileName: string;
-  downloadVariant: 'free_sample' | 'hd_pdf';
+  downloadVariant: 'free_sample' | 'hd_pdf' | 'a4_png';
   downloadMethod?: 'promo_code' | 'upi_payment';
   templateId: string;
   language: string;
@@ -78,7 +78,7 @@ export function trackFileDownloadEvent({
   pushDataLayerEvent('file_download', {
     document_type: documentType,
     file_name: fileName,
-    file_extension: 'pdf',
+    file_extension: downloadVariant === 'a4_png' ? 'png' : 'pdf',
     download_variant: downloadVariant,
     ...(downloadMethod ? { download_method: downloadMethod } : {}),
     template_id: templateId,

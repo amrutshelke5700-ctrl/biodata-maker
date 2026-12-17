@@ -1,3 +1,4 @@
+import { EDITORIAL_TEMPLATES, EditorialTemplateId } from '../utils/editorialTemplates';
 import { MODERN_TEMPLATE_SPECS, ModernTemplateId } from '../utils/modernTemplates';
 
 export type AppLanguage =
@@ -28,7 +29,7 @@ export type ClassicTemplateId =
   | 'teal-modern'
   | 'minimalist';
 
-export type TemplateId = ClassicTemplateId | ModernTemplateId;
+export type TemplateId = ClassicTemplateId | ModernTemplateId | EditorialTemplateId;
 
 export type PhotoShape = 'circle' | 'square';
 
@@ -134,6 +135,7 @@ export interface TemplateConfig {
   descriptionEnglish: string;
   recommendedFor: BiodataMode;
   category: 'traditional' | 'modern';
+  isModernMinimal?: boolean;
   primaryColor: string;
   secondaryColor: string;
   paperColor: string;
@@ -275,7 +277,25 @@ const GENERATED_MODERN_TEMPLATES: TemplateConfig[] = MODERN_TEMPLATE_SPECS.map((
   paperColor: spec.color.paperBg,
 }));
 
-export const TEMPLATES: TemplateConfig[] = [...CORE_TEMPLATES, ...GENERATED_MODERN_TEMPLATES];
+const GENERATED_EDITORIAL_TEMPLATES: TemplateConfig[] = EDITORIAL_TEMPLATES.map((spec) => ({
+  id: spec.id,
+  nameMarathi: spec.translations.mr.name,
+  nameEnglish: spec.translations.en.name,
+  descriptionMarathi: spec.translations.mr.description,
+  descriptionEnglish: spec.translations.en.description,
+  recommendedFor: 'marriage',
+  category: 'modern',
+  isModernMinimal: true,
+  primaryColor: spec.primaryColor,
+  secondaryColor: spec.secondaryColor,
+  paperColor: spec.paperColor,
+}));
+
+export const TEMPLATES: TemplateConfig[] = [
+  ...CORE_TEMPLATES,
+  ...GENERATED_EDITORIAL_TEMPLATES,
+  ...GENERATED_MODERN_TEMPLATES,
+];
 
 export const MARRIAGE_TITLE_PRESETS = [
   '॥ श्री गणेशाय नमः ॥',

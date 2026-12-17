@@ -1,5 +1,9 @@
 import { AppLanguage, ClassicTemplateId, TemplateId } from '../types/biodata';
 import {
+  getEditorialTemplateTranslation,
+  isEditorialTemplateId,
+} from './editorialTemplates';
+import {
   ModernColorKey,
   ModernStyleKey,
   getModernTemplateSpec,
@@ -293,6 +297,10 @@ export const MODERN_STYLE_LABELS: Record<
 };
 
 export function getLocalizedTemplateCopy(templateId: TemplateId, language: AppLanguage): TemplateCopy {
+  if (isEditorialTemplateId(templateId)) {
+    return getEditorialTemplateTranslation(templateId, language);
+  }
+
   if (templateId in TEMPLATE_TRANSLATIONS) {
     const core = TEMPLATE_TRANSLATIONS[templateId as ClassicTemplateId];
     return core[language] || core.mr;

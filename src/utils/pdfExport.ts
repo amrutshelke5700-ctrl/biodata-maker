@@ -238,3 +238,82 @@ export async function exportA4Pdf({ element, filename, language }: ExportPdfPara
   pdf.save(filename);
   return sizeBytes;
 }
+
+function dataUrlToBlob(dataUrl: string): Blob {
+  const [header, base64] = dataUrl.split(',');
+  const mimeMatch = header.match(/data:([^;]+);base64/);
+  const mimeType = mimeMatch ? mimeMatch[1] : 'image/png';
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mimeType });
+}
+
+export async function exportA4Png({ element, filename, language }: ExportPdfParams): Promise<number> {
+  await Promise.all([ensureLanguageFontLoaded(language, true), waitForImagesInElement(element)]);
+
+  const scalesToTry = [2, 1.5, 1];
+  let capturedCanvas: HTMLCanvasElement | null = null;
+  let lastError: unknown = null;
+
+  for (const scale of scalesToTry) {
+    try {
+      const candidate = await captureA4Canvas(element, language, scale);
+      if (!isCanvasBlank(candidate)) {
+        capturedCanvas = candidate;
+        break;
+      }
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  if (!capturedCanvas) {
+    throw lastError instanceof Error
+      ? lastError
+      : new Error('Unable to render non-blank PNG canvas');
+  }
+
+  const blob = await new Promise<Blob>((resolve, reject) => {
+    try {
+      capturedCanvas.toBlob(
+        (result) => {
+          if (result) {
+            resolve(result);
+            return;
+          }
+          try {
+            resolve(dataUrlToBlob(capturedCanvas.toDataURL('image/png')));
+          } catch (err) {
+            reject(err);
+          }
+        },
+        'image/png',
+        1
+      );
+    } catch (err) {
+      try {
+        resolve(dataUrlToBlob(capturedCanvas.toDataURL('image/png')));
+      } catch {
+        reject(err);
+      }
+    }
+  });
+
+  const url = URL.createObjectURL(blob);
+  try {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  return blob.size;
+}

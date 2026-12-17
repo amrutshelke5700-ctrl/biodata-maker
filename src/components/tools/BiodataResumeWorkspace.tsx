@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   Briefcase,
   CheckCircle2,
@@ -9,8 +10,10 @@ import {
   Eye,
   FileText,
   Heart,
+  ImageDown,
   Languages,
   Loader2,
+  Printer,
   QrCode,
 } from 'lucide-react';
 import {
@@ -181,8 +184,10 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
 
   const [isExportingSample, setIsExportingSample] = useState(false);
   const [isExportingHd, setIsExportingHd] = useState(false);
+  const [isExportingPng, setIsExportingPng] = useState(false);
   const [lastBiodataDownloadBytes, setLastBiodataDownloadBytes] = useState<number | null>(null);
   const [resumeWatermarkEnabled, setResumeWatermarkEnabled] = useState(false);
+  const [midnightPrintFriendly, setMidnightPrintFriendly] = useState(false);
   const [isPromoModalOpen, setIsPromoModalOpen] = useState(false);
   const [exportError, setExportError] = useState('');
 
@@ -234,6 +239,11 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
       // Ignore storage errors
     }
   }, [resumeCustomization]);
+
+  // Clear export error cleanly whenever template or mode changes
+  useEffect(() => {
+    setExportError('');
+  }, [templateId, mode]);
 
   // Sync mode & template whenever route changes between /biodata-maker and /resume-maker
   useEffect(() => {
@@ -523,6 +533,47 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
     }
   };
 
+  const getPngFilename = () => {
+    const rawName =
+      mode === 'marriage' ? marriageData.fullName.trim() : jobData.fullName.trim();
+    const fallbackPrefix = mode === 'marriage' ? copy.pdfMarriagePrefix : copy.pdfJobPrefix;
+    const safePrefix = rawName
+      ? rawName.replace(/\s+/g, '-').slice(0, 32)
+      : fallbackPrefix;
+    return `${safePrefix}-A4.png`;
+  };
+
+  const handleDownloadPng = async () => {
+    if (!hdCaptureRef.current) return;
+    const filename = getPngFilename();
+    const documentType = mode === 'marriage' ? 'biodata' : 'resume';
+    setExportError('');
+    setIsExportingPng(true);
+    try {
+      await flushPreviewBeforeCapture();
+      const { exportA4Png } = await import('../../utils/pdfExport');
+      const pngBytes = await exportA4Png({
+        element: hdCaptureRef.current,
+        filename,
+        language,
+      });
+      trackFileDownloadEvent({
+        documentType,
+        fileName: filename,
+        downloadVariant: 'a4_png',
+        templateId,
+        language,
+      });
+      trackToolDownload(mode === 'marriage' ? 'biodata_maker' : 'resume_maker', 'png', true);
+      onToolDownload();
+      setLastBiodataDownloadBytes(pngBytes);
+    } catch {
+      setExportError(copy.exportErrorMsg);
+    } finally {
+      setIsExportingPng(false);
+    }
+  };
+
   const handleOpenHdModal = () => {
     setExportError('');
     if (proActive) {
@@ -540,7 +591,7 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
   const activeTemplate = TEMPLATES.find((t) => t.id === templateId) || TEMPLATES[0];
   const activeTemplateName = getLocalizedTemplateCopy(activeTemplate.id, language).name;
   const modeLabel = mode === 'marriage' ? copy.marriageTab : copy.jobTab;
-  const isExportingNow = isExportingHd || isExportingSample;
+  const isExportingNow = isExportingHd || isExportingSample || isExportingPng;
   const captureMarriageData = isExportingNow ? marriageData : debouncedMarriageData;
   const captureJobData = isExportingNow ? jobData : debouncedJobData;
 
@@ -683,7 +734,7 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
         </div>
       </section>
 
-      {/* 110 Templates Selector (loads first 12 initially; receives debounced data) */}
+      {/* 118 Templates Selector (loads first 12 initially; receives debounced data) */}
       <TemplateSelector
         selectedTemplate={templateId}
         mode={mode}
@@ -696,6 +747,8 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
         onChangeResumeCustomization={setResumeCustomization}
         marriageData={debouncedMarriageData}
         jobData={debouncedJobData}
+        midnightPrintFriendly={midnightPrintFriendly}
+        onToggleMidnightPrintFriendly={() => setMidnightPrintFriendly((prev) => !prev)}
       />
 
       {/* Mobile / Tablet Pane Toggle */}
@@ -786,35 +839,15 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
             </div>
 
             {IS_FREE_PROMO_ACTIVE ? (
-              <button
-                type="button"
-                data-tool-download="true"
-                onClick={() => void handleDownloadHd('promo_code')}
-                disabled={isExportingHd}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
-              >
-                {isExportingHd ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                    <span>{copy.exportingBtn}</span>
-                  </>
-                ) : (
-                  <>
-                    <Download className="w-4 h-4 shrink-0" />
-                    <span>{copy.headerDownloadCta}</span>
-                  </>
-                )}
-              </button>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex flex-col sm:flex-row gap-2.5">
                 <button
                   type="button"
                   data-tool-download="true"
-                  onClick={handleDownloadSample}
-                  disabled={isExportingSample}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  onClick={() => void handleDownloadHd('promo_code')}
+                  disabled={isExportingHd || isExportingPng}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  {isExportingSample ? (
+                  {isExportingHd ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                       <span>{copy.exportingBtn}</span>
@@ -822,27 +855,158 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
                   ) : (
                     <>
                       <Download className="w-4 h-4 shrink-0" />
-                      <span>{copy.freeSampleBtn}</span>
+                      <span>{copy.headerDownloadCta}</span>
                     </>
                   )}
                 </button>
 
                 <button
                   type="button"
-                  data-tool-download="true"
-                  onClick={handleOpenHdModal}
-                  disabled={isExportingHd}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  onClick={() => void handleDownloadPng()}
+                  disabled={isExportingPng || isExportingHd}
+                  className="sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                 >
-                  {isExportingHd ? (
-                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                  ) : proActive || singleCredits > 0 ? (
-                    <Crown className="w-4 h-4 shrink-0" />
+                  {isExportingPng ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                      <span>{copy.exportingBtn}</span>
+                    </>
                   ) : (
-                    <QrCode className="w-4 h-4 shrink-0" />
+                    <>
+                      <ImageDown className="w-4 h-4 shrink-0" />
+                      <span>
+                        {uiLang === 'mr'
+                          ? 'A4 PNG सेव्ह करा'
+                          : uiLang === 'hi'
+                          ? 'A4 PNG सेव करें'
+                          : 'Save A4 PNG'}
+                      </span>
+                    </>
                   )}
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    data-tool-download="true"
+                    onClick={handleDownloadSample}
+                    disabled={isExportingSample}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    {isExportingSample ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                        <span>{copy.exportingBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-4 h-4 shrink-0" />
+                        <span>{copy.freeSampleBtn}</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    data-tool-download="true"
+                    onClick={handleOpenHdModal}
+                    disabled={isExportingHd}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-extrabold text-white bg-red-600 hover:bg-red-700 active:bg-red-800 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    {isExportingHd ? (
+                      <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                    ) : proActive || singleCredits > 0 ? (
+                      <Crown className="w-4 h-4 shrink-0" />
+                    ) : (
+                      <QrCode className="w-4 h-4 shrink-0" />
+                    )}
+                    <span>
+                      {proActive || singleCredits > 0 ? copy.headerDownloadCta : copy.hdPdfBtn}
+                    </span>
+                  </button>
+                </div>
+
+                {(proActive || singleCredits > 0) && (
+                  <button
+                    type="button"
+                    onClick={() => void handleDownloadPng()}
+                    disabled={isExportingPng || isExportingHd}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    {isExportingPng ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                        <span>{copy.exportingBtn}</span>
+                      </>
+                    ) : (
+                      <>
+                        <ImageDown className="w-4 h-4 shrink-0" />
+                        <span>
+                          {uiLang === 'mr'
+                            ? 'A4 PNG इमेज डाउनलोड करा'
+                            : uiLang === 'hi'
+                            ? 'A4 PNG इमेज डाउनलोड करें'
+                            : 'Save A4 PNG'}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Inkjet Print Notice & Print-Friendly Toggle for Midnight Luxury */}
+            {templateId === 'editorial-midnight-luxury' && (
+              <div className="rounded-xl border border-amber-300/80 bg-amber-50 dark:bg-amber-950/40 dark:border-amber-700/60 px-3.5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex items-start gap-2 min-w-0">
+                  <AlertTriangle
+                    className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div className="text-xs leading-relaxed text-amber-950 dark:text-amber-100">
+                    <span className="font-bold">
+                      {language === 'mr'
+                        ? 'प्रिंटिंग सूचना: '
+                        : language === 'hi'
+                        ? 'प्रिंटिंग सूचना: '
+                        : 'Inkjet Print Warning: '}
+                    </span>
+                    <span>
+                      {language === 'mr'
+                        ? 'गडद नेव्ही पार्श्वभूमीमुळे इंकजेट प्रिंटरमध्ये जास्त शाई लागू शकते. पेपर प्रिंटिंगसाठी प्रिंट-फ्रेंडली आयव्हरी मोड वापरा.'
+                        : language === 'hi'
+                        ? 'गहरा नेवी बैकग्राउंड इंकजेट प्रिंटर पर अधिक स्याही खर्च कर सकता है। पेपर प्रिंट के लिए प्रिंट-फ्रेंडली आइवरी मोड ऑन करें।'
+                        : 'Full-bleed dark navy uses heavy ink on home inkjet printers. Toggle Print-Friendly Ivory mode before printing on paper.'}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={midnightPrintFriendly}
+                  onClick={() => setMidnightPrintFriendly((prev) => !prev)}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors shrink-0 cursor-pointer ${
+                    midnightPrintFriendly
+                      ? 'bg-amber-900 text-amber-50 border-amber-900 hover:bg-amber-800'
+                      : 'bg-white text-amber-900 border-amber-400 hover:bg-amber-100'
+                  }`}
+                >
+                  <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {proActive || singleCredits > 0 ? copy.headerDownloadCta : copy.hdPdfBtn}
+                    {midnightPrintFriendly
+                      ? language === 'mr'
+                        ? 'प्रिंट-फ्रेंडली चालू (डार्क पहा)'
+                        : language === 'hi'
+                        ? 'प्रिंट-फ्रेंडली ऑन (डार्क देखें)'
+                        : 'Print-Friendly On (Switch Dark)'
+                      : language === 'mr'
+                      ? 'प्रिंट-फ्रेंडली मोड चालू करा'
+                      : language === 'hi'
+                      ? 'प्रिंट-फ्रेंडली मोड ऑन करें'
+                      : 'Print-Friendly Ivory Mode'}
                   </span>
                 </button>
               </div>
@@ -954,6 +1118,7 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
                         : undefined
                     }
                     resumeCustomization={resumeCustomization}
+                    midnightPrintFriendly={midnightPrintFriendly}
                   />
                 </div>
               </div>
@@ -1000,6 +1165,7 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
             showWatermark={mode === 'job' && proActive ? resumeWatermarkEnabled : true}
             watermarkText={mode === 'job' && proActive ? 'SadhanBox' : undefined}
             resumeCustomization={resumeCustomization}
+            midnightPrintFriendly={midnightPrintFriendly}
           />
         </div>
       )}
@@ -1035,6 +1201,7 @@ export const BiodataResumeWorkspace: React.FC<BiodataResumeWorkspaceProps> = ({
             !IS_FREE_PROMO_ACTIVE && mode === 'job' && proActive ? 'SadhanBox' : undefined
           }
           resumeCustomization={resumeCustomization}
+          midnightPrintFriendly={midnightPrintFriendly}
         />
       </div>
 
