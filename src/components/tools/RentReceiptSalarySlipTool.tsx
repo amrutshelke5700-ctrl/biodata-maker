@@ -11,7 +11,6 @@ import { ToolShell } from './ToolShell';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
-import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { UiLang, getSiteStrings } from '../../utils/siteI18n';
@@ -779,6 +778,7 @@ export const RentReceiptSalarySlipTool: React.FC<RentReceiptSalarySlipToolProps>
         activeTab === 'rent'
           ? `sadhanbox-rent-receipt-${rentData.startMonth}.pdf`
           : `sadhanbox-salary-slip-${salaryData.salaryMonth}.pdf`;
+      const { exportA4Pdf } = await import('../../utils/pdfExport');
       const pdfBytes = await exportA4Pdf({
         element: captureRef.current,
         filename,

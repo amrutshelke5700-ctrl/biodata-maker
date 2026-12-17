@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { loadPdfJs } from '../../utils/loadPdfJs';
 import {
   AlertCircle,
   Crop,
@@ -26,8 +24,6 @@ import {
   useToolSampleLoader,
 } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 interface PdfToJpgScannerToolProps {
   uiLang: UiLang;
@@ -350,7 +346,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
     setRenderedPages([]);
 
     try {
-      const buffer = await file.arrayBuffer();
+      const [pdfjsLib, buffer] = await Promise.all([loadPdfJs(), file.arrayBuffer()]);
       const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer) });
       const pdf = await loadingTask.promise;
       const items: RenderedPageItem[] = [];
@@ -564,6 +560,7 @@ export const PdfToJpgScannerTool: React.FC<PdfToJpgScannerToolProps> = ({
     try {
       const blob = await buildFullResProcessedBlob();
       const jpgBytes = new Uint8Array(await blob.arrayBuffer());
+      const { PDFDocument } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       const embedded = await pdfDoc.embedJpg(jpgBytes);
       const a4W = 595.28;

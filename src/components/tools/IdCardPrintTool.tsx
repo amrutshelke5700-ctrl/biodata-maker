@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PDFDocument, rgb } from 'pdf-lib';
 import {
   AlertCircle,
   Crop,
@@ -393,6 +392,7 @@ export const IdCardPrintTool: React.FC<IdCardPrintToolProps> = ({
     setErrorMsg('');
     setIsWorking(true);
     try {
+      const { PDFDocument, rgb } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       const a4W = 595.28; // 210mm in pt
       const a4H = 841.89; // 297mm in pt

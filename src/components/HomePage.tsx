@@ -369,10 +369,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     <div lang={uiLang} dir="ltr" className="w-full max-w-full box-border">
       {/* 1. Dark AI Studio Hero Banner */}
       <div className="w-full sm:max-w-7xl sm:mx-auto sm:px-6 sm:pt-5">
-        <section className="w-full overflow-hidden rounded-b-[28px] sm:rounded-3xl bg-gradient-to-br from-[#090D16] via-[#11182E] to-[#1E1B4B] border-b sm:border border-white/10 text-white px-4 pt-6 pb-7 sm:p-8 lg:p-10 shadow-md">
-          <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5">
+        <section className="w-full overflow-hidden rounded-b-[28px] sm:rounded-3xl bg-[#0D1322] border-b sm:border border-white/10 text-white px-4 pt-6 pb-7 sm:p-8 lg:p-10 opacity-100">
+          <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 opacity-100">
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-violet-600/30 to-cyan-500/25 border border-cyan-400/35 px-2.5 py-1 text-cyan-200">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#16213B] border border-cyan-400/35 px-2.5 py-1 text-cyan-200">
                 <Sparkles className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
                 <span>100% Free</span>
               </span>
@@ -383,7 +383,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white leading-[1.14] tracking-tight text-balance">
               Work Smarter with{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-400 bg-clip-text text-transparent">
+              <span className="text-cyan-300">
                 SadhanBox Free Toolkit
               </span>
             </h1>
@@ -397,7 +397,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={scrollToToolsGrid}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs sm:text-sm font-extrabold cursor-pointer"
               >
                 <span>Explore All {TOOL_CATALOG.length} Tools</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -408,7 +408,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onMouseEnter={() => prefetchRoute('/biodata-maker')}
                 onTouchStart={() => prefetchRoute('/biodata-maker')}
                 onClick={() => onNavigate('/biodata-maker')}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#162038] hover:bg-[#1E2B4A] border border-white/15 text-slate-100 text-xs sm:text-sm font-bold cursor-pointer"
               >
                 <Heart className="w-4 h-4 text-rose-300 shrink-0" aria-hidden="true" />
                 <span>Create Biodata Free</span>
@@ -417,7 +417,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Search Input inside Hero */}
             <form onSubmit={handleSearchSubmit} className="w-full max-w-xl mx-auto">
-              <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19] p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-400/20">
+              <div className="flex items-center gap-2 rounded-2xl bg-[#0B0F19] p-1.5 pl-3.5 border border-white/15 focus-within:border-cyan-400/70">
                 <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                 <label htmlFor="home-tool-search" className="sr-only">
                   Search across all {TOOL_CATALOG.length} browser utility tools
@@ -443,7 +443,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="submit"
                   aria-label="Search tools"
-                  className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 hover:brightness-110 text-white text-xs font-bold flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-bold flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <span>Search</span>
                 </button>
@@ -495,23 +495,36 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Clickable WhatsApp AI Pack Banner */}
-          <div className="w-full max-w-[680px] mx-auto mt-[28px] space-y-2.5 text-center">
+          <div className="w-full max-w-[680px] mx-auto mt-[28px] space-y-2.5 text-center opacity-100">
             <a
               href="https://topmate.io/sadhanbox.in/2458798"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open SadhanBox 24/7 WhatsApp AI Sales & Appointment Assistant Complete Digital Pack on Topmate"
-              className="block w-full rounded-[16px] overflow-hidden border border-emerald-400/40 shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:scale-[1.015] hover:border-emerald-400/75 hover:shadow-[0_18px_46px_rgba(16,185,129,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
+              className="block w-full rounded-[16px] overflow-hidden border border-emerald-400/40 hover:border-emerald-400/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/80"
             >
-              <img
-                src="/whatsapp-ai-pack.jpg"
-                alt="24/7 WhatsApp AI Sales and Appointment Assistant automating customer replies and Google Sheets lead capture"
-                width={1360}
-                height={829}
-                loading="eager"
-                decoding="async"
-                className="block w-full h-auto"
-              />
+              <picture>
+                <source
+                  srcSet="/whatsapp-ai-pack-mobile.webp"
+                  media="(max-width: 767px)"
+                  type="image/webp"
+                />
+                <source
+                  srcSet="/whatsapp-ai-pack.webp"
+                  media="(min-width: 768px)"
+                  type="image/webp"
+                />
+                <img
+                  src="/whatsapp-ai-pack.jpg"
+                  alt="24/7 WhatsApp AI Sales and Appointment Assistant automating customer replies and Google Sheets lead capture"
+                  width={1360}
+                  height={829}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="block w-full h-auto"
+                />
+              </picture>
             </a>
             <div>
               <a
@@ -520,7 +533,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   e.preventDefault();
                   onNavigate('/whatsapp-ai-sales-assistant');
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-4 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200 underline underline-offset-4"
               >
                 <span>24/7 WhatsApp AI Sales &amp; Appointment Assistant — Full Details</span>
                 <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -952,7 +965,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
 
         {/* Brief Tool Descriptions + FAQs for Google SEO */}
-        <section className="w-full max-w-full space-y-6">
+        <section className="w-full max-w-full space-y-6 below-fold-section">
           <div className="w-full max-w-full box-border bg-white dark:bg-[#151B2E]/90 border border-slate-200 dark:border-white/10 rounded-2xl p-4 sm:p-6 space-y-4">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white break-words">
               {faqPack.overviewTitle}

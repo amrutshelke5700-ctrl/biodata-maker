@@ -1,7 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { loadPdfJs } from '../../utils/loadPdfJs';
 import {
   AlertCircle,
   Check,
@@ -17,8 +15,6 @@ import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { createSamplePdfFile, useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 interface PdfCompressorToolProps {
   uiLang: UiLang;
@@ -157,6 +153,7 @@ async function buildPdfFromCanvases(
   scaleFactor: number,
   jpegQuality: number
 ): Promise<Uint8Array> {
+  const { PDFDocument } = await import('pdf-lib');
   const outDoc = await PDFDocument.create();
   for (const p of pages) {
     let targetCanvas = p.canvas;
@@ -237,7 +234,7 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
     }
 
     try {
-      const bytes = await file.arrayBuffer();
+      const [pdfjsLib, bytes] = await Promise.all([loadPdfJs(), file.arrayBuffer()]);
       const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(bytes) });
       const pdf = await loadingTask.promise;
       setSourceFile(file);
@@ -268,7 +265,7 @@ export const PdfCompressorTool: React.FC<PdfCompressorToolProps> = ({
 
     try {
       const targetBytes = targetKb * 1024;
-      const srcBuffer = await sourceFile.arrayBuffer();
+      const [pdfjsLib, srcBuffer] = await Promise.all([loadPdfJs(), sourceFile.arrayBuffer()]);
       const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(srcBuffer) });
       const pdf = await loadingTask.promise;
 

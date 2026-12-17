@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { removeBackground, Config } from '@imgly/background-removal';
-import { PDFDocument } from 'pdf-lib';
+import type { Config } from '@imgly/background-removal';
 import {
   AlertCircle,
   CheckCircle2,
@@ -326,6 +325,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
     setErrorMsg('');
 
     try {
+      const { removeBackground } = await import('@imgly/background-removal');
       const config: Config = {
         model: isPro ? 'isnet_fp16' : 'isnet_quint8',
         output: { format: 'image/png', quality: 1 },
@@ -507,6 +507,7 @@ export const PassportPhotoMakerTool: React.FC<PassportPhotoMakerToolProps> = ({
       const jpgBlob = await createFullResA4Blob();
       if (!jpgBlob) return;
       const jpgBytes = await jpgBlob.arrayBuffer();
+      const { PDFDocument } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       const page = pdfDoc.addPage([595.28, 841.89]);
       const embeddedJpg = await pdfDoc.embedJpg(jpgBytes);

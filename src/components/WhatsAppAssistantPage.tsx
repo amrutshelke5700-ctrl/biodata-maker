@@ -59,7 +59,7 @@ export const WhatsAppAssistantPage: React.FC<WhatsAppAssistantPageProps> = ({
       </div>
 
       {/* Hero Product Card */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#090D16] via-[#0B1D26] to-[#0D2B2A] border border-emerald-400/30 text-white p-5 sm:p-8 lg:p-10 shadow-xl space-y-6">
+      <section className="rounded-3xl bg-[#0B1722] border border-emerald-400/30 text-white p-5 sm:p-8 lg:p-10 space-y-6 opacity-100">
         <div className="max-w-3xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/40 px-3 py-1 text-xs font-bold text-emerald-300">
             <Zap className="w-3.5 h-3.5 text-emerald-300 shrink-0" aria-hidden="true" />
@@ -80,17 +80,30 @@ export const WhatsAppAssistantPage: React.FC<WhatsAppAssistantPageProps> = ({
           href={WHATSAPP_PACK_TOPMATE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full max-w-[680px] mx-auto rounded-[16px] overflow-hidden border border-emerald-400/40 shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out hover:scale-[1.015] hover:border-emerald-400/75 hover:shadow-[0_18px_46px_rgba(16,185,129,0.28)]"
+          className="block w-full max-w-[680px] mx-auto rounded-[16px] overflow-hidden border border-emerald-400/40 hover:border-emerald-400/80"
         >
-          <img
-            src="/whatsapp-ai-pack.jpg"
-            alt={WHATSAPP_PACK_IMAGE_ALT}
-            width={1360}
-            height={829}
-            loading="eager"
-            decoding="async"
-            className="block w-full h-auto"
-          />
+          <picture>
+            <source
+              srcSet="/whatsapp-ai-pack-mobile.webp"
+              media="(max-width: 767px)"
+              type="image/webp"
+            />
+            <source
+              srcSet="/whatsapp-ai-pack.webp"
+              media="(min-width: 768px)"
+              type="image/webp"
+            />
+            <img
+              src="/whatsapp-ai-pack.jpg"
+              alt={WHATSAPP_PACK_IMAGE_ALT}
+              width={1360}
+              height={829}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+              className="block w-full h-auto"
+            />
+          </picture>
         </a>
 
         {/* Primary CTA */}

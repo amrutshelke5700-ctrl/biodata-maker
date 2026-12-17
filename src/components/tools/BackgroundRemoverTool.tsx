@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { removeBackground, Config } from '@imgly/background-removal';
+import type { Config } from '@imgly/background-removal';
 import {
   AlertCircle,
   Briefcase,
@@ -185,6 +185,7 @@ export const BackgroundRemoverTool: React.FC<BackgroundRemoverToolProps> = ({
     setStatusMsg(s.bgLoadingModel);
 
     try {
+      const { removeBackground } = await import('@imgly/background-removal');
       const modelChoice =
         IS_FREE_PROMO_ACTIVE || (isPro && useHdModel) ? 'isnet_fp16' : 'isnet_quint8';
       const updated = [...items];

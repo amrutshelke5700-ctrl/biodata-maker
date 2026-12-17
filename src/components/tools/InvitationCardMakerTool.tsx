@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import html2canvas from 'html2canvas';
 import {
   AlertCircle,
   Download,
@@ -709,6 +708,7 @@ export const InvitationCardMakerTool: React.FC<InvitationCardMakerToolProps> = (
     setIsExporting(true);
     try {
       await document.fonts?.ready;
+      const { default: html2canvas } = await import('html2canvas');
       const canvas = await html2canvas(cardCaptureRef.current, {
         scale: 2.5,
         useCORS: true,

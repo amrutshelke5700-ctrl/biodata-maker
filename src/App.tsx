@@ -465,8 +465,14 @@ export default function App() {
       document.documentElement.lang = uiLang;
       document.documentElement.dir = 'ltr';
     }
-    document.body.style.fontFamily = uiLangMeta.fontStack;
-    void ensureLanguageFontLoaded(uiLang);
+    const activeFontFamily =
+      uiLang === 'en'
+        ? "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif"
+        : uiLangMeta.fontStack;
+    document.body.style.fontFamily = activeFontFamily;
+    if (uiLang !== 'en') {
+      void ensureLanguageFontLoaded(uiLang);
+    }
 
     const seoMeta = getRouteSeoMeta(activeRoute, uiLang);
     const ogImageUrl = seoMeta.ogImage || 'https://sadhanbox.in/favicon-192.png';
@@ -523,7 +529,10 @@ export default function App() {
     <div
       dir="ltr"
       style={{
-        fontFamily: uiLangMeta.fontStack,
+        fontFamily:
+          uiLang === 'en'
+            ? "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif"
+            : uiLangMeta.fontStack,
       }}
       className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-[#F8FAFC] dark:bg-transparent text-[#0F172A] dark:text-slate-100 box-border pb-16 md:pb-0"
     >

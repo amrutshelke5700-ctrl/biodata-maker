@@ -201,7 +201,7 @@ async function captureA4Canvas(
 
 export async function exportA4Pdf({ element, filename, language }: ExportPdfParams): Promise<number> {
   // Ensure the active language's Google Noto Font & embedded portrait photo are fully ready before capture
-  await Promise.all([ensureLanguageFontLoaded(language), waitForImagesInElement(element)]);
+  await Promise.all([ensureLanguageFontLoaded(language, true), waitForImagesInElement(element)]);
 
   const scalesToTry = [2, 1.5, 1];
   let capturedCanvas: HTMLCanvasElement | null = null;

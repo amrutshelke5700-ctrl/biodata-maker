@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import {
   AlertCircle,
   Crown,
@@ -551,7 +550,10 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
         return;
       }
       try {
-        const bytes = await file.arrayBuffer();
+        const [{ PDFDocument }, bytes] = await Promise.all([
+          import('pdf-lib'),
+          file.arrayBuffer(),
+        ]);
         const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
         const pages = doc.getPages();
         const first = pages[0];
@@ -581,7 +583,10 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
     clearFeedback();
     if (mediaKind === 'pdf') {
       const pdfSample = await createSamplePdfFile(2, 'sadhanbox-sample-watermark.pdf');
-      const bytes = await pdfSample.arrayBuffer();
+      const [{ PDFDocument }, bytes] = await Promise.all([
+        import('pdf-lib'),
+        pdfSample.arrayBuffer(),
+      ]);
       const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       const pages = doc.getPages();
       const first = pages[0];
@@ -713,7 +718,10 @@ export const WatermarkAdderTool: React.FC<WatermarkAdderToolProps> = ({
 
   const handleExportPdf = async () => {
     if (!pdfFile) return;
-    const bytes = await pdfFile.arrayBuffer();
+    const [{ PDFDocument }, bytes] = await Promise.all([
+      import('pdf-lib'),
+      pdfFile.arrayBuffer(),
+    ]);
     const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const pages = pdfDoc.getPages();
     const stampCache = new Map<string, Awaited<ReturnType<typeof pdfDoc.embedPng>>>();

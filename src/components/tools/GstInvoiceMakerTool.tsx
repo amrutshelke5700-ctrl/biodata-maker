@@ -14,7 +14,6 @@ import { ToolShell } from './ToolShell';
 import { PostDownloadSuccessBar } from './PostDownloadSuccessBar';
 import { useProStatus } from '../../context/ProContext';
 import { pushDataLayerEvent, trackToolDownload } from '../../utils/gtm';
-import { exportA4Pdf } from '../../utils/pdfExport';
 import { TOOL_CATALOG } from '../../utils/routes';
 import { useToolSampleLoader } from '../../utils/sampleInputGenerator';
 import { PartialUiMap, UiLang, getCommonActionLabels, pickLocalized } from '../../utils/siteI18n';
@@ -407,6 +406,7 @@ export const GstInvoiceMakerTool: React.FC<GstInvoiceMakerToolProps> = ({
     setIsExporting(true);
     try {
       const safeDocNo = (state.docNumber || state.docType).replace(/[^a-zA-Z0-9_-]/g, '-');
+      const { exportA4Pdf } = await import('../../utils/pdfExport');
       const pdfBytes = await exportA4Pdf({
         element: captureRef.current,
         filename: `${safeDocNo}.pdf`,

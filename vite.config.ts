@@ -94,6 +94,9 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks(id: string) {
+            if (id.includes('vite/preload-helper') || id.includes('commonjsHelpers')) {
+              return 'vendor-react';
+            }
             if (!id.includes('node_modules')) return undefined;
             if (
               id.includes('/node_modules/react/') ||
@@ -104,29 +107,6 @@ export default defineConfig(() => {
             }
             if (id.includes('/node_modules/lucide-react/')) {
               return 'vendor-icons';
-            }
-            if (
-              id.includes('/node_modules/pdf-lib/') ||
-              id.includes('/node_modules/@pdf-lib/') ||
-              id.includes('/node_modules/pako/')
-            ) {
-              return 'vendor-pdf-lib';
-            }
-            if (id.includes('/node_modules/pdfjs-dist/')) {
-              return 'vendor-pdfjs';
-            }
-            if (
-              id.includes('/node_modules/jspdf/') ||
-              id.includes('/node_modules/html2pdf.js/') ||
-              id.includes('/node_modules/html2canvas/')
-            ) {
-              return 'vendor-pdf-export';
-            }
-            if (
-              id.includes('/node_modules/@imgly/background-removal/') ||
-              id.includes('/node_modules/onnxruntime-web/')
-            ) {
-              return 'vendor-bg-removal';
             }
             if (
               id.includes('/node_modules/browser-image-compression/') ||

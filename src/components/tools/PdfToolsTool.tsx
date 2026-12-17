@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
 import {
   AlertCircle,
   ArrowDown,
@@ -217,7 +216,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
         continue;
       }
       try {
-        const bytes = await file.arrayBuffer();
+        const [{ PDFDocument }, bytes] = await Promise.all([
+          import('pdf-lib'),
+          file.arrayBuffer(),
+        ]);
         const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
         added.push({
           id: `${file.name}-${Date.now()}-${Math.random()}`,
@@ -272,6 +274,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
     clearFeedback();
     setIsWorking(true);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const mergedPdf = await PDFDocument.create();
       for (const entry of mergeFiles) {
         const bytes = await entry.file.arrayBuffer();
@@ -304,7 +307,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
     if (!file) return;
     clearFeedback();
     try {
-      const bytes = await file.arrayBuffer();
+      const [{ PDFDocument }, bytes] = await Promise.all([
+        import('pdf-lib'),
+        file.arrayBuffer(),
+      ]);
       const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       const count = doc.getPageCount();
       setSplitFile({
@@ -329,7 +335,10 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
         setIsWorking(false);
         return;
       }
-      const bytes = await splitFile.file.arrayBuffer();
+      const [{ PDFDocument }, bytes] = await Promise.all([
+        import('pdf-lib'),
+        splitFile.file.arrayBuffer(),
+      ]);
       const srcDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
       const newDoc = await PDFDocument.create();
       const copied = await newDoc.copyPages(srcDoc, indices);
@@ -434,6 +443,7 @@ export const PdfToolsTool: React.FC<PdfToolsToolProps> = ({
     clearFeedback();
     setIsWorking(true);
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const pdfDoc = await PDFDocument.create();
       for (const item of imageEntries) {
         const lowerName = item.file.name.toLowerCase();

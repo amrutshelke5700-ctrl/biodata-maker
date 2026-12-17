@@ -1,8 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Cropper from 'react-easy-crop';
 import type { Area, Point } from 'react-easy-crop';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
 import QRCode from 'qrcode';
 import {
   Check,
@@ -845,6 +843,7 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
     setIsExporting('png');
     try {
       await document.fonts?.ready;
+      const { default: html2canvas } = await import('html2canvas');
       const hiResCanvas = await html2canvas(captureRef.current, {
         scale: 2,
         useCORS: true,
@@ -974,6 +973,10 @@ export const VisitingCardMakerTool: React.FC<VisitingCardMakerToolProps> = ({
         };
       });
 
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
       const canvas = await html2canvas(rootEl, {
         scale: 2,
         useCORS: true,

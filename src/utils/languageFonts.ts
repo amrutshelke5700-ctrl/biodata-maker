@@ -167,8 +167,12 @@ export async function ensureDecorativeFontsLoaded(): Promise<void> {
   await injectFontStylesheet('sadhanbox-decorative-fonts', DECORATIVE_FONTS_QUERY);
 }
 
-export async function ensureLanguageFontLoaded(language: AppLanguage): Promise<void> {
+export async function ensureLanguageFontLoaded(
+  language: AppLanguage,
+  force = false
+): Promise<void> {
   if (typeof document === 'undefined') return;
+  if (language === 'en' && !force) return;
   const meta = getLanguageMeta(language);
   const query = LANGUAGE_GOOGLE_FONT_QUERIES[language];
 
